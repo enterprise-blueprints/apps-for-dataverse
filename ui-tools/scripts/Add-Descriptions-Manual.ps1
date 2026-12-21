@@ -1,6 +1,6 @@
 # Script to properly extract and add descriptions to BUILD.md files
 
-$rootPath = "c:\Users\jeremyho\repos\industry-apps"
+$rootPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 # Module descriptions extracted from backups
 $descriptions = @{

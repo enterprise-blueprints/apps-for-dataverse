@@ -1,7 +1,7 @@
 """
 Pydantic models for request/response validation.
 
-This module contains all the data models used by the Industry Apps API endpoints.
+This module contains all the data models used by the Enterprise Blueprints Tools API endpoints.
 Models are organized by feature domain for clarity.
 """
 

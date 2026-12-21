@@ -1,4 +1,4 @@
-# Industry Apps Platform - Module Statistics Report
+# Apps for Dataverse - Module Statistics Report
 
 **Generated:** 2026-04-21 18:10:11
 

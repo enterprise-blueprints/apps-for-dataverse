@@ -418,4 +418,4 @@ To extend the library:
 
 ## License
 
-This library is part of the industry-apps workspace. See the root LICENSE file for details.
+This library is part of the apps-for-dataverse repository. See the root LICENSE file for details.

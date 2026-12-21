@@ -282,7 +282,7 @@ def create_webresources_and_update_entities(
     
     Args:
         validated_approvals_path: Path to approved_icons_validated.json
-        repo_root: Root path of industry-apps repository
+        repo_root: Root path of the apps-for-dataverse repository
         module_filter: Optional module path to filter (e.g., "operations/asset-management")
     """
     print("="*70)

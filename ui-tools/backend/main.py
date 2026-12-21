@@ -102,7 +102,7 @@ async def startup_event():
     """Log workspace configuration on startup"""
     repo_summary = WORKSPACE_MANAGER.get_repo_summary()
     print("=" * 60)
-    print("🚀 Industry Apps Backend Starting")
+    print("🚀 Enterprise Blueprints Tools Backend Starting")
     print("=" * 60)
     print(f"Multi-repo mode: {repo_summary['multi_repo_mode']}")
     print(f"Enabled repos: {repo_summary['count']}")
@@ -165,7 +165,7 @@ async def get_config():
             all_module_configs.update(config.get("Modules", {}))
             
             # Keep default config from each repo (use primary repo's as fallback)
-            if repo.name == "industry-apps":
+            if WORKSPACE_MANAGER.is_primary(repo):
                 all_default_configs = config.get("DefaultModule", {})
         
         # Get categories and modules from this repo
@@ -179,7 +179,7 @@ async def get_config():
                 if modules:
                     # Prefix category with repo name if multi-repo and not from primary
                     category_key = item.name
-                    if WORKSPACE_MANAGER.is_multi_repo() and repo.name != "industry-apps":
+                    if WORKSPACE_MANAGER.is_multi_repo() and not WORKSPACE_MANAGER.is_primary(repo):
                         category_key = f"{repo.name}/{item.name}"
                     
                     all_categories[category_key] = sorted(modules)

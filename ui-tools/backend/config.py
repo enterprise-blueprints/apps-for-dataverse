@@ -1,5 +1,5 @@
 """
-Configuration constants and paths for Industry Apps Backend.
+Configuration constants and paths for Enterprise Blueprints Tools Backend.
 
 This module contains all project-wide configuration values, paths, and constants.
 """

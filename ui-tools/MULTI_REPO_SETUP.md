@@ -12,7 +12,7 @@ Edit [.config/repos.json](.config/repos.json) and set `enabled: true` for the re
 {
     "repos": [
         {
-            "name": "industry-apps",
+            "name": "apps-for-dataverse",
             "path": ".",
             "enabled": true,
             "type": "model-driven-apps"
@@ -35,13 +35,13 @@ Edit [.config/repos.json](.config/repos.json) and set `enabled: true` for the re
 
 ### 2. Open the Workspace (Optional but Recommended)
 
-For the best experience, open [industry-workspace.code-workspace](industry-workspace.code-workspace) in VS Code instead of opening individual repos. This gives you:
+For the best experience, open [apps-for-dataverse.code-workspace](apps-for-dataverse.code-workspace) in VS Code instead of opening individual repos. This gives you:
 - All repos visible in the Explorer
 - Unified search across repos
 - Single ui-tools instance managing everything
 
 ```powershell
-code industry-workspace.code-workspace
+code apps-for-dataverse.code-workspace
 ```
 
 ### 3. Verify Detection
@@ -49,10 +49,10 @@ code industry-workspace.code-workspace
 Restart the backend and check the startup logs:
 
 ```
-🚀 Industry Apps Backend Starting
+🚀 Enterprise Blueprints Tools Backend Starting
 Multi-repo mode: true
 Enabled repos: 3
-  - industry-apps (model-driven-apps) at C:\Users\...\industry-apps
+  - apps-for-dataverse (model-driven-apps) at C:\Users\...\apps-for-dataverse
   - industry-agents (copilot-agents) at C:\Users\...\industry-agents
   - industry-portals (power-pages) at C:\Users\...\industry-portals
 ```
@@ -68,7 +68,7 @@ Invoke-RestMethod -Uri "http://localhost:8000/api/config" | Select-Object -Expan
 ### Each Repo Must Have:
 - `.config/deployments.json` - Deployment configuration
 - Solution folders with `.cdsproj` files
-- Similar structure to industry-apps (categories → modules)
+- Similar structure to apps-for-dataverse (categories → modules)
 
 ### Repo Structure Example:
 
@@ -106,7 +106,7 @@ When deploying a module from another repo:
 
 ## Single-Repo Mode
 
-If you only enable `industry-apps`, everything works exactly as before:
+If you only enable `apps-for-dataverse`, everything works exactly as before:
 - ✅ No breaking changes
 - ✅ Backward compatible
 - ✅ Same UI and behavior
@@ -116,7 +116,7 @@ If you only enable `industry-apps`, everything works exactly as before:
 ### Repo Not Detected
 
 **Check:**
-1. Path in `repos.json` is correct (relative to industry-apps)
+1. Path in `repos.json` is correct (relative to the apps-for-dataverse root)
 2. Repo has `.config/deployments.json`
 3. `enabled: true` in config
 4. Backend was restarted after config change
@@ -164,4 +164,4 @@ If you only enable `industry-apps`, everything works exactly as before:
 - [ui-tools/backend/workspace.py](ui-tools/backend/workspace.py) - Workspace manager
 - [ui-tools/backend/config.py](ui-tools/backend/config.py) - Workspace integration
 - [ui-tools/backend/main.py](ui-tools/backend/main.py) - Multi-repo endpoints
-- [industry-workspace.code-workspace](industry-workspace.code-workspace) - VS Code workspace
+- [apps-for-dataverse.code-workspace](apps-for-dataverse.code-workspace) - VS Code workspace

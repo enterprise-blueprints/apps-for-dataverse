@@ -13,6 +13,9 @@ from dataclasses import dataclass, asdict
 
 logger = logging.getLogger(__name__)
 
+# Name used for the primary repository when repos.json does not list it.
+PRIMARY_REPO_NAME = "apps-for-dataverse"
+
 
 @dataclass
 class RepoInfo:
@@ -47,7 +50,7 @@ class WorkspaceManager:
         Initialize workspace manager.
         
         Args:
-            project_root: Root path of the primary repository (industry-apps)
+            project_root: Root path of the primary repository (apps-for-dataverse)
         """
         self.project_root = project_root
         self.repos: List[RepoInfo] = []
@@ -61,7 +64,7 @@ class WorkspaceManager:
             # Fallback: Just use current repo
             logger.info("No repos.json found, using single-repo mode")
             self.repos = [RepoInfo(
-                name="industry-apps",
+                name=PRIMARY_REPO_NAME,
                 path=self.project_root,
                 enabled=True,
                 type="model-driven-apps",
@@ -104,7 +107,7 @@ class WorkspaceManager:
             if not self.repos:
                 logger.warning("No enabled repos found, falling back to current repo only")
                 self.repos = [RepoInfo(
-                    name="industry-apps",
+                    name=PRIMARY_REPO_NAME,
                     path=self.project_root,
                     enabled=True,
                     type="model-driven-apps",
@@ -115,7 +118,7 @@ class WorkspaceManager:
             logger.error(f"Error loading repos.json: {e}")
             # Fallback to single repo mode
             self.repos = [RepoInfo(
-                name="industry-apps",
+                name=PRIMARY_REPO_NAME,
                 path=self.project_root,
                 enabled=True,
                 type="model-driven-apps",
@@ -147,6 +150,10 @@ class WorkspaceManager:
         if repo:
             return repo.path / ".config" / "deployments.json"
         return None
+    
+    def is_primary(self, repo: RepoInfo) -> bool:
+        """Check if a repository is the primary repository (the one at project_root)."""
+        return repo.path.resolve() == self.project_root.resolve()
     
     def is_multi_repo(self) -> bool:
         """Check if running in multi-repo mode."""

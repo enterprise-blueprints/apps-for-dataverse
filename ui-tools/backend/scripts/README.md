@@ -60,7 +60,7 @@ python create_icon_webresources.py
 ## Architecture
 
 ```
-industry-apps/
+apps-for-dataverse/
 ├── .icons/                          # Data files (not in ui-tools)
 │   ├── merged_icons_cache_clean.json
 │   ├── entity_inventory.json

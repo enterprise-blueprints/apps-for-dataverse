@@ -1,6 +1,6 @@
 # Script to consolidate backup BUILD.md files to root .design folder
 
-$rootPath = "c:\Users\jeremyho\repos\industry-apps"
+$rootPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $rootDesignFolder = Join-Path $rootPath ".design"
 
 # Create root .design folder if it doesn't exist

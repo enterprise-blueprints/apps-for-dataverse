@@ -52,8 +52,8 @@ Get-ChildItem -Path ui-tools\backend -Recurse -Directory -Filter "__pycache__" |
 **Port already in use:**
 ```powershell
 # Kill Python processes
-Get-Process python -ErrorAction SilentlyContinue | Where-Object {$_.Path -like "*industry-apps*"} | Stop-Process -Force
+Get-Process python -ErrorAction SilentlyContinue | Where-Object {$_.Path -like "*apps-for-dataverse*"} | Stop-Process -Force
 
 # Kill Node processes
-Get-Process node -ErrorAction SilentlyContinue | Where-Object {$_.Path -like "*industry-apps*"} | Stop-Process -Force
+Get-Process node -ErrorAction SilentlyContinue | Where-Object {$_.Path -like "*apps-for-dataverse*"} | Stop-Process -Force
 ```

@@ -24,7 +24,7 @@ $modules = @(
     @{Path="workforce\hr-administration"; Name="HR Administration"; Emoji="👥"}
 )
 
-$rootPath = "c:\Users\jeremyho\repos\industry-apps"
+$rootPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 foreach ($module in $modules) {
     $modulePath = Join-Path $rootPath $module.Path
