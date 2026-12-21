@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_schedulefrequency" localizedName="Schedule Frequency" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.1.0.5</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Schedule Frequency" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130196" IsHidden="0">
+      <labels>
+        <label description="Hourly" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130181" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Daily" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130182" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Weekly" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130183" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Twice Per Week" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130192" IsHidden="0">
+      <labels>
+        <label description="Every Other Week" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130193" IsHidden="0">
+      <labels>
+        <label description="Twice Per Month" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130184" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Monthly" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130194" IsHidden="0">
+      <labels>
+        <label description="Every Other Month" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130195" IsHidden="0">
+      <labels>
+        <label description="Twice Per Year" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130191" IsHidden="0">
+      <labels>
+        <label description="Quarterly" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130188" IsHidden="0">
+      <labels>
+        <label description="Annually" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130189" IsHidden="0">
+      <labels>
+        <label description="Biennially" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130190" IsHidden="0">
+      <labels>
+        <label description="Triennially" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130187" IsHidden="0">
+      <labels>
+        <label description="One Time" languagecode="1033" />
+      </labels>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </option>
+    <option value="147130185" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="As Needed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130186" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Specific Days" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

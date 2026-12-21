@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{f7a05281-0d0c-477d-9e38-793315447bec}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_contractamendmentid">
+          <cell name="appbase_name" width="300" />
+          <cell name="appbase_contract" width="150" />
+          <cell name="appbase_amendmenttype" width="125" />
+          <cell name="appbase_amendmentnumber" width="125" />
+          <cell name="appbase_amendmentdate" width="100" />
+          <cell name="appbase_decisionstatus" width="125" />
+          <cell name="appbase_effectivedate" width="100" />
+          <cell name="appbase_amendmentvalue" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_contractamendment">
+          <attribute name="appbase_contractamendmentid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_contract" />
+          <attribute name="appbase_amendmenttype" />
+          <attribute name="appbase_amendmentnumber" />
+          <attribute name="appbase_amendmentdate" />
+          <attribute name="appbase_decisionstatus" />
+          <attribute name="appbase_effectivedate" />
+          <attribute name="appbase_amendmentvalue" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Contract Amendments" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{973d7c2f-6d31-453e-aa2d-22f4f79ad77c}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_hrworkplaceaccommodationid">
+          <cell name="appbase_name" width="174" />
+          <cell name="appbase_person" width="100" />
+          <cell name="appbase_accommodationtype" width="165" />
+          <cell name="appbase_requestdate" width="116" />
+          <cell name="appbase_istemporary" width="115" />
+          <cell name="appbase_enddate" width="100" />
+          <cell name="appbase_reviewdate" width="113" />
+          <cell name="appbase_approvaldate" width="123" />
+          <cell name="appbase_approvalstatus" width="131" />
+          <cell name="appbase_approvedby" width="116" />
+          <cell name="appbase_hrrequest" width="109" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_hrworkplaceaccommodation">
+          <attribute name="appbase_hrworkplaceaccommodationid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_accommodationtype" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_enddate" />
+          <attribute name="appbase_requestdate" />
+          <attribute name="appbase_reviewdate" />
+          <attribute name="appbase_istemporary" />
+          <attribute name="appbase_hrrequest" />
+          <attribute name="appbase_approvaldate" />
+          <attribute name="appbase_approvalstatus" />
+          <attribute name="appbase_approvedby" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active HR Workplace Accommodations" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

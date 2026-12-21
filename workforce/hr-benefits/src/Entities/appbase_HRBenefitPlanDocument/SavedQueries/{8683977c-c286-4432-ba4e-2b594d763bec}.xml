@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{8683977c-c286-4432-ba4e-2b594d763bec}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_hrbenefitplandocumentid">
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_hrbenefitplan" width="150" />
+          <cell name="appbase_documenttype" width="125" />
+          <cell name="appbase_documentstatus" width="125" />
+          <cell name="appbase_versionnumber" width="100" />
+          <cell name="appbase_effectivedate" width="100" />
+          <cell name="appbase_expirationdate" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_hrbenefitplandocument">
+          <attribute name="appbase_hrbenefitplandocumentid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_hrbenefitplan" />
+          <attribute name="appbase_documenttype" />
+          <attribute name="appbase_documentstatus" />
+          <attribute name="appbase_versionnumber" />
+          <attribute name="appbase_effectivedate" />
+          <attribute name="appbase_expirationdate" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active HR Benefit Plan Documents" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

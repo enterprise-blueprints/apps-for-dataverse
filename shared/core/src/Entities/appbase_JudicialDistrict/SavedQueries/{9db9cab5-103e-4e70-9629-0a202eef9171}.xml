@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{9db9cab5-103e-4e70-9629-0a202eef9171}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_judicialdistrictid">
+          <cell name="appbase_name" width="300" />
+          <cell name="appbase_districtcode" width="116" />
+          <cell name="appbase_jurisdictionlevel" width="141" />
+          <cell name="appbase_parentjudicialdistrict" width="169" />
+          <cell name="appbase_stateorprovince" width="137" />
+          <cell name="appbase_courtlocation" width="126" />
+          <cell name="appbase_presidingjudge" width="130" />
+          <cell name="appbase_description" width="300" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_judicialdistrict">
+          <attribute name="appbase_judicialdistrictid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_courtlocation" />
+          <attribute name="appbase_description" />
+          <attribute name="appbase_districtcode" />
+          <attribute name="appbase_jurisdictionlevel" />
+          <attribute name="appbase_parentjudicialdistrict" />
+          <attribute name="appbase_presidingjudge" />
+          <attribute name="appbase_stateorprovince" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Judicial Districts" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

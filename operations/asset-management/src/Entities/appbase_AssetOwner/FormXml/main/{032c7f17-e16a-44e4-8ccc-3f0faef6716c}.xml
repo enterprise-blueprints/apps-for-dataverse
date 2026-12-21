@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{032c7f17-e16a-44e4-8ccc-3f0faef6716c}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="false">
+      <tabs>
+        <tab name="tab_general" id="{5F6B062C-539D-473B-94B0-BD73F08013F4}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secOwnershipInformation" id="{B5A0E2CD-1963-4625-B4A0-E0430839A1E4}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Ownership Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{0F9B5C9A-206C-4F0F-BFFC-A60D12C49451}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{538C4484-A95E-4DFA-855D-720E040534B0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4A42528F-052A-4A1B-8055-4E5DEDB78EC5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Asset" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_asset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_asset" disabled="false" />
+                      </cell>
+                      <cell id="{4A8CD2B5-EE75-434B-AA0B-527875277B5E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Ownership Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_ownershiptype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_ownershiptype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{36D44010-C9E3-4495-8E95-E21428D7C0B6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
+                      </cell>
+                      <cell id="{FCF82E1D-53EE-4DBD-B806-2688DB527948}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner Account" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_owneraccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_owneraccount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2B89184F-DB58-45E7-989A-D0ACFDB2A982}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner Organization Unit" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_ownerorganizationunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_ownerorganizationunit" disabled="false" />
+                      </cell>
+                      <cell id="{7D97EDCE-5D76-4C3E-BE03-103A913B22EA}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Is Current" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_iscurrent" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_iscurrent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{483D1862-EDC4-4583-B6B9-05DA5B1557A0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Effective Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_effectivestartdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_effectivestartdate" disabled="false" />
+                      </cell>
+                      <cell id="{C4A803FE-BD1C-4670-9714-D2B9F2A0A5F6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Effective End Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_effectiveenddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_effectiveenddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{31FC1C02-7D68-4993-9866-97AE7EE26A64}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owned From Date Time" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_ownedfromdatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_ownedfromdatetime" disabled="false" />
+                      </cell>
+                      <cell id="{A46F0A41-4C3F-46FA-A0F5-8B50285A46F3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owned To Date Time" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_ownedtodatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_ownedtodatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{74B4DF24-AF28-47F5-8CE4-0890C3CFE3DC}" locklevel="0" colspan="2" rowspan="4">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_notes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{832bfe6c-64dd-4099-9852-294a21c72abf}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{8dfd9554-96b8-487c-ad8a-cf3b60aeaed6}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{edb7f251-a041-4e96-97ed-8c494cb6891e}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{80d50d97-2a3b-479d-9bd5-67c795427463}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{22b980bc-c603-40b4-a26f-240f1442e23b}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Asset" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_asset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_asset" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{7b34f9fd-b2ff-41fa-a9cb-3d9e9eecf94b}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{82c83295-6283-46f8-b1ec-7352fac87b0f}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{e47972ba-ff7f-4f73-aec4-ee8eecfc0ca4}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bb933f1e-6008-4801-af3a-2e5cae972050}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

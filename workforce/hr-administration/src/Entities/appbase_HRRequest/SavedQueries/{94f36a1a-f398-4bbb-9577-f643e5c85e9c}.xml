@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{94f36a1a-f398-4bbb-9577-f643e5c85e9c}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_hrrequestid">
+          <cell name="appbase_name" width="193" />
+          <cell name="appbase_requestnumber" width="135" />
+          <cell name="appbase_requesttype" width="117" />
+          <cell name="appbase_person" width="100" />
+          <cell name="appbase_requeststatus" width="123" />
+          <cell name="appbase_requestdate" width="116" />
+          <cell name="appbase_requestedstartdate" width="159" />
+          <cell name="appbase_requestedenddate" width="155" />
+          <cell name="appbase_priority" width="100" />
+          <cell name="appbase_requestingorganizationunit" width="208" />
+          <cell name="appbase_description" width="218" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_hrrequest">
+          <attribute name="appbase_hrrequestid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_requesttype" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_requestnumber" />
+          <attribute name="appbase_requestdate" />
+          <attribute name="appbase_requestedstartdate" />
+          <attribute name="appbase_requestedenddate" />
+          <attribute name="appbase_requestingorganizationunit" />
+          <attribute name="appbase_description" />
+          <attribute name="appbase_priority" />
+          <attribute name="appbase_requeststatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active HR Requests" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

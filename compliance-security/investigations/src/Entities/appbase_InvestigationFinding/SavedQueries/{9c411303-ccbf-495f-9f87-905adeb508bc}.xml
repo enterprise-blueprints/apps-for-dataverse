@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{9c411303-ccbf-495f-9f87-905adeb508bc}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationfindingid">
+          <cell name="appbase_name" width="256" />
+          <cell name="appbase_findingtype" width="115" />
+          <cell name="appbase_findingnumber" width="133" />
+          <cell name="appbase_findingstatus" width="122" />
+          <cell name="appbase_severitylevel" width="123" />
+          <cell name="appbase_requiresreferral" width="140" />
+          <cell name="appbase_requirescorrectiveaction" width="194" />
+          <cell name="appbase_determinedby" width="126" />
+          <cell name="appbase_findingdate" width="114" />
+          <cell name="appbase_findingresult" width="123" />
+          <cell name="appbase_investigation" width="114" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationfinding">
+          <attribute name="appbase_investigationfindingid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_findingtype" />
+          <attribute name="appbase_findingnumber" />
+          <attribute name="appbase_findingstatus" />
+          <attribute name="appbase_severitylevel" />
+          <attribute name="appbase_requiresreferral" />
+          <attribute name="appbase_requirescorrectiveaction" />
+          <attribute name="appbase_determinedby" />
+          <attribute name="appbase_findingdate" />
+          <attribute name="appbase_findingresult" />
+          <attribute name="appbase_investigation" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Investigation Findings" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

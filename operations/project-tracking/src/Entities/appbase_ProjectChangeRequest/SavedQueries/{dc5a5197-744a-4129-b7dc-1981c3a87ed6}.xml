@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{dc5a5197-744a-4129-b7dc-1981c3a87ed6}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_projectchangerequestid">
+          <cell name="appbase_name" width="300" />
+          <cell name="appbase_changerequestnumber" width="120" />
+          <cell name="appbase_changerequesttype" width="120" />
+          <cell name="appbase_priority" width="100" />
+          <cell name="appbase_decisionstatus" width="120" />
+          <cell name="appbase_stage" width="100" />
+          <cell name="appbase_project" width="150" />
+          <cell name="appbase_requestdate" width="100" />
+          <cell name="appbase_requestedby" width="150" />
+          <cell name="appbase_changeimpactlevel" width="120" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_projectchangerequest">
+          <attribute name="appbase_projectchangerequestid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_changerequestnumber" />
+          <attribute name="appbase_changerequesttype" />
+          <attribute name="appbase_priority" />
+          <attribute name="appbase_decisionstatus" />
+          <attribute name="appbase_stage" />
+          <attribute name="appbase_project" />
+          <attribute name="appbase_requestdate" />
+          <attribute name="appbase_requestedby" />
+          <attribute name="appbase_changeimpactlevel" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Project Change Requests" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

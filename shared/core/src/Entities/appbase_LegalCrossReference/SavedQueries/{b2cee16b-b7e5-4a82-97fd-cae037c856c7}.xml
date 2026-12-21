@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{b2cee16b-b7e5-4a82-97fd-cae037c856c7}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_legalcrossreferenceid">
+          <cell name="appbase_name" width="256" />
+          <cell name="appbase_primaryauthority" width="144" />
+          <cell name="appbase_relatedauthority" width="141" />
+          <cell name="appbase_impact" width="161" />
+          <cell name="appbase_description" width="300" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_legalcrossreference">
+          <attribute name="appbase_legalcrossreferenceid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_description" />
+          <attribute name="appbase_primaryauthority" />
+          <attribute name="appbase_relatedauthority" />
+          <attribute name="appbase_impact" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Legal Cross-References" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

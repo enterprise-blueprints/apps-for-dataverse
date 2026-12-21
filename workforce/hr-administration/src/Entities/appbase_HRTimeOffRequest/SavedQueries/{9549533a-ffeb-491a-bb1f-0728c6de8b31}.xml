@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{9549533a-ffeb-491a-bb1f-0728c6de8b31}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_hrtimeoffrequestid">
+          <cell name="appbase_name" width="207" />
+          <cell name="appbase_hrrequest" width="109" />
+          <cell name="appbase_person" width="100" />
+          <cell name="appbase_leavetype" width="106" />
+          <cell name="appbase_requestdate" width="116" />
+          <cell name="appbase_approvalstatus" width="131" />
+          <cell name="appbase_startdate" width="100" />
+          <cell name="appbase_enddate" width="100" />
+          <cell name="appbase_returndate" width="109" />
+          <cell name="appbase_totalhoursrequested" width="169" />
+          <cell name="appbase_totalhoursapproved" width="166" />
+          <cell name="appbase_totalhourstaken" width="144" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_hrtimeoffrequest">
+          <attribute name="appbase_hrtimeoffrequestid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_hrrequest" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_leavetype" />
+          <attribute name="appbase_startdate" />
+          <attribute name="appbase_enddate" />
+          <attribute name="appbase_requestdate" />
+          <attribute name="appbase_returndate" />
+          <attribute name="appbase_totalhoursrequested" />
+          <attribute name="appbase_totalhoursapproved" />
+          <attribute name="appbase_totalhourstaken" />
+          <attribute name="appbase_approvalstatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active HR Time Off Requests" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

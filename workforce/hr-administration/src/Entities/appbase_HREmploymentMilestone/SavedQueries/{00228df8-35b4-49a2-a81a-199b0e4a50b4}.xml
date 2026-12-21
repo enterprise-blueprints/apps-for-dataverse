@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{00228df8-35b4-49a2-a81a-199b0e4a50b4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_hremploymentmilestoneid">
+          <cell name="appbase_name" width="182" />
+          <cell name="appbase_person" width="100" />
+          <cell name="appbase_milestonetype" width="128" />
+          <cell name="appbase_milestonedate" width="126" />
+          <cell name="appbase_milestonestatus" width="134" />
+          <cell name="appbase_recognitionprovided" width="163" />
+          <cell name="appbase_yearsofservice" width="132" />
+          <cell name="appbase_notificationdate" width="138" />
+          <cell name="appbase_notificationsent" width="137" />
+          <cell name="appbase_recordeddate" width="124" />
+          <cell name="appbase_recordedby" width="114" />
+          <cell name="appbase_description" width="234" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_hremploymentmilestone">
+          <attribute name="appbase_hremploymentmilestoneid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_milestonetype" />
+          <attribute name="appbase_milestonedate" />
+          <attribute name="appbase_milestonestatus" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_recognitionprovided" />
+          <attribute name="appbase_recordeddate" />
+          <attribute name="appbase_yearsofservice" />
+          <attribute name="appbase_notificationdate" />
+          <attribute name="appbase_notificationsent" />
+          <attribute name="appbase_recordedby" />
+          <attribute name="appbase_description" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active HR Employment Milestones" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

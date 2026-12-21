@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{075ac42e-edc4-46ac-8f9c-47e652e9655b}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationreferralid">
+          <cell name="appbase_name" width="251" />
+          <cell name="appbase_investigativereferraltype" width="193" />
+          <cell name="appbase_adjudicationtype" width="145" />
+          <cell name="appbase_referraldirection" width="143" />
+          <cell name="appbase_referraldate" width="116" />
+          <cell name="appbase_referralstatus" width="124" />
+          <cell name="appbase_referredby" width="109" />
+          <cell name="appbase_referredtoaccount" width="158" />
+          <cell name="appbase_referredtocontact" width="155" />
+          <cell name="appbase_referredtoorganizationunit" width="212" />
+          <cell name="appbase_responseduedate" width="151" />
+          <cell name="appbase_responsereceiveddate" width="180" />
+          <cell name="appbase_responserequired" width="149" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationreferral">
+          <attribute name="appbase_investigationreferralid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_investigativereferraltype" />
+          <attribute name="appbase_adjudicationtype" />
+          <attribute name="appbase_referraldirection" />
+          <attribute name="appbase_referraldate" />
+          <attribute name="appbase_referralstatus" />
+          <attribute name="appbase_referredby" />
+          <attribute name="appbase_referredtoaccount" />
+          <attribute name="appbase_referredtocontact" />
+          <attribute name="appbase_referredtoorganizationunit" />
+          <attribute name="appbase_responseduedate" />
+          <attribute name="appbase_responsereceiveddate" />
+          <attribute name="appbase_responserequired" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Investigation Referrals" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

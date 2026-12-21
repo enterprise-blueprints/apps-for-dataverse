@@ -1,0 +1,275 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.26041.176" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26041.176" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26041.00176">
+  <SolutionManifest>
+    <UniqueName>appbase_core</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="App Base - Core" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.2.1.1</Version>
+    <Managed>2</Managed>
+    <Publisher>
+      <UniqueName>appbase</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="App Base" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description description="App Base Modules" languagecode="1033" />
+      </Descriptions>
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>appbase</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>14713</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="account" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_actionitem" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_afteractionreport" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_agreement" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_analysis" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_clearancelevel" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_competency" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_complianceframework" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_complianceframeworkcategory" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_compliancerequirement" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_contenttemplate" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_country" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_credentialassignment" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_credentialtype" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_discussionitem" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_document" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_fiscalperiod" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_formaldecision" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_graderank" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_impact" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_jobseries" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_judicialdistrict" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_legalamendment" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_legalauthority" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_legalcrossreference" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_location" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_organizationinitiative" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_organizationunit" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_organizationunittype" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_paygrade" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_personalinformation" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_personalinformationtype" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_personneltype" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_privacyconsent" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_product" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_riskitem" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_stateorprovince" behavior="0" />
+      <RootComponent type="1" schemaName="contact" behavior="1" />
+      <RootComponent type="300" schemaName="appbase_quickactions_bc538" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_afteractionreporticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_agreementicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_analysisicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_clearancelevelicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_competencyicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_complianceframeworkcategoryicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_complianceframeworkicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_compliancerequirementicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_contenttemplateicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_coresidepaneutility" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_countryicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_credentialassignmenticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_credentialtypeicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_discussionitemicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_documenticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_fiscalperiodicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_formaldecisionicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_graderankicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_impacticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_jobseriesicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_judicialdistricticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_legalamendmenticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_legalauthorityicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_legalcrossreferenceicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_locationicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_organizationinitiativeicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_organizationuniticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_organizationunittypeicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_paygradeicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_personalinformationicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_personalinformationtypeicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_personneltypeicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_privacyconsenticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_producticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_riskitemicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_stateorprovinceicon" behavior="0" />
+      <RootComponent type="62" schemaName="appbase_Core" behavior="0" />
+      <RootComponent type="80" schemaName="appbase_Core" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_accesstype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_actionstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_agreementstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_agreementtype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_appealstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_approvalstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_assignmentstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_attendancestatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_caserelationshiptype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_commitmentstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_compliancestatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_conferralstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_considerationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_contentlevel" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_cooperationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_credentialstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_decisioncategory" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_degree" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_deliverymethod" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_difficultylevel" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_direction" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_dutystatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_educationlevel" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_eligibilitystatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_employmenttype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_engagementmode" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_exemptionstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_findingresult" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_findingstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_generalcategory" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_geographicscope" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_impact" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_issueresolutionstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemacceptancestatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemassignmentstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemcompletionstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemdecisionstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemdisposition" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemhealthstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemlifecyclestatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemperformancerating" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemreadinessstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_itemvalidationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_jurisdictionlevel" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_legalauthorityimpact" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_legalauthoritystatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_legalauthoritytype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_lifecyclestage" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_methodofcontact" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_milestonestatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_objectiveresult" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_obligationlevel" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_overallrating" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_overallresult" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_participationmode" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_partytype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_passfailstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_paymentmethod" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_paymentstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_periodstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_periodtype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_personnelavailability" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_polarity" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_positiondesignation" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_priority" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_proficiencylevel" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_publicationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_recommendationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_referraldirection" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_registrationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_renewalstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_reporttype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_scheduledeventstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_schedulefrequency" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_securityclassification" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_severitylevel" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_simplecertificationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_simpledegree" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_storagetype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_submissiontype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_taskdependencystatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_taskdependencytype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_termstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_unitofissue" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_verificationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_visibility" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_yesno" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="60" displayName="Contact Quick Create" parentDisplayName="Person" solution="msdynce_AppCommon (9.0.4.0066)" id="{661157fe-2fc9-4eaa-835f-5bfa2f7b64f7}">
+          <package appName="msdynce_AppCommon" version="9.0.26031.10002">msdynce_AppCommonAnchor (9.0.26031.10002)</package>
+        </Required>
+        <Dependent type="80" schemaName="appbase_Core" displayName="Core" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="appbase_Core" displayName="Core" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.CardFeedContainer.CardFeedContainer" displayName="MscrmControls.CardFeedContainer.CardFeedContainer" solution="BaseCustomControlsCore (9.0.2604.1011)">
+          <package appName="Base Custom Controls" version="9.0.2604.1011">BaseCustomControlsCore (9.0.2604.1011)</package>
+        </Required>
+        <Dependent type="60" displayName="Person - Core" parentDisplayName="Person" id="{62f71750-3d04-f111-8406-7ced8d3c12a1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.16)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.25">PowerAppsAppFramework_Anchor (1.0.0.25)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=appbase_Core,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="appbase_Core" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

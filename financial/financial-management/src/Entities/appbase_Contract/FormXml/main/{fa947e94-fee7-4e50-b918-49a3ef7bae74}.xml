@@ -1,0 +1,655 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{fa947e94-fee7-4e50-b918-49a3ef7bae74}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form shownavigationbar="false">
+      <tabs>
+        <tab name="tab_general" id="{847B7821-D7DF-48AA-8AB6-C70C1C6B604F}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secContractInformation" id="{4934F3FC-0DFF-4DF0-A222-083B2B8DB81C}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Contract Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{FF457A44-3F3A-4F50-990A-7FE0C77B24B7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{1D7D9E4F-EC29-460C-A3A7-D01807E74EC9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7D315221-E8CE-4E34-8DBA-AC3D2A4C1ECB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Contract Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_contractnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_contractnumber" disabled="false" />
+                      </cell>
+                      <cell id="{760B69A9-B73D-4E71-B8D1-8F4A408C312F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Contract Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_contracttype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_contracttype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{F1B9FC76-354D-48DB-96B1-A5D133561C42}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agreement Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_agreementtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_agreementtype" disabled="false" />
+                      </cell>
+                      <cell id="{B9C5DD63-67E0-42C3-9A6F-CDDF79798337}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Pricing Structure" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_pricingstructure" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_pricingstructure" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{DC20F240-C7CC-4152-BCFC-5C81252BFBC5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Contractor" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_contractor" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_contractor" disabled="false" />
+                      </cell>
+                      <cell id="{2CF6C393-B466-43E5-8135-C29AD7213330}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Contractor Contact" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_contractorcontact" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_contractorcontact" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A5BF543E-076E-44A6-8AD2-4D3DD84DDB61}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Contracting Officer" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_contractingofficer" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_contractingofficer" disabled="false" />
+                      </cell>
+                      <cell id="{8526B21A-1502-46D2-8725-CFD6E499F6BB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Contracting Organization Unit" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_contractingorganizationunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_contractingorganizationunit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3849D5CE-9C01-433D-8C0C-E306DDF0F162}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Procurement Package" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_procurementpackage" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_procurementpackage" disabled="false" />
+                      </cell>
+                      <cell id="{AE72BBD4-FB21-42F6-95DA-5EF23F875616}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Related Agreement" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_relatedagreement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_relatedagreement" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A7853907-451F-41F1-86AA-5F77EAFCD3EF}" locklevel="0" colspan="2" rowspan="4">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{443C48F1-CA56-4266-8D48-738B7DA6CC89}" locklevel="0" colspan="2" rowspan="4">
+                        <labels>
+                          <label description="Scope of Work" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_scopeofwork" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_scopeofwork" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secContractTerms" id="{98A91045-B72A-4809-8118-7348E4617966}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Contract Terms" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{BD310773-61B8-4163-8497-DB4E8435AE70}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Effective Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_effectivestartdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_effectivestartdate" disabled="false" />
+                      </cell>
+                      <cell id="{3F0B7D5C-D7E5-454E-B126-5D3AF9E47899}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Effective End Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_effectiveenddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_effectiveenddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{841828BC-101E-4F5E-9532-42EF0385E8C2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Base Period End Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_baseperiodenddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_baseperiodenddate" disabled="false" />
+                      </cell>
+                      <cell id="{EE2EB835-EF54-45C1-A62E-2557AE0D9EC1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Performance Period Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_performanceperiodstartdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_performanceperiodstartdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A007D1AD-AFC3-4682-AFCC-029BDC2C702E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Performance Period End Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_performanceperiodenddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_performanceperiodenddate" disabled="false" />
+                      </cell>
+                      <cell id="{4A120621-0D22-4850-A03E-2601BDD808C0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Renewable" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_renewable" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_renewable" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{CACCF162-8346-4726-A5C2-6465B1050468}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Next Renewal Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_nextrenewaldate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_nextrenewaldate" disabled="false" />
+                      </cell>
+                      <cell id="{824AE0CE-7F66-410B-9395-1134C21AB1A9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Includes Options" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_includesoptions" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_includesoptions" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{60677FC3-BBD3-49D0-BAB3-AF95F737FA2D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Number of Option Periods" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_numberofoptionperiods" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_numberofoptionperiods" disabled="false" />
+                      </cell>
+                      <cell id="{1686F3C5-E157-4B17-88E3-94271ACE7C8D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Place of Performance" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_placeofperformance" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_placeofperformance" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secStatus" id="{17C4CE49-2F0F-4D63-BF6C-6CA6F71ECC33}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Status" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{7DA3C7F0-D78E-4295-B89A-6F26D79683D7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Stage" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_stage" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_stage" disabled="false" />
+                      </cell>
+                      <cell id="{15910D61-9456-4F3C-AD54-4BF46B082E7B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decisionstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_decisionstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{105C2550-0134-4820-850C-852C70A0927E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Award Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_awarddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_awarddate" disabled="false" />
+                      </cell>
+                      <cell id="{9A777B8A-02D3-4F13-8D55-22BBD8620432}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Vehicle Contract" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_vehiclecontract" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_vehiclecontract" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_financial" id="{C2CFCF57-57E6-464D-A36F-933DE7F38F71}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Financial" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secContractValue" id="{878B750A-D4D1-4239-B24E-1EBE451928B2}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Contract Value" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{26C7B834-3DEB-4689-8FB0-601839D8CB10}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Total Contract Value" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_totalcontractvalue" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_totalcontractvalue" disabled="false" />
+                      </cell>
+                      <cell id="{E6ED264F-DFE2-4400-9B12-8CF219F92A53}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Total Funded Amount" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_totalfundedamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_totalfundedamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ED687CEF-4B41-41FA-9346-63C39131375A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Total Committed Amount" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_totalcommittedamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_totalcommittedamount" disabled="false" />
+                      </cell>
+                      <cell id="{0B7151D2-665B-40BA-904A-79BE83D0AEEF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Total Invoiced Amount" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_totalinvoicedamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_totalinvoicedamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{D3614B38-569E-4149-810F-BC7B51D57DAE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Total Paid Amount" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_totalpaidamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_totalpaidamount" disabled="false" />
+                      </cell>
+                      <cell id="{8624E6F3-6B0C-4FAF-AE78-4089C6C4ED3C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Total Remaining Amount" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_totalremainingamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_totalremainingamount" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secTermsConditions" id="{F39E3708-5E55-47C0-B695-8996D254BD82}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Terms &amp; Conditions" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{F182FB06-3FAD-432B-A885-E9109DFB94D7}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Terms and Conditions" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_termsandconditions" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_termsandconditions" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_lines" id="{7C51AFA9-54F9-4F3F-A5C7-9E9194972294}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Lines &amp; Deliverables" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secContractLines" id="{1C943025-BDCC-4D14-9801-823D91CBC4DC}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Contract Lines" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{AF27723F-F83A-49CE-AB0F-428C71B6557E}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Contract Lines" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_contractline_Contract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_contractline_Contract</RelationshipName>
+                            <TargetEntityType>appbase_contractline</TargetEntityType>
+                            <ViewId>{3bfda261-b934-4125-9bcd-30ea31a599d1}</ViewId>
+                            <ViewIds>{3bfda261-b934-4125-9bcd-30ea31a599d1}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secDeliverablesMilestones" id="{A07AA486-128E-477C-9F41-947854EBE91D}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Deliverables &amp; Milestones" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{C6D65125-AA24-4A3F-97C4-5C8E3E45EC6C}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Deliverables" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_contractdeliverable_Contract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_contractdeliverable_Contract</RelationshipName>
+                            <TargetEntityType>appbase_contractdeliverable</TargetEntityType>
+                            <ViewId>{5da8bfb6-60a0-472b-9fb4-e9228fa6556e}</ViewId>
+                            <ViewIds>{5da8bfb6-60a0-472b-9fb4-e9228fa6556e}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{E808D6B9-CDC3-4CA9-887F-C0825894921E}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Milestones" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_contractmilestone_Contract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_contractmilestone_Contract</RelationshipName>
+                            <TargetEntityType>appbase_contractmilestone</TargetEntityType>
+                            <ViewId>{4f12e606-cb13-41fa-af43-59da0c270975}</ViewId>
+                            <ViewIds>{4f12e606-cb13-41fa-af43-59da0c270975}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_execution" id="{5DC55048-6FC1-4AFC-A02E-3D9647EF8897}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Execution" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secOrdersPayments" id="{DA532C18-7D23-4BA6-ABB9-0564FBCB47D7}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Orders &amp; Payments" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{71DE64ED-5486-49A5-A754-ED06AB9A44DD}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Purchase Orders" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_purchaseorder_Contract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_purchaseorder_Contract</RelationshipName>
+                            <TargetEntityType>appbase_purchaseorder</TargetEntityType>
+                            <ViewId>{53de1055-b7c4-49e0-8c40-5a8cb304fa61}</ViewId>
+                            <ViewIds>{53de1055-b7c4-49e0-8c40-5a8cb304fa61}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{BE94881A-6FD9-4435-A6F5-1E252A04DD6B}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Financial Commitments" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_financialcommitment_Contract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_financialcommitment_Contract</RelationshipName>
+                            <TargetEntityType>appbase_financialcommitment</TargetEntityType>
+                            <ViewId>{b2358b70-dd18-44f5-9c32-a38a89af5345}</ViewId>
+                            <ViewIds>{b2358b70-dd18-44f5-9c32-a38a89af5345}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{80357B58-B79B-4BA3-A1EC-2FA0FCB5AEB6}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Payments" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_payment_Contract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_payment_Contract</RelationshipName>
+                            <TargetEntityType>appbase_payment</TargetEntityType>
+                            <ViewId>{663adbad-90fb-458f-8d0c-3a5537f2efe8}</ViewId>
+                            <ViewIds>{663adbad-90fb-458f-8d0c-3a5537f2efe8}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secAmendmentsRelated" id="{B04BC318-E1FF-4B1C-9309-9A8391A0CE50}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Amendments &amp; Related" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{5065BFB1-8BB5-4515-8B33-48022303C1A6}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Amendments" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_contractamendment_Contract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_contractamendment_Contract</RelationshipName>
+                            <TargetEntityType>appbase_contractamendment</TargetEntityType>
+                            <ViewId>{f7a05281-0d0c-477d-9e38-793315447bec}</ViewId>
+                            <ViewIds>{f7a05281-0d0c-477d-9e38-793315447bec}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{B788179D-A0EF-47B5-B6FE-0805051F788D}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Task Orders" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_contract_VehicleContract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_contract_VehicleContract</RelationshipName>
+                            <TargetEntityType>appbase_contract</TargetEntityType>
+                            <ViewId>{64de8947-cec7-466f-922e-0e17654c574f}</ViewId>
+                            <ViewIds>{64de8947-cec7-466f-922e-0e17654c574f}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell id="{8419B3BD-8930-4EA3-811F-68607FD1FCA9}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Related Procurement Packages" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_procurementpackage_AwardedContract" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_procurementpackage_AwardedContract</RelationshipName>
+                            <TargetEntityType>appbase_procurementpackage</TargetEntityType>
+                            <ViewId>{b8b923aa-54e9-4d5b-a6b5-6b6dc26c498f}</ViewId>
+                            <ViewIds>{b8b923aa-54e9-4d5b-a6b5-6b6dc26c498f}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{968ED719-1081-4F5F-A6F9-F11B544A8FE1}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{679F0EDA-C5A4-4A9F-B0DA-C7E22D872F77}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{43CC5B73-36D6-4B92-BF52-3D35FAB9A290}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{523AB192-425A-4BC9-AC3C-E6378FC37324}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{D40A6B21-0D3A-41A1-BA26-C973E94CE33A}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{87DE43B5-813E-45F0-B05F-CF7043BEE33B}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{542A46E2-4A81-44E5-89C7-A48331118CE1}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{306F10A7-3B7E-4FDE-BAD5-BF87CEADA34A}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

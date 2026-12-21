@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{6e6fd6d4-9f3a-4805-b25d-4ec06c5bd9e9}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationoutcomeid">
+          <cell name="appbase_name" width="249" />
+          <cell name="appbase_outcometype" width="123" />
+          <cell name="appbase_outcomedate" width="122" />
+          <cell name="appbase_overalldisposition" width="151" />
+          <cell name="appbase_allegationsinconclusive" width="180" />
+          <cell name="appbase_allegationssubstantiated" width="184" />
+          <cell name="appbase_allegationsunsubstantiated" width="199" />
+          <cell name="appbase_monetaryrecovery" width="152" />
+          <cell name="appbase_totalcorrectiveactions" width="179" />
+          <cell name="appbase_totalfindings" width="122" />
+          <cell name="appbase_totalrecommendations" width="177" />
+          <cell name="appbase_investigation" width="114" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationoutcome">
+          <attribute name="appbase_investigationoutcomeid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_outcometype" />
+          <attribute name="appbase_outcomedate" />
+          <attribute name="appbase_overalldisposition" />
+          <attribute name="appbase_allegationsinconclusive" />
+          <attribute name="appbase_allegationssubstantiated" />
+          <attribute name="appbase_allegationsunsubstantiated" />
+          <attribute name="appbase_monetaryrecovery" />
+          <attribute name="appbase_totalcorrectiveactions" />
+          <attribute name="appbase_totalfindings" />
+          <attribute name="appbase_totalrecommendations" />
+          <attribute name="appbase_investigation" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Investigation Outcomes" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

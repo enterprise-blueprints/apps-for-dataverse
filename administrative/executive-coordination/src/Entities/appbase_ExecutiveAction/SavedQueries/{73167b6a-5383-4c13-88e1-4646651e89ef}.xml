@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{73167b6a-5383-4c13-88e1-4646651e89ef}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_executiveactionid">
+          <cell name="appbase_name" width="260" />
+          <cell name="appbase_executiveactiontype" width="169" />
+          <cell name="appbase_actionnumber" width="128" />
+          <cell name="appbase_actionstatus" width="116" />
+          <cell name="appbase_issuedate" width="100" />
+          <cell name="appbase_issuedby" width="100" />
+          <cell name="appbase_startdate" width="100" />
+          <cell name="appbase_leadorganizationunit" width="173" />
+          <cell name="appbase_accountablelead" width="143" />
+          <cell name="appbase_targetcompletiondate" width="175" />
+          <cell name="appbase_actualcompletiondate" width="177" />
+          <cell name="appbase_lifecyclestage" width="128" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_executiveaction">
+          <attribute name="appbase_executiveactionid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_executiveactiontype" />
+          <attribute name="appbase_actionnumber" />
+          <attribute name="appbase_actionstatus" />
+          <attribute name="appbase_targetcompletiondate" />
+          <attribute name="appbase_startdate" />
+          <attribute name="appbase_actualcompletiondate" />
+          <attribute name="appbase_accountablelead" />
+          <attribute name="appbase_issuedate" />
+          <attribute name="appbase_issuedby" />
+          <attribute name="appbase_leadorganizationunit" />
+          <attribute name="appbase_lifecyclestage" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Executive Actions" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{eda7cdbc-10f5-4ce9-8eaf-1c49b9534002}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_hrpositionassignmentid">
+          <cell name="appbase_name" width="203" />
+          <cell name="appbase_hrposition" width="109" />
+          <cell name="appbase_person" width="100" />
+          <cell name="appbase_organizationunit" width="142" />
+          <cell name="appbase_location" width="100" />
+          <cell name="appbase_hrassignmentstatus" width="168" />
+          <cell name="appbase_hrassignmenttype" width="162" />
+          <cell name="appbase_startdate" width="100" />
+          <cell name="appbase_enddate" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_hrpositionassignment">
+          <attribute name="appbase_hrpositionassignmentid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_person" />
+          <attribute name="appbase_hrposition" />
+          <attribute name="appbase_hrassignmentstatus" />
+          <attribute name="appbase_hrassignmenttype" />
+          <attribute name="appbase_startdate" />
+          <attribute name="appbase_enddate" />
+          <attribute name="appbase_location" />
+          <attribute name="appbase_organizationunit" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active HR Position Assignments" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

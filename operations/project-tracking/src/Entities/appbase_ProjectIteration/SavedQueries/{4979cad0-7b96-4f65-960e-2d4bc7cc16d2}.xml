@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{4979cad0-7b96-4f65-960e-2d4bc7cc16d2}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_projectiterationid">
+          <cell name="appbase_name" width="300" />
+          <cell name="appbase_iterationcode" width="100" />
+          <cell name="appbase_iterationnumber" width="80" />
+          <cell name="appbase_project" width="150" />
+          <cell name="appbase_iterationstartdate" width="100" />
+          <cell name="appbase_iterationenddate" width="100" />
+          <cell name="appbase_stage" width="100" />
+          <cell name="appbase_iterationowner" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_projectiteration">
+          <attribute name="appbase_projectiterationid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_iterationcode" />
+          <attribute name="appbase_iterationnumber" />
+          <attribute name="appbase_project" />
+          <attribute name="appbase_iterationstartdate" />
+          <attribute name="appbase_iterationenddate" />
+          <attribute name="appbase_stage" />
+          <attribute name="appbase_iterationowner" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Project Iterations" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

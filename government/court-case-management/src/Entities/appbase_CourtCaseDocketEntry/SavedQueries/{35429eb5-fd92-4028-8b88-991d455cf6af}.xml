@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{35429eb5-fd92-4028-8b88-991d455cf6af}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_courtcasedocketentryid">
+          <cell name="appbase_name" width="259" />
+          <cell name="appbase_entrydatetime" width="134" />
+          <cell name="appbase_entrynumber" width="121" />
+          <cell name="appbase_entrytype" width="103" />
+          <cell name="appbase_filedby" width="100" />
+          <cell name="appbase_filedbyorganization" width="165" />
+          <cell name="appbase_ispublicrecord" width="134" />
+          <cell name="appbase_securityclassification" width="168" />
+          <cell name="appbase_courtcase" width="103" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_courtcasedocketentry">
+          <attribute name="appbase_courtcasedocketentryid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_entrydatetime" />
+          <attribute name="appbase_entrynumber" />
+          <attribute name="appbase_entrytype" />
+          <attribute name="appbase_filedby" />
+          <attribute name="appbase_filedbyorganization" />
+          <attribute name="appbase_ispublicrecord" />
+          <attribute name="appbase_securityclassification" />
+          <attribute name="appbase_courtcase" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Court Case Docket Entries" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

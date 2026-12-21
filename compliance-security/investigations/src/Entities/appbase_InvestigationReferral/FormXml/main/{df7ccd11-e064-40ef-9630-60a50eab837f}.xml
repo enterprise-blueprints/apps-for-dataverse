@@ -1,0 +1,325 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{df7ccd11-e064-40ef-9630-60a50eab837f}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="false">
+      <tabs>
+        <tab name="tab_general" id="{0FB1F767-E796-4790-952A-13DE60E10D2F}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secReferralInformation" id="{63A94AA5-7543-4B46-BD75-F547B3876E3C}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Referral Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{E018CE2B-FB6F-497F-A9DE-FBB941F18D15}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{9A26F878-AFE9-40A7-965A-DF50822A0015}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{01AEBEE7-8576-4655-81B1-C1DBDECC8A4A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                      <cell id="{8C485983-8AC3-4BDF-B8F0-B5AB8B3A470F}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A1B76AE9-BBEE-4EDC-BD63-8AC45EB8DA76}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                      <cell id="{A556C143-0366-46D0-9606-09D2DF897210}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigative Referral Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigativereferraltype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigativereferraltype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C6C417CA-255B-4A4F-B420-5B88C8E1F1E7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Referral Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referralstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_referralstatus" disabled="false" />
+                      </cell>
+                      <cell id="{70378851-F5D8-4976-9831-FFBDAFD45CF7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Referral Direction" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referraldirection" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_referraldirection" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7011751B-72C3-4A64-A6F2-3F93D206784E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adjudicationtype" disabled="false" />
+                      </cell>
+                      <cell id="{6E8FFD98-9E25-4A32-A388-84737BEB281E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Referral Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referraldate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_referraldate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secReferralSummary" id="{9FF4B41F-1C12-4B38-989E-402899FDD39B}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Referral Summary" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{07ECD3B8-FC5C-40EB-A6BF-322A94C73937}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Referral Summary" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referralsummary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_referralsummary" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secJustification" id="{81DCBA1D-B4EA-486D-87FE-244BF39EAFF6}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Justification" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{9540A154-3241-472C-B371-92B6B3EC3C40}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Justification" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_justification" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_justification" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_parties" id="{6AB47F3A-9784-4EB1-8947-07A3A7A151A1}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Parties &amp; Response" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secReferredByTo" id="{C1818E1C-3EF0-46D9-9097-B242FC859F6A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Referred By/To" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{1EB37D48-05CF-46BD-9EE1-141D0BFE65D2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Referred By" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referredby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_referredby" disabled="false" />
+                      </cell>
+                      <cell id="{83BA5EE5-A992-4E2B-8C79-E01DF124CFF5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Referred To Contact" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referredtocontact" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_referredtocontact" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1B1038EC-D493-4BD8-9F02-6C085FD133BC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Referred To Account" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referredtoaccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_referredtoaccount" disabled="false" />
+                      </cell>
+                      <cell id="{9E59A9FB-8587-4EDB-B0A6-3935B2EC4532}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Referred To Organization Unit" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referredtoorganizationunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_referredtoorganizationunit" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secResponse" id="{7572C3B4-8394-41C9-A70E-158785E463F1}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Response" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{E3DD3CCE-5D02-4FA6-8C87-5CB71B75BF54}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Response Required" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_responserequired" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_responserequired" disabled="false" />
+                      </cell>
+                      <cell id="{C5F3435A-17CF-42AB-8682-545B987648D3}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0837256F-057C-47DE-ADF4-9C4E100FE076}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Response Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_responseduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_responseduedate" disabled="false" />
+                      </cell>
+                      <cell id="{2E5EBB01-04BF-4B9C-A016-A4AE2BF4EE08}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Response Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_responsereceiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_responsereceiveddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A637DD42-4E4F-42F4-A600-9E6A9A49FB20}" locklevel="0" colspan="2" rowspan="4">
+                        <labels>
+                          <label description="Response Summary" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_responsesummary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_responsesummary" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secSupportingDocuments" id="{7785B4A2-CBF0-4FF7-85C5-CFBCCB66C3E1}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Supporting Documents" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{2A910B5B-F888-4E91-A75D-16742A4E64E9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Supporting Document" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_supportingdocument" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_supportingdocument" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secNotes" id="{0CEACEDE-7486-46D0-8A58-A2557D71FCCB}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Notes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{2D4D5F53-F401-41B2-850C-6D78D52FEFA3}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_notes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{c975e411-e8ba-4bdd-8dab-6025c0d44a30}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{bfdcc986-cfdd-4e85-ba10-4b91376680ed}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{98a3dacd-a683-454d-8604-206411858291}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{348ea9b8-868d-4511-945f-9c9cdd1b927f}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bbaf393b-f11d-41ee-905a-cd39d14ced73}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Investigation" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{9a68560c-4531-41ec-af43-320ff969f2a7}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{89eb35b9-7d10-49ee-bc8e-74dd1b9b7f67}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{7200eb0b-f77a-4590-b5f3-952f0ba08932}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{48bc30c3-1e7e-4eff-a1c6-951f7405798f}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{527f9cab-cbd5-4ed6-b2ef-ecc0fe0579ef}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_legalauthorityid">
+          <cell name="appbase_name" width="218" />
+          <cell name="appbase_citation" width="100" />
+          <cell name="appbase_documentnumber" width="148" />
+          <cell name="appbase_jurisdictionlevel" width="141" />
+          <cell name="appbase_issuingbody" width="115" />
+          <cell name="appbase_issuingauthority" width="139" />
+          <cell name="appbase_authoritystatus" width="133" />
+          <cell name="appbase_authoritytype" width="126" />
+          <cell name="appbase_effectivedate" width="121" />
+          <cell name="appbase_enactmentdate" width="130" />
+          <cell name="appbase_expirationdate" width="130" />
+          <cell name="appbase_fulltexturl" width="123" />
+          <cell name="appbase_description" width="106" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_legalauthority">
+          <attribute name="appbase_legalauthorityid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_authoritystatus" />
+          <attribute name="appbase_authoritytype" />
+          <attribute name="appbase_citation" />
+          <attribute name="appbase_documentnumber" />
+          <attribute name="appbase_effectivedate" />
+          <attribute name="appbase_enactmentdate" />
+          <attribute name="appbase_expirationdate" />
+          <attribute name="appbase_fulltexturl" />
+          <attribute name="appbase_issuingauthority" />
+          <attribute name="appbase_issuingbody" />
+          <attribute name="appbase_jurisdictionlevel" />
+          <attribute name="appbase_description" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Legal Authorities" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

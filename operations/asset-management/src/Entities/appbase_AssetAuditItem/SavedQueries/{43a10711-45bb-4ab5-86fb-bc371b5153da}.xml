@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{43a10711-45bb-4ab5-86fb-bc371b5153da}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_assetaudititemid">
+          <cell name="appbase_name" width="236" />
+          <cell name="appbase_asset" width="100" />
+          <cell name="appbase_verificationstatus" width="144" />
+          <cell name="appbase_verificationdatetime" width="169" />
+          <cell name="appbase_verifiedby" width="105" />
+          <cell name="appbase_discrepancytype" width="142" />
+          <cell name="appbase_assetaudit" width="107" />
+          <cell name="appbase_resolutiondate" width="131" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_assetaudititem">
+          <attribute name="appbase_assetaudititemid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_asset" />
+          <attribute name="appbase_verificationstatus" />
+          <attribute name="appbase_verificationdatetime" />
+          <attribute name="appbase_verifiedby" />
+          <attribute name="appbase_discrepancytype" />
+          <attribute name="appbase_assetaudit" />
+          <attribute name="appbase_resolutiondate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Asset Audit Items" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

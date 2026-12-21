@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{eff3e238-aaab-44df-bd50-0d76cc615c72}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls" shownavigationbar="false">
+      <tabs>
+        <tab verticallayout="true" id="{02a5b170-9d35-4f4f-bce2-b1084941f95b}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{9f86387c-00e2-4bcf-acef-31d97cf19f68}" columns="11">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1253a64a-377c-42a2-8deb-2a7ffda283bd}" colspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8b5089f9-bd30-4bc8-b797-d6145aac0816}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Highlight From Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_highlightfromdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_highlightfromdate" disabled="false" />
+                      </cell>
+                      <cell id="{1d276e91-2b90-4cf1-8332-62fc12fb9dd6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="KM Item Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_kmitemtype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_kmitemtype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d87972d4-33b8-4cc0-8f95-bcba9703c298}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Highlight To Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_highlighttodate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_highlighttodate" disabled="false" />
+                      </cell>
+                      <cell id="{73e70527-03dd-4df1-8cd0-a4949252c3c0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="KM Item Type Other" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_kmitemtypeother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="appbase_kmitemtypeother" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{d42fe98d-89b4-4b34-a151-b9ad2e0ff419}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell id="{8c1561bf-4aaa-4a4b-8bfe-34aea82e1186}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="KM Category" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_kmcategory" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_kmcategory" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{22f91ea2-ef32-4b69-8a62-08b7d9669367}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="null_section_3" id="59a4ee41-c7e2-4d8e-b801-c7ea0d2f27a7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{4366ce26-8b67-42ef-b407-25d0438eb55f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Thumbnail" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_thumbnail" classid="{7E548B0D-209C-477B-9DCD-F0F44472381D}" datafieldname="appbase_thumbnail" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4ddbcf0c-811b-4f85-9b06-ed63fce7b094}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="URL" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_url" classid="{71716B6C-711E-476C-8AB8-5D11542BFB47}" datafieldname="appbase_url" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ec83af6f-91d0-46f4-bab4-bbd193c698c1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Artifacts Folder" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_artifactsfolder" classid="{71716B6C-711E-476C-8AB8-5D11542BFB47}" datafieldname="appbase_artifactsfolder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8b7dfe4e-37ad-41e2-9604-bb405ff2ac40}" locklevel="0" colspan="1" rowspan="6" showlabel="false">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_5" id="56f7b579-45a2-4663-ac1c-f6e957ca5c8b" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Content" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="tab_5_section_1" id="c21e28ce-0fe6-43cb-b2f1-acc3e8685368" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{e09d75f8-a8b3-49cc-ae6a-9684379ed68c}" locklevel="0" colspan="1" rowspan="6" auto="true" showlabel="false">
+                        <labels>
+                          <label description="Content" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_content" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_content" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_2" id="a321b770-60de-4d5c-b3f7-e30cc182d850" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Child Items" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="tab_2_section_1" id="357d68a4-bf07-46fb-8d71-5a53418596d0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Child Items" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{db6def77-d9be-4894-ad27-3961c4c43bd5}" rowspan="4" colspan="1" auto="true" showlabel="false">
+                        <labels>
+                          <label description="New SG control 1771343681970" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_new_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>12</RecordsPerPage>
+                            <AutoExpand>Auto</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_kmitem_ParentItem_appbase_kmitem</RelationshipName>
+                            <TargetEntityType>appbase_kmitem</TargetEntityType>
+                            <ViewId>{1D0900C3-4A0C-408F-B791-5901669C5FA5}</ViewId>
+                            <ViewIds>{1D0900C3-4A0C-408F-B791-5901669C5FA5}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_3" id="4917133c-f5f0-40c8-a77a-1c4ad4ce7a41" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Related To" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="tab_3_section_1" id="bf6c1a86-efaa-4230-a1ba-cc223616868f" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Related To" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{bd608cb7-a409-481f-9019-9e2dd5e33c5b}" rowspan="4" colspan="1" auto="true" showlabel="false">
+                        <labels>
+                          <label description="New SG control 1771343709361" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_new_2" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>12</RecordsPerPage>
+                            <AutoExpand>Auto</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_kmitemrelation_FromItem_appbase_kmitem</RelationshipName>
+                            <TargetEntityType>appbase_kmitemrelation</TargetEntityType>
+                            <ViewId>{4C040401-8C70-412F-9A7A-C74BDE588DE5}</ViewId>
+                            <ViewIds>{4C040401-8C70-412F-9A7A-C74BDE588DE5}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_4" id="46c43773-8880-45eb-8b3b-e6454b35f1b0" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Related From" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="tab_4_section_1" id="91283187-3a89-4aae-a72e-9eb4b1eb2861" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Related From" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{78a7f303-6d9d-4636-a6d8-7c8b03a6ab8a}" rowspan="4" colspan="1" auto="true" showlabel="false">
+                        <labels>
+                          <label description="New SG control 1771343736219" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_new_3" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>12</RecordsPerPage>
+                            <AutoExpand>Auto</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>appbase_kmitemrelation_ToItem_appbase_kmitem</RelationshipName>
+                            <TargetEntityType>appbase_kmitemrelation</TargetEntityType>
+                            <ViewId>{4C040401-8C70-412F-9A7A-C74BDE588DE5}</ViewId>
+                            <ViewIds>{4C040401-8C70-412F-9A7A-C74BDE588DE5}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{25395d70-22e6-45a0-b621-a2d7c6f63a13}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{3db0c5d5-ebcf-4db7-8ab3-70dd5eab9b1d}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bca687c4-0819-44d0-aaa0-949431cc55c0}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{9666a9ba-dc9b-4a80-b877-480a7095dfd9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{9d8a9fc5-b98f-4471-8b38-1d668b1ec0ad}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Parent Item" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_parentitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_parentitem" disabled="false" />
+            </cell>
+            <cell id="{7db251a4-8274-4243-a4ea-ea3a63fccc87}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Publication Status" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_publicationstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_publicationstatus" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{7a83df0b-17eb-4bcc-9117-e339a7a217cb}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{cc95d825-a7ad-40f9-b6ea-9a14eb706316}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{8d86034e-ad86-46f9-83ce-9d91ca68418f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{456352ab-3b94-4ce8-8307-dcdab44aaaad}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

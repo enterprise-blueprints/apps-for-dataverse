@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{7eeddf1f-d2fd-4e41-b5e2-6bf0696ef37d}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_hrpositiondescriptionid">
+          <cell name="appbase_name" width="228" />
+          <cell name="appbase_hrposition" width="109" />
+          <cell name="appbase_versionnumber" width="133" />
+          <cell name="appbase_effectivedate" width="121" />
+          <cell name="appbase_descriptionstatus" width="144" />
+          <cell name="appbase_approvalstatus" width="131" />
+          <cell name="appbase_approvaldate" width="123" />
+          <cell name="appbase_approvedby" width="116" />
+          <cell name="appbase_purpose" width="300" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_hrpositiondescription">
+          <attribute name="appbase_hrpositiondescriptionid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_hrposition" />
+          <attribute name="appbase_versionnumber" />
+          <attribute name="appbase_effectivedate" />
+          <attribute name="appbase_descriptionstatus" />
+          <attribute name="appbase_purpose" />
+          <attribute name="appbase_approvalstatus" />
+          <attribute name="appbase_approvaldate" />
+          <attribute name="appbase_approvedby" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active HR Position Descriptions" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
