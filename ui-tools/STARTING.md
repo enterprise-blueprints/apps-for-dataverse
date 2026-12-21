@@ -1,4 +1,4 @@
-# Starting Dataverse Apps Tools
+# Starting Enterprise Blueprints Tools
 
 ## Quick Start (First Time Setup)
 Run this once to install dependencies:
