@@ -611,8 +611,8 @@ class ProcessSimulationService:
         Get initialized DataverseClient for specified deployment and environment.
         
         Args:
-            deployment: Deployment name (e.g., "CDX FAST", "GLOWS DEV")
-            environment_key: Environment key (e.g., "FAST CORE", "GOV INDUSTRY APPS")
+            deployment: Deployment name (e.g., "Contoso Dev", "Contoso Test")
+            environment_key: Environment key (e.g., "CORE", "GOV APPS")
             
         Returns:
             Initialized DataverseClient

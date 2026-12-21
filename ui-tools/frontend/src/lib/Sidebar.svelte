@@ -28,7 +28,7 @@
   <div class="sidebar-header">
     <h1 class="app-title">
       <span class="icon">🛠️</span>
-      <span class="title-text">FAST Tools</span>
+      <span class="title-text">Dataverse Apps Tools</span>
     </h1>
     <p class="subtitle">Dataverse Solution Management</p>
     <button class="toggle-btn" on:click={toggleSidebar} title={$sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}>

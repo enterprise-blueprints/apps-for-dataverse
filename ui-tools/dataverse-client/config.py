@@ -50,7 +50,7 @@ def get_deployment_auth(
     
     Args:
         config: Deployment configuration dictionary
-        deployment_name: Name of deployment (e.g., "CDX FAST")
+        deployment_name: Name of deployment (e.g., "Contoso Dev")
         environment_name: Name of environment (e.g., "Development")
     
     Returns:

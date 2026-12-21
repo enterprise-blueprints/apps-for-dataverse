@@ -1,4 +1,4 @@
-# Starting FAST Tools
+# Starting Dataverse Apps Tools
 
 ## Quick Start (First Time Setup)
 Run this once to install dependencies:

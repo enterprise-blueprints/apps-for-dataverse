@@ -57,7 +57,7 @@ from dataverse_client import DataverseClient, get_deployment_auth, load_deployme
 
 # Load configuration
 config = load_deployment_config()
-auth = get_deployment_auth(config, "CDX FAST", "Development")
+auth = get_deployment_auth(config, "Contoso Dev", "Development")
 
 # Create client
 client = DataverseClient(

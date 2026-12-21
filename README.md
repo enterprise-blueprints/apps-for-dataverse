@@ -1,8 +1,8 @@
-# FAST - Frontier App & AI Starter Templates
+# Dataverse Apps
 
-> **About this project:** Enterprise Apps is a personal open source project maintained by Jeremy Hofmann and sponsored by Civgentic LLC. It continues the work of [microsoft/industry-apps](https://github.com/microsoft/industry-apps), which Microsoft has archived, and is released under the same [MIT license](LICENSE). This project is not affiliated with, endorsed by, or supported by Microsoft.
+> **About this project:** Dataverse Apps is a personal open source project maintained by Jeremy Hofmann and sponsored by Civgentic LLC. It continues the work of [microsoft/industry-apps](https://github.com/microsoft/industry-apps), which Microsoft has archived, and is released under the same [MIT license](LICENSE). This project is not affiliated with, endorsed by, or supported by Microsoft.
 
-Welcome to FAST (Frontier App & AI Starter Templates), a collection of standardized, reusable starter app templates for Microsoft Dataverse, purpose-built for common business processes across industries. Each module defines entities, relationships, and field specifications that align with real-world operational needs. By adopting these apps, organizations and solution builders can accelerate Power Platform and Dynamics 365 deployments, ensure data consistency across programs, and reduce the cost of custom development. Whether you are building case management, process tracking, asset management, or other business solutions, these modules provide a ready-to-use foundation that is extensible, interoperable, and maintained under an open MIT license.
+Welcome to Dataverse Apps, a collection of standardized, reusable starter app templates for Microsoft Dataverse, purpose-built for common business processes across industries. Each module defines entities, relationships, and field specifications that align with real-world operational needs. By adopting these apps, organizations and solution builders can accelerate Power Platform and Dynamics 365 deployments, ensure data consistency across programs, and reduce the cost of custom development. Whether you are building case management, process tracking, asset management, or other business solutions, these modules provide a ready-to-use foundation that is extensible, interoperable, and maintained under an open MIT license.
 
 ## 📁 Repository Structure
 
@@ -34,7 +34,7 @@ Each solution module typically contains:
 
 Contributions and suggestions are welcome. To get started:
 
-1. Check the [open issues](https://github.com/enterprise-blueprints/enterprise-apps/issues), or open a new one to describe the change you'd like to make.
+1. Check the [open issues](https://github.com/enterprise-blueprints/dataverse-apps/issues), or open a new one to describe the change you'd like to make.
 2. Fork the repository, make your changes on a branch, and open a pull request.
 3. Keep each pull request focused on one module or one change, and update the module's BUILD.md when it's affected.
 
