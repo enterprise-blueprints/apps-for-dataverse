@@ -1,0 +1,16 @@
+name: Investigation Identity Disclosure
+schema_name: appbase_InvestigationIdentityDisclosure
+description: Logs each time a complainant's identity is shared, with the reason, the recipient, consent, notice and who approved it.
+
+fields:
+  - Approved By: Lookup (SystemUser); appbase_approvedby
+  - Complainant: Lookup (appbase_InvestigationComplainant); appbase_complainant
+  - Complainant Consented: Choice; appbase_complainantconsented
+  - Complainant Notified: Choice; appbase_complainantnotified
+  - Details: Memo; appbase_details
+  - Disclosed To Account: Lookup (Account); appbase_disclosedtoaccount
+  - Disclosed To Person: Lookup (Contact); appbase_disclosedtoperson
+  - Disclosure Date: Date Time; appbase_disclosuredate
+  - Disclosure Reason: Memo; appbase_disclosurereason
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name

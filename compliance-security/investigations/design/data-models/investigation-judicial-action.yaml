@@ -1,0 +1,11 @@
+name: Investigation Judicial Action
+schema_name: appbase_InvestigationJudicialAction
+description: An indictment, information, plea, conviction, acquittal, dismissal or sentence in a prosecutive referral.
+
+fields:
+  - Action Date: Date Time; appbase_actiondate
+  - Action Type: Choice; appbase_actiontype
+  - Details: Memo; appbase_details
+  - Name: Text; appbase_name
+  - Prosecutive Referral: Lookup (Investigation Prosecutive Referral); appbase_prosecutivereferral
+  - Subject Person: Lookup (Contact); appbase_subjectperson

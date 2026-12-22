@@ -1,0 +1,13 @@
+name: Investigation Complainant
+schema_name: appbase_InvestigationComplainant
+description: Links an intake to the contact who made the complaint. Restricted by record-level security; never shown as an Investigation Party.
+
+fields:
+  - Account: Lookup (Account); appbase_account
+  - Confidentiality Requested: Choice; appbase_confidentialityrequested
+  - Consent To Disclose: Choice; appbase_consenttodisclose
+  - Details: Memo; appbase_details
+  - Intake: Lookup (appbase_InvestigationIntake); appbase_intake
+  - Is Employee: Choice; appbase_isemployee
+  - Name: Text; appbase_name
+  - Person: Lookup (Contact); appbase_person

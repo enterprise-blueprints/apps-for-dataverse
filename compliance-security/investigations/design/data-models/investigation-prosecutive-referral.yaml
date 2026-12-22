@@ -1,0 +1,17 @@
+name: Investigation Prosecutive Referral
+schema_name: appbase_InvestigationProsecutiveReferral
+description: A case referred to prosecutors, with the decision. Results are judicial actions and recovery records linked to it.
+
+fields:
+  - Adjudication Type: Choice; appbase_adjudicationtype
+  - Consultation Date: Date Time; appbase_consultationdate
+  - Decision Date: Date Time; appbase_decisiondate
+  - Declination Reason: Memo; appbase_declinationreason
+  - Details: Memo; appbase_details
+  - Investigation: Lookup (Investigation); appbase_investigation
+  - Judicial District: Lookup (appbase_JudicialDistrict); appbase_judicialdistrict
+  - Name: Text; appbase_name
+  - Presented Date: Date Time; appbase_presenteddate
+  - Prosecution Decision: Choice; appbase_prosecutiondecision
+  - Prosecutor Account: Lookup (Account); appbase_prosecutoraccount
+  - Prosecutor Person: Lookup (Contact); appbase_prosecutorperson
