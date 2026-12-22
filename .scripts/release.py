@@ -211,6 +211,11 @@ def release_notes(sol, version, section):
         lines += ["## Requires", ""]
         for name, needed in sorted(sol.requires.items()):
             dep = by_name.get(name)
+            # Name the lowest release that meets the requirement, since the
+            # required version may be a dev build nobody can download.
+            if dep:
+                meets = [r for r in dep.released_versions() if vtuple(r) >= vtuple(needed)]
+                needed = meets[0] if meets else needed
             lines.append(f"- {dep.display_name if dep else name} {needed} or later")
         lines.append("")
     stem = sol.short_name.replace(" ", "-")
