@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [1.3.0.0] - 2026-12-21
+
+### Changed
+- Program table, Program Type choice and program sample records moved to Core. Service still looks up Program, now in Core.
+
 ## [1.2.1.0] - 2026-05-06
 
 ### Added

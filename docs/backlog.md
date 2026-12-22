@@ -10,13 +10,12 @@ Work happens at the table level first: which records each module has, compared w
 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 
-1. **Add a Program table to the main Core.** Agency programs come up in several domains: Budget has a program (a name and the office that runs it), and Public Benefits and Grants will need one. Appeals also names the program whose decision is under appeal. One Program table in Core lets every module refer to the same programs. Programs and Services' Program table is the starting point.
-2. **Decide the open questions in the Investigations crosswalk.** These are how complainants' identities are protected, how the case lifecycle lines up with the library's, and how referrals are structured. People are settled: every person is a contact. See [Decisions this crosswalk raises](crosswalks/investigations.md#decisions-this-crosswalk-raises).
-3. **Add the missing Inspector General records to Investigations,** in the groups the crosswalk suggests, starting with complainant protection.
-4. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
-5. **Script the crosswalk and a dependency check.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes. Add a check that no solution depends on one beside or above it in the [layers](design-conventions.md#small-modules-in-layers), to run after each export.
-6. **Build an install package for each domain module.** Use `pac package` to bundle each domain module with the main Core, the area solutions it needs and any Shared features, so an agency installs it in one step. See [Installation](design-conventions.md#installation).
-7. **Bind the library's Power Platform implementations to modules.** Each domain's `impl.power-platform` lists a product for each component. Where a module delivers a component, the binding can name it.
+1. **Decide the open questions in the Investigations crosswalk.** These are how complainants' identities are protected, how the case lifecycle lines up with the library's, and how referrals are structured. People are settled: every person is a contact. See [Decisions this crosswalk raises](crosswalks/investigations.md#decisions-this-crosswalk-raises).
+2. **Add the missing Inspector General records to Investigations,** in the groups the crosswalk suggests, starting with complainant protection.
+3. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
+4. **Script the crosswalk and a dependency check.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes. Add a check that no solution depends on one beside or above it in the [layers](design-conventions.md#small-modules-in-layers), to run after each export.
+5. **Build an install package for each domain module.** Use `pac package` to bundle each domain module with the main Core, the area solutions it needs and any Shared features, so an agency installs it in one step. See [Installation](design-conventions.md#installation).
+6. **Bind the library's Power Platform implementations to modules.** Each domain's `impl.power-platform` lists a product for each component. Where a module delivers a component, the binding can name it.
 
 ## Open items
 
@@ -43,6 +42,7 @@ Field-level fixes, held for a later pass across all modules. Add to this list as
 | Lookups that name who acted point to contacts in some places and users in others. In Investigations, nine point to contacts, such as Received By and Screened By on an intake. | Investigations, and likely other modules | Apply the [user exception](design-conventions.md#the-exception-users-acting-in-the-app) consistently: staff acting in the app point to users. See [Investigations' design notes](../compliance-security/investigations/DESIGN.md#people). |
 | Renamed modules keep their old names inside: Hiring's app is still `appbase_HRRecruiting`, Contact Center's tables are still `appbase_ExternalInteraction*`, and so on. | Hiring, Learning, Contact Center, Adjudication | Rename the apps, site maps and tables, or keep the old names and record why. Renaming a table means a new table and a data move, so this may only be worth it for apps and site maps. |
 | The KM Catalog app still calls its flow by the old data source name, `ProcessAutomation-ListSharePointContent`. The link works, because the app finds the flow by its ID. | Knowledge Management | Refresh the data source in Power Apps Studio so the app uses the new name. |
+| Program, now in the main Core, came over from Programs and Services as it was. Its Program Type choice includes commercial values (Customer, Subscription and Vendor Program). Annual Budget and Funding Source belong to the Budget domain and Core Financial; Funding Source is free text. Strategic Goals overlaps the Organization Initiative lookup, and Is Public overlaps Visibility. | Core | Rework Program Type for public sector programs, and decide whether Annual Budget, Funding Source, Strategic Goals and Is Public stay. |
 | Tables that match a library entity are missing some of its fields. | Each crosswalk's "Differences" column, starting with [Investigations](crosswalks/investigations.md#records-that-match) | Add the fields the domain needs, such as a litigation hold on an investigation or the warning given in an interview. |
 
 ## Domains
@@ -86,7 +86,7 @@ These modules don't match a library domain yet. Some may serve another domain as
 | Personnel Security | Could suggest a personnel vetting domain, near Hiring and Personnel administration. |
 | Event Management | |
 | Executive Coordination | Close to executive correspondence and tasking. |
-| Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program record moves to the main Core (see [Next](#next)). |
+| Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |
 | Operational Excellence | Its inspections, findings and improvement work could suggest a readiness or continuous improvement domain. The Audits module will start from some of its tables. |
 | Request Tracker | Too thin to serve public records requests or any other domain. |
 | Member Organizations | No sample data yet. |

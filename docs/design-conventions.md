@@ -34,6 +34,11 @@ Global choices follow the same layering as tables. A choice that more than one a
 
 Before moving a choice out of the main Core, check that no other solution uses it. A choice in an area solution or a domain module must never be used by a column in another solution of the same layer or a lower one.
 
+### Column types
+
+- **Dates:** use date only, unless the exact time could matter, such as when something was received.
+- **Yes or no:** use the global choice `appbase_yesno` rather than a true/false column. Use a more specific choice only when it says something Yes and No can't.
+
 ### Installation
 
 Each solution stays small, and installation stays one step: a package built with `pac package` bundles a domain module with everything below it that it needs, such as the main Core, the area solutions it uses and any Shared features, and imports them in order. Dataverse also refuses to import a solution whose dependencies are missing and names them, so a wrong order fails loudly. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of Core and Shared alone.
