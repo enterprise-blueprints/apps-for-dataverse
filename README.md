@@ -16,8 +16,8 @@ Solutions are organized into domain-based categories:
 - **financial/** - Financial management and accounting
 - **government/** - Civic engagement, court case management, legislative operations, gov-core
 - **operations/** - Asset management, facilities, IT service management, operational excellence, project tracking, request tracker
-- **shared/** - Core shared components, data integration, process automation
-- **workforce/** - HR administration, benefits, recruiting, training, knowledge management, time tracking, gamification
+- **shared/** - Core shared components, data integration, process automation, knowledge management
+- **workforce/** - HR administration, benefits, recruiting, training, time tracking, gamification
 
 ### Supporting Tools
 

@@ -13,7 +13,7 @@ Modules sit in layers, and a module may depend only on the layers below it:
 | Layer | Holds | May depend on |
 | --- | --- | --- |
 | Core | The main Core solution holds reference data and records every module uses, such as people, organization units, locations and fiscal periods. Area solutions beside it, such as Core Workforce and Core Financial, hold records that several domain modules in one business area share. | Main Core: nothing in this repository. An area solution: main Core only. |
-| Shared | Cross-functional features any module can use, such as process automation and document management. Shared modules don't hold domain records. | Core |
+| Shared | Cross-functional features any module can use, such as process automation, knowledge management and document management. Shared modules don't hold domain records, and they don't depend on each other. | Core |
 | Domain modules | One domain's records and apps | Core and Shared |
 
 **No domain module depends on another domain module.** That covers solution dependencies, lookups, forms, views and sample data. A lookup that would point sideways or upward is dropped.

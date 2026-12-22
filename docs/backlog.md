@@ -10,26 +10,24 @@ Work happens at the table level first: which records each module has, compared w
 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 
-1. **Decide the domain-to-module mapping.** The table under [Domains](#domains) shows how well each module fits each domain. Most rows are decided, and records shared within a business area go in area solutions in the Core layer. Still open: whether Knowledge Management can move to Shared (see its row).
-2. **Add a Program table to the main Core.** Agency programs come up in several domains: Budget has a program, Appeals a program reference, and Public Benefits and Grants will need one. One Program table in Core lets every module refer to the same programs. Programs and Services' Program table is the starting point.
-3. **Decide the open questions in the Investigations crosswalk.** These are how complainants' identities are protected, how the case lifecycle lines up with the library's, and how referrals are structured. People are settled: every person is a contact. See [Decisions this crosswalk raises](crosswalks/investigations.md#decisions-this-crosswalk-raises).
-4. **Add the missing Inspector General records to Investigations,** in the groups the crosswalk suggests, starting with complainant protection.
-5. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
-6. **Script the crosswalk and a dependency check.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes. Add a check that no solution depends on one beside or above it in the [layers](design-conventions.md#small-modules-in-layers), to run after each export.
-7. **Build an install package for each domain module.** Use `pac package` to bundle each domain module with the main Core, the area solutions it needs and any Shared features, so an agency installs it in one step. See [Installation](design-conventions.md#installation).
-8. **Bind the library's Power Platform implementations to modules.** Each domain's `impl.power-platform` lists a product for each component. Where a module delivers a component, the binding can name it.
+1. **Add a Program table to the main Core.** Agency programs come up in several domains: Budget has a program, Appeals a program reference, and Public Benefits and Grants will need one. One Program table in Core lets every module refer to the same programs. Programs and Services' Program table is the starting point.
+2. **Decide the open questions in the Investigations crosswalk.** These are how complainants' identities are protected, how the case lifecycle lines up with the library's, and how referrals are structured. People are settled: every person is a contact. See [Decisions this crosswalk raises](crosswalks/investigations.md#decisions-this-crosswalk-raises).
+3. **Add the missing Inspector General records to Investigations,** in the groups the crosswalk suggests, starting with complainant protection.
+4. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
+5. **Script the crosswalk and a dependency check.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes. Add a check that no solution depends on one beside or above it in the [layers](design-conventions.md#small-modules-in-layers), to run after each export.
+6. **Build an install package for each domain module.** Use `pac package` to bundle each domain module with the main Core, the area solutions it needs and any Shared features, so an agency installs it in one step. See [Installation](design-conventions.md#installation).
+7. **Bind the library's Power Platform implementations to modules.** Each domain's `impl.power-platform` lists a product for each component. Where a module delivers a component, the binding can name it.
 
 ## Open items
 
 | Item | Where | What would close it |
 | --- | --- | --- |
-| The "List SharePoint Content" flow is off in APP BASE - SHARED and APP BASE - APPS because its SharePoint connection reference has no connection. | Process Automation | Set a connection on `appbase_sharedsharepointonline_9fb4f` in SHARED and turn the flow on, or decide the flow isn't needed. |
-| Core includes a SharePoint connection reference, `appbase_SharePoint`, that nothing in Core uses. | Core | Remove it, or record what it's for. |
+| The "Knowledge Management - List SharePoint Content" flow, which the KM Catalog app uses to list an item's artifacts folder, is off in APP BASE - SHARED and APP BASE - APPS because its SharePoint connection reference has no connection. It moved from Process Automation to Knowledge Management and now uses Core's `appbase_SharePoint` reference. | Knowledge Management, Core | Set a connection on `appbase_SharePoint` in each environment and turn the flow on. |
 | The knowledge graph page in `genpages/knowledge-graph.jsx` isn't part of any solution, so importing Knowledge Management doesn't bring it. | Knowledge Management | Add it to the solution, or document how to add it by hand. |
 | The deployment scripts in `.scripts` need a local `.config/deployments.json` and a `pac` auth profile named after the tenant. The template still uses the old environment names. | `.config/deployments-template.json`, `.config/README.md` | Update the template to the APP BASE environments and document the auth profile setup. |
 | Data Integration is an empty solution, and Civic Engagement, Gov Core and Facilities Management are empty placeholders. | Shared, Government, Operations | Give each one a domain to serve, or remove it. |
 | Legislative Operations is a model-driven app over Contact Center's tables (formerly External Interaction), with no tables of its own, so it depends on another domain module. It's the only module that breaks the [layering rule](design-conventions.md#small-modules-in-layers). Its `Solution.xml` still names `appbase_externalinteraction` as a dependency. It isn't installed in the dev environments. | Government | Move the app into Contact Center, or drop it. |
-| Member Organizations and Knowledge Management have no sample data. | Administrative, Workforce | Add sample data when their domains are settled. |
+| Member Organizations and Knowledge Management have no sample data. | Administrative, Shared | Add sample data when their domains are settled. |
 | Several modules' sample data points to contacts that aren't in any data file, so those lookups load empty. | Personnel Security, Programs and Services, Request Tracker, Time, Travel & Expenses | Add the missing contacts to Core's sample data, or clear the references. |
 | Nine modules' descriptions still describe them as serving commercial or cross-industry organizations, though this is a public sector reference. | `BUILD.md` in Investigations, Programs and Services, Financial Management, IT Service Management, Operational Excellence, Gamification, HR Benefits, Hiring, and Time, Travel & Expenses | Rewrite each description for public sector agencies, ideally once its domain mapping is settled. |
 | HR Administration has its own Grade Rank, Pay Grade, Rank and Job Classification Series tables, while Core has Grade-Rank, Pay Grade and Job Series. | HR Administration, Core | Merge them when HR Administration splits, into Core or Core Workforce. |
@@ -44,11 +42,12 @@ Field-level fixes, held for a later pass across all modules. Add to this list as
 | --- | --- | --- |
 | Lookups that name who acted point to contacts in some places and users in others. In Investigations, nine point to contacts, such as Received By and Screened By on an intake. | Investigations, and likely other modules | Apply the [user exception](design-conventions.md#the-exception-users-acting-in-the-app) consistently: staff acting in the app point to users. See [Investigations' design notes](../compliance-security/investigations/DESIGN.md#people). |
 | Renamed modules keep their old names inside: Hiring's app is still `appbase_HRRecruiting`, Contact Center's tables are still `appbase_ExternalInteraction*`, and so on. | Hiring, Learning, Contact Center, Adjudication | Rename the apps, site maps and tables, or keep the old names and record why. Renaming a table means a new table and a data move, so this may only be worth it for apps and site maps. |
+| The KM Catalog app still calls its flow by the old data source name, `ProcessAutomation-ListSharePointContent`. The link works, because the app finds the flow by its ID. | Knowledge Management | Refresh the data source in Power Apps Studio so the app uses the new name. |
 | Tables that match a library entity are missing some of its fields. | Each crosswalk's "Differences" column, starting with [Investigations](crosswalks/investigations.md#records-that-match) | Add the fields the domain needs, such as a litigation hold on an investigation or the warning given in an interview. |
 
 ## Domains
 
-The library has twenty core federal domains. Fit says how many of a domain's records a module already has, comparing the module's tables with the domain's entities. The comparison leaves out the records nearly every domain shares, such as tasks, messages, conflict declarations, public releases, retention and records searches. The mapping is still being decided. Decided rows say so.
+The library has twenty core federal domains. Fit says how many of a domain's records a module already has, comparing the module's tables with the domain's entities. The comparison leaves out the records nearly every domain shares, such as tasks, messages, conflict declarations, public releases, retention and records searches. Every domain now has a decided module, and each row says why.
 
 | Library domain | Module | Fit | Notes | Crosswalk |
 | --- | --- | --- | --- | --- |
@@ -91,12 +90,12 @@ These modules don't match a library domain yet. Some may serve another domain as
 | Operational Excellence | Its inspections, findings and improvement work could suggest a readiness or continuous improvement domain. The Audits module will start from some of its tables. |
 | Request Tracker | Too thin to serve public records requests or any other domain. |
 | Member Organizations | No sample data yet. |
-| Knowledge Management | *Decided:* becomes a Shared feature, used by Contact Center and others. Open: its KM Catalog canvas app uses Process Automation's "List SharePoint Content" flow, so moving it to Shared makes one Shared solution depend on another. Either allow dependencies within Shared, move the flow into Knowledge Management, or drop the app's use of it. |
+| Knowledge Management | *Decided and done:* moved to `shared/knowledge-management` as a Shared feature that Contact Center, Learning, IT Service Management and others can use. The flow its KM Catalog app uses moved in from Process Automation, so it depends only on Core. |
 | Shift Scheduling | Fits the contact center's agent schedules and forecasts. Not installed in the dev environments. |
 | Gamification | |
 | HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. |
 | Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. |
-| Process Automation, Data Integration | Shared platform solutions, not domain modules. |
+| Process Automation, Data Integration | Shared features, not domain modules. |
 
 ## Library changes
 
