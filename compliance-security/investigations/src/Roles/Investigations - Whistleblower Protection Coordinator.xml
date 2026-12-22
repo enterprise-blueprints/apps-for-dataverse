@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{e1b6fdcc-46fe-f111-a2ce-7ced8d6f5ebe}" name="Investigations - Whistleblower Protection Coordinator" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Takes in reprisal complaints and the complainant records behind them, across the business unit.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_InvestigationComplainant" level="Local" />
+    <RolePrivilege name="prvAppendappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvAppendappbase_InvestigationReprisalComplaint" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_EvidenceStorageLocation" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_EvidenceType" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_Investigation" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationComplainant" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationReprisalComplaint" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_InvestigativeCategory" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_InvestigativeIssue" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_InvestigativePartyRole" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_InvestigativeReferralType" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_InvestigativeType" level="Global" />
+    <RolePrivilege name="prvCreateappbase_InvestigationComplainant" level="Local" />
+    <RolePrivilege name="prvCreateappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvCreateappbase_InvestigationReprisalComplaint" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_EvidenceStorageLocation" level="Global" />
+    <RolePrivilege name="prvReadappbase_EvidenceType" level="Global" />
+    <RolePrivilege name="prvReadappbase_Investigation" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigationComplainant" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigationCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigationReprisalComplaint" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigativeCategory" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigativeIssue" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigativePartyRole" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigativeReferralType" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigativeType" level="Global" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_InvestigationComplainant" level="Local" />
+    <RolePrivilege name="prvWriteappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvWriteappbase_InvestigationReprisalComplaint" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

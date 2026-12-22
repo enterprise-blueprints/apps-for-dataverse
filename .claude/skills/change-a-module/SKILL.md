@@ -1,6 +1,6 @@
 ---
 name: change-a-module
-description: Use when adding, changing or removing tables, columns, choices, forms, views, navigation or sample data in this repository's Dataverse solutions (Core, Shared features or domain modules), or when porting a record from the Enterprise Blueprints library into a module. Covers the dev environment loop, the order for removals, and the changelog, docs and docs site that go with each change.
+description: Use when adding, changing or removing tables, columns, choices, forms, views, navigation, security roles or sample data in this repository's Dataverse solutions (Core, Shared features or domain modules), or when porting a record from the Enterprise Blueprints library into a module. Covers the dev environment loop, the order for removals, and the changelog, docs and docs site that go with each change.
 ---
 
 # Changing a module
@@ -8,7 +8,7 @@ description: Use when adding, changing or removing tables, columns, choices, for
 Read these before starting, and follow them:
 
 - `docs/building.md` covers the workflow, the order for removals and the mistakes already made. Its scripts are in `.scripts/dataverse`.
-- `docs/design-conventions.md` covers layering, names, column types, choices and people as contacts.
+- `docs/design-conventions.md` covers layering, names, column types, choices, people as contacts and security roles.
 - `docs/releasing.md` covers the changelog and versions.
 
 ## Steps
@@ -20,6 +20,7 @@ Read these before starting, and follow them:
    - Say which changes are breaking.
 2. **Find the environment** where the solution is unmanaged: CORE for Core, SHARED for Shared features, APPS for domain modules. URLs are in `.config/environments.json`. Use `pac` with `--environment <url>`.
 3. **Change the schema** with a short script in the session's scratch folder that imports `.scripts/dataverse/dv.py` and `schema.py`, with `Dataverse("<ENV>", solution="<unique name>")`. After adding lookups, run `schema.remove_shells()`.
+   - When the module has security roles (`src/Roles`), give each new table's privileges to the roles that need it with `schema.set_privileges()`. A new table under a case with an access team needs `schema.cascade_sharing()` on its relationship to the case. See "Security roles and access" in `docs/building.md`.
 4. **Publish and sync** from the module folder, never from inside `src`:
    `pac solution publish` then `pac solution sync --solution-folder . --packagetype Both --async`.
 5. **Write forms, views and navigation** with `forms.py`. Add new tables to `AppModule.xml` and the site map, and to their `_managed` copies.

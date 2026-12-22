@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{2c04c3f9-46fe-f111-a2ce-7ced8d6f5ebe}" name="Investigations - Agency Action Official" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>An agency manager. Sees only the agency referrals, recommendations and corrective actions assigned or shared to them, and records the agency's response. Never sees complainants or the case file.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_InvestigationCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_InvestigationRecommendation" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_InvestigationReferral" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationRecommendation" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_InvestigationCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_EvidenceStorageLocation" level="Global" />
+    <RolePrivilege name="prvReadappbase_EvidenceType" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigationCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvReadappbase_InvestigationRecommendation" level="Basic" />
+    <RolePrivilege name="prvReadappbase_InvestigationReferral" level="Basic" />
+    <RolePrivilege name="prvReadappbase_InvestigativeCategory" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigativeIssue" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigativePartyRole" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigativeReferralType" level="Global" />
+    <RolePrivilege name="prvReadappbase_InvestigativeType" level="Global" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_InvestigationCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_InvestigationRecommendation" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_InvestigationReferral" level="Basic" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

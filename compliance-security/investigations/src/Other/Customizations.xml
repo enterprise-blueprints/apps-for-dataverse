@@ -21,6 +21,14 @@
       <issystem>0</issystem>
       <teamtemplatename>Investigation Complainant Access</teamtemplatename>
     </teamtemplate>
+    <teamtemplate teamtemplateid="154dd9de-45fe-f111-a2ce-7ced8d6f5ebe">
+      <entitylogicalname>appbase_investigation</entitylogicalname>
+      <defaultaccessrightsmask>23</defaultaccessrightsmask>
+      <description>The agents working the case. Read, write, append and append to, on the case and the records under it; no share, assign or delete.</description>
+      <iscustomizable>1</iscustomizable>
+      <issystem>0</issystem>
+      <teamtemplatename>Investigation Case Team</teamtemplatename>
+    </teamtemplate>
   </teamtemplates>
   <AppModules />
   <EntityDataProviders />

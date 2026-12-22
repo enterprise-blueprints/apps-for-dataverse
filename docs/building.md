@@ -36,7 +36,7 @@ Each script's docstring has an example. Write a short script for each change tha
 
 Run every command from the module's folder, the one with the `.cdsproj`.
 
-1. **Change the schema in the dev environment.** Use `schema.py`, or the maker portal for a one-off. Every call goes into the module's solution.
+1. **Change the schema in the dev environment.** Use `schema.py`, or the maker portal for a one-off. Every call goes into the module's solution. When the module has security roles, give each new table to the roles that need it; see [Security roles and access](#security-roles-and-access).
 2. **Remove shell tables.** A lookup to Account, Contact, SystemUser or a Core table adds that table to the module's solution as a shell. Run `schema.remove_shells()` after adding lookups.
 3. **Publish and sync.**
 
@@ -64,6 +64,19 @@ Run every command from the module's folder, the one with the `.cdsproj`.
    - Leave the version in `Solution.xml` alone, because the release sets it; see [Versions and releases](releasing.md).
    - Update the module's `DESIGN.md`, its `design/data-models` files, and the crosswalk and backlog where they mention the change.
    - Commit all of it together.
+
+## Security roles and access
+
+Roles follow the [security roles convention](design-conventions.md#security-roles). Make them in the dev environment with `schema.py`, then publish and sync as in [the loop](#the-loop).
+
+- **A role:** `schema.role(dv, "<Module> - <Job>", description)` creates it in the root business unit and returns its ID. `schema.set_privileges(dv, role_id, grants)` adds privileges, where `grants` is `{table schema name: {right: depth}}`. The rights are in `schema.RIGHTS`, and the depths are `schema.USER`, `BUSINESS_UNIT`, `PARENT_CHILD` and `ORGANIZATION`. Check that the role is in the solution, and add it with `schema.add_to_solution(dv, role_id, 20)` if it isn't.
+- **Showing the app to a role:** associate the role with the app through `appmodules(<id>)/appmoduleroles_association/$ref`. The sync writes the mapping into both copies of `AppModule.xml`.
+- **A case's access team:** `schema.enable_access_teams(dv, table)` turns on access teams for the table. `schema.access_team_template(dv, table, name, rights, description)` creates the template, with rights from `schema.READ`, `WRITE`, `APPEND` and `APPEND_TO`. `forms.access_team_section()` adds the grid that people use to add members.
+- **Sharing the records under it:** `schema.cascade_sharing(dv, relationship)` makes a relationship cascade Share, Unshare and Reparent, so people on the parent's team get the child records. Share reaches the children that exist when someone joins the team. Reparent reaches the ones added later, and without it a new record on a shared case stays private to its owner. Set it on each relationship from the parent, and on the relationships below those to reach grandchildren.
+
+Dataverse starts every new role with nine privileges of its own, such as reading plug-in steps and SharePoint documents. Leave them. The sync writes each role to `src/Roles/<name>.xml`, the template to `src/Other/Customizations.xml`, and the cascades to the relationship files.
+
+Test a role by signing in as a user who holds only Basic User, Core - User and that role. An administrator sees everything, so testing as one proves nothing.
 
 ## Removing things
 
@@ -99,6 +112,10 @@ Order matters, and getting it wrong either fails or loses data.
 - **The data import fills some lookups in a second pass,** when the target record comes later in the file. Its log shows "queued for second pass updates", and that's normal.
 - **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.
 - **Access team templates are solution components.** They land in `src/Other/Customizations.xml`, and a form's access team grid refers to the template by ID. Removing a record's last team member deletes that record's team.
+- **Cascaded access doesn't show in the Share dialog.** Dataverse records it as inherited access, which neither the dialog nor `RetrieveSharedPrincipalsAndAccess` lists. Query `principalobjectaccessset` for the record and look at `inheritedaccessrightsmask` to see it.
+- **`AddPrivilegesRole` never removes a privilege.** `schema.set_privileges()` uses it, so rerunning it with fewer rights leaves the old ones. Take a privilege away in the role editor or with `RemovePrivilegeRole`.
+- **An access team template is component type 511,** not 92. A template created with the solution header is already in the solution.
+- **An activity table has no privileges of its own,** so `set_privileges()` fails with "No such privileges" for one such as Core's Action Item. Activities use the shared Activity privileges.
 - **A managed install can't move to a lower version.** A dev environment with Core installed as managed at 1.3.0.0 can't take 1.2.1.1 back. See [Versions and releases](releasing.md#versions).
 - **A `.gitignore` rule can hide new files.** A rule for `design` once hid new data model files. After committing, check `git status --ignored` for files you expected to add.
 

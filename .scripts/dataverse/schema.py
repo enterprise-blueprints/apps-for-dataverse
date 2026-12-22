@@ -224,6 +224,103 @@ def remap_choice(dv, entity_set, column_name, mapping):
         print(f"  remapped: {column_name} {old} to {new} on {len(rows)} records")
 
 
+# Access: access teams, cascading sharing and security roles
+
+def enable_access_teams(dv, table_name):
+    """Let records of the table have access teams, so people can be given access one record at a time."""
+    md = dv.get(f"EntityDefinitions(LogicalName='{table_name.lower()}')")
+    if md.get("AutoCreateAccessTeams"):
+        print(f"  access teams already on: {table_name}")
+        return
+    md["AutoCreateAccessTeams"] = True
+    md = {k: v for k, v in md.items() if not k.startswith("@odata")}
+    dv.call("PUT", f"EntityDefinitions({md['MetadataId']})", md, {"MSCRM.MergeLabels": "true"})
+    print(f"  access teams on: {table_name}")
+
+
+READ, WRITE, APPEND, APPEND_TO = 1, 2, 4, 16  # access rights for team templates
+
+
+def access_team_template(dv, table_name, name, rights, description):
+    """An access team template, such as READ | WRITE | APPEND_TO. Turn on access teams for the table first.
+    Returns the template's ID, which a form's access team grid needs."""
+    found = dv.get(f"teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq '{name}'")["value"]
+    if found:
+        print(f"  exists: team template {name}")
+        return found[0]["teamtemplateid"]
+    otc = dv.get(f"EntityDefinitions(LogicalName='{table_name.lower()}')?$select=ObjectTypeCode")["ObjectTypeCode"]
+    dv.post("teamtemplates", {"teamtemplatename": name, "objecttypecode": otc, "defaultaccessrightsmask": rights,
+                              "description": description})
+    print(f"  created: team template {name}")
+    return dv.get(f"teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq '{name}'")["value"][0]["teamtemplateid"]
+
+
+def cascade_sharing(dv, relationship):
+    """Give the people who can reach a parent record, including through its access team, the related records too.
+    Share and Unshare cascade to the related records that exist when the parent is shared. Reparent cascades to a
+    record when it's linked to the parent later, so records added to a shared case are shared too. Assigning and
+    deleting the parent still leave them alone. Dataverse records the result as inherited access, which the Share
+    dialog doesn't list."""
+    md = dv.get(f"RelationshipDefinitions(SchemaName='{relationship}')/Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata")
+    cc = md["CascadeConfiguration"]
+    if cc["Share"] == cc["Unshare"] == cc["Reparent"] == "Cascade":
+        print(f"  already cascades sharing: {relationship}")
+        return
+    cc["Share"] = cc["Unshare"] = cc["Reparent"] = "Cascade"
+    md = {k: v for k, v in md.items() if not k.startswith("@odata")}
+    md["@odata.type"] = "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata"
+    dv.call("PUT", f"RelationshipDefinitions({md['MetadataId']})", md)
+    print(f"  cascades sharing: {relationship}")
+
+
+# Privilege depths: a role reaches the user's own records, their business unit's, their business unit's and those
+# below it, or the whole organization's.
+USER, BUSINESS_UNIT, PARENT_CHILD, ORGANIZATION = "Basic", "Local", "Deep", "Global"
+RIGHTS = ("Create", "Read", "Write", "Delete", "Append", "AppendTo", "Assign", "Share")
+
+
+def role(dv, name, description=""):
+    """A security role in the root business unit, in the solution. Returns its ID. Name it '<Module> - <Job>'."""
+    root = dv.get("businessunits?$select=businessunitid&$filter=_parentbusinessunitid_value eq null")["value"][0]["businessunitid"]
+    found = dv.get(f"roles?$select=roleid&$filter=name eq '{name}' and _businessunitid_value eq {root}")["value"]
+    if found:
+        print(f"exists: role {name}")
+        return found[0]["roleid"]
+    dv.post("roles", {"name": name, "description": description, "businessunitid@odata.bind": f"/businessunits({root})"})
+    rid = dv.get(f"roles?$select=roleid&$filter=name eq '{name}' and _businessunitid_value eq {root}")["value"][0]["roleid"]
+    print(f"created: role {name}")
+    return rid
+
+
+def set_privileges(dv, role_id, grants):
+    """Add privileges to a role, or change their depth. grants is {table schema name: {right: depth}}, such as
+    {"appbase_Investigation": {"Read": BUSINESS_UNIT, "Write": USER}}. It never removes a privilege, so take one
+    away in the role editor or with RemovePrivilegeRole. Rerunning it gives the same result."""
+    wanted = {f"prv{right}{table}".lower(): depth for table, rights in grants.items() for right, depth in rights.items()}
+    names = list(wanted)
+    found = {}
+    for i in range(0, len(names), 40):
+        chunk = names[i:i + 40]
+        flt = " or ".join(f"name eq '{n}'" for n in chunk)
+        for p in dv.get(f"privileges?$select=privilegeid,name&$filter={flt}")["value"]:
+            found[p["name"].lower()] = p["privilegeid"]
+    missing = sorted(set(names) - set(found))
+    if missing:
+        raise SystemExit(f"No such privileges: {', '.join(missing)}")
+    dv.call("POST", f"roles({role_id})/Microsoft.Dynamics.CRM.AddPrivilegesRole",
+            {"Privileges": [{"PrivilegeId": found[n], "Depth": d} for n, d in wanted.items()]},
+            in_solution=False)
+    print(f"  privileges: {len(wanted)} on {len(grants)} tables")
+
+
+def add_to_solution(dv, component_id, component_type):
+    """Add a component to the solution, such as a role (20), when creating it didn't. A team template (511) created
+    with the solution header is already in it."""
+    dv.call("POST", "AddSolutionComponent", {"ComponentId": component_id, "ComponentType": component_type,
+            "SolutionUniqueName": dv.solution, "AddRequiredComponents": False}, in_solution=False)
+    print(f"  in solution: component {component_id} (type {component_type})")
+
+
 # Solution hygiene
 
 def remove_shells(dv):

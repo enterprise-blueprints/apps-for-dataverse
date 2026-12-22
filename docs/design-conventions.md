@@ -66,3 +66,27 @@ A lookup that records **which app user performed an action**, such as Approved B
 Each module's `DESIGN.md` lists its user lookups, so implementors know which ones are deliberate.
 
 When a library domain describes a person entity, its crosswalk maps it to Contact and records where any role-specific fields went.
+
+## Security roles
+
+Each module ships security roles for the jobs its app serves. They're a starting point: an agency can copy one and change it to fit how its people work. [Building and changing modules](building.md#security-roles-and-access) explains how to make them.
+
+- **Names:** `<Module> - <Job>`, such as "Investigations - Special Agent". Core's roles start with "Core -".
+- **Each solution ships its own roles,** with privileges only on its own tables. No solution changes another solution's role, because the change would take over that role's layer when it's installed.
+- **Roles add up.** A user holds Dataverse's Basic User, then Core - User, then one or more module roles. Dataverse grants the widest access any of them gives, so a module role doesn't repeat what Core - User already grants.
+- **Staff work at User depth.** A role for the people doing the work lets them create records and work on the ones they own. They see more through sharing and access teams, not through a wider depth.
+- **Supervisors work at Business Unit depth,** and hold Delete, Assign and Share. No role gives Organization depth on case or work records. Contacts and accounts are the exception, because they're the agency's shared directory of people and organizations.
+- **Reference tables are read across the organization.** Every role that uses one gets Read and Append To at Organization depth. Only a manager role changes them: Core - Reference Data Manager for Core's, and the module's lead role for the module's.
+- **Sensitive records stay out of the broad roles.** Only the role whose job is to handle them reads them across the business unit. Everyone else sees one through its access team.
+- **A case shares its records.** When people need everything under one record, such as the agents on an investigation, that record gets an access team, and its relationships to the records under it cascade Share, Unshare and Reparent. Adding someone to the team shares the whole case, including records added to it later.
+- **Each module's app is mapped to its roles,** so it shows only to people who hold one, and to administrators.
+- **Activity tables have no privileges of their own.** They use Dataverse's shared Activity privileges, which Basic User already grants.
+
+Each module's `DESIGN.md` lists its roles and what each one is for.
+
+Core ships two roles:
+
+| Role | For |
+| --- | --- |
+| Core - User | Everyone who uses a module app. Reads Core's reference data, creates and updates contacts and accounts, and works on their own after action reports, analyses, discussion items, documents, decisions, impacts and risks. It grants nothing on personal information, privacy consents or credential assignments. |
+| Core - Reference Data Manager | Keeps Core's reference data, such as organization units, locations, programs, legal authorities, agreements, and pay and grade tables. |

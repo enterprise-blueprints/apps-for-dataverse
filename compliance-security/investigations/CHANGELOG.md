@@ -10,6 +10,11 @@
 - Forms, views and navigation for reprisal complaints, including Open Reprisal Complaints and Reprisal Complaints With Findings Due Within 30 Days, and Reprisal Complaints subgrids on the complainant and investigation forms.
 - Icons for Reprisal Complaint, Investigation Complainant, Investigation Identity Disclosure, Investigation Prosecutive Referral and Investigation Judicial Action.
 - Sample data: three reprisal complaints, one being investigated with an agreed extension, one declined and one decided with relief ordered. Requires Core's sample data for the whistleblower law and the agreements.
+- Security roles: Investigations - Hotline Analyst, Whistleblower Protection Coordinator, Special Agent, Special Agent in Charge and Agency Action Official. Give each user Basic User and Core's Core - User as well. The Investigations app is mapped to the five roles. See the design notes for what each one reaches.
+- Investigation has access teams, with an Investigation Case Team template (read, write, append and append to) and a Case Team grid on the General tab of its form.
+
+### Changed
+- Sharing an investigation, including adding someone to its Case Team, now shares the records under it, and so do those under evidence items, interviews and prosecutive referrals: 21 relationships cascade Share, Unshare and Reparent. Complainants, identity disclosures, reprisal complaints, intakes and other investigations don't. Assigning or deleting an investigation still leaves its records alone.
 
 ## [2.0.0.0] - 2026-12-22
 
