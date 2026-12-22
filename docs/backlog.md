@@ -10,7 +10,7 @@ Work happens at the table level first: which records each module has, compared w
 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 
-1. **Decide the domain-to-module mapping.** The table under [Domains](#domains) shows how well each module fits each domain. Most rows are decided, and records shared within a business area go in area solutions in the Core layer. Still open: whether Knowledge Management can move to Shared (see its row), and the four domains with no module.
+1. **Decide the domain-to-module mapping.** The table under [Domains](#domains) shows how well each module fits each domain. Most rows are decided, and records shared within a business area go in area solutions in the Core layer. Still open: whether Knowledge Management can move to Shared (see its row).
 2. **Decide the open questions in the Investigations crosswalk.** These are how complainants' identities are protected, how the case lifecycle lines up with the library's, and how referrals are structured. People are settled: every person is a contact. See [Decisions this crosswalk raises](crosswalks/investigations.md#decisions-this-crosswalk-raises).
 3. **Add the missing Inspector General records to Investigations,** in the groups the crosswalk suggests, starting with complainant protection.
 4. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
@@ -67,10 +67,10 @@ The library has twenty core federal domains. Fit says how many of a domain's rec
 | [Civil rights complaints and compliance](https://enterprise-blueprints.github.io/#civilrights) | Civil Rights, a new module | Weak | *Decided:* a module of its own, because these complaints come from the public, about organizations the agency funds. Dispute Resolution's case, allegation, mediation and resolution are a starting point. | |
 | [Federal retirement](https://enterprise-blueprints.github.io/#retirement) | Retirement, a new module | Weak | *Decided:* a module of its own, on Core Workforce. The domain is casework (counseling, service credit and deposits, the application and its trip to the retirement system), which HR Benefits doesn't cover. Its coverage review records the enrollment history it checked, entered by a counselor or brought in from payroll, rather than looking up HR Benefits' enrollments. Counselors are users, under the [user exception](design-conventions.md#the-exception-users-acting-in-the-app). A case can end in a personnel action without depending on Separations. | |
 | [Federal separations and reductions in force](https://enterprise-blueprints.github.io/#separations) | Separations, a new module | Weak | *Decided:* a module of its own, later, on Core Workforce. Only HR Administration's employment actions match today. | |
-| [Federal benefit claims](https://enterprise-blueprints.github.io/#claims) | None | | Programs and Services has eligibility and results, but not claims. | |
-| [Public records requests](https://enterprise-blueprints.github.io/#foia) | None | | Request Tracker is too thin to serve. | |
-| [Grants management](https://enterprise-blueprints.github.io/#grants) | None | | | |
-| [Federal performance management](https://enterprise-blueprints.github.io/#performance) | None | | | |
+| [Federal benefit claims](https://enterprise-blueprints.github.io/#claims) | Benefit Claims, a new module | None | *Decided:* a module of its own. Programs and Services' eligibility rules and results show a pattern, but it has no claims. | |
+| [Public records requests](https://enterprise-blueprints.github.io/#foia) | Public Records Requests, a new module | None | *Decided:* a module of its own. Request Tracker is too thin to start from. | |
+| [Grants management](https://enterprise-blueprints.github.io/#grants) | Grants, a new module | None | *Decided:* a module of its own, likely on Core Financial for funding sources and financial classifications. | |
+| [Federal performance management](https://enterprise-blueprints.github.io/#performance) | Performance, a new module | None | *Decided:* a module of its own, on Core Workforce. | |
 
 The records nearly every domain shares (task, message, suggestion, conflict declaration, public release, contact, retention and records search) are candidates for Core or Shared, so each domain module doesn't carry its own copy. The library already treats several of them as shared patterns.
 
@@ -86,6 +86,7 @@ These modules don't match a library domain yet. Some may serve another domain as
 | Personnel Security | Could suggest a personnel vetting domain, near Hiring and Personnel administration. |
 | Event Management | |
 | Executive Coordination | Close to executive correspondence and tasking. |
+| Programs and Services | A catalog of agency programs and services, with eligibility rules, offerings by area, participation and results. Could suggest a program and service delivery domain. |
 | Operational Excellence | Its inspections, findings and improvement work could suggest a readiness or continuous improvement domain. The Audits module will start from some of its tables. |
 | Request Tracker | Too thin to serve public records requests or any other domain. |
 | Member Organizations | No sample data yet. |
