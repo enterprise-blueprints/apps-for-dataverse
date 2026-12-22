@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [2.0.0.0] - 2026-12-22
+
 ### Removed
 - **Breaking:** Investigation Intake no longer has Reporter Person, Reporter Contact, Reporter Name or Reporter Account. Anyone who could read an intake could see who made the complaint. Record the person who complained as an Investigation Complainant instead. Upgrading deletes these columns and their data, so copy any reporter details into complainant records before you upgrade.
 - **Breaking:** Investigation Intake no longer has Screening Status, which repeated Intake Status. Screening Date, Screened By and Screening Notes stay.
