@@ -16,7 +16,25 @@ Following the project's [people convention](../../docs/design-conventions.md#peo
 | People in interviews | Investigation Interview Participant |
 | Evidence custodians and witnesses | Evidence Item, Evidence Custody Record, Evidence Storage Location |
 
-A few approval lookups point to users instead: Approved By and Prepared By on Investigation Report and Investigation Outcome, and Recorded By on Evidence Custody Record and Investigation Recovery Record. Whether these should become contacts is still open.
+These lookups point to users on purpose, because they record the app user who performed the action ([the convention's exception](../../docs/design-conventions.md#the-exception-users-acting-in-the-app)):
+
+| Table | User lookups |
+| --- | --- |
+| Investigation Report | Approved By, Prepared By |
+| Investigation Outcome | Approved By, Prepared By |
+| Evidence Custody Record | Recorded By |
+| Investigation Recovery Record | Recorded By |
+
+Other lookups that sound like actions point to contacts. Some fit the convention, because the person may not use the app, like the agency manager who gives Response By on a recommendation. Others look like staff acting in the app and may belong with the exception. Which is which is still open:
+
+| Table | Contact lookups that name who acted |
+| --- | --- |
+| Investigation Intake | Received By, Screened By |
+| Investigation Plan | Approved By, Prepared By |
+| Investigation Finding | Determined By |
+| Investigation Recommendation | Recommended By, Response By |
+| Investigation Referral | Referred By |
+| Investigation Corrective Action | Verified By |
 
 ## Protecting complainants
 
