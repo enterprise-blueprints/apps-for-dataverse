@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <EntityRelationship Name="appbase_program_OrganizationInitiative">
+  <EntityRelationship Name="appbase_program_ParentProgram">
     <EntityRelationshipType>OneToMany</EntityRelationshipType>
     <IsCustomizable>1</IsCustomizable>
     <IntroducedVersion>1.0</IntroducedVersion>
-    <IsHierarchical>0</IsHierarchical>
+    <IsHierarchical>1</IsHierarchical>
     <ReferencingEntityName>appbase_Program</ReferencingEntityName>
-    <ReferencedEntityName>appbase_OrganizationInitiative</ReferencedEntityName>
+    <ReferencedEntityName>appbase_Program</ReferencedEntityName>
     <CascadeAssign>NoCascade</CascadeAssign>
     <CascadeDelete>RemoveLink</CascadeDelete>
     <CascadeArchive>RemoveLink</CascadeArchive>
@@ -15,7 +15,7 @@
     <CascadeUnshare>NoCascade</CascadeUnshare>
     <CascadeRollupView>NoCascade</CascadeRollupView>
     <IsValidForAdvancedFind>1</IsValidForAdvancedFind>
-    <ReferencingAttributeName>appbase_OrganizationInitiative</ReferencingAttributeName>
+    <ReferencingAttributeName>appbase_ParentProgram</ReferencingAttributeName>
     <RelationshipDescription>
       <Descriptions>
         <Description description="" languagecode="1033" />
@@ -26,11 +26,11 @@
         <NavPaneDisplayOption>UseCollectionName</NavPaneDisplayOption>
         <NavPaneArea>Details</NavPaneArea>
         <NavPaneOrder>10000</NavPaneOrder>
-        <NavigationPropertyName>appbase_OrganizationInitiative</NavigationPropertyName>
+        <NavigationPropertyName>appbase_ParentProgram</NavigationPropertyName>
         <RelationshipRoleType>1</RelationshipRoleType>
       </EntityRelationshipRole>
       <EntityRelationshipRole>
-        <NavigationPropertyName>appbase_program_OrganizationInitiative</NavigationPropertyName>
+        <NavigationPropertyName>appbase_program_ParentProgram</NavigationPropertyName>
         <RelationshipRoleType>0</RelationshipRoleType>
       </EntityRelationshipRole>
     </EntityRelationshipRoles>

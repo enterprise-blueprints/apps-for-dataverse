@@ -92,6 +92,12 @@
   <EntityRelationship Name="appbase_privacyconsent_User" />
   <EntityRelationship Name="appbase_product_Manufacturer_account" />
   <EntityRelationship Name="appbase_product_ParentProduct_appbase_product" />
+  <EntityRelationship Name="appbase_program_AdministeringOrganizationUnit" />
+  <EntityRelationship Name="appbase_program_LegalAuthority" />
+  <EntityRelationship Name="appbase_program_OrganizationInitiative" />
+  <EntityRelationship Name="appbase_program_ParentProgram" />
+  <EntityRelationship Name="appbase_program_PolicyDocument" />
+  <EntityRelationship Name="appbase_program_ProgramManager" />
   <EntityRelationship Name="appbase_riskitem_Analysis" />
   <EntityRelationship Name="appbase_riskitem_IdentifiedBy" />
   <EntityRelationship Name="appbase_riskitem_IdentifiedByUser" />
