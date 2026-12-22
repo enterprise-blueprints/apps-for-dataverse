@@ -76,7 +76,13 @@ Roles follow the [security roles convention](design-conventions.md#security-role
 
 Dataverse starts every new role with nine privileges of its own, such as reading plug-in steps and SharePoint documents. Leave them. The sync writes each role to `src/Roles/<name>.xml`, the template to `src/Other/Customizations.xml`, and the cascades to the relationship files.
 
-Test a role by signing in as a user who holds only Basic User, Core - User and that role. An administrator sees everything, so testing as one proves nothing.
+### Testing roles
+
+An administrator sees everything, so a role can only be tested as someone else. The test user is an application user: an app registration added to the environment, which needs no license.
+
+- **Run the checks** with `python .scripts/dataverse/check_roles.py core` (in CORE) or `python .scripts/dataverse/check_roles.py investigations` (in APPS, with Investigations' sample data). Each one gives the test user one role at a time and checks what it can read, create, change and delete, along with access teams and sharing. It ends with how many checks passed, and removes the records it made.
+- **When a module's roles change,** add checks for it to `check_roles.py`. `test_user.py` sets the test user's roles, adds it to access teams, shares records with it, and calls the Web API as it.
+- **The test identity** is in `.config/test-identity.json`, which git ignores. To set one up, create an app registration and a client secret with the Azure CLI (`az ad app create`, `az ad sp create`, `az ad app credential reset`), and fill in a copy of `.config/test-identity-template.json`. `TestUser` adds it to each environment the first time. The secret expires, so make a new one with `az ad app credential reset` when it does.
 
 ## Removing things
 
