@@ -2,7 +2,9 @@
 
 [Project README](../README.md) · [Design conventions](design-conventions.md) · [Investigations crosswalk](crosswalks/investigations.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-Apps for Dataverse is a public sector reference: working Dataverse apps for the domains in the [Enterprise Blueprints](https://enterprise-blueprints.github.io/) library. This list tracks open work. The first section lists what to do next, in a suggested order. The second holds known gaps and loose ends. The last two map the library's domains to this repository's modules.
+Apps for Dataverse is a public sector reference: working Dataverse apps for the domains in the [Enterprise Blueprints](https://enterprise-blueprints.github.io/) library. This list tracks open work. The first section lists what to do next, in a suggested order. The second holds known gaps and loose ends. The third collects field-level fixes for a later cleanup pass. The last two map the library's domains to this repository's modules.
+
+Work happens at the table level first: which records each module has, compared with its library domain. Fixes to individual fields, such as a missing column, a lookup that points to the wrong table or wording that varies between modules, wait for the cleanup pass, so they're fixed consistently across modules rather than one at a time.
 
 ## Next
 
@@ -28,8 +30,16 @@ The maintainer picks from this list. When an item is finished, remove it here an
 | Member Organizations and Knowledge Management have no sample data. | Administrative, Workforce | Add sample data when their domains are settled. |
 | Several modules' sample data points to contacts that aren't in any data file, so those lookups load empty. | Personnel Security, Programs and Services, Request Tracker, Time, Travel & Expenses | Add the missing contacts to Core's sample data, or clear the references. |
 | Nine modules' descriptions still describe them as serving commercial or cross-industry organizations, though this is a public sector reference. | `BUILD.md` in Investigations, Programs and Services, Financial Management, IT Service Management, Operational Excellence, Gamification, HR Benefits, HR Recruiting, and Time, Travel & Expenses | Rewrite each description for public sector agencies, ideally once its domain mapping is settled. |
-| Nine lookups in Investigations name who acted but point to contacts, such as Received By and Screened By on an intake. The six that point to users are deliberate. | Investigations | Decide which are staff acting in the app and should point to users. See [the module's design notes](../compliance-security/investigations/DESIGN.md#people). |
 | `ui-tools` still accepts `gov-data.zip` as a fallback, though every module now uses `data.zip`. | `ui-tools/backend/routers/deployment.py`, `ui-tools/scripts/Import-Data.ps1` | Remove the fallback. |
+
+## Field cleanup
+
+Field-level fixes, held for a later pass across all modules. Add to this list as crosswalks and design notes find them.
+
+| Item | Where | What would close it |
+| --- | --- | --- |
+| Lookups that name who acted point to contacts in some places and users in others. In Investigations, nine point to contacts, such as Received By and Screened By on an intake. | Investigations, and likely other modules | Apply the [user exception](design-conventions.md#the-exception-users-acting-in-the-app) consistently: staff acting in the app point to users. See [Investigations' design notes](../compliance-security/investigations/DESIGN.md#people). |
+| Tables that match a library entity are missing some of its fields. | Each crosswalk's "Differences" column, starting with [Investigations](crosswalks/investigations.md#records-that-match) | Add the fields the domain needs, such as a litigation hold on an investigation or the warning given in an interview. |
 
 ## Domains
 
