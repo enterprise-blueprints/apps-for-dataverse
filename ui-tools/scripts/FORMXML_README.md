@@ -311,7 +311,7 @@ The library uses `xml.etree.ElementTree` for parsing and writing XML. Output fil
 
 ```bash
 # 1. List the current form structure
-python formxml_tool.py list government/court-case-management/src/Entities/appbase_CourtCase/FormXml/main/form.xml
+python formxml_tool.py list government/adjudication/src/Entities/appbase_CourtCase/FormXml/main/form.xml
 
 # 2. Add a new "Evidence" tab
 python formxml_tool.py add-tab form.xml \

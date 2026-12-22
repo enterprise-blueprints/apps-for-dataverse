@@ -204,7 +204,7 @@ def main():
     if len(sys.argv) < 2:
         print("Usage: python formxml_example.py <path_to_formxml_file>")
         print("\nExample:")
-        print("  python formxml_example.py government/court-case-management/src/Entities/appbase_CourtCase/FormXml/main/form.xml")
+        print("  python formxml_example.py government/adjudication/src/Entities/appbase_CourtCase/FormXml/main/form.xml")
         return 1
     
     file_path = Path(sys.argv[1])

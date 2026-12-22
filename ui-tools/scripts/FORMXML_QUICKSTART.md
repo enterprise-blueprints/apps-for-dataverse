@@ -18,7 +18,7 @@ All files are in `ui-tools/scripts/`:
 
 ```bash
 cd ui-tools/scripts
-python formxml_tool.py list ../../government/court-case-management/src/Entities/appbase_CourtCase/FormXml/main/*.xml
+python formxml_tool.py list ../../government/adjudication/src/Entities/appbase_CourtCase/FormXml/main/*.xml
 ```
 
 ### 2. Add a Field to an Existing Form

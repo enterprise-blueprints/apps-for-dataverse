@@ -11,7 +11,7 @@ $modules = @(
     @{Path="external-engagement\contact-center"; Name="Contact Center"; Emoji="💬"},
     @{Path="financial\financial-management"; Name="Financial Management"; Emoji="💰"},
     @{Path="workforce\learning"; Name="Learning"; Emoji="🎓"},
-    @{Path="government\court-case-management"; Name="Court Case Management"; Emoji="⚖️"},
+    @{Path="government\adjudication"; Name="Adjudication"; Emoji="⚖️"},
     @{Path="external-engagement\event-management"; Name="Event Management"; Emoji="🎊"},
     @{Path="workforce\time-travel-expenses"; Name="Time, Travel, and Expenses"; Emoji="⏱️"},
     @{Path="operations\operational-excellence"; Name="Operational Excellence"; Emoji="🎯"},

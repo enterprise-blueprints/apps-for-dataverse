@@ -142,7 +142,7 @@ python ui-tools/backend/scripts/create_icon_webresources.py --module operations/
 
 # Common module paths:
 # - operations/asset-management
-# - government/court-case-management
+# - government/adjudication
 # - workforce/hr-administration
 # - financial/financial-management
 # - external-engagement/event-management

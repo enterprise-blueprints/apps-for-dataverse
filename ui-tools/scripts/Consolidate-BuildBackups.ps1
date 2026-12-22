@@ -20,7 +20,7 @@ $modules = @(
     "external-engagement\contact-center",
     "financial\financial-management",
     "workforce\learning",
-    "government\court-case-management",
+    "government\adjudication",
     "external-engagement\event-management",
     "workforce\time-travel-expenses",
     "operations\operational-excellence",
