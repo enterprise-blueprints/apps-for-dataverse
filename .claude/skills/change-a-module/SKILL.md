@@ -1,6 +1,6 @@
 ---
 name: change-a-module
-description: Use when adding, changing or removing tables, columns, choices, forms, views, navigation or sample data in this repository's Dataverse solutions (Core, Shared features or domain modules), or when porting a record from the Enterprise Blueprints library into a module. Covers the dev environment loop, the order for removals, and the changelog and docs that go with each change.
+description: Use when adding, changing or removing tables, columns, choices, forms, views, navigation or sample data in this repository's Dataverse solutions (Core, Shared features or domain modules), or when porting a record from the Enterprise Blueprints library into a module. Covers the dev environment loop, the order for removals, and the changelog, docs and docs site that go with each change.
 ---
 
 # Changing a module
@@ -33,10 +33,12 @@ Read these before starting, and follow them:
     - Add a `## Unreleased` entry in the module's `CHANGELOG.md`, marked **Breaking:** with upgrade steps when something is removed.
     - Update the module's `DESIGN.md` and `design/data-models/*.yaml`, plus the crosswalk and backlog where they mention the change.
     - Don't change the version in `Solution.xml`; the release sets it. The exception: raise only Revision when a dev environment has the solution installed as managed and needs an upgrade.
-11. **Commit locally.** Never push or publish a release without the maintainer's go-ahead.
+11. **Rebuild the docs site** with `python .scripts/site/build.py` and fix anything it reports. Look at the module's pages, its Data model map and diagram, and each changed table, for blank icons and "No description yet". When the change adds a module the site should show, add it to `site/modules.json`; when it adds a doc to `docs/`, add it to `DOCS` in `.scripts/site/build.py`. See "The docs site" in `docs/building.md`.
+12. **Commit locally.** Never push or publish a release without the maintainer's go-ahead.
 
 ## Checks before committing
 
 - `git status --short` and `git status --ignored --porcelain`: everything you meant to add is staged, and nothing is hidden by `.gitignore`.
 - `python .scripts/release.py check <module folder>` runs without new errors about layering or dependencies.
 - Every changed XML file parses, and both copies of each form changed.
+- `python .scripts/site/build.py` finishes without problems.

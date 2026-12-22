@@ -293,6 +293,7 @@ def cmd_publish(args):
     result = run(["gh", "release", "create", tag, "--title", f"{sol.short_name} {version}",
                   "--notes-file", str(notes), *map(str, assets)])
     print(result.stdout.strip())
+    print("Next: rebuild the docs site so it shows this release: python .scripts/site/build.py")
     return 0
 
 

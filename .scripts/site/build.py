@@ -59,6 +59,8 @@ DOCS = [
 
 # ---------- Markdown ----------
 
+PROBLEMS = []  # what check_site() and render_markdown() found wrong; any of these fails the build
+
 def render_markdown(path: Path, route: str, routes: dict, drop_title=True):
     """Render a Markdown file, pointing its links at site pages where there is one and at GitHub otherwise.
 
@@ -83,6 +85,8 @@ def render_markdown(path: Path, route: str, routes: dict, drop_title=True):
         site_route = routes.get(rel)
         if site_route:
             return f'href="#{site_route}{":" + anchor if anchor else ""}"'
+        if not (ROOT / rel).exists():
+            PROBLEMS.append(f"{path.relative_to(ROOT).as_posix()} links to {target}, which doesn't exist")
         kind = "tree" if (ROOT / rel).is_dir() else "blob"
         return f'href="{REPO}/{kind}/main/{html.escape(rel)}{"#" + anchor if anchor else ""}" rel="noopener"'
 
@@ -201,7 +205,7 @@ def build():
         shutil.rmtree(OUT)
     (OUT / "data").mkdir(parents=True)
 
-    modules, search = [], []
+    modules, search, module_pages = [], [], {}
     for s in included:
         cfg = config[s.key]
         d = data[s.key]
@@ -257,6 +261,7 @@ def build():
             "design": render_markdown(design, s.key, routes) if design.exists() else "",
             "changelog": changelog_html(s, routes),
         }
+        module_pages[s.key] = module_data
         (OUT / "data" / f"{s.key}.js").write_text(
             f"AFD.loaded({json.dumps(s.key)},{json.dumps(module_data, ensure_ascii=False, separators=(',', ':'))});\n", encoding="utf-8")
 
@@ -294,6 +299,13 @@ def build():
         docs.append({"route": f"docs/crosswalks/{path.stem}", "title": title, "summary": first_paragraph(re.sub(r"\A# .*\n", "", text)),
                      "crosswalk": True, "html": render_markdown(path, f"docs/crosswalks/{path.stem}", routes)})
 
+    check_site(modules, module_pages, docs)
+    if PROBLEMS:
+        raise SystemExit("The site has problems to fix:\n" + "\n".join(f"- {p}" for p in PROBLEMS))
+    not_shown = sorted(s.short_name for s in solutions if s.key not in config)
+    if not_shown:
+        print(f"{len(not_shown)} solutions aren't on the site yet; add one to site/modules.json to show it.")
+
     site = {"repo": REPO, "library": LIBRARY, "built": datetime.date.today().isoformat(),
             "modules": modules, "docs": docs, "search": search}
     page = (SITE / "index.html").read_text(encoding="utf-8")
@@ -305,6 +317,38 @@ def build():
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
     print(f"Built {len(modules)} modules and {len(docs)} docs into {OUT.relative_to(ROOT).as_posix()}/ ({size // 1024} KB)")
+
+
+def check_site(modules, module_pages, docs):
+    """Every link inside the site goes to a page that exists, and every anchor to an id on it."""
+    pages = {d["route"]: d["html"] for d in docs}
+    tables = {}
+    for m in modules:
+        pages[m["key"]] = module_pages[m["key"]]["design"]
+        pages[f"{m['key']}/changes"] = module_pages[m["key"]]["changelog"]
+        tables[m["key"]] = {t["logical"] for t in module_pages[m["key"]]["tables"]}
+
+    def exists(route):
+        if route in pages or route in ("", "docs"):
+            return True
+        key, _, rest = route.partition("/")
+        if key not in tables:
+            return False
+        tab, _, logical = rest.partition("/")
+        return rest in ("tables", "choices", "app") or (tab == "tables" and logical in tables[key])
+
+    for route, body in pages.items():
+        for href in re.findall(r'href="#([^"]*)"', body):
+            target, _, anchor = html.unescape(href).partition(":")
+            if not exists(target):
+                PROBLEMS.append(f"#{route} links to #{target}, which isn't a page")
+            elif anchor and target in pages and f'id="{anchor}"' not in pages[target]:
+                PROBLEMS.append(f"#{route} links to #{target}:{anchor}, which isn't an anchor on that page")
+
+    listed = {name for name, _ in DOCS}
+    for path in sorted((ROOT / "docs").glob("*.md")):
+        if path.stem not in listed:
+            PROBLEMS.append(f"docs/{path.name} isn't in the DOCS list in .scripts/site/build.py")
 
 
 def serve(port=4331):
