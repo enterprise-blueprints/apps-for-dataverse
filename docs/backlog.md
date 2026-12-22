@@ -1,6 +1,6 @@
 # Backlog
 
-[Project README](../README.md) · [Investigations crosswalk](crosswalks/investigations.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
+[Project README](../README.md) · [Design conventions](design-conventions.md) · [Investigations crosswalk](crosswalks/investigations.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
 Apps for Dataverse is a public sector reference: working Dataverse apps for the domains in the [Enterprise Blueprints](https://enterprise-blueprints.github.io/) library. This list tracks open work. The first section lists what to do next, in a suggested order. The second holds known gaps and loose ends. The last two map the library's domains to this repository's modules.
 
@@ -27,6 +27,8 @@ The maintainer picks from this list. When an item is finished, remove it here an
 | Legislative Operations is a model-driven app over External Interaction's tables, with no tables of its own. It isn't installed in the dev environments. | Government | Decide whether it stays a separate module. |
 | Member Organizations and Knowledge Management have no sample data. | Administrative, Workforce | Add sample data when their domains are settled. |
 | Several modules' sample data points to contacts that aren't in any data file, so those lookups load empty. | Personnel Security, Programs and Services, Request Tracker, Time, Travel & Expenses | Add the missing contacts to Core's sample data, or clear the references. |
+| Nine modules' descriptions still describe them as serving commercial or cross-industry organizations, though this is a public sector reference. | `BUILD.md` in Investigations, Programs and Services, Financial Management, IT Service Management, Operational Excellence, Gamification, HR Benefits, HR Recruiting, and Time, Travel & Expenses | Rewrite each description for public sector agencies, ideally once its domain mapping is settled. |
+| Six lookups in Investigations point to users rather than contacts: Approved By and Prepared By on Investigation Report and Investigation Outcome, and Recorded By on Evidence Custody Record and Investigation Recovery Record. | Investigations | Decide whether approvers and record keepers follow the people convention too. See [the module's design notes](../compliance-security/investigations/DESIGN.md#people). |
 | `ui-tools` still accepts `gov-data.zip` as a fallback, though every module now uses `data.zip`. | `ui-tools/backend/routers/deployment.py`, `ui-tools/scripts/Import-Data.ps1` | Remove the fallback. |
 
 ## Domains
