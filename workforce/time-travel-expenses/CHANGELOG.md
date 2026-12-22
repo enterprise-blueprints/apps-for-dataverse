@@ -30,11 +30,3 @@
 
 ### Changed
 - Initial baseline release for unified time, travel, and expense management
-
-## Unreleased
-
-### Added
-- 
-
-### Changed
-- 

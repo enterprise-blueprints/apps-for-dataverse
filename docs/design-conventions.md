@@ -44,6 +44,9 @@ Before moving a choice out of the main Core, check that no other solution uses i
 
 ### Installation
 
+Versions, changelogs and releases follow [Versions and releases](releasing.md).
+
+
 Each solution stays small, and installation stays one step: a package built with `pac package` bundles a domain module with everything below it that it needs, such as the main Core, the area solutions it uses and any Shared features, and imports them in order. Dataverse also refuses to import a solution whose dependencies are missing and names them, so a wrong order fails loudly. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of Core and Shared alone.
 
 ## People are contacts

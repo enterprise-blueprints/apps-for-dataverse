@@ -2,10 +2,8 @@
 
 ## Unreleased
 
-## [1.3.0.0] - 2026-12-21
-
 ### Changed
-- Program table, Program Type choice and program sample records moved to Core. Service still looks up Program, now in Core.
+- Program table, Program Type choice and program sample records moved to Core. Service still looks up Program, now in Core. Install App Base - Core 1.3.0.0 before upgrading, so the Program table and its records move to Core instead of being removed.
 
 ## [1.2.1.0] - 2026-05-06
 
@@ -37,11 +35,3 @@
   - Service Offering Status → Service Offering Stage + Item Completion Status + Item Disposition + Publication Status
   - Service Result Status → Service Result Stage + Appeal Status + Item Disposition (with Service Result Category and Service Result Type distinguishing outcome types)
 - **Promoted Delivery Method** to Core scope (formerly Service Delivery Method) for reuse across service delivery, training, support, and customer service contexts
-
-## Unreleased
-
-### Added
-- 
-
-### Changed
-- 

@@ -1,6 +1,9 @@
-# Training and Certification Changelog
+# Learning Changelog
 
 ## Unreleased
+
+### Changed
+- **Breaking:** renamed from Training and Certification to Learning to match its Enterprise Blueprints domain. The solution's unique name changed from `appbase_trainingandcertification` to `appbase_learning`, its display name to "App Base - Learning", and its folder from `workforce/training-and-certification` to `workforce/learning`. Dataverse treats a new unique name as a different solution, so an existing Training and Certification installation can't upgrade in place. Table, column and app names are unchanged.
 
 ## [1.2.1.0] - 2026-05-06
 
@@ -31,11 +34,3 @@
 
 ### Changed
 - Initial baseline release supporting higher education, workforce development, compliance training, and professional certification programs
-
-## Unreleased
-
-### Added
-- 
-
-### Changed
-- 

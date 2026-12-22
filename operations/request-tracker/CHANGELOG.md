@@ -29,11 +29,3 @@
 
 ### Changed
 - Initial baseline release for lightweight cross-organizational request tracking
-
-## Unreleased
-
-### Added
-- 
-
-### Changed
-- 

@@ -1,6 +1,9 @@
-# External Interaction Changelog
+# Contact Center Changelog
 
 ## Unreleased
+
+### Changed
+- **Breaking:** renamed from External Interaction to Contact Center to match its Enterprise Blueprints domain. The solution's unique name changed from `appbase_externalinteraction` to `appbase_contactcenter`, its display name to "App Base - Contact Center", and its folder from `external-engagement/external-interaction` to `external-engagement/contact-center`. Dataverse treats a new unique name as a different solution, so an existing External Interaction installation can't upgrade in place. Table, column and app names are unchanged.
 
 ## [1.1.1.0] - 2026-05-06
 

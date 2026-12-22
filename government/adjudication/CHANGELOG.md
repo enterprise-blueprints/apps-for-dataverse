@@ -1,6 +1,9 @@
-# Court Case Management Changelog
+# Adjudication Changelog
 
 ## Unreleased
+
+### Changed
+- **Breaking:** renamed from Court Case Management to Adjudication to match its Enterprise Blueprints domain. The solution's unique name changed from `appbase_courtcasemanagement` to `appbase_adjudication`, its display name to "App Base - Adjudication", and its folder from `government/court-case-management` to `government/adjudication`. Dataverse treats a new unique name as a different solution, so an existing Court Case Management installation can't upgrade in place. Table, column and app names are unchanged.
 
 ## [1.3.1.0] - 2026-05-06
 

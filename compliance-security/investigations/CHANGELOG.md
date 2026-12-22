@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-## [1.3.0.0] - 2026-12-22
-
 ### Added
 - Investigation Complainant: links an intake to the contact who made the complaint, with confidentiality requested and consent to disclose. Access teams are enabled so the agents on a case can be given access. Audited.
 - Investigation Identity Disclosure: logs each time a complainant's identity is shared, with the reason, the recipient, consent, notice and who approved it. Audited.

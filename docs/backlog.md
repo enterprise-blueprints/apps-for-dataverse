@@ -1,6 +1,6 @@
 # Backlog
 
-[Project README](../README.md) · [Design conventions](design-conventions.md) · [Investigations crosswalk](crosswalks/investigations.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
+[Project README](../README.md) · [Design conventions](design-conventions.md) · [Investigations crosswalk](crosswalks/investigations.md) · [Versions and releases](releasing.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
 Apps for Dataverse is a public sector reference: working Dataverse apps for the domains in the [Enterprise Blueprints](https://enterprise-blueprints.github.io/) library. This list tracks open work. The first section lists what to do next, in a suggested order. The second holds known gaps and loose ends. The third collects field-level fixes for a later cleanup pass. The next two map the library's domains to this repository's modules, and the last lists changes to propose on the library side.
 
@@ -12,7 +12,7 @@ The maintainer picks from this list. When an item is finished, remove it here an
 
 1. **Add the missing Inspector General records to Investigations,** following the [crosswalk's decisions](crosswalks/investigations.md#decisions-this-crosswalk-raises): the complainant and identity disclosure records, the intake and case lifecycles, and the split agency and prosecutive referrals. New tables and choice values go to the maintainer for review before they're built.
 2. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
-3. **Script the crosswalk and a dependency check.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes. Add a check that no solution depends on one beside or above it in the [layers](design-conventions.md#small-modules-in-layers), to run after each export.
+3. **Script the crosswalk.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes. The dependency check now runs as part of `python .scripts/release.py check`; see [Versions and releases](releasing.md#dependencies-and-release-order).
 4. **Build an install package for each domain module.** Use `pac package` to bundle each domain module with the main Core, the area solutions it needs and any Shared features, so an agency installs it in one step. See [Installation](design-conventions.md#installation).
 5. **Bind the library's Power Platform implementations to modules.** Each domain's `impl.power-platform` lists a product for each component. Where a module delivers a component, the binding can name it.
 

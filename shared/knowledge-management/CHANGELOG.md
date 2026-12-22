@@ -2,9 +2,8 @@
 
 ## Unreleased
 
-## [1.9.0.0] - 2026-12-21
-
 ### Changed
+- Requires App Base - Core 1.3.0.0 or later, which carries the SharePoint connection reference the flow uses.
 - Moved from workforce/ to shared/, as a Shared feature any module can use
 - The List SharePoint Content flow moved in from Process Automation, renamed "Knowledge Management - List SharePoint Content", and now uses Core's `appbase_SharePoint` connection reference. Knowledge Management no longer depends on Process Automation.
 

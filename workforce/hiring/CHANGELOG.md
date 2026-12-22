@@ -1,6 +1,9 @@
-# HR Recruiting Changelog
+# Hiring Changelog
 
 ## Unreleased
+
+### Changed
+- **Breaking:** renamed from HR Recruiting to Hiring to match its Enterprise Blueprints domain. The solution's unique name changed from `appbase_hrrecruiting` to `appbase_hiring`, its display name to "App Base - Hiring", and its folder from `workforce/hr-recruiting` to `workforce/hiring`. Dataverse treats a new unique name as a different solution, so an existing HR Recruiting installation can't upgrade in place. Table, column and app names are unchanged.
 
 ## [1.2.1.0] - 2026-05-06
 
