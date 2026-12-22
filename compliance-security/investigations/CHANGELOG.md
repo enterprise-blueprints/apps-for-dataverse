@@ -4,6 +4,14 @@
 
 ### Removed
 - **Breaking:** Investigation Intake no longer has Reporter Person, Reporter Contact, Reporter Name or Reporter Account. Anyone who could read an intake could see who made the complaint. Record the person who complained as an Investigation Complainant instead. Upgrading deletes these columns and their data, so copy any reporter details into complainant records before you upgrade.
+- **Breaking:** Investigation Intake no longer has Screening Status, which repeated Intake Status. Screening Date, Screened By and Screening Notes stay.
+- **Breaking:** Intake Status loses Under Review, Assigned, Declined and Duplicate. Before you upgrade, change Under Review to Received, Assigned to Screened, and Declined and Duplicate to Closed, with the reason in Disposition.
+- **Breaking:** Investigation Case Status loses Intake, Screening, Analysis, Report Writing, Pending Review, Pending Closure, Suspended and Referred Out. Before you upgrade, change Intake and Screening to Opened; Analysis, Report Writing, Pending Review and Suspended to Active; Pending Closure to Reported; and Referred Out to Closed, with Overall Disposition set to Referred. Records you don't change keep the old number but show no label.
+
+### Changed
+- Intake Status follows the library's complaint lifecycle: Received, Screened, Referred, Investigating (formerly Converted to Investigation) and a new Closed.
+- Disposition shows the three-way decision: Investigate, Refer, or Close with a reason (Insufficient Evidence, Outside Scope, Duplicate, Already Resolved or No Further Action). Only the labels changed; the values are the same.
+- Investigation Case Status follows the library's case lifecycle: Opened (formerly Open), Active (formerly Active Investigation), and new Reported, With Prosecutors and With the Agency values, then Closed.
 
 ### Added
 - Investigation Complainant: links an intake to the contact who made the complaint, with confidentiality requested and consent to disclose. Access teams are enabled so the agents on a case can be given access. Audited.
@@ -11,7 +19,7 @@
 - Main, quick create and quick view forms and views for both, and Complainants and Identity Disclosures in the app's navigation.
 - A Complainants subgrid on the intake form, in place of the reporter fields.
 - Investigation Complainant Access: an access team template on Investigation Complainant with read, write and append to. Add the investigators on a case through the Case Access subgrid on the complainant form.
-- Sample data: the twelve sample reporters are now complainant records, with one example identity disclosure.
+- Sample data: the twelve sample reporters are now complainant records, with one example identity disclosure. Intake and case statuses use the new values.
 
 ## [1.2.1.0] - 2026-05-06
 

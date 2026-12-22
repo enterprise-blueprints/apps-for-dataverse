@@ -13,37 +13,37 @@
   <options>
     <option value="147130024" ExternalValue="" IsHidden="0">
       <labels>
-        <label description="Proceed with Investigation" languagecode="1033" />
-      </labels>
-    </option>
-    <option value="147130025" ExternalValue="" IsHidden="0">
-      <labels>
-        <label description="Decline - Insufficient Evidence" languagecode="1033" />
-      </labels>
-    </option>
-    <option value="147130026" ExternalValue="" IsHidden="0">
-      <labels>
-        <label description="Decline - Outside Scope" languagecode="1033" />
+        <label description="Investigate" languagecode="1033" />
       </labels>
     </option>
     <option value="147130027" ExternalValue="" IsHidden="0">
       <labels>
-        <label description="Refer to Other Entity" languagecode="1033" />
+        <label description="Refer" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130025" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Close - Insufficient Evidence" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130026" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Close - Outside Scope" languagecode="1033" />
       </labels>
     </option>
     <option value="147130028" ExternalValue="" IsHidden="0">
       <labels>
-        <label description="Duplicate Case" languagecode="1033" />
+        <label description="Close - Duplicate" languagecode="1033" />
       </labels>
     </option>
     <option value="147130029" ExternalValue="" IsHidden="0">
       <labels>
-        <label description="Already Resolved" languagecode="1033" />
+        <label description="Close - Already Resolved" languagecode="1033" />
       </labels>
     </option>
     <option value="147130030" ExternalValue="" IsHidden="0">
       <labels>
-        <label description="Administrative Closure" languagecode="1033" />
+        <label description="Close - No Further Action" languagecode="1033" />
       </labels>
     </option>
   </options>

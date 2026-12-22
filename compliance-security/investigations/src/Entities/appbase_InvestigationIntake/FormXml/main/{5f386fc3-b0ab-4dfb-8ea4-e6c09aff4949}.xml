@@ -279,17 +279,16 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{93DC5031-ACC7-40FF-B9FC-8A19554D27E2}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Screening Status" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_screeningstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_screeningstatus" disabled="false" />
-                      </cell>
                       <cell id="{671D3376-F399-463B-9A41-A1CB741FDA51}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Disposition" languagecode="1033" />
                         </labels>
                         <control id="appbase_disposition" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_disposition" disabled="false" />
+                      </cell>
+                      <cell id="{93DC5031-ACC7-40FF-B9FC-8A19554D27E2}">
+                        <labels>
+                          <label description="Screening Status" languagecode="1033" />
+                        </labels>
                       </cell>
                     </row>
                     <row>
