@@ -156,6 +156,37 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secAgencyReferrals" id="{CF48F67C-120E-4F8A-A123-9B13D65875D2}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Agency Referrals" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{87AE25F7-0E7B-411A-9A95-A0C8D2CEC5A6}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationreferral_Intake" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationreferral_Intake</RelationshipName>
+                            <TargetEntityType>appbase_investigationreferral</TargetEntityType>
+                            <ViewId>{75142f30-a41e-497a-89c1-5674cda5f80a}</ViewId>
+                            <ViewIds>{75142f30-a41e-497a-89c1-5674cda5f80a}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

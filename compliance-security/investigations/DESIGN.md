@@ -52,3 +52,12 @@ Other lookups that sound like actions point to contacts. Some fit the convention
 Column-level security was considered and set aside. It works by role across every record, so it can't limit the identity to the agents on one case.
 
 An anonymous intake (Is Anonymous = Yes) has no complainant record. A complaint from several people gets one complainant record each.
+
+## Referrals
+
+A referral goes one of two ways, and each has its own table.
+
+- **Agency Referral** (schema name `appbase_InvestigationReferral`) sends a complaint to an agency office or another authority. It starts from the intake, with an optional investigation. The agency names an inquiry official and responds by the due date. The hotline then records a sufficiency decision: Accepted closes the complaint, and Rejected returns it with the steps still needed. A response that suggests a crime is a reason to open an investigation, not a value on the referral. An agency referral never carries the complainant's identity.
+- **Investigation Prosecutive Referral** sends a case to prosecutors. It records the early consultation, when the case was presented, and the decision with its date and any declination reason. Each indictment, plea, conviction or sentence is an Investigation Judicial Action against a subject. Restitution and fines are Investigation Recovery Records with the referral in Prosecutive Referral, so the money isn't recorded twice.
+
+Both decisions use Core's Item Acceptance Status (Pending, Accepted, Accepted with Modifications, Rejected, Deferred), following the convention to [use Core's choices](../../docs/design-conventions.md#choices) where they fit.

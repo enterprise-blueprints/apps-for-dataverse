@@ -755,6 +755,68 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secProsecutiveReferrals" id="{3A575875-1E2B-49C3-9D1A-62D0250D249D}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Prosecutive Referrals" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{CB174B42-A059-4AD2-8C43-6AB89649AD4B}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Prosecutive Referrals" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationprosecutivereferral_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationprosecutivereferral_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationprosecutivereferral</TargetEntityType>
+                            <ViewId>{a2b0fd0a-db56-4d62-8f81-dce753e266b1}</ViewId>
+                            <ViewIds>{a2b0fd0a-db56-4d62-8f81-dce753e266b1}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secAgencyReferrals" id="{981EC5EB-C06E-458C-B9C0-28C24F410F60}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Agency Referrals" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5833436C-25E8-4AA2-A5B6-DFD7A8D9FB6C}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Agency Referrals" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationreferral_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationreferral_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationreferral</TargetEntityType>
+                            <ViewId>{75142f30-a41e-497a-89c1-5674cda5f80a}</ViewId>
+                            <ViewIds>{75142f30-a41e-497a-89c1-5674cda5f80a}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

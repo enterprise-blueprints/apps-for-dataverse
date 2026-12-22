@@ -96,10 +96,12 @@
       <RootComponent type="1" schemaName="appbase_investigationinterview" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationinterviewparticipant" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationissue" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_investigationjudicialaction" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationlocation" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationoutcome" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationparty" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationplan" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_investigationprosecutivereferral" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationrecommendation" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationrecoveryrecord" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationreferral" behavior="0" />
@@ -154,6 +156,7 @@
       <RootComponent type="9" schemaName="appbase_investigationinterviewparticipantrole" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationinterviewtype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationissuetype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_investigationjudicialactiontype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationlocationtype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationoutcometype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationoveralldisposition" behavior="0" />
@@ -212,6 +215,10 @@
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_judicialdistrict" parentDisplayName="Judicial District" solution="appbase_core (1.2.1.1)" />
         <Dependent type="10" schemaName="appbase_investigation_JudicialDistrict" displayName="appbase_investigation_JudicialDistrict" parentSchemaName="appbase_judicialdistrict" parentDisplayName="Judicial District" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_judicialdistrict" parentDisplayName="Judicial District" solution="appbase_core (1.2.1.1)" />
+        <Dependent type="10" schemaName="appbase_investigationprosecutivereferral_JudicialDistrict" displayName="appbase_investigationprosecutivereferral_JudicialDistrict" parentSchemaName="appbase_judicialdistrict" parentDisplayName="Judicial District" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.2.1.1)" />
@@ -360,6 +367,14 @@
         <Dependent type="2" schemaName="appbase_issueresolutionstatus" displayName="Issue Resolution Status" parentSchemaName="appbase_investigationissue" parentDisplayName="Investigation Issue" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="9" schemaName="appbase_itemacceptancestatus" displayName="Item Acceptance Status" solution="appbase_core (1.2.1.1)" />
+        <Dependent type="2" schemaName="appbase_prosecutiondecision" displayName="Prosecution Decision" parentSchemaName="appbase_investigationprosecutivereferral" parentDisplayName="Investigation Prosecutive Referral" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_itemacceptancestatus" displayName="Item Acceptance Status" solution="appbase_core (1.2.1.1)" />
+        <Dependent type="2" schemaName="appbase_sufficiencydecision" displayName="Sufficiency Decision" parentSchemaName="appbase_investigationreferral" parentDisplayName="Agency Referral" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="9" schemaName="appbase_methodofcontact" displayName="Method of Contact" solution="appbase_core (1.2.1.1)" />
         <Dependent type="2" schemaName="appbase_methodofcontact" displayName="Method of Contact" parentSchemaName="appbase_investigationintake" parentDisplayName="Investigation Intake" />
       </MissingDependency>
@@ -401,11 +416,7 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="appbase_recommendationstatus" displayName="Recommendation Status" solution="appbase_core (1.2.1.1)" />
-        <Dependent type="2" schemaName="appbase_referralstatus" displayName="Referral Status" parentSchemaName="appbase_investigationreferral" parentDisplayName="Investigation Referral" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="9" schemaName="appbase_referraldirection" displayName="Referral Direction" solution="appbase_core (1.2.1.1)" />
-        <Dependent type="2" schemaName="appbase_referraldirection" displayName="Referral Direction" parentSchemaName="appbase_investigationreferral" parentDisplayName="Investigation Referral" />
+        <Dependent type="2" schemaName="appbase_referralstatus" displayName="Referral Status" parentSchemaName="appbase_investigationreferral" parentDisplayName="Agency Referral" />
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="appbase_reporttype" displayName="Report Type" solution="appbase_core (1.2.1.1)" />
@@ -533,7 +544,11 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.2.1.1)" />
-        <Dependent type="2" schemaName="appbase_responserequired" displayName="Response Required" parentSchemaName="appbase_investigationreferral" parentDisplayName="Investigation Referral" />
+        <Dependent type="2" schemaName="appbase_independencestatementsigned" displayName="Independence Statement Signed" parentSchemaName="appbase_investigationreferral" parentDisplayName="Agency Referral" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.2.1.1)" />
+        <Dependent type="2" schemaName="appbase_responserequired" displayName="Response Required" parentSchemaName="appbase_investigationreferral" parentDisplayName="Agency Referral" />
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.2.1.1)" />

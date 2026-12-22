@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 - Program table, moved from Programs and Services with its forms, views, relationships, icon and sample records, so every module can refer to the same agency programs
 - Program Type global choice, moved from Programs and Services
+- Sample data: two judicial districts and two prosecutors' offices, which Investigations' sample prosecutive referrals use
 
 ## [1.2.1.0] - 2026-05-06
 

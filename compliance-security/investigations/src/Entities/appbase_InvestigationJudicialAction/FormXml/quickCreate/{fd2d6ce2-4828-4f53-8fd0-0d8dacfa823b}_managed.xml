@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{fd2d6ce2-4828-4f53-8fd0-0d8dacfa823b}</formid>
+    <IntroducedVersion>1.2.1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="43657363-8DFE-4AAA-9CBA-CDE7676A59B0" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="817908FE-5170-4A3C-B0F7-F0EBA9253F0C" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Investigation Judicial Action" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{37FEB4DE-EE9F-47E9-9B52-EE6D51CD28DC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1553B3DC-D09F-4FF7-A345-9226652DCC54}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Prosecutive Referral" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_prosecutivereferral" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_prosecutivereferral" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{66837388-2E9B-49C3-815C-F695B249BEA0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Subject Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_subjectperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_subjectperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{46B2B595-A607-426B-AC33-717B5B4EEB83}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Action Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_actiontype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_actiontype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BA46722E-5A49-4D6E-BD89-088BF652F429}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Action Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_actiondate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_actiondate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

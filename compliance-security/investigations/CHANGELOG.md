@@ -8,7 +8,10 @@
 - **Breaking:** Intake Status loses Under Review, Assigned, Declined and Duplicate. Before you upgrade, change Under Review to Received, Assigned to Screened, and Declined and Duplicate to Closed, with the reason in Disposition.
 - **Breaking:** Investigation Case Status loses Intake, Screening, Analysis, Report Writing, Pending Review, Pending Closure, Suspended and Referred Out. Before you upgrade, change Intake and Screening to Opened; Analysis, Report Writing, Pending Review and Suspended to Active; Pending Closure to Reported; and Referred Out to Closed, with Overall Disposition set to Referred. Records you don't change keep the old number but show no label.
 
+- **Breaking:** Investigation Referral no longer has Referral Direction or Adjudication Type. A referral that comes in is an intake, and adjudication type belongs to the new prosecutive referral. Before you upgrade, copy each referral to prosecutors into an Investigation Prosecutive Referral with its adjudication type, and delete it from the referral table.
+
 ### Changed
+- Investigation Referral is shown as **Agency Referral**, for referrals to an agency office or another authority. Its schema name is unchanged. Its form has an Agency Response tab, and the intake and investigation forms list agency referrals.
 - Intake Status follows the library's complaint lifecycle: Received, Screened, Referred, Investigating (formerly Converted to Investigation) and a new Closed.
 - Disposition shows the three-way decision: Investigate, Refer, or Close with a reason (Insufficient Evidence, Outside Scope, Duplicate, Already Resolved or No Further Action). Only the labels changed; the values are the same.
 - Investigation Case Status follows the library's case lifecycle: Opened (formerly Open), Active (formerly Active Investigation), and new Reported, With Prosecutors and With the Agency values, then Closed.
@@ -18,8 +21,13 @@
 - Investigation Identity Disclosure: logs each time a complainant's identity is shared, with the reason, the recipient, consent, notice and who approved it. Audited.
 - Main, quick create and quick view forms and views for both, and Complainants and Identity Disclosures in the app's navigation.
 - A Complainants subgrid on the intake form, in place of the reporter fields.
+- Agency Referral: Intake, because an agency referral starts from the complaint; Inquiry Official; Independence Statement Signed; and a sufficiency review of the agency's response, with Sufficiency Decision (Core's Item Acceptance Status), Sufficiency Decision Date and Steps Still Needed.
+- Investigation Prosecutive Referral: a referral of a case to prosecutors, with the prosecutor and office, judicial district, adjudication type, consultation and presented dates, and the prosecution decision (Core's Item Acceptance Status), its date and the declination reason.
+- Investigation Judicial Action: each indictment, information, plea, conviction, acquittal, dismissal or sentence on a prosecutive referral, with the subject, using the new Investigation Judicial Action Type choice.
+- Investigation Recovery Record: Prosecutive Referral, so restitution and fines link to the prosecution that ordered them.
+- Forms, views and navigation for both new tables, and Prosecutive Referrals and Agency Referrals subgrids on the investigation form.
 - Investigation Complainant Access: an access team template on Investigation Complainant with read, write and append to. Add the investigators on a case through the Case Access subgrid on the complainant form.
-- Sample data: the twelve sample reporters are now complainant records, with one example identity disclosure. Intake and case statuses use the new values.
+- Sample data: the twelve sample reporters are now complainant records, with one example identity disclosure. Intake and case statuses use the new values. Three referrals to prosecutors are now prosecutive referrals, one with judicial actions and linked recoveries, and the agency referrals link to their intakes and include two sufficiency reviews. Requires Core's sample data for the prosecutors' offices and judicial districts.
 
 ## [1.2.1.0] - 2026-05-06
 

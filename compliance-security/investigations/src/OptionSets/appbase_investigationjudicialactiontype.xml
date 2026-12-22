@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_investigationjudicialactiontype" localizedName="Investigation Judicial Action Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.2.1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Investigation Judicial Action Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130060" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Indictment" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130061" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Information" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130062" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Plea" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130063" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Conviction" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130064" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Acquittal" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130065" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Dismissal" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130066" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Sentence" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

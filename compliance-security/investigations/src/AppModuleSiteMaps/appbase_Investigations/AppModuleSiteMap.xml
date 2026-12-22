@@ -68,7 +68,17 @@
         </Titles>
         <SubArea Id="subarea_ba5c852e" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationreferral" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
           <Titles>
-            <Title LCID="1033" Title="Referrals" />
+            <Title LCID="1033" Title="Agency Referrals" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_a78a9cff" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationprosecutivereferral" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Prosecutive Referrals" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_f9e59eeb" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationjudicialaction" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Judicial Actions" />
           </Titles>
         </SubArea>
         <SubArea Id="subarea_31ccdd1a" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationoutcome" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">

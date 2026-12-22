@@ -621,6 +621,27 @@
     </fields>
     <relationships />
   </entity>
+  <entity name="appbase_investigationjudicialaction" displayname="Investigation Judicial Action" etc="10921" primaryidfield="appbase_investigationjudicialactionid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Action Date" name="appbase_actiondate" type="datetime" customfield="true" />
+      <field displayname="Action Type" name="appbase_actiontype" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Details" name="appbase_details" type="string" customfield="true" />
+      <field displayname="Investigation Judicial Action" name="appbase_investigationjudicialactionid" type="guid" primaryKey="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Prosecutive Referral" name="appbase_prosecutivereferral" type="entityreference" lookupType="appbase_investigationprosecutivereferral" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Subject Person" name="appbase_subjectperson" type="entityreference" lookupType="contact" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="appbase_investigationlocation" displayname="Investigation Location" etc="10800" primaryidfield="appbase_investigationlocationid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Access Details" name="appbase_accessdetails" type="string" customfield="true" />
@@ -775,6 +796,33 @@
     </fields>
     <relationships />
   </entity>
+  <entity name="appbase_investigationprosecutivereferral" displayname="Investigation Prosecutive Referral" etc="10920" primaryidfield="appbase_investigationprosecutivereferralid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Adjudication Type" name="appbase_adjudicationtype" type="optionsetvalue" customfield="true" />
+      <field displayname="Consultation Date" name="appbase_consultationdate" type="datetime" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Decision Date" name="appbase_decisiondate" type="datetime" customfield="true" />
+      <field displayname="Declination Reason" name="appbase_declinationreason" type="string" customfield="true" />
+      <field displayname="Details" name="appbase_details" type="string" customfield="true" />
+      <field displayname="Investigation" name="appbase_investigation" type="entityreference" lookupType="appbase_investigation" customfield="true" />
+      <field displayname="Investigation Prosecutive Referral" name="appbase_investigationprosecutivereferralid" type="guid" primaryKey="true" />
+      <field displayname="Judicial District" name="appbase_judicialdistrict" type="entityreference" lookupType="appbase_judicialdistrict" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Presented Date" name="appbase_presenteddate" type="datetime" customfield="true" />
+      <field displayname="Prosecution Decision" name="appbase_prosecutiondecision" type="optionsetvalue" customfield="true" />
+      <field displayname="Prosecutor Account" name="appbase_prosecutoraccount" type="entityreference" lookupType="account" customfield="true" />
+      <field displayname="Prosecutor Person" name="appbase_prosecutorperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="appbase_investigationrecommendation" displayname="Investigation Recommendation" etc="10804" primaryidfield="appbase_investigationrecommendationid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
@@ -846,6 +894,7 @@
       <field displayname="Owning Team" name="owningteam" type="entityreference" lookupType="team" />
       <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
       <field displayname="Payment Reference" name="appbase_paymentreference" type="string" customfield="true" />
+      <field displayname="Prosecutive Referral" name="appbase_prosecutivereferral" type="entityreference" lookupType="appbase_investigationprosecutivereferral" customfield="true" />
       <field displayname="Record Created On" name="overriddencreatedon" type="datetime" />
       <field displayname="Recorded By" name="appbase_recordedby" type="entityreference" lookupType="systemuser" customfield="true" />
       <field displayname="Recovered From Account" name="appbase_recoveredfromaccount" type="entityreference" lookupType="account" customfield="true" />
@@ -867,11 +916,13 @@
   </entity>
   <entity name="appbase_investigationreferral" displayname="Investigation Referral" etc="10806" primaryidfield="appbase_investigationreferralid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
-      <field displayname="Adjudication Type" name="appbase_adjudicationtype" type="optionsetvalue" customfield="true" />
       <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
       <field displayname="Created By (Delegate)" name="createdonbehalfby" type="entityreference" lookupType="systemuser" />
       <field displayname="Created On" name="createdon" type="datetime" />
       <field displayname="Import Sequence Number" name="importsequencenumber" type="number" />
+      <field displayname="Independence Statement Signed" name="appbase_independencestatementsigned" type="optionsetvalue" customfield="true" />
+      <field displayname="Inquiry Official" name="appbase_inquiryofficial" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Intake" name="appbase_intake" type="entityreference" lookupType="appbase_investigationintake" customfield="true" />
       <field displayname="Investigation" name="appbase_investigation" type="entityreference" lookupType="appbase_investigation" customfield="true" />
       <field displayname="Investigation Referral" name="appbase_investigationreferralid" type="guid" primaryKey="true" />
       <field displayname="Investigative Referral Type" name="appbase_investigativereferraltype" type="entityreference" lookupType="appbase_investigativereferraltype" customfield="true" />
@@ -887,7 +938,6 @@
       <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
       <field displayname="Record Created On" name="overriddencreatedon" type="datetime" />
       <field displayname="Referral Date" name="appbase_referraldate" type="datetime" customfield="true" />
-      <field displayname="Referral Direction" name="appbase_referraldirection" type="optionsetvalue" customfield="true" />
       <field displayname="Referral Status" name="appbase_referralstatus" type="optionsetvalue" customfield="true" />
       <field displayname="Referral Summary" name="appbase_referralsummary" type="string" customfield="true" />
       <field displayname="Referred By" name="appbase_referredby" type="entityreference" lookupType="contact" customfield="true" />
@@ -900,6 +950,9 @@
       <field displayname="Response Summary" name="appbase_responsesummary" type="string" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Steps Still Needed" name="appbase_stepsstillneeded" type="string" customfield="true" />
+      <field displayname="Sufficiency Decision" name="appbase_sufficiencydecision" type="optionsetvalue" customfield="true" />
+      <field displayname="Sufficiency Decision Date" name="appbase_sufficiencydecisiondate" type="datetime" customfield="true" />
       <field displayname="Supporting Document" name="appbase_supportingdocument" type="entityreference" lookupType="appbase_document" customfield="true" />
       <field displayname="Time Zone Rule Version Number" name="timezoneruleversionnumber" type="number" />
       <field displayname="UTC Conversion Time Zone Code" name="utcconversiontimezonecode" type="number" />

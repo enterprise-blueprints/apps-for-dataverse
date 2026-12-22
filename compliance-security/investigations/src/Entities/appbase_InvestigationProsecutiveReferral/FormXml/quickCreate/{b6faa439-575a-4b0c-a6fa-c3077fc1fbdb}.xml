@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b6faa439-575a-4b0c-a6fa-c3077fc1fbdb}</formid>
+    <IntroducedVersion>1.2.1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="8493654E-4793-4EC4-A7BD-9AB8FBCE0D75" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="B5D9CF50-146B-4F83-89B3-A15D450A486B" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Investigation Prosecutive Referral" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5C9F4F01-1C07-4610-A914-79B1ACC65624}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3368AC18-189B-4954-9BF7-C252B7D19F8A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6A3921E8-4EB2-491E-ACC2-011CF9F2F200}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adjudicationtype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C9199222-B12E-4253-B107-6A1E2D7ABDDF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Prosecutor Account" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_prosecutoraccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_prosecutoraccount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{29377A18-B7D1-42AF-8913-E528582DE49C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Presented Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_presenteddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_presenteddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>
