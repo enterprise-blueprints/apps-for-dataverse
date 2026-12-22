@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{352994c5-c1fe-435c-8f7f-4a0abd9d99b1}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationidentitydisclosureid">
+          <cell name="appbase_name" width="258" />
+          <cell name="appbase_complainant" width="180" />
+          <cell name="appbase_disclosedtoperson" width="160" />
+          <cell name="appbase_disclosedtoaccount" width="160" />
+          <cell name="appbase_disclosuredate" width="120" />
+          <cell name="appbase_complainantconsented" width="150" />
+          <cell name="appbase_approvedby" width="140" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationidentitydisclosure">
+          <attribute name="appbase_investigationidentitydisclosureid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_complainant" />
+          <attribute name="appbase_disclosedtoperson" />
+          <attribute name="appbase_disclosedtoaccount" />
+          <attribute name="appbase_disclosuredate" />
+          <attribute name="appbase_complainantconsented" />
+          <attribute name="appbase_approvedby" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.2.1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Investigation Identity Disclosures" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

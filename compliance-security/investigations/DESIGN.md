@@ -38,7 +38,7 @@ Other lookups that sound like actions point to contacts. Some fit the convention
 
 ## Protecting complainants
 
-*Decided, not built yet.* Investigation Intake currently stores the reporter's name and contact details, so anyone who can read an intake can see who made the complaint. The design:
+*Partly built in 1.3.0.0.* The complainant and identity disclosure tables exist; the intake still has its reporter fields, and no security role or access team template exists yet. Investigation Intake currently stores the reporter's name and contact details, so anyone who can read an intake can see who made the complaint. The design:
 
 1. Remove the four reporter fields from the intake: Reporter Person, Reporter Contact, Reporter Name and Reporter Account. Keep Is Anonymous.
 2. Add a complainant record that links the intake to the contact, with confidentiality requested and consent to disclose. The contact stays an ordinary contact; the link is what's secret.

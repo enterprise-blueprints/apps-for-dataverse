@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{B69E8B91-6183-4DDE-A2E3-7E8026D8CCE3}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{9D609028-476C-4AD5-9CA8-6623A246A760}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{CBE2C58B-C808-477D-9A96-5631B729D938}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Type Code" languagecode="1033" />
                         </labels>
                         <control id="appbase_typecode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_typecode" disabled="false" />
                       </cell>
                       <cell id="{4FB0C573-CEBC-449D-860A-FA4B612B6E96}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Referral Category" languagecode="1033" />
                         </labels>
                         <control id="appbase_referralcategory" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_referralcategory" disabled="false" />
                       </cell>
@@ -63,7 +63,7 @@
                     <row>
                       <cell id="{B598873F-75DF-4B01-91DA-3510C15F3DAB}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Default Organization Unit" languagecode="1033" />
                         </labels>
                         <control id="appbase_defaultorganizationunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_defaultorganizationunit" disabled="false" />
                       </cell>
@@ -76,7 +76,7 @@
                     <row>
                       <cell id="{72262BA8-C648-4F95-A900-6AFD4B943DBC}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Standard Response Time (Days)" languagecode="1033" />
                         </labels>
                         <control id="appbase_standardresponsetimedays" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_standardresponsetimedays" disabled="false" />
                       </cell>
@@ -89,7 +89,7 @@
                     <row>
                       <cell id="{DD7B3E29-E123-46EC-81D7-FBEAD5F0309C}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Requires Formal Notification" languagecode="1033" />
                         </labels>
                         <control id="appbase_requiresformalnotification" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_requiresformalnotification" disabled="false" />
                       </cell>
@@ -102,7 +102,7 @@
                     <row>
                       <cell id="{2B62A0D4-F084-49BE-9784-D4E1F2EAD2FD}" locklevel="0" colspan="2" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>

@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{6AD62DB5-BABC-4646-AB17-B8192675841F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{406E8F8D-C955-4F35-9B25-9D07A35113E2}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{19374552-FF08-4267-907B-62A089BEE34F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Evidence Item" languagecode="1033" />
                         </labels>
                         <control id="appbase_evidenceitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_evidenceitem" disabled="false" />
                       </cell>
                       <cell id="{EE8C48D9-A366-4416-908A-830A7FED3949}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Custody Event Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_custodyeventtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_custodyeventtype" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{EDDDE8B6-CC87-472A-A2BA-A0E606E48EC1}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Event Date Time" languagecode="1033" />
                         </labels>
                         <control id="appbase_eventdatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_eventdatetime" disabled="false" />
                       </cell>
                       <cell id="{166B3B2D-1983-4D20-B51C-CB968017A436}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Recorded By" languagecode="1033" />
                         </labels>
                         <control id="appbase_recordedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recordedby" disabled="false" />
                       </cell>
@@ -85,13 +85,13 @@
                     <row>
                       <cell id="{229E479B-88C3-4C91-AE50-5CBDE2B6A41E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="From Custodian" languagecode="1033" />
                         </labels>
                         <control id="appbase_fromcustodian" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_fromcustodian" disabled="false" />
                       </cell>
                       <cell id="{E4B7E717-16A7-4C93-B55F-AF38250E2437}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="To Custodian" languagecode="1033" />
                         </labels>
                         <control id="appbase_tocustodian" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_tocustodian" disabled="false" />
                       </cell>
@@ -99,13 +99,13 @@
                     <row>
                       <cell id="{E97D52B6-2C5D-4601-BAFE-BD7C7A1346C7}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="From Location" languagecode="1033" />
                         </labels>
                         <control id="appbase_fromlocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_fromlocation" disabled="false" />
                       </cell>
                       <cell id="{6EE6BD29-A731-4474-AD16-34E62AAAE7D8}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="To Location" languagecode="1033" />
                         </labels>
                         <control id="appbase_tolocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_tolocation" disabled="false" />
                       </cell>
@@ -113,7 +113,7 @@
                     <row>
                       <cell id="{0E90D458-B1D8-4550-AAF1-944E7B744FC2}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Witness" languagecode="1033" />
                         </labels>
                         <control id="appbase_witness" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_witness" disabled="false" />
                       </cell>
@@ -129,7 +129,7 @@
                     <row>
                       <cell id="{8D4D8F8D-F7ED-4D88-B913-275E9C9C2EFB}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Purpose" languagecode="1033" />
                         </labels>
                         <control id="appbase_purpose" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_purpose" disabled="false" />
                       </cell>
@@ -159,13 +159,13 @@
                     <row>
                       <cell id="{86C12BCA-5CF6-4A77-84D2-D7695871D4F3}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Seal Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_sealnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_sealnumber" disabled="false" />
                       </cell>
                       <cell id="{AF3377DA-1A96-4EFE-84A4-5C45FE5A3396}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Seal Intact" languagecode="1033" />
                         </labels>
                         <control id="appbase_sealintact" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_sealintact" disabled="false" />
                       </cell>
@@ -181,7 +181,7 @@
                     <row>
                       <cell id="{046B6DB4-808A-418F-82C5-6CB28BB5F0BA}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Condition Before" languagecode="1033" />
                         </labels>
                         <control id="appbase_conditionbefore" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_conditionbefore" disabled="false" />
                       </cell>
@@ -200,7 +200,7 @@
                     <row>
                       <cell id="{1D2179BE-0A4E-4FFC-AA13-2516829AD0B9}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Condition After" languagecode="1033" />
                         </labels>
                         <control id="appbase_conditionafter" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_conditionafter" disabled="false" />
                       </cell>
@@ -219,7 +219,7 @@
                     <row>
                       <cell id="{C5F83088-9733-4158-AB19-CD380EF7C8E5}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Notes" languagecode="1033" />
                         </labels>
                         <control id="appbase_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_notes" disabled="false" />
                       </cell>
@@ -254,7 +254,7 @@
             </cell>
             <cell id="{89efd66c-aa9e-4f62-99ea-a50cde0d7a90}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Evidence Item" languagecode="1033" />
               </labels>
               <control id="header_appbase_evidenceitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_evidenceitem" disabled="false" />
             </cell>

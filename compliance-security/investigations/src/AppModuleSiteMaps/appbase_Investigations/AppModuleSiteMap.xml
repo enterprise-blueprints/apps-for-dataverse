@@ -19,6 +19,16 @@
             <Title LCID="1033" Title="Intakes" />
           </Titles>
         </SubArea>
+        <SubArea Id="subarea_2ce299e3" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationcomplainant" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Complainants" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_fa35c912" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationidentitydisclosure" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Identity Disclosures" />
+          </Titles>
+        </SubArea>
         <SubArea Id="subarea_fa887037" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigation" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_769cc936" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationinterview" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
           <Titles>

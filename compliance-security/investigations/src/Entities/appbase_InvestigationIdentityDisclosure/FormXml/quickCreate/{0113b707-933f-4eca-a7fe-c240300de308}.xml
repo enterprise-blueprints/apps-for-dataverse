@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{0113b707-933f-4eca-a7fe-c240300de308}</formid>
+    <IntroducedVersion>1.2.1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="1D3B5070-8C3F-429D-A415-76BD6584571E" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="3458E0D4-CC8F-4E6C-9CB7-D1F1C8FB635D" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Investigation Identity Disclosure" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{940C3176-69C8-4987-B58E-E08E4FB5D62D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0B8DB994-0511-4965-8AD0-536511FC32C3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Complainant" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_complainant" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_complainant" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3B081EC8-542A-42F6-973B-1BA327B077D2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disclosed To Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_disclosedtoperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_disclosedtoperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6C63CA4F-3994-4340-A3C9-B6C5A3AA7A95}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disclosure Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_disclosuredate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_disclosuredate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1D296DF5-2F7E-4871-BF77-2AA836F52C8F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disclosure Reason" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_disclosurereason" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_disclosurereason" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{F8B3F0AE-1AAF-4D75-B278-39E8688A0F5B}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{0B40439C-289A-4C84-A1B7-5F9FFDAF0DA4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{26B00BE2-D3B3-4118-9B5B-939DED51AB82}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Location Code" languagecode="1033" />
                         </labels>
                         <control id="appbase_locationcode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_locationcode" disabled="false" />
                       </cell>
                       <cell id="{46D724F2-3328-44B6-836C-25573920B50E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Storage Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_storagetype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_storagetype" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{D72A6564-F6F1-497B-A1E8-0FBBD91F1447}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Storage Facility" languagecode="1033" />
                         </labels>
                         <control id="appbase_storagefacility" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_storagefacility" disabled="false" />
                       </cell>
                       <cell id="{513FA16E-F6E5-479A-879E-293208ACFB83}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Physical Location" languagecode="1033" />
                         </labels>
                         <control id="appbase_physicallocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_physicallocation" disabled="false" />
                       </cell>
@@ -77,13 +77,13 @@
                     <row>
                       <cell id="{06513C96-2567-482D-9FD6-7E5D9BE55C58}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Custodian" languagecode="1033" />
                         </labels>
                         <control id="appbase_custodian" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_custodian" disabled="false" />
                       </cell>
                       <cell id="{03DE926E-5724-481D-8A6F-735134FEA598}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Capacity" languagecode="1033" />
                         </labels>
                         <control id="appbase_capacity" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_capacity" disabled="false" />
                       </cell>
@@ -99,13 +99,13 @@
                     <row>
                       <cell id="{EE43214A-C284-413E-A4DE-E924837F88FE}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Security Level" languagecode="1033" />
                         </labels>
                         <control id="appbase_securitylevel" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_securitylevel" disabled="false" />
                       </cell>
                       <cell id="{679CA95A-2ED6-4657-A840-52F384CBEDE9}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Climate Control Required" languagecode="1033" />
                         </labels>
                         <control id="appbase_climatecontrolrequired" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_climatecontrolrequired" disabled="false" />
                       </cell>
@@ -121,7 +121,7 @@
                     <row>
                       <cell id="{2538BAA1-56E9-4DAB-AF15-F9046D9DA9CB}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Access Control" languagecode="1033" />
                         </labels>
                         <control id="appbase_accesscontrol" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_accesscontrol" disabled="false" />
                       </cell>
@@ -183,7 +183,7 @@
                     <row>
                       <cell id="{27EFAB89-8E89-489F-B723-FD80DD218E9B}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Notes" languagecode="1033" />
                         </labels>
                         <control id="appbase_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_notes" disabled="false" />
                       </cell>

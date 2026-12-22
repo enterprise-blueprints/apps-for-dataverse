@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{DEBB893A-B49B-4DF0-AA25-5B7DB5BFAC95}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{38A35384-3A26-408C-9EB0-954A56159322}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{7C5D396E-0ECC-42D7-BACE-E132D938F054}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Evidence Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_evidencenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_evidencenumber" disabled="false" />
                       </cell>
                       <cell id="{DA3A2F07-FAC3-4DDA-8ED9-BFC884353743}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Evidence Status" languagecode="1033" />
                         </labels>
                         <control id="appbase_evidencestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_evidencestatus" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{703F6557-A2E1-4F43-B838-24F8A3DDD8A0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Evidence Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_evidencetype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_evidencetype" disabled="false" />
                       </cell>
                       <cell id="{16C0FA13-D007-4984-8EDC-6651E818392F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Investigation" languagecode="1033" />
                         </labels>
                         <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
                       </cell>
@@ -77,13 +77,13 @@
                     <row>
                       <cell id="{3A87E67D-0E1C-45AE-9C69-C3CC7D93C08E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Collection Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_collectiondate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_collectiondate" disabled="false" />
                       </cell>
                       <cell id="{4B9A0FA8-BD0C-41A3-98BC-AB8EEE9CF7FD}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Collected By" languagecode="1033" />
                         </labels>
                         <control id="appbase_collectedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_collectedby" disabled="false" />
                       </cell>
@@ -91,7 +91,7 @@
                     <row>
                       <cell id="{FFDB5228-B214-4F7A-B03D-6AA02E0B6FA8}" locklevel="0" colspan="2" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -110,13 +110,13 @@
                     <row>
                       <cell id="{B659B27F-4426-4F87-8AB7-0699FF2ABF7B}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Physical Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_physicaldescription" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_physicaldescription" disabled="false" />
                       </cell>
                       <cell id="{ED05760F-E813-49B0-967B-6C64B745B1A0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Serial Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_serialnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_serialnumber" disabled="false" />
                       </cell>
@@ -124,13 +124,13 @@
                     <row>
                       <cell id="{650383EE-5AA6-444D-B960-E42BAAD964AD}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Is Original" languagecode="1033" />
                         </labels>
                         <control id="appbase_isoriginal" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_isoriginal" disabled="false" />
                       </cell>
                       <cell id="{DA400DA1-18FD-4C56-88F8-5CB12F54E2BC}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Is Copy" languagecode="1033" />
                         </labels>
                         <control id="appbase_iscopy" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_iscopy" disabled="false" />
                       </cell>
@@ -189,13 +189,13 @@
                     <row>
                       <cell id="{622DE32C-1ACC-4211-A3EF-C740D7201C5E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Current Custodian" languagecode="1033" />
                         </labels>
                         <control id="appbase_currentcustodian" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_currentcustodian" disabled="false" />
                       </cell>
                       <cell id="{940254C2-E8BC-40E5-B423-D7C08DAFE4AD}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Evidence Storage Location" languagecode="1033" />
                         </labels>
                         <control id="appbase_evidencestoragelocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_evidencestoragelocation" disabled="false" />
                       </cell>
@@ -203,7 +203,7 @@
                     <row>
                       <cell id="{CD77FAD2-CDE7-414D-9E15-1DC3AE3E4DC8}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Chain of Custody Verified" languagecode="1033" />
                         </labels>
                         <control id="appbase_chainofcustodyverified" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_chainofcustodyverified" disabled="false" />
                       </cell>
@@ -219,13 +219,13 @@
                     <row>
                       <cell id="{4F2D72D5-6159-4B4A-A3A7-C1B75971FFA8}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Source Location" languagecode="1033" />
                         </labels>
                         <control id="appbase_sourcelocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_sourcelocation" disabled="false" />
                       </cell>
                       <cell id="{72E8720F-6BC2-4532-91FB-8D852BBC4D61}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Source Person" languagecode="1033" />
                         </labels>
                         <control id="appbase_sourceperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_sourceperson" disabled="false" />
                       </cell>
@@ -233,7 +233,7 @@
                     <row>
                       <cell id="{9C7C299E-D8F9-4BFD-AE11-F5B2FEF65CE5}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Source Account" languagecode="1033" />
                         </labels>
                         <control id="appbase_sourceaccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_sourceaccount" disabled="false" />
                       </cell>
@@ -292,13 +292,13 @@
                     <row>
                       <cell id="{605B6A2A-DB89-4131-A72D-316BEA95D249}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="File Format" languagecode="1033" />
                         </labels>
                         <control id="appbase_fileformat" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_fileformat" disabled="false" />
                       </cell>
                       <cell id="{B9A52D72-B203-4C1D-A0B1-B301602306FD}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="File Size (MB)" languagecode="1033" />
                         </labels>
                         <control id="appbase_filesizemb" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="appbase_filesizemb" disabled="false" />
                       </cell>
@@ -306,7 +306,7 @@
                     <row>
                       <cell id="{58753CB0-03E6-466A-B591-0ADDE4D1DE45}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Digital Hash" languagecode="1033" />
                         </labels>
                         <control id="appbase_digitalhash" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_digitalhash" disabled="false" />
                       </cell>
@@ -322,7 +322,7 @@
                     <row>
                       <cell id="{A8711AB5-106F-4CEF-862A-4CCC2D88DBB9}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Notes" languagecode="1033" />
                         </labels>
                         <control id="appbase_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_notes" disabled="false" />
                       </cell>
@@ -352,13 +352,13 @@
                     <row>
                       <cell id="{EC19606E-C980-4D77-BA20-8DA9A4F36E35}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Potential Evidentiary Value" languagecode="1033" />
                         </labels>
                         <control id="appbase_potentialevidentiaryvalue" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_potentialevidentiaryvalue" disabled="false" />
                       </cell>
                       <cell id="{EC779D95-0064-46FC-9657-3BC44CC42E87}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Security Classification" languagecode="1033" />
                         </labels>
                         <control id="appbase_securityclassification" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_securityclassification" disabled="false" />
                       </cell>
@@ -366,7 +366,7 @@
                     <row>
                       <cell id="{DCC6EAB5-AC3D-4302-8009-5919B9A0EE1E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Supporting Document" languagecode="1033" />
                         </labels>
                         <control id="appbase_supportingdocument" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_supportingdocument" disabled="false" />
                       </cell>
@@ -382,7 +382,7 @@
                     <row>
                       <cell id="{2BC674E5-790C-4E97-88F9-C26E77CD449F}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Relevance" languagecode="1033" />
                         </labels>
                         <control id="appbase_relevance" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_relevance" disabled="false" />
                       </cell>
@@ -401,7 +401,7 @@
                     <row>
                       <cell id="{EC2CBF6A-1CFE-4DC4-A337-2A43F75027CA}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Evidence Links" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_evidencelink_EvidenceItem" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -449,7 +449,7 @@
             </cell>
             <cell id="{3f01450c-13d1-4fee-8b00-1dd4dbd5c6ec}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Investigation" languagecode="1033" />
               </labels>
               <control id="header_appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
             </cell>
