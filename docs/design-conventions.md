@@ -26,7 +26,17 @@ Area solutions are developed in the Core environment, next to the main Core. The
 
 A separate foundation layer, with its own environment between Shared and the domain modules, would let these records use Shared features too. It's left for later, because each layer needs its own development environment. If one is added, the area solutions move up to it whole, which is far easier than moving tables between solutions.
 
-Because the main Core and its area solutions are developed unmanaged in one environment, the main Core can pick up a reference to an area table without warning. Check each solution's dependencies after exporting it. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of Core and Shared alone.
+Because the main Core and its area solutions are developed unmanaged in one environment, the main Core can pick up a reference to an area table without warning. Check each solution's dependencies after exporting it.
+
+### Choices
+
+Global choices follow the same layering as tables. A choice that more than one area or domain module uses goes in the main Core, which everything can depend on. A choice that only one area solution or one domain module uses lives in that solution. When unsure, put it in the main Core: a choice there never creates a dependency problem, and choices cost almost nothing to carry.
+
+Before moving a choice out of the main Core, check that no other solution uses it. A choice in an area solution or a domain module must never be used by a column in another solution of the same layer or a lower one.
+
+### Installation
+
+Each solution stays small, and installation stays one step: a package built with `pac package` bundles a domain module with everything below it that it needs, such as the main Core, the area solutions it uses and any Shared features, and imports them in order. Dataverse also refuses to import a solution whose dependencies are missing and names them, so a wrong order fails loudly. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of Core and Shared alone.
 
 ## People are contacts
 

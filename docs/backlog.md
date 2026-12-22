@@ -15,7 +15,8 @@ The maintainer picks from this list. When an item is finished, remove it here an
 3. **Add the missing Inspector General records to Investigations,** in the groups the crosswalk suggests, starting with complainant protection.
 4. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
 5. **Script the crosswalk and a dependency check.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes. Add a check that no solution depends on one beside or above it in the [layers](design-conventions.md#small-modules-in-layers), to run after each export.
-6. **Bind the library's Power Platform implementations to modules.** Each domain's `impl.power-platform` lists a product for each component. Where a module delivers a component, the binding can name it.
+6. **Build an install package for each domain module.** Use `pac package` to bundle each domain module with the main Core, the area solutions it needs and any Shared features, so an agency installs it in one step. See [Installation](design-conventions.md#installation).
+7. **Bind the library's Power Platform implementations to modules.** Each domain's `impl.power-platform` lists a product for each component. Where a module delivers a component, the binding can name it.
 
 ## Open items
 
