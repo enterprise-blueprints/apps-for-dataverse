@@ -160,7 +160,9 @@ function moduleHeader(m, tab, extraCrumbs = []) {
 
 const kicker = m => m.area === 'core' ? 'Foundation · installs first' : m.area === 'shared' ? 'Shared feature' : `${m.areaTitle} · Domain module`
 
-function overview(m, d) {
+// The module's downloads, requirements, library links and source. On a wide screen the Details panel
+// starts on these; on a narrow one they sit on the page.
+function moduleAbout(m) {
   const latest = m.releases[0]
   const download = latest
     ? `<div class="box download"><h3>Download</h3><p class="small">Release ${esc(latest.version)}${latest.date ? ` · ${esc(formatDate(latest.date))}` : ''}</p>
@@ -175,13 +177,17 @@ function overview(m, d) {
   const library = m.library || m.crosswalk
     ? `<div class="box"><h3>In the library</h3><p class="small">How this module compares with the matching domain in the Enterprise Blueprints library.</p><ul class="plain">${m.library ? `<li><a href="${esc(m.library)}" rel="noopener">Library domain ${ext}</a></li>` : ''}${m.crosswalk ? `<li><a href="#${esc(m.crosswalk)}">Crosswalk with the library</a></li>` : ''}</ul></div>` : ''
   const source = `<div class="box"><h3>Source</h3><ul class="plain"><li><a href="${esc(SITE.repo)}/tree/main/${esc(m.path)}" rel="noopener">Solution folder ${ext}</a></li><li><code>${esc(m.unique)}</code></li>${m.sampleData ? `<li><a href="${esc(SITE.repo)}/tree/main/${esc(m.path)}/sample-data" rel="noopener">Sample data ${ext}</a></li>` : ''}</ul></div>`
+  return download + requires + usedBy + library + source
+}
+
+function overview(m, d) {
   const c = m.counts
   const stats = `<dl class="stats"><div><dt>Tables</dt><dd><a href="#${m.key}/tables">${c.tables}</a></dd></div><div><dt>Columns</dt><dd>${c.columns.toLocaleString()}</dd></div><div><dt>Choices</dt><dd><a href="#${m.key}/choices">${c.choices}</a></dd></div><div><dt>Forms</dt><dd>${c.forms}</dd></div><div><dt>Views</dt><dd>${c.views}</dd></div></dl>
   <p class="small described">${c.described} of ${c.columns} columns have a description so far.</p>`
   const notes = d.design
     ? `<h2 class="section-title">Design notes</h2><div class="prose">${d.design}</div>`
     : `<h2 class="section-title">What's in it</h2><p class="section-lead">This module has no design notes yet. Here are its tables, grouped as they appear in the app.</p>${groupMap(m, d)}`
-  return `<div class="content"><div>${stats}${notes}</div><aside>${download}${requires}${usedBy}${library}${source}</aside></div>`
+  return `${stats}<div class="about-narrow">${moduleAbout(m)}</div>${notes}`
 }
 function byKeyTitle(title) {
   const m = SITE.modules.find(x => x.title === title)
@@ -227,7 +233,7 @@ function tablePage(m, d, logical) {
       type += `: ${name}<details><summary>${plural(c.options.length, 'value')}</summary><ul class="opts">${c.options.map(o => `<li>${esc(o.label)}</li>`).join('')}</ul></details>`
     }
     if (c.maxLength && c.type !== 'Multiple lines of text') type += ` <span class="small">· up to ${c.maxLength.toLocaleString()} characters</span>`
-    return `<tr id="col-${esc(c.logical)}"><th scope="row"><strong>${esc(c.title)}</strong>${c.logical === t.primary ? ' <span class="tag">Primary name</span>' : ''}<code>${esc(c.logical)}</code></th><td>${type}</td><td>${c.required ? `<span class="req req--${c.required.toLowerCase()}">${esc(c.required)}</span>` : ''}</td><td>${c.description ? esc(c.description) : '<span class="none">No description yet.</span>'}</td></tr>`
+    return `<tr id="col-${esc(c.logical)}"><th scope="row"><a class="col-link" href="#${m.key}/tables/${logical}:col-${esc(c.logical)}"><strong>${esc(c.title)}</strong></a>${c.logical === t.primary ? ' <span class="tag">Primary name</span>' : ''}<code>${esc(c.logical)}</code></th><td>${type}</td><td>${c.required ? `<span class="req req--${c.required.toLowerCase()}">${esc(c.required)}</span>` : ''}</td><td>${c.description ? esc(c.description) : '<span class="none">No description yet.</span>'}</td></tr>`
   }).join('')
   const columns = `<h2 class="section-title" id="columns">Columns <span class="count">${t.columns.length}</span></h2>
   <div class="table-scroll"><table class="cols"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -329,6 +335,218 @@ function docPage(route) {
 
 const notFound = why => `${crumb([['#', 'Modules'], [null, 'Not found']])}<h1 class="page-title">Page not found</h1><p class="lead">${esc(why)}</p><p><a class="button" href="#">Back to the modules</a></p>`
 
+// ---------- Details panel ----------
+// Module and table pages have a Details panel on the right, as in the library site. Until an item is
+// selected it says how to use the page (the module Overview starts on the module's downloads instead).
+// Selecting a link to a table, a column, a choice or a module previews that item there, with a link to
+// its own page. Links inside the preview open in the panel too, and Back returns to the one before.
+// On a wide screen the panel can shrink to a strip at the right edge, and the choice holds from page to
+// page. On a narrower screen it floats over the page while it shows an item.
+
+const withDetails = html => `<div class="withDetails"><div class="pageMain">${html}</div><aside id="inspector" aria-label="Details" tabindex="-1"></aside></div>`
+const TAB_HELP = {
+  tables: 'Select a table to preview its columns and relationships here. The preview links to the table\'s own page.',
+  choices: 'Select a column under Used by to preview it here.',
+  app: 'Select a table to preview it here. The preview links to the table\'s own page.',
+  changes: 'Select a link to a table or a choice to preview it here.',
+  '': 'Select a table or a link to another module to preview it here.',
+}
+
+// What a link points to, when it's something the panel can preview.
+function targetOf(href) {
+  if (!href?.startsWith('#')) return null
+  const [path, anchor] = decodeURIComponent(href.slice(1)).split(':')
+  const parts = path.split('/')
+  const m = byKey[parts[0]]
+  if (!m) return null
+  if (parts.length === 1 && !anchor) return { kind: 'module', m }
+  if (parts[1] === 'tables' && parts[2] && parts.length === 3) {
+    if (!anchor) return { kind: 'table', m, table: parts[2] }
+    if (anchor.startsWith('col-')) return { kind: 'column', m, table: parts[2], column: anchor.slice(4) }
+  }
+  if (parts[1] === 'choices' && anchor && parts.length === 2) return { kind: 'choice', m, name: anchor }
+  return null
+}
+
+const inspectLink = (href, title, note = '') => `<a href="${href}">${esc(title)}${note ? `<small>${esc(note)}</small>` : ''}</a>`
+const inspectPlain = (title, note = '') => `<span class="inspectPlain">${esc(title)}${note ? `<small>${esc(note)}</small>` : ''}</span>`
+const inspectList = (title, items) => items.length ? `<h3>${title} <span class="count">${items.length}</span></h3><div class="inspectList">${items.join('')}</div>` : ''
+const description = text => `<p class="inspectDesc">${text ? esc(text) : '<span class="none">No description yet.</span>'}</p>`
+
+// Each preview: { kind, title, body, full } where full is the address of the item's own page.
+function previewOf(target, d) {
+  const { m } = target
+  if (target.kind === 'module') {
+    const c = m.counts, latest = m.releases[0]
+    return {
+      kind: kicker(m), title: m.title, full: `#${m.key}`,
+      body: `<p class="inspectDesc">${esc(m.summary)}</p><dl class="inspectFacts"><div><dt>Tables</dt><dd>${c.tables}</dd></div><div><dt>Choices</dt><dd>${c.choices}</dd></div><div><dt>Release</dt><dd>${latest ? esc(latest.version) : 'Not yet'}</dd></div></dl>
+      ${inspectList('Install first', m.requires.map(r => r.module ? inspectLink(`#${r.module}`, r.title, `${r.version} or later`) : inspectPlain(r.title, `${r.version} or later`)))}`
+    }
+  }
+  if (target.kind === 'table' || target.kind === 'column') {
+    const t = d.byTable[target.table]
+    if (!t) return null
+    const lookups = d.lookups[t.logical] || {}
+    if (target.kind === 'column') {
+      const c = t.columns.find(x => x.logical === target.column)
+      if (!c) return null
+      const rel = lookups[c.logical]
+      let type = esc(c.type)
+      if (rel) type += ` to ${rel.toRef.module ? `<a href="${tableHref(rel.toRef.module, rel.to)}">${esc(rel.toRef.title)}</a>` : esc(rel.toRef.title)}`
+      if (c.choiceTitle) type += `: ${c.choiceModule ? `<a href="#${c.choiceModule}/choices:${esc(c.choice)}">${esc(c.choiceTitle)}</a>` : esc(c.choiceTitle)}`
+      const sections = t.forms.flatMap(f => f.tabs.flatMap(tab => tab.sections.filter(s => s.fields.some(x => x.logical === c.logical)).map(s => s.title)))
+      const views = t.views.filter(v => v.columns.includes(c.title)).map(v => v.title)
+      return {
+        kind: `Column · ${t.title}`, title: c.title, full: `${tableHref(m.key, t.logical)}:col-${c.logical}`,
+        body: `<p><code>${esc(c.logical)}</code></p>${description(c.description)}
+        <dl class="inspectFacts"><div><dt>Type</dt><dd>${type}</dd></div>${c.required ? `<div><dt>Required</dt><dd>${esc(c.required)}</dd></div>` : ''}${c.maxLength && c.type !== 'Multiple lines of text' ? `<div><dt>Length</dt><dd>Up to ${c.maxLength.toLocaleString()} characters</dd></div>` : ''}</dl>
+        ${c.options ? `<h3>Values <span class="count">${c.options.length}</span></h3><ul class="inspectValues">${c.options.map(o => `<li>${esc(o.label)}</li>`).join('')}</ul>` : ''}
+        ${sections.length ? `<h3>On the form</h3><p>${sections.map(esc).join(', ')}</p>` : '<h3>On the form</h3><p class="none">Not on the main form.</p>'}
+        ${views.length ? `<h3>In views</h3><p>${views.map(esc).join(', ')}</p>` : ''}
+        <p class="inspectUp"><a href="${tableHref(m.key, t.logical)}">${icon(t.icon, 16)} ${esc(t.title)}</a></p>`
+      }
+    }
+    const parents = [...new Map(Object.values(lookups).map(r => [r.to, r])).values()]
+    const children = [...new Map((d.children[t.logical] || []).filter(r => r.from !== t.logical).map(r => [r.from, r])).values()]
+    const ref = (logical, r) => r.module ? inspectLink(tableHref(r.module, logical), r.title, r.module !== m.key ? byKey[r.module].title : '') : inspectPlain(r.title, 'Standard table')
+    return {
+      kind: `Table · ${m.title}`, title: t.title, icon: t.icon, full: tableHref(m.key, t.logical),
+      body: `${description(t.description)}<dl class="inspectFacts"><div><dt>Schema name</dt><dd><code>${esc(t.schema)}</code></dd></div>${d.groupOf[t.logical] ? `<div><dt>In the app</dt><dd>${esc(d.groupOf[t.logical])}</dd></div>` : ''}</dl>
+      ${inspectList('Looks up', parents.map(r => ref(r.to, r.toRef)))}
+      ${inspectList('Looked up by', children.map(r => ref(r.from, r.fromRef)))}
+      ${inspectList('Columns', t.columns.map(c => inspectLink(`${tableHref(m.key, t.logical)}:col-${c.logical}`, c.title, c.type)))}`
+    }
+  }
+  if (target.kind === 'choice') {
+    const c = d.choices.find(x => x.name === target.name)
+    if (!c) return null
+    const use = d.choiceUse[c.name] || []
+    return {
+      kind: `Choice · ${m.title}`, title: c.title, full: `#${m.key}/choices:${c.name}`,
+      body: `<p><code>${esc(c.name)}</code></p>${c.description ? `<p class="inspectDesc">${esc(c.description)}</p>` : ''}
+      <h3>Values <span class="count">${c.options.length}</span></h3><table class="opts-table"><tbody>${c.options.map(o => `<tr><td>${esc(o.label)}</td><td><code>${o.value}</code></td></tr>`).join('')}</tbody></table>
+      ${inspectList(`Used in ${esc(m.title)}`, use.map(([t, x]) => inspectLink(`${tableHref(m.key, t.logical)}:col-${x.logical}`, x.title, t.title)))}
+      ${use.length ? '' : `<p class="small">No column in ${esc(m.title)} uses it. Other modules may.</p>`}`
+    }
+  }
+  return null
+}
+
+function createInspector() {
+  let panel = null, ctx = null, source = null, stack = []
+  const root = document.documentElement
+  const panelIcon = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="3" width="17" height="14" rx="2"/><path d="M12 3v14"/></svg>'
+  const hideIcon = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 5l5 5-5 5M11 5l5 5-5 5"/></svg>'
+  const titleBar = active => `<button type="button" class="inspectExpand" data-expand aria-label="Show details" title="Show details">${panelIcon}<span>Details</span></button>
+    <div class="inspectBar">${stack.length > 1 ? '<button type="button" data-back>← Back</button>' : `${panelIcon}<span>Details</span>`}<span class="barSpace"></span><button type="button" data-collapse aria-label="Hide details" title="Hide details">${hideIcon}</button>${active ? '<button type="button" data-close aria-label="Close details" title="Close (Esc)">×</button>' : ''}</div>`
+  try { if (localStorage.getItem('afd-details-collapsed')) root.classList.add('detailsCollapsed') } catch {}
+
+  const wide = () => panel && getComputedStyle(panel).position === 'sticky'
+  function size() {
+    if (!panel?.isConnected || !wide()) return
+    const top = Math.max(14, panel.getBoundingClientRect().top)
+    panel.style.setProperty('--available', `${Math.max(260, innerHeight - top - 14)}px`)
+  }
+  function collapse(on, focus = true) {
+    root.classList.toggle('detailsCollapsed', on)
+    try { localStorage.setItem('afd-details-collapsed', on ? '1' : '') } catch {}
+    size()
+    if (focus) panel?.querySelector(on ? '[data-expand]' : '[data-collapse]')?.focus({ preventScroll: true })
+  }
+  function mark(el, on) { el?.classList.toggle('inspected', on) }
+  function home() {
+    const m = ctx.m
+    if (ctx.home === 'about') return `<p class="kicker">${esc(kicker(m))}</p><h2>About ${esc(m.title)}</h2><div class="inspectAbout">${moduleAbout(m)}</div>`
+    return `<h2>Using this page</h2><p>${esc(ctx.help)}</p>`
+  }
+  function close(restore = true) {
+    mark(source, false)
+    const origin = source
+    source = null; stack = []
+    if (!panel?.isConnected) return
+    panel.classList.remove('reading')
+    panel.innerHTML = `${titleBar(false)}<div class="inspectBody">${home()}</div>`
+    size()
+    if (restore && origin?.isConnected) origin.focus({ preventScroll: true })
+  }
+  function mount(context) {
+    mark(source, false)
+    source = null; stack = []
+    ctx = context
+    panel = context ? $('inspector') : null
+    if (panel) close(false)
+  }
+  function render(back = false) {
+    const top = stack.at(-1)
+    panel.classList.add('reading')
+    const p = top.preview
+    const body = p
+      ? `<p class="kicker">${esc(p.kind)}</p><h2 tabindex="-1">${p.icon ? `<span class="inspectIcon">${icon(p.icon, 22)}</span>` : ''}${esc(p.title)}</h2>${p.body}`
+      : top.error ? `<h2 tabindex="-1">Not found</h2><p>${esc(top.error)}</p>` : '<p class="loading">Loading…</p>'
+    panel.innerHTML = `${titleBar(true)}<div class="inspectBody">${body}</div>${p ? `<div class="inspectFoot"><small>${esc(top.target.m.title)}</small><a data-full href="${esc(p.full)}">Open full page →</a></div>` : ''}`
+    size()
+    const scroller = panel.querySelector('.inspectBody')
+    scroller.scrollTop = top.offset || 0
+    const focus = back && top.previous != null ? scroller.querySelectorAll('a')[top.previous] : scroller.querySelector('h2')
+    focus?.focus({ preventScroll: true })
+  }
+  function open(el, href) {
+    const target = targetOf(href)
+    if (!panel || !target) return false
+    if (stack.length && panel.contains(el)) {
+      const scroller = panel.querySelector('.inspectBody')
+      stack.at(-1).offset = scroller.scrollTop
+      stack.at(-1).previous = [...scroller.querySelectorAll('a')].indexOf(el)
+    } else {
+      mark(source, false)
+      stack = []
+      source = panel.contains(el) ? null : el
+      mark(source, true)
+    }
+    const entry = { target, preview: null }
+    stack.push(entry)
+    if (root.classList.contains('detailsCollapsed')) collapse(false, false)
+    const show = d => {
+      entry.preview = previewOf(target, d)
+      if (!entry.preview) entry.error = 'This item isn\'t in the module.'
+      if (stack.at(-1) === entry) render()
+    }
+    if (target.kind === 'module') show(null)
+    else if (loaded[target.m.key]) show(loaded[target.m.key])
+    else { render(); load(target.m.key).then(show, e => { entry.error = e.message; if (stack.at(-1) === entry) render() }) }
+    return true
+  }
+
+  document.addEventListener('click', e => {
+    if (!panel?.isConnected || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
+    const el = e.target.closest('a,button')
+    if (!el) {
+      if (stack.length && !wide() && !panel.contains(e.target)) close(false)
+      return
+    }
+    if (el.hasAttribute('data-back')) { stack.pop(); render(true); return }
+    if (el.hasAttribute('data-close')) { close(); return }
+    if (el.hasAttribute('data-collapse')) { collapse(true); return }
+    if (el.hasAttribute('data-expand')) { collapse(false); return }
+    const href = el.getAttribute('href')
+    if (el.hasAttribute('data-full')) {
+      // The item's page may be this page, scrolled to the item: close the preview and scroll there.
+      if (href === location.hash) { e.preventDefault(); close(false); route() }
+      return
+    }
+    if (href?.startsWith('#') && !el.closest('.crumb,.tabs') && open(el, href)) { e.preventDefault(); return }
+    if (stack.length && !wide() && !panel.contains(el)) close(false)
+  })
+  document.addEventListener('keydown', e => {
+    if (!e.defaultPrevented && e.key === 'Escape' && stack.length) { e.preventDefault(); close() }
+  })
+  addEventListener('scroll', size, { passive: true })
+  addEventListener('resize', size)
+  return { mount, open, close }
+}
+const inspector = createInspector()
+
 // ---------- Router ----------
 
 let lastPath = null
@@ -343,6 +561,7 @@ async function route() {
   if (path !== lastPath && !(homeLike && $('catalog'))) { $('hero').innerHTML = ''; $('bands').innerHTML = '' }
   let title = 'Apps for Dataverse'
   if (!parts.length) {
+    inspector.mount(null)
     if (path !== lastPath || !$('catalog')) home()
   } else if (parts[0] === 'search') {
     const query = parts.slice(1).join('/')
@@ -351,6 +570,7 @@ async function route() {
     showResults(query)
     title = `Search: ${query} · ${title}`
   } else if (parts[0] === 'docs') {
+    inspector.mount(null)
     view.innerHTML = parts.length === 1 ? docsIndex() : docPage(parts.join('/'))
     title = `${parts.length === 1 ? 'Docs' : docByRoute[parts.join('/')]?.title || 'Not found'} · ${title}`
   } else if (byKey[parts[0]]) {
@@ -360,11 +580,14 @@ async function route() {
     try { d = await load(m.key) } catch (e) { view.innerHTML = notFound(e.message); return }
     if (decodeURIComponent(location.hash.replace(/^#/, '')).split(':')[0] !== path) return // the reader moved on
     if (tab === 'tables' && parts[2]) {
-      view.innerHTML = tablePage(m, d, parts[2])
-      title = `${d.byTable[parts[2]]?.title || 'Not found'} · ${m.title}`
+      const t = d.byTable[parts[2]]
+      view.innerHTML = t ? withDetails(tablePage(m, d, parts[2])) : notFound(`The ${m.title} module has no table named ${parts[2]}.`)
+      if (t) inspector.mount({ m, help: `Select a column, a related table or a choice to preview it here. The preview links to its own page.` })
+      title = `${t?.title || 'Not found'} · ${m.title}`
     } else {
       const body = { '': overview, tables: dataModel, choices: choicesPage, app: appPage, changes: changesPage }[tab]
-      view.innerHTML = body ? `${moduleHeader(m, tab)}<div class="tab-body">${body(m, d)}</div>` : notFound(`The ${m.title} module has no page called ${tab}.`)
+      view.innerHTML = body ? withDetails(`${moduleHeader(m, tab)}<div class="tab-body">${body(m, d)}</div>`) : notFound(`The ${m.title} module has no page called ${tab}.`)
+      if (body) inspector.mount({ m, home: tab === '' ? 'about' : null, help: TAB_HELP[tab] })
       title = `${m.title}${tab ? ' · ' + MODULE_TABS.find(([k]) => k === tab)?.[1] : ''} · ${title}`
     }
   } else {
