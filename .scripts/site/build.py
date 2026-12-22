@@ -223,6 +223,9 @@ def build():
                 continue
             rels.append({**r, "fromRef": table_ref(r["from"]), "toRef": table_ref(r["to"])})
         external = sorted(n for n in used_choices if n not in d["choices"] and n in choices)
+        # Icons for the tables in other modules that this module's lookups point to, for the diagram.
+        external_icons = {r["to"]: owners[r["to"]][1]["icon"] for r in rels
+                          if r["to"] not in own and r["to"] in owners and owners[r["to"]][1]["icon"]}
         app = d["app"]
         if app:
             for g in app["groups"]:
@@ -246,6 +249,7 @@ def build():
             "key": s.key,
             "tables": d["tables"],
             "relationships": rels,
+            "externalIcons": external_icons,
             "choices": [{**c, "module": s.key} for c in d["choices"].values()],
             "externalChoices": [{**choices[n][1], "module": choices[n][0] if choices[n][0] in config else None,
                                  "moduleTitle": by_key[choices[n][0]].short_name} for n in external],

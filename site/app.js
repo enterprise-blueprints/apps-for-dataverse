@@ -210,12 +210,212 @@ function groupMap(m, d) {
   return `<div class="groups">${groups.map(([title, items]) => `<section class="group"><h2>${esc(title)}</h2>${tiles(items, m.key)}</section>`).join('')}</div>`
 }
 
+const DM_VIEWS = [['map', 'Map'], ['diagram', 'Diagram'], ['list', 'List']]
 function dataModel(m, d) {
   const list = [...d.tables].sort((a, b) => a.title.localeCompare(b.title)).map(t =>
     `<a class="item" href="${tableHref(m.key, t.logical)}"><div><strong>${esc(t.title)}</strong><small><code>${esc(t.logical)}</code></small></div><p>${t.description ? esc(t.description) : '<span class="none">No description yet.</span>'}<small>${plural(t.columns.length, 'column')}${d.groupOf[t.logical] ? ` · ${esc(d.groupOf[t.logical])}` : ''}${t.extends ? ' · Adds columns to a standard table' : ''}</small></p>${arrow}</a>`).join('')
-  return `<p class="section-lead">The module's ${plural(d.tables.length, 'table')}, grouped as they appear in the app's navigation. Open a table to see its columns, relationships, form and views.</p>
-  ${groupMap(m, d)}
-  <div class="list"><h2>All tables <span class="count">${d.tables.length}</span></h2>${list}</div>`
+  let view = 'map'
+  try { view = DM_VIEWS.some(([k]) => k === localStorage.getItem('afd-dm-view')) ? localStorage.getItem('afd-dm-view') : 'map' } catch {}
+  const panels = {
+    map: `<p class="section-lead">The module's ${plural(d.tables.length, 'table')}, grouped as they appear in the app's navigation.</p>${groupMap(m, d)}`,
+    diagram: `<div class="erd-tools"><p class="section-lead">Each line joins a table, at the crow's foot, to a table it looks up. Hover over a table to trace its relationships, and select it to preview it.</p>
+      <label class="check"><input type="checkbox" id="erdExternal"> Include tables from Core and standard tables</label></div><div class="erd" id="erd"></div>`,
+    list: `<div class="list"><h2>All tables <span class="count">${d.tables.length}</span></h2>${list}</div>`,
+  }
+  return `<div class="viewTabs" role="tablist" aria-label="Data model views">${DM_VIEWS.map(([k, title]) => `<button type="button" role="tab" id="dmtab-${k}" aria-controls="dm-${k}" aria-selected="${k === view}" tabindex="${k === view ? 0 : -1}" data-view="${k}">${title}</button>`).join('')}</div>
+  ${DM_VIEWS.map(([k]) => `<div class="viewPanel" role="tabpanel" id="dm-${k}" aria-labelledby="dmtab-${k}"${k === view ? '' : ' hidden'}>${panels[k]}</div>`).join('')}`
+}
+
+// Switches the Data model views, remembers the choice and draws the diagram when it shows.
+function wireDataModel(m, d) {
+  const tabs = [...document.querySelectorAll('.viewTabs [data-view]')]
+  if (!tabs.length) return
+  const show = key => {
+    for (const t of tabs) { const on = t.dataset.view === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('dm-' + t.dataset.view).hidden = !on }
+    try { localStorage.setItem('afd-dm-view', key) } catch {}
+    if (key === 'diagram') drawErd(m, d)
+  }
+  for (const t of tabs) {
+    t.addEventListener('click', () => show(t.dataset.view))
+    t.addEventListener('keydown', e => {
+      const i = tabs.indexOf(t), next = e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length] : e.key === 'ArrowLeft' ? tabs[(i + tabs.length - 1) % tabs.length] : null
+      if (next) { e.preventDefault(); next.focus(); show(next.dataset.view) }
+    })
+  }
+  $('erdExternal').addEventListener('change', () => drawErd(m, d))
+  // Redraw when the column changes width, such as when Details is hidden or the window resizes.
+  let last = 0
+  new ResizeObserver(() => {
+    const w = $('erd')?.clientWidth || 0
+    if (w && Math.abs(w - last) > 8 && !$('dm-diagram').hidden) { last = w; drawErd(m, d) }
+  }).observe($('erd'))
+  if (!$('dm-diagram').hidden) drawErd(m, d)
+}
+
+// ---------- Relationship diagram ----------
+// A layered diagram of the module's tables. A table sits below every table it looks up, so setup and
+// reference tables are at the top. Each layer wraps into rows that fit the column, so text stays at
+// full size. Within a layer, tables move toward the ones they connect to, to cut down crossings.
+
+const ERD = { W: 196, H: 40, GX: 20, GY: 14, GAP: 56, PAD: 12 }
+let erdSelected = null
+function erdGraph(m, d, external) {
+  const own = new Set(d.tables.map(t => t.logical))
+  const nodes = new Map(d.tables.map(t => [t.logical, { id: t.logical, title: t.title, module: m.key, own: true, icon: t.icon }]))
+  const edges = new Map()
+  for (const r of d.relationships) {
+    if (!own.has(r.from) || (!own.has(r.to) && !external)) continue
+    if (!nodes.has(r.to)) nodes.set(r.to, { id: r.to, title: r.toRef.title, module: r.toRef.module, own: false, icon: d.externalIcons?.[r.to] })
+    const key = `${r.from}>${r.to}`
+    const col = d.byTable[r.from]?.columns.find(c => c.logical === r.column)?.title || r.column
+    if (edges.has(key)) edges.get(key).columns.push(col)
+    else edges.set(key, { from: r.from, to: r.to, columns: [col] })
+  }
+  return { nodes, edges: [...edges.values()] }
+}
+
+function erdLayout(graph, d, width) {
+  const { W, H, GX, GY, GAP, PAD } = ERD
+  const ids = [...graph.nodes.keys()]
+  const parents = new Map(ids.map(id => [id, []])), children = new Map(ids.map(id => [id, []]))
+  for (const e of graph.edges) if (e.from !== e.to) { parents.get(e.from).push(e.to); children.get(e.to).push(e.from) }
+  // Layer: one below the lowest table it looks up. A lookup that closes a loop doesn't count.
+  const rank = new Map(), state = new Map()
+  const visit = id => {
+    if (rank.has(id)) return rank.get(id)
+    if (state.get(id)) return -1
+    state.set(id, true)
+    let r = 0
+    for (const p of parents.get(id)) { const pr = visit(p); if (pr >= 0) r = Math.max(r, pr + 1) }
+    rank.set(id, r)
+    return r
+  }
+  const linked = ids.filter(id => parents.get(id).length || children.get(id).length)
+  const loose = ids.filter(id => !linked.includes(id))
+  linked.forEach(visit)
+  const layers = []
+  const groupIndex = id => { const g = d.groupOf[id]; const i = (d.app?.groups || []).findIndex(x => x.title === g); return i < 0 ? 99 : i }
+  for (const id of linked) (layers[rank.get(id)] ||= []).push(id)
+  for (const layer of layers) layer?.sort((a, b) => groupIndex(a) - groupIndex(b) || graph.nodes.get(a).title.localeCompare(graph.nodes.get(b).title))
+  const perRow = Math.max(1, Math.floor((width - 2 * PAD + GX) / (W + GX)))
+  const place = () => {
+    const pos = new Map()
+    let y = PAD
+    const rows = []
+    for (const layer of [...layers.filter(Boolean), ...(loose.length ? [loose] : [])]) {
+      for (let i = 0; i < layer.length; i += perRow) {
+        const row = layer.slice(i, i + perRow)
+        const x0 = Math.max(PAD, (width - (row.length * W + (row.length - 1) * GX)) / 2)
+        row.forEach((id, j) => pos.set(id, { x: x0 + j * (W + GX), y }))
+        y += H + GY
+      }
+      rows.push(y)
+      y += GAP - GY
+    }
+    return { pos, height: y - GAP + GY + PAD }
+  }
+  // Move each table toward the average position of the tables it connects to, a few times each way.
+  const center = (pos, list) => list.length ? list.reduce((s, id) => s + pos.get(id).x, 0) / list.length : null
+  for (let sweep = 0; sweep < 4; sweep++) {
+    const { pos } = place()
+    const order = sweep % 2 ? [...layers.keys()].reverse() : [...layers.keys()]
+    for (const r of order) {
+      const layer = layers[r]
+      if (!layer) continue
+      const key = id => center(pos, sweep % 2 ? children.get(id) : parents.get(id)) ?? pos.get(id).x
+      layer.sort((a, b) => key(a) - key(b))
+    }
+  }
+  const { pos, height } = place()
+  return { pos, height, loose, looseY: loose.length ? pos.get(loose[0]).y : null }
+}
+
+function wrapTitle(title, max = 24) {
+  const words = title.split(' '), lines = ['']
+  for (const w of words) {
+    const line = lines.at(-1)
+    if (!line || (line + ' ' + w).length <= max) lines[lines.length - 1] = line ? line + ' ' + w : w
+    else lines.push(w)
+  }
+  if (lines.length > 2) lines.splice(2, lines.length, lines[1].length > max - 1 ? lines[1].slice(0, max - 1) + '…' : lines[1] + '…')
+  return lines.map(l => l.length > max ? l.slice(0, max - 1) + '…' : l)
+}
+
+function drawErd(m, d) {
+  const host = $('erd')
+  if (!host || !host.clientWidth) return
+  const { W, H } = ERD
+  const graph = erdGraph(m, d, $('erdExternal')?.checked)
+  const width = Math.max(host.clientWidth, W + 2 * ERD.PAD)
+  const { pos, height, loose, looseY } = erdLayout(graph, d, width)
+  // Spread each table's line ends along its top and bottom edges, in the order of the other ends.
+  const ends = new Map()
+  const slot = (id, side, e, other) => { const k = id + side; if (!ends.has(k)) ends.set(k, []); ends.get(k).push({ e, other }) }
+  for (const e of graph.edges) {
+    if (e.from === e.to) continue
+    const a = pos.get(e.from), b = pos.get(e.to)
+    if (b.y + H <= a.y) { slot(e.from, 'top', e, b.x); slot(e.to, 'bottom', e, a.x) }
+    else if (b.y >= a.y + H) { slot(e.from, 'bottom', e, b.x); slot(e.to, 'top', e, a.x) }
+  }
+  const offset = new Map()
+  for (const [k, list] of ends) {
+    list.sort((p, q) => p.other - q.other)
+    list.forEach(({ e }, i) => offset.set(k + '|' + e.from + '>' + e.to, (i + 1) / (list.length + 1)))
+  }
+  const at = (id, side, e) => {
+    const p = pos.get(id), f = offset.get(id + side + '|' + e.from + '>' + e.to) ?? .5
+    return { x: p.x + W * (.15 + .7 * f), y: side === 'top' ? p.y : p.y + H }
+  }
+  let lines = ''
+  for (const e of graph.edges) {
+    const a = pos.get(e.from), b = pos.get(e.to)
+    const tip = `<title>${esc(graph.nodes.get(e.from).title)} looks up ${esc(graph.nodes.get(e.to).title)} (${esc(e.columns.join(', '))})</title>`
+    let path, marks = ''
+    if (e.from === e.to) {
+      path = `M${a.x + W} ${a.y + 10} C ${a.x + W + 15} ${a.y + 6}, ${a.x + W + 15} ${a.y + H - 6}, ${a.x + W} ${a.y + H - 10}`
+    } else if (b.y + H <= a.y || b.y >= a.y + H) {
+      const up = b.y + H <= a.y
+      const s = at(e.from, up ? 'top' : 'bottom', e), t = at(e.to, up ? 'bottom' : 'top', e)
+      const k = Math.max(24, Math.abs(s.y - t.y) / 2), dir = up ? -1 : 1
+      path = `M${s.x} ${s.y} C ${s.x} ${s.y + dir * k}, ${t.x} ${t.y - dir * k}, ${t.x} ${t.y}`
+      marks = `<path class="erd-mark" d="M${s.x - 6} ${s.y} L${s.x} ${s.y + dir * 10} L${s.x + 6} ${s.y} M${t.x - 6} ${t.y - dir * 7} L${t.x + 6} ${t.y - dir * 7}"/>`
+    } else {
+      const right = b.x > a.x
+      const sx = right ? a.x + W : a.x, tx = right ? b.x : b.x + W
+      path = `M${sx} ${a.y + H / 2} C ${(sx + tx) / 2} ${a.y + H / 2}, ${(sx + tx) / 2} ${b.y + H / 2}, ${tx} ${b.y + H / 2}`
+    }
+    lines += `<g class="erd-edge" data-from="${esc(e.from)}" data-to="${esc(e.to)}">${tip}<path class="erd-hit" d="${path}"/><path class="erd-line" d="${path}"/>${marks}</g>`
+  }
+  let boxes = ''
+  for (const [id, n] of graph.nodes) {
+    const p = pos.get(id)
+    const text = wrapTitle(n.title)
+    const ty = p.y + H / 2 + (text.length === 1 ? 4.5 : -2.5)
+    const glyph = n.icon || TABLE_ICON
+    const iconSvg = glyph.replace('<svg', `<svg x="${p.x + 10}" y="${p.y + H / 2 - 9}" width="18" height="18"${glyph.slice(0, glyph.indexOf('>')).includes(' fill=') ? '' : ' fill="currentColor"'}`)
+    const label = `<rect class="erd-box${n.own ? '' : ' erd-box--other'}" x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="7"/><g class="erd-icon">${iconSvg}</g>${text.map((l, i) => `<text x="${p.x + 36}" y="${ty + i * 14}">${esc(l)}</text>`).join('')}`
+    const tip = `<title>${esc(n.title)}${n.own ? '' : n.module ? ` (${esc(byKey[n.module].title)})` : ' (standard table)'}</title>`
+    boxes += n.module ? `<a class="erd-node" href="${tableHref(n.module, id)}" data-id="${esc(id)}">${tip}${label}</a>` : `<g class="erd-node erd-node--plain" data-id="${esc(id)}">${tip}${label}</g>`
+  }
+  const looseLabel = loose.length ? `<text class="erd-note" x="${ERD.PAD}" y="${looseY - 10}">Not linked to other tables in this module</text>` : ''
+  host.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Relationships between the tables in ${esc(m.title)}">${lines}${looseLabel}${boxes}</svg>`
+  const svg = host.querySelector('svg')
+  const focus = id => {
+    svg.classList.toggle('focusing', !!id)
+    const near = new Set(id ? [id] : [])
+    for (const g of svg.querySelectorAll('.erd-edge')) {
+      const lit = !!id && (g.dataset.from === id || g.dataset.to === id)
+      g.classList.toggle('lit', lit)
+      if (lit) { near.add(g.dataset.from); near.add(g.dataset.to) }
+    }
+    for (const n of svg.querySelectorAll('.erd-node')) n.classList.toggle('lit', near.has(n.dataset.id))
+  }
+  svg.addEventListener('mouseover', e => { const n = e.target.closest('.erd-node'); if (n) focus(n.dataset.id) })
+  svg.addEventListener('mouseleave', () => focus(erdSelected))
+  svg.addEventListener('focusin', e => { const n = e.target.closest('.erd-node'); if (n) focus(n.dataset.id) })
+  svg.addEventListener('click', e => { const n = e.target.closest('.erd-node'); erdSelected = n ? n.dataset.id : null; focus(erdSelected) })
+  if (erdSelected && !graph.nodes.has(erdSelected)) erdSelected = null
+  focus(erdSelected)
 }
 
 // ---------- Table page ----------
@@ -628,6 +828,7 @@ async function route() {
       const body = { '': overview, tables: dataModel, choices: choicesPage, app: appPage, changes: changesPage }[tab]
       view.innerHTML = body ? withDetails(`${moduleHeader(m, tab)}<div class="tab-body">${body(m, d)}</div>`) : notFound(`The ${m.title} module has no page called ${tab}.`)
       if (body) inspector.mount({ m, home: tab === '' ? 'about' : null, help: TAB_HELP[tab] })
+      if (tab === 'tables') { erdSelected = null; wireDataModel(m, d) }
       title = `${m.title}${tab ? ' · ' + MODULE_TABS.find(([k]) => k === tab)?.[1] : ''} · ${title}`
     }
   } else {
