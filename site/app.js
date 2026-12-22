@@ -549,7 +549,7 @@ const inspector = createInspector()
 
 // ---------- Rail ----------
 // The list of modules and docs on the left of module, table and docs pages, as in the library site.
-// The current module opens to show its pages. The rail stays mounted from page to page, so it keeps its
+// The current module is marked. The rail stays mounted from page to page, so it keeps its
 // scroll position; on a narrow screen it folds into a Browse button.
 
 const railIcon = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>'
@@ -564,13 +564,9 @@ function railGroups() {
 function showRail(current) {
   const rail = $('rail')
   if (!current) { rail.hidden = true; return }
-  const { module, tab, doc } = current
+  const { module, doc } = current
   const here = (cond) => cond ? ' aria-current="page"' : ''
-  const moduleLink = m => {
-    const open = m.key === module
-    const branch = open ? `<ul class="railBranch">${MODULE_TABS.map(([k, title]) => `<li><a href="#${m.key}${k ? '/' + k : ''}"${here(k === tab)}>${title}</a></li>`).join('')}</ul>` : ''
-    return `<li class="area-${esc(m.area)}"><a class="railModule${open ? ' open' : ''}" href="#${m.key}">${icon(m.icon, 18)}<span>${esc(m.title)}</span></a>${branch}</li>`
-  }
+  const moduleLink = m => `<li class="area-${esc(m.area)}"><a class="railModule" href="#${m.key}"${here(m.key === module)}>${icon(m.icon, 18)}<span>${esc(m.title)}</span></a></li>`
   const scroll = [rail.scrollTop, rail.querySelector('.railList')?.scrollTop || 0]
   const wasOpen = rail.classList.contains('open')
   rail.innerHTML = `<button type="button" class="railToggle" aria-expanded="${wasOpen}" aria-controls="railList">${railIcon}<span>${module ? esc(byKey[module].title) : 'Docs'}</span><small>Browse modules and docs</small></button>
@@ -602,7 +598,7 @@ async function route() {
   let title = 'Apps for Dataverse'
   if (!parts.length || parts[0] === 'search') showRail(null)
   else if (parts[0] === 'docs') showRail({ doc: parts.join('/') })
-  else if (byKey[parts[0]]) showRail({ module: parts[0], tab: parts[1] === 'tables' && parts[2] ? 'tables' : (parts[1] || '') })
+  else if (byKey[parts[0]]) showRail({ module: parts[0] })
   else showRail({})
   if (!parts.length) {
     inspector.mount(null)

@@ -248,13 +248,9 @@ a.tile.inspected, a.item.inspected { border-color: var(--accent); }
 .railModule, .railDoc { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 38px; padding: 6px 9px; border-radius: 7px; color: var(--text); text-decoration: none; font-size: .9375rem; font-weight: 600; line-height: 1.3; }
 .railModule svg { flex: none; color: var(--dc, var(--accent)); }
 .railModule:hover, .railDoc:hover { background: var(--surface-muted); color: var(--accent); }
-.railModule.open { background: var(--surface-muted); color: var(--accent-strong); }
+.railModule[aria-current] { color: var(--accent-strong); background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
 .railDoc { font-weight: 500; font-size: .875rem; min-height: 34px; color: var(--text-muted); }
 .railDoc[aria-current] { color: var(--accent-strong); background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); font-weight: 650; }
-.railBranch { margin: 2px 0 6px 22px !important; padding: 0 0 0 8px !important; border-left: 1px solid var(--border); }
-.railBranch a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-muted); text-decoration: none; font-size: .875rem; font-weight: 500; }
-.railBranch a:hover { background: var(--surface-muted); color: var(--accent); }
-.railBranch a[aria-current] { color: var(--accent-strong); background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); font-weight: 650; }
 
 @media screen and (min-width: 900px) {
   #page:has(> #rail:not([hidden])) { display: grid; grid-template-columns: clamp(200px, 15vw, 240px) minmax(0, 1fr); gap: clamp(18px, 1.6vw, 28px); align-items: start; max-width: 112rem; }
