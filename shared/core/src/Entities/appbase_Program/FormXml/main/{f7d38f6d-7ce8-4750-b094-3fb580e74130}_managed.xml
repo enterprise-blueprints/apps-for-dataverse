@@ -323,38 +323,6 @@
                     <row />
                   </rows>
                 </section>
-                <section name="secServices" id="{31312B4D-729F-4E5D-9934-3564E84E3C13}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
-                  <labels>
-                    <label description="Services" languagecode="1033" />
-                  </labels>
-                  <rows>
-                    <row />
-                    <row>
-                      <cell id="{F1508738-A954-486D-A04F-1DB2E932D1D8}" locklevel="0" colspan="1" rowspan="4">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                        <control id="subgrid_appbase_service_Program" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
-                          <parameters>
-                            <RecordsPerPage>4</RecordsPerPage>
-                            <AutoExpand>Fixed</AutoExpand>
-                            <EnableQuickFind>false</EnableQuickFind>
-                            <EnableViewPicker>false</EnableViewPicker>
-                            <EnableChartPicker>true</EnableChartPicker>
-                            <ChartGridMode>All</ChartGridMode>
-                            <RelationshipName>appbase_service_Program</RelationshipName>
-                            <TargetEntityType>appbase_service</TargetEntityType>
-                            <ViewId>{5cfcd3af-db60-4ed8-846f-397563acc94f}</ViewId>
-                            <ViewIds>{5cfcd3af-db60-4ed8-846f-397563acc94f}</ViewIds>
-                          </parameters>
-                        </control>
-                      </cell>
-                    </row>
-                    <row />
-                    <row />
-                    <row />
-                  </rows>
-                </section>
               </sections>
             </column>
           </columns>
