@@ -10,11 +10,11 @@ Work happens at the table level first: which records each module has, compared w
 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 
-1. **Decide the domain-to-module mapping.** The table under [Domains](#domains) shows how well each module fits each domain. Financial Management's split is decided. HR Administration and Dispute Resolution each stretch across three domains too, and four domains have no module.
+1. **Decide the domain-to-module mapping.** The table under [Domains](#domains) shows how well each module fits each domain. Financial Management's split is decided, and records shared within a business area go in area solutions in the Core layer. HR Administration and Dispute Resolution each stretch across three domains too, and four domains have no module.
 2. **Decide the open questions in the Investigations crosswalk.** These are how complainants' identities are protected, how the case lifecycle lines up with the library's, and how referrals are structured. People are settled: every person is a contact. See [Decisions this crosswalk raises](crosswalks/investigations.md#decisions-this-crosswalk-raises).
 3. **Add the missing Inspector General records to Investigations,** in the groups the crosswalk suggests, starting with complainant protection.
 4. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
-5. **Script the crosswalk.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes.
+5. **Script the crosswalk and a dependency check.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes. Add a check that no solution depends on one beside or above it in the [layers](design-conventions.md#small-modules-in-layers), to run after each export.
 6. **Bind the library's Power Platform implementations to modules.** Each domain's `impl.power-platform` lists a product for each component. Where a module delivers a component, the binding can name it.
 
 ## Open items
@@ -30,6 +30,7 @@ The maintainer picks from this list. When an item is finished, remove it here an
 | Member Organizations and Knowledge Management have no sample data. | Administrative, Workforce | Add sample data when their domains are settled. |
 | Several modules' sample data points to contacts that aren't in any data file, so those lookups load empty. | Personnel Security, Programs and Services, Request Tracker, Time, Travel & Expenses | Add the missing contacts to Core's sample data, or clear the references. |
 | Nine modules' descriptions still describe them as serving commercial or cross-industry organizations, though this is a public sector reference. | `BUILD.md` in Investigations, Programs and Services, Financial Management, IT Service Management, Operational Excellence, Gamification, HR Benefits, HR Recruiting, and Time, Travel & Expenses | Rewrite each description for public sector agencies, ideally once its domain mapping is settled. |
+| HR Administration has its own Grade Rank, Pay Grade, Rank and Job Classification Series tables, while Core has Grade-Rank, Pay Grade and Job Series. | HR Administration, Core | Merge them when HR Administration splits, into Core or Core Workforce. |
 | `ui-tools` still accepts `gov-data.zip` as a fallback, though every module now uses `data.zip`. | `ui-tools/backend/routers/deployment.py`, `ui-tools/scripts/Import-Data.ps1` | Remove the fallback. |
 
 ## Field cleanup
@@ -53,7 +54,7 @@ The library has twenty core federal domains. Fit says how many of a domain's rec
 | [Workplace misconduct and discipline](https://enterprise-blueprints.github.io/#misconduct) | Dispute Resolution | Strong | Report, inquiry, statements, corrective action and appeal match. HR Administration's disciplinary action also fits. | |
 | [Federal hiring](https://enterprise-blueprints.github.io/#hiring) | HR Recruiting | Strong | Requisition, posting, application, evaluation, interview, selection, offer and pre-hire checks match. | |
 | [Federal learning and development](https://enterprise-blueprints.github.io/#learning) | Training and Certification | Strong | Course, learning path, session, completion and mandatory requirements match. | |
-| [Federal contract administration](https://enterprise-blueprints.github.io/#contracts) | Contract Administration, split from Financial Management | Strong | *Decided:* Financial Management splits into Budget, Acquisition and Contract Administration over a shared financial layer. Contract, modification, deliverable, line and milestone match. | |
+| [Federal contract administration](https://enterprise-blueprints.github.io/#contracts) | Contract Administration, split from Financial Management | Strong | *Decided:* Financial Management splits into Budget, Acquisition and Contract Administration, with the records they share, such as contracts, funding sources and financial classifications, in a Core Financial solution. Contract, modification, deliverable, line and milestone match. | |
 | [Budget formulation and execution](https://enterprise-blueprints.github.io/#budget) | Budget, split from Financial Management | Partial | *Decided,* as above. Budget, line items, funding sources and commitments match. | |
 | [Federal acquisition](https://enterprise-blueprints.github.io/#acquisition) | Acquisition, split from Financial Management | Partial | *Decided,* as above. Purchase request, procurement package and purchase order match. | |
 | [Federal position management and classification](https://enterprise-blueprints.github.io/#positions) | HR Administration | Partial | Position, position description, classification, series and grade match. | |

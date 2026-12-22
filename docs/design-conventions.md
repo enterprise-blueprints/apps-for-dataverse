@@ -12,11 +12,21 @@ Modules sit in layers, and a module may depend only on the layers below it:
 
 | Layer | Holds | May depend on |
 | --- | --- | --- |
-| Core | Reference data and records every module uses, such as people, organization units, locations and fiscal periods | Nothing in this repository |
-| Shared | Platform solutions and records several domain modules need, such as Process Automation | Core |
+| Core | The main Core solution holds reference data and records every module uses, such as people, organization units, locations and fiscal periods. Area solutions beside it, such as Core Workforce and Core Financial, hold records that several domain modules in one business area share. | Main Core: nothing in this repository. An area solution: main Core only. |
+| Shared | Cross-functional features any module can use, such as process automation and document management. Shared modules don't hold domain records. | Core |
 | Domain modules | One domain's records and apps | Core and Shared |
 
-**No domain module depends on another domain module.** That covers solution dependencies, lookups, forms, views and sample data. When two domain modules need the same record, it moves down to Shared or Core, and a lookup that would point sideways or upward is dropped. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of Core and Shared alone.
+**No domain module depends on another domain module.** That covers solution dependencies, lookups, forms, views and sample data. A lookup that would point sideways or upward is dropped.
+
+### Records shared within a business area
+
+When several domain modules in one business area need the same record, it goes in that area's Core solution. For example, Position belongs in Core Workforce, because Hiring, Positions and Personnel all work with positions. Contract belongs in Core Financial, because Acquisition awards contracts and Contract Administration manages them. Area solutions don't depend on each other, and the main Core doesn't depend on them. An installation includes only the area solutions its domain modules need.
+
+Area solutions are developed in the Core environment, next to the main Core. They sit below Shared, so their tables can't point to Shared features. A Shared feature can still point to them, and a domain module can add a column to an area table when it needs one.
+
+A separate foundation layer, with its own environment between Shared and the domain modules, would let these records use Shared features too. It's left for later, because each layer needs its own development environment. If one is added, the area solutions move up to it whole, which is far easier than moving tables between solutions.
+
+Because the main Core and its area solutions are developed unmanaged in one environment, the main Core can pick up a reference to an area table without warning. Check each solution's dependencies after exporting it. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of Core and Shared alone.
 
 ## People are contacts
 
