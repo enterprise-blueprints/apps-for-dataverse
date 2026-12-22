@@ -77,7 +77,7 @@ function tiles(items, here) {
   return `<ul class="tiles">${items.map(i => {
     const inner = `${icon(i.icon, 20)}<span>${esc(i.title)}</span>`
     const other = i.module && i.module !== here ? `<span class="tag">${esc(byKey[i.module].title)}</span>` : ''
-    return `<li>${i.module ? `<a class="tile" href="${tableHref(i.module, i.table)}">${inner}${other}</a>` : `<span class="tile tile--plain" title="A standard Dataverse table">${inner}<span class="tag">Standard</span></span>`}</li>`
+    return `<li>${i.module ? `<a class="tile" href="${tableHref(i.module, i.table)}">${inner}${other}</a>` : `<span class="tile tile--plain" title="The standard Dataverse ${esc(i.standardTitle || i.title)} table">${inner}<span class="tag">${esc(i.standardTitle && i.standardTitle !== i.title ? i.standardTitle : 'Standard')}</span></span>`}</li>`
   }).join('')}</ul>`
 }
 

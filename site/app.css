@@ -69,8 +69,9 @@ aside .box h3 { font-size: 1rem; }
 
 /* ---------- Group maps ---------- */
 
-.groups { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin-bottom: 2rem; align-items: start; }
-.group { padding: 1rem 1rem .75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-muted); }
+/* Columns, not a grid, so each group sits right under the one above instead of leaving the gap a taller neighbor makes. */
+.groups { columns: 19rem; column-gap: 1rem; margin-bottom: 2rem; }
+.group { break-inside: avoid; margin-bottom: 1rem; padding: 1rem 1rem .75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-muted); }
 .group h2 { font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .65rem; }
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
 .tile { display: flex; align-items: center; gap: .6rem; padding: .5rem .7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 550; font-size: .9375rem; }
@@ -135,8 +136,8 @@ tr.flash, .flash { animation: flash 2.4s ease-out; }
 
 /* ---------- Choices and app ---------- */
 
-.choice-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); align-items: start; }
-.choice { margin: 0; }
+.choice-grid { columns: 24rem; column-gap: 1rem; }
+.choice { margin: 0 0 1rem; break-inside: avoid; }
 .choice .line { align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .choice .used { margin: 6px 0 10px; }
 .opts-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }

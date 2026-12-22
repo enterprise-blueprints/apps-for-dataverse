@@ -232,6 +232,8 @@ def build():
                         item["title"] = item["title"] or (owners[item["table"]][1]["plural"] if item["table"] in owners else ref["title"])
                         item["module"] = s.key if item["table"] in own else ref["module"]
                         item["icon"] = owners[item["table"]][1]["icon"] if item["table"] in owners else None
+                        if item["table"] not in owners:  # a standard table, perhaps under another name, such as Account as Manufacturers
+                            item["standardTitle"] = ref["title"]
         design = s.folder / "DESIGN.md"
         requires = []
         for unique, version in sorted(s.requires.items()):
