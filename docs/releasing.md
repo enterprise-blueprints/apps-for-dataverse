@@ -10,14 +10,18 @@ Every solution has a four-part version in its `src/Other/Solution.xml`: Major.Mi
 
 | Part | Goes up when | Example |
 | --- | --- | --- |
-| Major | An upgrade would remove something existing installations have or rely on, such as a table, a column, a choice value or a flow, or the solution's unique name changes. | Removing the intake's reporter fields |
-| Minor | The release adds something, such as a table, a column, a form or a view. | Adding the complainant tables |
+| Major | The release removes something existing installations have or rely on, such as a table, a column, a choice value or a flow, or the solution's unique name changes. | Removing the intake's reporter fields |
+| Minor | The release adds or changes something, such as a table, a column, a form or a view. | Adding the complainant tables |
 | Build | The release only fixes things. | Correcting a view's columns |
 | Revision | A managed copy in a dev environment needs an upgrade between releases. | Removing a component from a managed install in APP BASE - APPS |
 
-`Solution.xml` carries the **next release's version** while work is in progress. The first change after a release sets it: Minor goes up by default, Major goes up instead if the change is breaking, and Build goes up if it's only a fix. A later breaking change in the same cycle raises it to the next Major. Revision stays 0 unless a dev environment needs it, and then the release carries that revision.
+**Versions change at release, not while work is in progress.** Between releases, `Solution.xml` keeps the last release's version. Breaking changes pile up under Unreleased, and the release raises Major once for all of them.
 
-A new unique name makes Dataverse treat the solution as a different one, so a renamed solution starts its next Major. Hiring, Learning, Contact Center and Adjudication are at 2.0.0.0 for that reason.
+The release script works out the version from the Unreleased section. A **Breaking:** entry raises Major. Otherwise any Added, Changed or Removed entry raises Minor, and Fixed alone raises Build. `--version` overrides it.
+
+The one change between releases is Revision. When a dev environment has the solution installed as managed and needs an upgrade, raise Revision in `Solution.xml`. The release keeps any version that's higher than the computed one, so it never falls below what a dev environment has installed. That's why Core is at 1.3.0.0 and Knowledge Management at 1.9.0.0 ahead of their releases: dev environments installed those versions as managed.
+
+A new unique name makes Dataverse treat the solution as a different one, so a renamed solution releases as its next Major. Hiring, Learning, Contact Center and Adjudication each have a breaking entry saying so.
 
 ## Changelog
 
@@ -46,12 +50,13 @@ Run these from the repository root.
    - The module has no uncommitted changes.
    - Every required solution sits in a lower layer and has a released version that's high enough.
 
-   `python .scripts/release.py status` lists every solution with its version, last release and Unreleased entries.
+   `python .scripts/release.py status` lists every solution with its version, last release, next version and Unreleased entries.
 2. **Prepare.** `python .scripts/release.py prepare <folder>` does these:
-   - Runs the checks.
+   - Works out the version and runs the checks.
+   - Sets the version in `Solution.xml`.
    - Stamps the changelog with the version and today's date.
    - Builds the Release packages into `.releases/<module>/v<version>/`, named `App-Base-<Name>-Managed-v<version>.zip` and `App-Base-<Name>-v<version>.zip`, along with `release-notes.md`. The notes hold the changelog section, the required solutions and which package to use.
-   - Stages the changelog.
+   - Stages the changelog and `Solution.xml`.
 
    `.releases/` is ignored by git.
 3. **Commit.** Commit as `Release <Name> v<version>`.

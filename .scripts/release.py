@@ -7,7 +7,13 @@ Usage (from the repository root):
     python .scripts/release.py publish <module-folder>
 
 check    runs the release checks and changes nothing.
-prepare  runs the checks, stamps the changelog with the version and today's date,
+The release version comes from the changelog's Unreleased section: a
+**Breaking:** entry raises Major, any other Added, Changed or Removed entry
+raises Minor, and Fixed alone raises Build, counted from the last release.
+If Solution.xml is already higher, because a dev environment needed a managed
+upgrade, its version is used. --version overrides both.
+
+prepare  runs the checks, sets Solution.xml to the release version, stamps the changelog with the version and today's date,
          builds the Release packages into .releases/<module>/v<version>/ with
          release notes, and stages the changelog. It doesn't commit, tag or push.
 publish  creates the tag <module>/v<version>, pushes it and creates the GitHub
@@ -91,6 +97,26 @@ class Solution:
         return m.group(1).strip() if m else None
 
 
+def next_version(sol):
+    """The version the next release gets, worked out from the Unreleased entries."""
+    base = sol.last_release()
+    section = sol.unreleased_section() or ""
+    if not base:
+        return sol.version if VERSION_RE.match(sol.version) else None
+    major, minor, build, _ = vtuple(base)
+    if "**Breaking:**" in section:
+        computed = f"{major + 1}.0.0.0"
+    elif re.search(r"^### (Added|Changed|Removed)", section, re.M):
+        computed = f"{major}.{minor + 1}.0.0"
+    elif re.search(r"^### Fixed", section, re.M):
+        computed = f"{major}.{minor}.{build + 1}.0"
+    else:
+        return None
+    if VERSION_RE.match(sol.version) and vtuple(sol.version) > vtuple(computed):
+        return sol.version
+    return computed
+
+
 def all_solutions():
     found = []
     for xml in sorted(ROOT.glob("*/*/src/Other/Solution.xml")):
@@ -163,16 +189,16 @@ def report(sol, version, errors, warnings):
 
 
 def cmd_status(_):
-    print(f"{'Solution':34} {'Layer':10} {'Version':10} {'Released':10} Unreleased entries")
+    print(f"{'Solution':34} {'Layer':10} {'Version':10} {'Released':10} {'Next':10} Unreleased entries")
     for s in all_solutions():
         section = s.unreleased_section()
         entries = len(re.findall(r"^- \S", section or "", re.M))
-        print(f"{s.short_name:34} {s.layer[1]:10} {s.version:10} {s.last_release() or '-':10} {entries if section is not None else 'no changelog'}")
+        print(f"{s.short_name:34} {s.layer[1]:10} {s.version:10} {s.last_release() or '-':10} {(next_version(s) or '-') if entries else '-':10} {entries if section is not None else 'no changelog'}")
 
 
 def cmd_check(args):
     sol = find(args.module)
-    version = args.version or sol.version
+    version = args.version or next_version(sol) or sol.version
     errors, warnings = checks(sol, version)
     report(sol, version, errors, warnings)
     return 1 if errors else 0
@@ -197,10 +223,13 @@ def release_notes(sol, version, section):
 
 def cmd_prepare(args):
     sol = find(args.module)
-    version = args.version or sol.version
+    version = args.version or next_version(sol) or sol.version
     errors, warnings = checks(sol, version)
     report(sol, version, errors, warnings)
     if errors:
+        return 1
+    if VERSION_RE.match(sol.version) and vtuple(version) < vtuple(sol.version):
+        print(f"  error: {version} is below Solution.xml's {sol.version}, which a dev environment may have installed.")
         return 1
     if version != sol.version:
         xml = sol.folder / "src" / "Other" / "Solution.xml"
