@@ -535,7 +535,7 @@ function createInspector() {
       if (href === location.hash) { e.preventDefault(); close(false); route() }
       return
     }
-    if (href?.startsWith('#') && !el.closest('.crumb,.tabs') && open(el, href)) { e.preventDefault(); return }
+    if (href?.startsWith('#') && !el.closest('.crumb,.tabs,#rail') && open(el, href)) { e.preventDefault(); return }
     if (stack.length && !wide() && !panel.contains(el)) close(false)
   })
   document.addEventListener('keydown', e => {
@@ -546,6 +546,46 @@ function createInspector() {
   return { mount, open, close }
 }
 const inspector = createInspector()
+
+// ---------- Rail ----------
+// The list of modules and docs on the left of module, table and docs pages, as in the library site.
+// The current module opens to show its pages. The rail stays mounted from page to page, so it keeps its
+// scroll position; on a narrow screen it folds into a Browse button.
+
+const railIcon = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>'
+function railGroups() {
+  const groups = [['Core and shared features', SITE.modules.filter(m => m.area === 'core' || m.area === 'shared')]]
+  for (const area of AREA_ORDER.slice(2)) {
+    const list = SITE.modules.filter(m => m.area === area)
+    if (list.length) groups.push([list[0].areaTitle, list])
+  }
+  return groups.filter(([, list]) => list.length)
+}
+function showRail(current) {
+  const rail = $('rail')
+  if (!current) { rail.hidden = true; return }
+  const { module, tab, doc } = current
+  const here = (cond) => cond ? ' aria-current="page"' : ''
+  const moduleLink = m => {
+    const open = m.key === module
+    const branch = open ? `<ul class="railBranch">${MODULE_TABS.map(([k, title]) => `<li><a href="#${m.key}${k ? '/' + k : ''}"${here(k === tab)}>${title}</a></li>`).join('')}</ul>` : ''
+    return `<li class="area-${esc(m.area)}"><a class="railModule${open ? ' open' : ''}" href="#${m.key}">${icon(m.icon, 18)}<span>${esc(m.title)}</span></a>${branch}</li>`
+  }
+  const scroll = [rail.scrollTop, rail.querySelector('.railList')?.scrollTop || 0]
+  const wasOpen = rail.classList.contains('open')
+  rail.innerHTML = `<button type="button" class="railToggle" aria-expanded="${wasOpen}" aria-controls="railList">${railIcon}<span>${module ? esc(byKey[module].title) : 'Docs'}</span><small>Browse modules and docs</small></button>
+  <div class="railList" id="railList">${railGroups().map(([title, list]) => `<p class="kicker">${esc(title)}</p><ul>${list.map(moduleLink).join('')}</ul>`).join('')}
+  <p class="kicker">Docs</p><ul>${SITE.docs.map(d => `<li><a class="railDoc" href="#${esc(d.route)}"${here(d.route === doc)}>${esc(d.title)}</a></li>`).join('')}</ul></div>`
+  rail.hidden = false
+  rail.scrollTop = scroll[0]
+  rail.querySelector('.railList').scrollTop = scroll[1]
+  rail.querySelector('.railToggle').addEventListener('click', e => {
+    const open = rail.classList.toggle('open')
+    e.currentTarget.setAttribute('aria-expanded', String(open))
+  })
+}
+// Following a link in the folded rail closes it.
+$('rail').addEventListener('click', e => { if (e.target.closest('a')) { $('rail').classList.remove('open'); $('rail').querySelector('.railToggle')?.setAttribute('aria-expanded', 'false') } })
 
 // ---------- Router ----------
 
@@ -560,6 +600,10 @@ async function route() {
   const homeLike = !parts.length || parts[0] === 'search'
   if (path !== lastPath && !(homeLike && $('catalog'))) { $('hero').innerHTML = ''; $('bands').innerHTML = '' }
   let title = 'Apps for Dataverse'
+  if (!parts.length || parts[0] === 'search') showRail(null)
+  else if (parts[0] === 'docs') showRail({ doc: parts.join('/') })
+  else if (byKey[parts[0]]) showRail({ module: parts[0], tab: parts[1] === 'tables' && parts[2] ? 'tables' : (parts[1] || '') })
+  else showRail({})
   if (!parts.length) {
     inspector.mount(null)
     if (path !== lastPath || !$('catalog')) home()
