@@ -59,6 +59,11 @@ STANDARD_TABLES = {
 SUBGRID_CLASS = "{e7a81278-8635-4d9e-8d4d-59480b391c5b}"
 
 
+
+def in_order(paths):
+    """Sort paths the same way on every system: Windows ignores case, Linux doesn't."""
+    return sorted(paths, key=lambda p: p.as_posix().casefold())
+
 def read_xml(path: Path):
     return ET.fromstring(path.read_text(encoding="utf-8-sig"))
 
@@ -121,7 +126,7 @@ def icons(src: Path):
     folder = src / "WebResources"
     if not folder.exists():
         return found
-    for meta in folder.glob("*.data.xml"):
+    for meta in in_order(folder.glob("*.data.xml")):
         root = read_xml(meta)
         if text(root, "WebResourceType") != "11":
             continue
@@ -148,7 +153,7 @@ def global_choices(src: Path):
     folder = src / "OptionSets"
     if not folder.exists():
         return found
-    for file in sorted(folder.glob("*.xml")):
+    for file in in_order(folder.glob("*.xml")):
         root = read_xml(file)
         name = root.get("Name")
         found[name.lower()] = {
@@ -168,7 +173,7 @@ def relationships(src: Path):
     folder = src / "Other" / "Relationships"
     if not folder.exists():
         return found
-    for file in sorted(folder.glob("*.xml")):
+    for file in in_order(folder.glob("*.xml")):
         for rel in read_xml(file).findall("EntityRelationship"):
             if text(rel, "EntityRelationshipType") != "OneToMany":
                 continue
@@ -255,7 +260,7 @@ def views(folder: Path, columns):
     """Public views (query type 0) with the columns they show."""
     titles = {c["logical"]: c["title"] for c in columns}
     found = []
-    for file in sorted(folder.glob("*.xml")) if folder.exists() else []:
+    for file in in_order(folder.glob("*.xml")) if folder.exists() else []:
         query = read_xml(file).find("savedquery")
         if query is None or text(query, "querytype") != "0":
             continue
@@ -278,7 +283,7 @@ def root_behaviors(src: Path):
 def tables(src: Path, prefix: str):
     found = []
     behaviors = root_behaviors(src)
-    for entity_xml in sorted((src / "Entities").glob("*/Entity.xml")):
+    for entity_xml in in_order((src / "Entities").glob("*/Entity.xml")):
         root = read_xml(entity_xml)
         info = root.find("./EntityInfo/entity")
         schema = text(root, "Name")
@@ -298,7 +303,7 @@ def tables(src: Path, prefix: str):
             continue  # a table the solution only refers to
         cols.sort(key=lambda c: (c["logical"] != primary_name(info), c["title"].lower()))
         folder = entity_xml.parent
-        main = sorted(p for p in (folder / "FormXml" / "main").glob("*.xml") if not p.stem.endswith("_managed")) if (folder / "FormXml" / "main").exists() else []
+        main = [p for p in in_order((folder / "FormXml" / "main").glob("*.xml")) if not p.stem.endswith("_managed")] if (folder / "FormXml" / "main").exists() else []
         forms = [f for f in (form_layout(p, cols) for p in main) if f]
         found.append({
             "logical": schema.lower(),
@@ -331,8 +336,8 @@ def primary_name(info):
 
 def app(src: Path):
     """The model-driven app: its name, description and site map groups."""
-    module = next(iter(sorted((src / "AppModules").glob("*/AppModule.xml"))), None) if (src / "AppModules").exists() else None
-    sitemap = next(iter(sorted((src / "AppModuleSiteMaps").glob("*/AppModuleSiteMap.xml"))), None) if (src / "AppModuleSiteMaps").exists() else None
+    module = next(iter(in_order((src / "AppModules").glob("*/AppModule.xml"))), None) if (src / "AppModules").exists() else None
+    sitemap = next(iter(in_order((src / "AppModuleSiteMaps").glob("*/AppModuleSiteMap.xml"))), None) if (src / "AppModuleSiteMaps").exists() else None
     if not module and not sitemap:
         return None
     out = {"title": "", "description": "", "groups": []}

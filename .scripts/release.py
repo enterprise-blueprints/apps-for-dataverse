@@ -119,7 +119,7 @@ def next_version(sol):
 
 def all_solutions():
     found = []
-    for xml in sorted(ROOT.glob("*/*/src/Other/Solution.xml")):
+    for xml in sorted(ROOT.glob("*/*/src/Other/Solution.xml"), key=lambda p: p.as_posix().casefold()):
         folder = xml.parent.parent.parent
         if folder.parts[-2] == "test":
             continue
@@ -293,7 +293,12 @@ def cmd_publish(args):
     result = run(["gh", "release", "create", tag, "--title", f"{sol.short_name} {version}",
                   "--notes-file", str(notes), *map(str, assets)])
     print(result.stdout.strip())
-    print("Next: rebuild the docs site so it shows this release: python .scripts/site/build.py")
+    # The push to main built the docs site before the tag existed; deploy it again so it shows this release.
+    site = run(["gh", "workflow", "run", "pages.yml", "--ref", "main"], check=False)
+    if site.returncode == 0:
+        print("Started the docs site deploy: gh run list --workflow pages.yml --limit 1")
+    else:
+        print("Couldn't start the docs site deploy; run: gh workflow run pages.yml --ref main")
     return 0
 
 

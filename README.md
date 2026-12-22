@@ -4,6 +4,8 @@
 
 Welcome to Enterprise Blueprints: Apps for Dataverse, a collection of standardized, reusable starter app templates for Microsoft Dataverse, purpose-built for common business processes across industries. Each module defines entities, relationships, and field specifications that align with real-world operational needs. By adopting these apps, organizations and solution builders can accelerate Power Platform and Dynamics 365 deployments, ensure data consistency across programs, and reduce the cost of custom development. Whether you are building case management, process tracking, asset management, or other business solutions, these modules provide a ready-to-use foundation that is extensible, interoperable, and maintained under an open MIT license.
 
+The [docs site](https://enterprise-blueprints.github.io/apps-for-dataverse/) lets you explore each module's tables, columns, choices, relationships, forms, views and app, with its design notes, changelog and downloads.
+
 ## 📁 Repository Structure
 
 Solutions are organized into domain-based categories:

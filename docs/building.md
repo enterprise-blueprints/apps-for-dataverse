@@ -112,20 +112,21 @@ Order matters, and getting it wrong either fails or loses data.
 
 The docs site shows every module's tables, columns, choices, relationships, forms, views and app navigation, along with its design notes, changelog, downloads and these docs. [`.scripts/site/build.py`](../.scripts/site/build.py) generates it from each module's `src` folder, so it always matches what the solution installs.
 
+- The site is published at https://enterprise-blueprints.github.io/apps-for-dataverse/. The [Pages workflow](../.github/workflows/pages.yml) builds and deploys it on every push to `main`, and builds it as a check on pull requests.
 - `python .scripts/site/build.py` builds the site into `_site/`, which git ignores. Open `_site/index.html` in a browser, or add `--serve` to serve it at http://localhost:4331/.
 - `site/` holds the page, its script and its styles. `site.css` is a copy of the library site's stylesheet, so the two sites look alike; put this site's own styles in `app.css`.
-- The build needs the `markdown` package: `pip install markdown`.
+- The build needs the `markdown` package: `pip install -r site/requirements.txt`.
 
 ### Keeping it current
 
 Most of the site comes straight from the source, so changing a module changes its pages. These are the parts that need a person:
 
-- **After changing a module,** rebuild and look at its pages: the Data model map and diagram, each changed table, and its Choices and App tabs. A new table with no icon shows a blank badge, and a table or column without a description shows "No description yet". Descriptions come from Dataverse, so writing them in the solution improves the app and the site together.
+- **After changing a module,** rebuild locally and look at its pages before you push: the Data model map and diagram, each changed table, and its Choices and App tabs. A new table with no icon shows a blank badge, and a table or column without a description shows "No description yet". Descriptions come from Dataverse, so writing them in the solution improves the app and the site together.
 - **When a module is ready to show,** add it to [`site/modules.json`](../site/modules.json). That file lists the modules the site shows and holds what the source can't supply: a summary, the table whose icon stands for the module, its library domain and its crosswalk. The build lists how many solutions aren't on the site yet.
 - **When adding a doc** to `docs/`, add it to the `DOCS` list in `build.py` with a one-line summary. Crosswalks in `docs/crosswalks/` are picked up on their own.
-- **After publishing a release,** rebuild so the module's download button and Requires box show it. The build reads the release tags from your local git, so run `git fetch --tags` first on another machine. See [Releasing a solution](releasing.md#releasing-a-solution).
+- **After publishing a release,** the site needs a new deploy so the module's download button and Requires box show it. `release.py publish` starts one, because the push to `main` built the site before the tag existed. If it couldn't, start the workflow from the Actions tab or with `gh workflow run pages.yml --ref main`. Local builds read the release tags from your own git, so run `git fetch --tags` first on another machine. See [Releasing a solution](releasing.md#releasing-a-solution).
 
-The build checks itself and stops with a list of problems when one of these is wrong:
+The build checks itself and stops with a list of problems when one of these is wrong, so a pull request or push that breaks the site fails its check instead of deploying:
 
 - A link between site pages goes to a page or an anchor that doesn't exist.
 - A Markdown link goes to a file in the repository that doesn't exist.

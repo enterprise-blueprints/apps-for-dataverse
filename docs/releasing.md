@@ -62,7 +62,7 @@ Run these from the repository root.
 3. **Commit.** Commit as `Release <Name> v<version>`.
 4. **Push.** The maintainer decides when to push.
 5. **Publish.** `python .scripts/release.py publish <folder>` runs after the push and only on the maintainer's go-ahead. It creates and pushes the tag `<module>/v<version>`, for example `investigations/v1.3.0.0`. Then it creates the GitHub release titled `<Name> <version>` with the notes and both packages.
-6. **Refresh the docs site.** Run `python .scripts/site/build.py` so the module's download button, its Changes page and the Requires box of modules that depend on it show the new release. See [The docs site](building.md#the-docs-site).
+6. **Check the docs site.** `publish` starts the Pages workflow, which deploys the site so the module's download button and the Requires box of modules that depend on it show the new release. Check that the run finished with `gh run list --workflow pages.yml --limit 1`. See [The docs site](building.md#the-docs-site).
 
 The managed package is the one to install in test and production. The unmanaged package is for development environments that customize the solution.
 

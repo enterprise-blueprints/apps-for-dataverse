@@ -21,7 +21,8 @@ data-generator
 .temp/
 .choice-scripts/
 .design
-.github/
+.github/*
+!.github/workflows/
 test/captures
 .redos
 /design
