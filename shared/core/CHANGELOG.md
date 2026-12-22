@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+## [1.4.0.0] - 2026-12-22
+
 ### Added
 - Sample data: the contractor and grantee whistleblower law (41 U.S.C. 4712) as a legal authority, and two agreements, a contract and a grant, which Investigations' sample reprisal complaints use
 - Security roles: Core - User, for everyone who uses a module app, and Core - Reference Data Manager, for the people who keep Core's reference data. The Core app is mapped to Core - Reference Data Manager. See the security roles section of the design conventions.
