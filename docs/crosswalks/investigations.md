@@ -33,7 +33,7 @@ These are candidates to add to the module. The groups are a suggested order.
 
 **Protecting complainants.** These come first, because the library treats source protection as a design principle rather than a feature.
 
-- **Complainant**, which keeps the person's identity apart from the complaints they make.
+- **Complainant**, which keeps the person's identity apart from the complaints they make. Under this project's modeling rule, a complainant is a contact, not a table of its own. The protection comes from securing the intake's link to that contact. See [decision 2](#decisions-this-crosswalk-raises).
 - **Identity disclosure**, which logs each time a complainant's identity is shared, why, and with whose approval.
 - **Reprisal complaint**, which follows a whistleblower reprisal complaint from receipt through findings to a decision and relief. It has its own lifecycle and statutory deadlines.
 
@@ -76,8 +76,8 @@ These are candidates to offer the library's investigations domain.
 
 ## Decisions this crosswalk raises
 
-1. **How people are modeled.** Nearly every person lookup in the module points to Contact. That includes staff roles like Lead Investigator, Received By and Screened By, as well as subjects and witnesses. The library separates agents, who are staff, from people in a case. Staff lookups could point to users, or to a personnel table in Core, while case parties stay contacts.
-2. **How complainants are protected.** The module keeps the reporter's name and contact details on the intake record, where anyone who can read the intake can see them. The library keeps identities in a separate record, with a disclosure log. In Dataverse, that could be a Complainant table with its own security role, column-level security, or both.
+1. **How people are modeled.** *Decided: every person is a contact.* This applies across all modules, whatever the person's role: staff, complainants, subjects or witnesses. The module already does this, so lookups like Lead Investigator, Received By and Subject Person stay as they are. Where the library has a person entity, such as Complainant, Person in a case or an agent, the module uses Contact, with any role-specific data on a relationship record such as Investigation Party. This keeps the number of tables down across the modules.
+2. **How complainants are protected.** The module keeps the reporter's name and contact details as text on the intake record, where anyone who can read the intake can see them. Since complainants are contacts, the protection has to come from security rather than a separate table. One way is to drop the text fields and keep only the Reporter Person lookup. Column-level security on that lookup would then limit who can see which contact made the complaint, and an Identity disclosure record would log each time it's shared. That needs a decision on who belongs to the profile that can read it.
 3. **How the lifecycles line up.** The module's case status has 11 values, and the first two, Intake and Screening, belong to the complaint in the library. The library's case moves through six states: Opened, Active, Reported, With prosecutors, With the agency and Closed. The module's intake status (Received, Under Review, Screened, Assigned, Converted to Investigation, Declined, Referred, Duplicate) maps more closely to the library's complaint lifecycle (Received, Screened, Referred, Investigating, Closed).
 4. **Where a referral starts.** The library lets a complaint go to the agency without a case ever opening. The module's referral needs an investigation. A referral could look up either an intake or an investigation.
 5. **Whether agency and prosecutive referrals stay one table.** They have different people, deadlines and results, which argues for splitting them.

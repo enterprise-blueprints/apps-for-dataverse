@@ -9,7 +9,7 @@ Apps for Dataverse is a public sector reference: working Dataverse apps for the 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 
 1. **Confirm the domain-to-module mapping.** The table under [Domains](#domains) is a first draft, matched by name. Correct it before more crosswalks are written.
-2. **Decide the open questions in the Investigations crosswalk.** These are how people are modeled, how complainants' identities are protected and how the case lifecycle lines up with the library's. See [Decisions this crosswalk raises](crosswalks/investigations.md#decisions-this-crosswalk-raises).
+2. **Decide the open questions in the Investigations crosswalk.** These are how complainants' identities are protected, how the case lifecycle lines up with the library's, and how referrals are structured. People are settled: every person is a contact. See [Decisions this crosswalk raises](crosswalks/investigations.md#decisions-this-crosswalk-raises).
 3. **Add the missing Inspector General records to Investigations,** in the groups the crosswalk suggests, starting with complainant protection.
 4. **Offer the library what the app adds.** The evidence chain of custody, structured allegations and findings, recommendations and recoveries are candidates for the library's investigations domain. Record them in the library's backlog.
 5. **Script the crosswalk.** Generate the entity comparison from the library's `data/*.json` and the solutions' `src/Entities`, so each domain's crosswalk starts from the same facts and can be rerun when either side changes.
