@@ -1,6 +1,6 @@
 # Versions and releases
 
-[Backlog](backlog.md) · [Design conventions](design-conventions.md)
+[Backlog](backlog.md) · [Design conventions](design-conventions.md) · [Building and changing modules](building.md)
 
 Each solution is versioned and released on its own, as a GitHub release with a managed and an unmanaged package. This page sets the rules, and [`.scripts/release.py`](../.scripts/release.py) carries out the mechanical steps. The process is new and can change as we learn what works.
 

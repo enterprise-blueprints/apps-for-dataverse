@@ -1,0 +1,42 @@
+---
+name: change-a-module
+description: Use when adding, changing or removing tables, columns, choices, forms, views, navigation or sample data in this repository's Dataverse solutions (Core, Shared features or domain modules), or when porting a record from the Enterprise Blueprints library into a module. Covers the dev environment loop, the order for removals, and the changelog and docs that go with each change.
+---
+
+# Changing a module
+
+Read these before starting, and follow them:
+
+- `docs/building.md` covers the workflow, the order for removals and the mistakes already made. Its scripts are in `.scripts/dataverse`.
+- `docs/design-conventions.md` covers layering, names, column types, choices and people as contacts.
+- `docs/releasing.md` covers the changelog and versions.
+
+## Steps
+
+1. **Plan, then ask.** List the tables, columns (names, types, required), choices and values the change needs, following the conventions.
+   - Straight ports of existing components can go ahead.
+   - New tables, columns and choices go to the maintainer for review before they're built.
+   - Prefer a Core choice when its values fit.
+   - Say which changes are breaking.
+2. **Find the environment** where the solution is unmanaged: CORE for Core, SHARED for Shared features, APPS for domain modules. URLs are in `.config/environments.json`. Use `pac` with `--environment <url>`.
+3. **Change the schema** with a short script in the session's scratch folder that imports `.scripts/dataverse/dv.py` and `schema.py`, with `Dataverse("<ENV>", solution="<unique name>")`. After adding lookups, run `schema.remove_shells()`.
+4. **Publish and sync** from the module folder, never from inside `src`:
+   `pac solution publish` then `pac solution sync --solution-folder . --packagetype Both --async`.
+5. **Write forms, views and navigation** with `forms.py`. Add new tables to `AppModule.xml` and the site map, and to their `_managed` copies.
+6. **Build and import:** run `dotnet build`, `pac solution import --path bin/Debug/<project>.zip --async`, then `pac solution publish`.
+7. **Sync again and read the whole diff.** Check `src/Other/Solution.xml` for shell tables (`behavior="1"`) and for dependencies outside Core and Shared.
+8. **For removals, follow the order in `docs/building.md`.**
+   - For a column: take it off forms and views, import, then delete.
+   - For a choice value: add the new values, remap the records, then delete the old values.
+9. **Update the sample data** with `sample_data.py`, import it with `pac data import`, then spot-check the lookups.
+10. **Write it down in the same commit.**
+    - Add a `## Unreleased` entry in the module's `CHANGELOG.md`, marked **Breaking:** with upgrade steps when something is removed.
+    - Update the module's `DESIGN.md` and `design/data-models/*.yaml`, plus the crosswalk and backlog where they mention the change.
+    - Don't change the version in `Solution.xml`; the release sets it. The exception: raise only Revision when a dev environment has the solution installed as managed and needs an upgrade.
+11. **Commit locally.** Never push or publish a release without the maintainer's go-ahead.
+
+## Checks before committing
+
+- `git status --short` and `git status --ignored --porcelain`: everything you meant to add is staged, and nothing is hidden by `.gitignore`.
+- `python .scripts/release.py check <module folder>` runs without new errors about layering or dependencies.
+- Every changed XML file parses, and both copies of each form changed.

@@ -1,6 +1,6 @@
 # Backlog
 
-[Project README](../README.md) · [Design conventions](design-conventions.md) · [Investigations crosswalk](crosswalks/investigations.md) · [Versions and releases](releasing.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
+[Project README](../README.md) · [Design conventions](design-conventions.md) · [Investigations crosswalk](crosswalks/investigations.md) · [Building and changing modules](building.md) · [Versions and releases](releasing.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
 Apps for Dataverse is a public sector reference: working Dataverse apps for the domains in the [Enterprise Blueprints](https://enterprise-blueprints.github.io/) library. This list tracks open work. The first section lists what to do next, in a suggested order. The second holds known gaps and loose ends. The third collects field-level fixes for a later cleanup pass. The next two map the library's domains to this repository's modules, and the last lists changes to propose on the library side.
 

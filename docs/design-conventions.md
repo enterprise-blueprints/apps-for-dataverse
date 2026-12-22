@@ -1,6 +1,6 @@
 # Design conventions
 
-[Backlog](backlog.md)
+[Backlog](backlog.md) · [Building and changing modules](building.md) · [Versions and releases](releasing.md)
 
 These conventions apply to every module. A module's own `DESIGN.md`, next to its `BUILD.md` and `CHANGELOG.md`, holds notes for implementors that apply only to that module. A module has one only where its design needs explaining.
 

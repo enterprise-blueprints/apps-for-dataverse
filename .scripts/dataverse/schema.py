@@ -1,0 +1,233 @@
+"""Create and change tables, columns and choices in a dev environment, following docs/design-conventions.md.
+
+    from dv import Dataverse
+    import schema as s
+    apps = Dataverse("APPS", solution="appbase_investigations")
+    s.table(apps, "appbase_InvestigationJudicialAction", "Investigation Judicial Action", "Investigation Judicial Actions")
+    s.lookup(apps, "appbase_InvestigationJudicialAction", "appbase_ProsecutiveReferral", "Prosecutive Referral",
+             "appbase_investigationprosecutivereferral", required=True)
+    s.column(apps, "appbase_InvestigationJudicialAction", s.date("appbase_ActionDate", "Action Date"))
+    s.remove_shells(apps)
+
+Every function checks first and skips what already exists, so a script can be rerun after a failure.
+Afterwards, publish and run `pac solution sync` from the module folder. See docs/building.md.
+"""
+import urllib.error
+
+from dv import error_text
+
+YES, NO = 147130008, 147130009  # appbase_yesno
+
+
+def label(text):
+    return {"@odata.type": "Microsoft.Dynamics.CRM.Label",
+            "LocalizedLabels": [{"@odata.type": "Microsoft.Dynamics.CRM.LocalizedLabel", "Label": text, "LanguageCode": 1033}]}
+
+
+def required_level(required):
+    return {"Value": "ApplicationRequired" if required else "None", "CanBeChanged": True,
+            "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"}
+
+
+def managed(value, name):
+    return {"Value": value, "CanBeChanged": True, "ManagedPropertyLogicalName": name}
+
+
+# Tables
+
+def table(dv, schema_name, display, plural, access_teams=False, audit=True):
+    """A user-owned table with the conventional primary column, appbase_Name (text, 850)."""
+    ln = schema_name.lower()
+    if dv.exists(f"EntityDefinitions(LogicalName='{ln}')?$select=LogicalName"):
+        print(f"exists: table {schema_name}")
+        return
+    dv.post("EntityDefinitions", {
+        "@odata.type": "Microsoft.Dynamics.CRM.EntityMetadata", "SchemaName": schema_name,
+        "DisplayName": label(display), "DisplayCollectionName": label(plural), "Description": label(""),
+        "OwnershipType": "UserOwned", "HasActivities": False, "HasNotes": False, "IsActivity": False,
+        "AutoCreateAccessTeams": access_teams, "ChangeTrackingEnabled": True, "IsQuickCreateEnabled": True,
+        "IsAuditEnabled": managed(audit, "canmodifyauditsettings"),
+        "IsDuplicateDetectionEnabled": managed(True, "canmodifyduplicatedetectionsettings"),
+        "IsMailMergeEnabled": managed(True, "canmodifymailmergesettings"),
+        "Attributes": [{"@odata.type": "Microsoft.Dynamics.CRM.StringAttributeMetadata", "SchemaName": "appbase_Name",
+                        "IsPrimaryName": True, "RequiredLevel": required_level(True), "MaxLength": 850,
+                        "FormatName": {"Value": "Text"}, "DisplayName": label("Name"), "Description": label("")}]})
+    print(f"created: table {schema_name}")
+
+
+def rename_table(dv, table_name, display, plural):
+    """Change a table's display names. Its system views keep their old names; rename those in the view files."""
+    md = dv.get(f"EntityDefinitions(LogicalName='{table_name.lower()}')")
+    md["DisplayName"], md["DisplayCollectionName"] = label(display), label(plural)
+    md = {k: v for k, v in md.items() if not k.startswith("@odata.context")}
+    dv.call("PUT", f"EntityDefinitions({md['MetadataId']})", md, {"MSCRM.MergeLabels": "true"})
+    print(f"renamed: {table_name} to {display}")
+
+
+# Columns: build a body with one of these, then pass it to column()
+
+def text(schema_name, display, max_length=200, required=False):
+    return {"@odata.type": "Microsoft.Dynamics.CRM.StringAttributeMetadata", "SchemaName": schema_name,
+            "DisplayName": label(display), "MaxLength": max_length, "FormatName": {"Value": "Text"},
+            "RequiredLevel": required_level(required)}
+
+
+def memo(schema_name, display, required=False, rich=False):
+    """Long text: plain, 4,000 characters, unless it's narrative people format (rich=True)."""
+    body = {"@odata.type": "Microsoft.Dynamics.CRM.MemoAttributeMetadata", "SchemaName": schema_name,
+            "DisplayName": label(display), "MaxLength": 4000, "Format": "Text", "RequiredLevel": required_level(required)}
+    if rich:
+        body["FormatName"] = {"Value": "RichText"}
+        body["MaxLength"] = 1048576
+    return body
+
+
+def date(schema_name, display, required=False):
+    """Date only. Name it ...Date."""
+    return {"@odata.type": "Microsoft.Dynamics.CRM.DateTimeAttributeMetadata", "SchemaName": schema_name,
+            "DisplayName": label(display), "Format": "DateOnly", "DateTimeBehavior": {"Value": "UserLocal"},
+            "RequiredLevel": required_level(required)}
+
+
+def datetime(schema_name, display, required=False):
+    """Date and time, for when the exact time could matter. Name it ...DateTime."""
+    body = date(schema_name, display, required)
+    body["Format"] = "DateAndTime"
+    return body
+
+
+def choice(dv, schema_name, display, choice_name, required=False):
+    """A column on a global choice. Look in Core for one that fits before making a module-specific one."""
+    mid = dv.get(f"GlobalOptionSetDefinitions(Name='{choice_name}')?$select=MetadataId")["MetadataId"]
+    # Binding by name fails; it has to be the MetadataId.
+    return {"@odata.type": "Microsoft.Dynamics.CRM.PicklistAttributeMetadata", "SchemaName": schema_name,
+            "DisplayName": label(display), "GlobalOptionSet@odata.bind": f"/GlobalOptionSetDefinitions({mid})",
+            "RequiredLevel": required_level(required)}
+
+
+def yesno(dv, schema_name, display, required=False):
+    """Yes or no uses Core's appbase_yesno, not a true/false column."""
+    return choice(dv, schema_name, display, "appbase_yesno", required)
+
+
+def column(dv, table_name, body):
+    tl, ln = table_name.lower(), body["SchemaName"].lower()
+    if dv.exists(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')?$select=LogicalName"):
+        print(f"  exists: {ln}")
+        return
+    body.setdefault("Description", label(""))
+    body.setdefault("RequiredLevel", required_level(False))
+    dv.post(f"EntityDefinitions(LogicalName='{tl}')/Attributes", body)
+    print(f"  created: {ln}")
+
+
+def lookup(dv, table_name, schema_name, display, target, required=False):
+    """A lookup and its relationship, named <table>_<Column> without the prefix, such as
+    appbase_investigationjudicialaction_ProsecutiveReferral. Deleting the parent clears the lookup."""
+    tl, ln = table_name.lower(), schema_name.lower()
+    if dv.exists(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')?$select=LogicalName"):
+        print(f"  exists: {ln}")
+        return
+    name = f"{tl}_{schema_name.replace('appbase_', '')}"
+    dv.post("RelationshipDefinitions", {
+        "@odata.type": "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata", "SchemaName": name,
+        "ReferencedEntity": target, "ReferencingEntity": tl,
+        "CascadeConfiguration": {"Assign": "NoCascade", "Delete": "RemoveLink", "Merge": "NoCascade", "Reparent": "NoCascade",
+                                 "Share": "NoCascade", "Unshare": "NoCascade", "RollupView": "NoCascade", "Archive": "RemoveLink"},
+        "Lookup": {"@odata.type": "Microsoft.Dynamics.CRM.LookupAttributeMetadata", "SchemaName": schema_name,
+                   "DisplayName": label(display), "Description": label(""), "RequiredLevel": required_level(required)}})
+    print(f"  created: lookup {ln} to {target}, relationship {name}")
+
+
+def delete_column(dv, table_name, column_name):
+    """Delete a column and its data. Take it off every form and view and import that first, or the delete fails.
+    Deleting a lookup also deletes its relationship."""
+    tl, ln = table_name.lower(), column_name.lower()
+    if not dv.exists(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')?$select=LogicalName"):
+        print(f"  already gone: {ln}")
+        return
+    dv.delete(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')")
+    print(f"  deleted: {ln}")
+
+
+# Choices
+
+def new_choice(dv, name, display, labels, first_value):
+    """A global choice. Values continue the module's 147130xxx series; check src/OptionSets for the highest one."""
+    if dv.exists(f"GlobalOptionSetDefinitions(Name='{name}')?$select=Name"):
+        print(f"exists: choice {name}")
+        return
+    dv.post("GlobalOptionSetDefinitions", {
+        "@odata.type": "Microsoft.Dynamics.CRM.OptionSetMetadata", "Name": name, "DisplayName": label(display),
+        "Description": label(""), "OptionSetType": "Picklist", "IsGlobal": True,
+        "Options": [{"Value": first_value + i, "Label": label(t)} for i, t in enumerate(labels)]})
+    print(f"created: choice {name}, values {first_value} to {first_value + len(labels) - 1}")
+
+
+def _option_action(dv, action, body):
+    if dv.solution:
+        body["SolutionUniqueName"] = dv.solution
+    dv.call("POST", action, body, in_solution=False)
+
+
+def add_option(dv, choice_name, value, text):
+    _option_action(dv, "InsertOptionValue", {"OptionSetName": choice_name, "Value": value, "Label": label(text)})
+    print(f"  added: {choice_name} {value} {text}")
+
+
+def relabel_option(dv, choice_name, value, text):
+    _option_action(dv, "UpdateOptionValue", {"OptionSetName": choice_name, "Value": value, "Label": label(text), "MergeLabels": True})
+    print(f"  relabeled: {choice_name} {value} {text}")
+
+
+def delete_option(dv, choice_name, value):
+    """Remap records that hold the value first: Dataverse keeps the number on them, with no label."""
+    _option_action(dv, "DeleteOptionValue", {"OptionSetName": choice_name, "Value": value})
+    print(f"  deleted: {choice_name} {value}")
+
+
+def order_options(dv, choice_name, values):
+    _option_action(dv, "OrderOption", {"OptionSetName": choice_name, "Values": values})
+    print(f"  ordered: {choice_name}")
+
+
+def remap_choice(dv, entity_set, column_name, mapping):
+    """Change records' choice values, such as before deleting a value. mapping is {old: new}."""
+    for old, new in mapping.items():
+        rows = dv.all(f"{entity_set}?$select={column_name}&$filter={column_name} eq {old}")
+        for row in rows:
+            key = next(k for k in row if k.endswith("id") and not k.startswith("@") and not k.startswith("_"))
+            dv.patch(f"{entity_set}({row[key]})", {column_name: new})
+        print(f"  remapped: {column_name} {old} to {new} on {len(rows)} records")
+
+
+# Solution hygiene
+
+def remove_shells(dv):
+    """Remove tables that came into the solution only as shells (root component behavior 1).
+
+    Creating a lookup to Account, Contact, SystemUser or a Core table with the solution header adds the target
+    table to the solution as a shell. The module would then claim those tables. Run this after adding lookups,
+    then sync again.
+    """
+    sol = dv.get(f"solutions?$select=solutionid&$filter=uniquename eq '{dv.solution}'")["value"][0]["solutionid"]
+    shells = dv.all(f"solutioncomponents?$select=objectid&$filter=_solutionid_value eq {sol} "
+                    f"and componenttype eq 1 and rootcomponentbehavior eq 1")
+    for shell in shells:
+        name = dv.get(f"EntityDefinitions({shell['objectid']})?$select=LogicalName")["LogicalName"]
+        # RemoveSolutionComponent wants the table's MetadataId, not the solution component's ID.
+        dv.call("POST", "RemoveSolutionComponent", {
+            "SolutionComponent": {"@odata.type": "Microsoft.Dynamics.CRM.solutioncomponent", "solutioncomponentid": shell["objectid"]},
+            "ComponentType": 1, "SolutionUniqueName": dv.solution}, in_solution=False)
+        print(f"removed shell: {name}")
+    if not shells:
+        print("no shell tables in the solution")
+
+
+def run(steps):
+    """Run a list of zero-argument functions, stopping at the first failure with Dataverse's message."""
+    for step in steps:
+        try:
+            step()
+        except urllib.error.HTTPError as e:
+            raise SystemExit(f"FAILED ({e.code}): {error_text(e)}")

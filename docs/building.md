@@ -1,0 +1,109 @@
+# Building and changing modules
+
+[Backlog](backlog.md) · [Design conventions](design-conventions.md) · [Versions and releases](releasing.md)
+
+This page describes how a change gets from a decision to a commit: which environment to change, in what order, and the mistakes we've already made once. It's written for anyone building modules, people and coding agents alike. The [`change-a-module` skill](../.claude/skills/change-a-module/SKILL.md) points Claude Code here.
+
+The scripts in [`.scripts/dataverse`](../.scripts/dataverse) carry out the steps:
+
+| Script | What it does |
+| --- | --- |
+| `dv.py` | Calls the Dataverse Web API with an Azure CLI token, and retries when the network drops |
+| `schema.py` | Creates tables, columns, lookups and choices, changes choice values, deletes columns and removes shell tables from a solution |
+| `forms.py` | Writes main and quick create forms, subgrids, access team grids and view columns, and takes a column off forms and views |
+| `sample_data.py` | Edits a module's `sample-data/data.zip` and `schema.xml` |
+
+Each script's docstring has an example. Write a short script for each change that imports them, and keep it out of the repository.
+
+## Before you start
+
+- **Check the conventions.** [Design conventions](design-conventions.md) covers layering, names, column types, choices and people. A straight port of something that exists can go ahead. New tables, columns and choices go to the maintainer for review first, with their names, types and choice values. Look in Core for a choice that fits before proposing a new one.
+- **Know where the module is unmanaged.** A solution can only be changed where it's installed unmanaged:
+
+  | Environment | Unmanaged there | Managed there |
+  | --- | --- | --- |
+  | CORE | Core | |
+  | SHARED | Shared features | Core |
+  | APPS | Domain modules | Core, Shared features |
+
+- **Set up the tools.**
+  - Install the [Power Platform CLI](https://learn.microsoft.com/power-platform/developer/cli/introduction) (`pac`). The Power Platform Tools extension for VS Code bundles one.
+  - Install the Azure CLI, the .NET SDK and Python 3.
+  - Sign in with `az login --tenant <tenant> --allow-no-subscriptions`. A 403 from the Web API usually means `az` is signed in to a different tenant.
+  - Copy `.config/environments-template.json` to `.config/environments.json` and fill in the environment URLs. Git ignores that file.
+
+## The loop
+
+Run every command from the module's folder, the one with the `.cdsproj`.
+
+1. **Change the schema in the dev environment.** Use `schema.py`, or the maker portal for a one-off. Every call goes into the module's solution.
+2. **Remove shell tables.** A lookup to Account, Contact, SystemUser or a Core table adds that table to the module's solution as a shell. Run `schema.remove_shells()` after adding lookups.
+3. **Publish and sync.**
+
+   ```
+   pac solution publish --environment <url>
+   pac solution sync --solution-folder . --packagetype Both --async --environment <url>
+   ```
+
+   The sync writes the new tables, columns, choices and default forms and views into `src`.
+4. **Write forms, views and navigation in the repository.**
+   - Use `forms.py` for forms, subgrids and views.
+   - Add new tables to `src/AppModules/<app>/AppModule.xml` and to the site map in `src/AppModuleSiteMaps`. Both have a `_managed` copy to change too.
+5. **Build, import and publish.**
+
+   ```
+   dotnet build
+   pac solution import --path bin/Debug/<project>.zip --environment <url> --async
+   pac solution publish --environment <url>
+   ```
+
+6. **Sync again and read the diff.** The sync brings some changes that aren't ours, such as `IsHidden`, `ImeMode`, `AppDefaultValue` and new site map subarea IDs. Accept them. Look for anything you didn't mean: a shell table, a lost form section, a dependency on another domain module.
+7. **Update the sample data.** Use `sample_data.py`, then run `pac data import --data sample-data/data.zip --environment <url>`. Check a few records' lookups through the Web API afterwards.
+8. **Write it down and commit.**
+   - Add the change under `## Unreleased` in the module's `CHANGELOG.md`, and mark it **Breaking:** if an upgrade removes something.
+   - Leave the version in `Solution.xml` alone, because the release sets it; see [Versions and releases](releasing.md).
+   - Update the module's `DESIGN.md`, its `design/data-models` files, and the crosswalk and backlog where they mention the change.
+   - Commit all of it together.
+
+## Removing things
+
+Order matters, and getting it wrong either fails or loses data.
+
+- **A column:**
+  1. Take it off every form and view with `forms.remove_field()`.
+  2. Build, import and publish.
+  3. Delete it with `schema.delete_column()`. Deleting a lookup also deletes its relationship.
+  4. Sync.
+  5. Drop it from the sample data with `SampleData.drop_fields()`.
+- **A choice value:**
+  1. Add any new values (`schema.add_option`).
+  2. Move records off the old values (`schema.remap_choice`).
+  3. Delete the old values (`schema.delete_option`), then order the rest (`schema.order_options`).
+  4. Remap the sample data too (`SampleData.remap`).
+
+  Dataverse keeps a deleted value's number on records it missed, with no label. The changelog entry should tell upgraders which values to move before they upgrade.
+- **A record moved to another table:** The data import adds and updates records but never deletes them. Delete the old records in each environment yourself.
+- **A table that's still used:** If another solution depends on it, the delete fails. Check `src/Other/Solution.xml` in the other modules first.
+
+## Things that have gone wrong
+
+- **Binding a global choice by name fails** with "Guid should contain 32 digits". Bind it by its MetadataId, which `schema.choice()` does.
+- **`RemoveSolutionComponent` needs the table's MetadataId,** not the solution component's ID. `schema.remove_shells()` handles this.
+- **Syncing from inside `src` fails** with "file being used by another process", because the shell holds the folder open. A failed sync can leave `src` half empty, and the next sync then fails with a versioning error. Run `git checkout -- src` and sync again from the module folder.
+- **A reference that's still in use blocks an import.** For example, a subgrid on another table's form stops the import with "dependent component does not exist" once its table moves elsewhere. Remove the reference first.
+- **Every form has two files,** `<id>.xml` and `<id>_managed.xml`. Change both; the `forms.py` helpers do.
+- **A form rewritten under a new ID adds a second form** instead of replacing the first. `forms.quick_create()` keeps the existing ID, and `forms.main_form()` keeps the file.
+- **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.
+- **New choice values continue the module's series,** 147130xxx. Values only need to be unique within one choice, but continuing the series avoids confusion. Check `src/OptionSets` for the highest value in use.
+- **A lookup to a user in sample data doesn't load** in another environment, because the user doesn't exist there. The import drops it without an error, so leave those lookups out.
+- **The data import fills some lookups in a second pass,** when the target record comes later in the file. Its log shows "queued for second pass updates", and that's normal.
+- **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.
+- **Access team templates are solution components.** They land in `src/Other/Customizations.xml`, and a form's access team grid refers to the template by ID. Removing a record's last team member deletes that record's team.
+- **A managed install can't move to a lower version.** A dev environment with Core installed as managed at 1.3.0.0 can't take 1.2.1.1 back. See [Versions and releases](releasing.md#versions).
+- **A `.gitignore` rule can hide new files.** A rule for `design` once hid new data model files. After committing, check `git status --ignored` for files you expected to add.
+
+## Sample data
+
+- Sample records are fictional. Agencies, vendors and people use made-up names, and records use stable IDs (`SampleData.stable_id`) so imports can be rerun.
+- A module's sample data may refer to Core's records, such as contacts, accounts, locations and judicial districts. Add what's missing to Core's sample data, not to the module's.
+- A record about a person in a role refers to a Contact. See [People are contacts](design-conventions.md#people-are-contacts).

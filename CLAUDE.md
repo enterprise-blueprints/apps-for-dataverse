@@ -1,0 +1,15 @@
+# Enterprise Blueprints: Apps for Dataverse
+
+Dataverse solutions for public sector agencies, continuing Microsoft's archived FAST project (microsoft/industry-apps). Each module serves a domain in the Enterprise Blueprints library.
+
+- `shared/core` and `shared/core-*` are Core and its area solutions. The other folders under `shared/` are Shared features. The remaining top-level folders (`administrative`, `compliance-security`, `workforce` and so on) hold domain modules. Each solution's unpacked source is in its `src` folder, with its `.cdsproj` alongside.
+- `docs/backlog.md` lists what's next. `docs/design-conventions.md` sets the rules for tables, columns, choices and layering. `docs/building.md` gives the build workflow and its pitfalls. `docs/releasing.md` covers versions and changelogs. `docs/crosswalks/` compares modules with the library.
+- To change a module, use the `change-a-module` skill.
+
+Rules for working here:
+
+- New tables, columns and choices go to the maintainer for review before they're built. Straight ports can go ahead.
+- Domain modules depend only on Core and Shared, never on each other.
+- Every person is a Contact. The exception is lookups that record an app user's own action, which point to a user.
+- Add each change to the module's `CHANGELOG.md` under `## Unreleased` in the same commit. Leave versions alone; the release sets them.
+- Commit locally. Push and publish releases only when the maintainer says so.
