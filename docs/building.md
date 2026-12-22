@@ -107,3 +107,13 @@ Order matters, and getting it wrong either fails or loses data.
 - Sample records are fictional. Agencies, vendors and people use made-up names, and records use stable IDs (`SampleData.stable_id`) so imports can be rerun.
 - A module's sample data may refer to Core's records, such as contacts, accounts, locations and judicial districts. Add what's missing to Core's sample data, not to the module's.
 - A record about a person in a role refers to a Contact. See [People are contacts](design-conventions.md#people-are-contacts).
+
+## The docs site
+
+The docs site shows every module's tables, columns, choices, relationships, forms, views and app navigation, along with its design notes, changelog, downloads and these docs. [`.scripts/site/build.py`](../.scripts/site/build.py) generates it from each module's `src` folder, so it always matches what the solution installs.
+
+- `python .scripts/site/build.py` builds the site into `_site/`, which git ignores. Open `_site/index.html` in a browser, or add `--serve` to serve it at http://localhost:4331/.
+- [`site/modules.json`](../site/modules.json) lists the modules the site shows and holds what the source can't supply: a summary, the table whose icon stands for the module, its library domain and its crosswalk. To add a module to the site, add it there.
+- `site/` holds the page, its script and its styles. `site.css` is a copy of the library site's stylesheet, so the two sites look alike; put this site's own styles in `app.css`.
+- The site reads descriptions from Dataverse. A table or column without one shows "No description yet", so writing descriptions in the solution improves the app and the site together.
+- The build needs the `markdown` package: `pip install markdown`.

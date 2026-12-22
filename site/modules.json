@@ -1,0 +1,19 @@
+{
+  "_comment": "The modules the docs site shows, in this order within each layer, with the text the source can't supply. summary: one or two sentences for the module's card and page. icon: the table whose icon stands for the module. library: the module's domain in the Enterprise Blueprints library, if it has one. crosswalk: the crosswalk page in docs/crosswalks, if there is one.",
+  "modules": {
+    "core": {
+      "summary": "The foundation every other module installs first. It holds the records agencies share across their work, such as organization units, locations, programs, people, legal authorities and compliance frameworks, and the common choices modules reuse.",
+      "icon": "appbase_organizationunit"
+    },
+    "investigations": {
+      "summary": "Case management for an Office of Inspector General. It follows a complaint from intake through the investigation, interviews, evidence custody and findings, to referrals to agencies and prosecutors, and the money recovered. Complainants' identities are protected throughout.",
+      "icon": "appbase_investigation",
+      "library": "investigations",
+      "crosswalk": "investigations"
+    },
+    "asset-management": {
+      "summary": "Tracks an agency's physical assets from acquisition through assignment, custody, service and inspection, to audits and final disposal.",
+      "icon": "appbase_asset"
+    }
+  }
+}
