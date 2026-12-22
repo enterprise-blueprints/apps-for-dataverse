@@ -38,10 +38,12 @@ Other lookups that sound like actions point to contacts. Some fit the convention
 
 ## Protecting complainants
 
-*Proposed, not built yet.* Investigation Intake currently stores the reporter's name and contact details as text, so anyone who can read an intake can see who made the complaint. The proposed design:
+*Decided, not built yet.* Investigation Intake currently stores the reporter's name and contact details, so anyone who can read an intake can see who made the complaint. The design:
 
-1. Drop the Reporter Name and Reporter Contact text fields, and keep only the Reporter Person lookup.
-2. Put column-level security on Reporter Person, so only a defined group can see which contact made the complaint.
-3. Add an Identity disclosure record that logs each time the identity is shared, with the reason and who approved it.
+1. Remove the four reporter fields from the intake: Reporter Person, Reporter Contact, Reporter Name and Reporter Account. Keep Is Anonymous.
+2. Add a complainant record that links the intake to the contact, with confidentiality requested and consent to disclose. The contact stays an ordinary contact; the link is what's secret.
+3. Restrict the complainant record by record-level security. Hotline analysts read it through their security role. The agents on a case get it shared through the case's access team. Nobody else sees it, and a referral to the agency never carries it.
+4. Add an Identity disclosure record that logs each time the identity is shared: the reason, the recipient, whether the complainant consented and who approved it.
+5. Never record the complainant as an Investigation Party, because parties are visible to everyone who can read the case.
 
-Who belongs to the group that can read the reporter is still to be decided. See [decision 2 in the crosswalk](../../docs/crosswalks/investigations.md#decisions-this-crosswalk-raises).
+Column-level security was considered and set aside. It works by role across every record, so it can't limit the identity to the agents on one case. Table and column names come back for review before they're built.
