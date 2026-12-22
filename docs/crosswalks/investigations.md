@@ -1,0 +1,89 @@
+# Crosswalk: Inspector General investigations
+
+[Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#investigations) · [Module](../../compliance-security/investigations)
+
+**December 21, 2026** · Library domain `us.federal.investigations`, release 0.19.0-draft.1 · Module `appbase_investigations` 1.2.1.0
+
+This crosswalk compares the data model in the library's Inspector General investigations domain with the tables in the Investigations module. The library describes 32 entities, 3 lifecycles and 38 requirements. The module has 28 tables. This first pass compares records and their fields. It doesn't yet test the module against the library's 38 requirements.
+
+In short, the two agree on the core case file: the complaint, the investigation, the people in it, interviews, evidence and the report. The module goes deeper on evidence custody and on how allegations, findings, recommendations and recoveries connect. The library covers the work an Office of Inspector General must do around the case. That includes protecting complainants' identities, reprisal complaints, subpoenas, supervisory reviews and the semiannual report to Congress, and the module has none of it.
+
+## Records that match
+
+"Fit" says how closely the module's table covers the library's entity. **Close** means the purpose and most fields match. **Partial** means the purpose matches but important fields or rules are missing.
+
+| Library entity | Module table | Fit | Differences |
+| --- | --- | --- | --- |
+| Complaint | Investigation Intake | Close | The module has the anonymous flag, contact method, priority, disposition with a rationale, and who screened it and when. It lacks a confidentiality flag, category, program, estimated loss, a link to a data lead and a reprisal flag. Allegations stay a text summary at intake. They become records only once a case opens. |
+| Investigation | Investigation | Close | Case number, category, judicial district, lead investigator, priority, status, and open and close dates all match. The module lacks a litigation hold, a retention date, what the case is waiting on and its last activity. |
+| Person in a case | Investigation Party | Close | Both record a person's role in one case. The module uses a role table. It lacks the library's employee, senior employee and bargaining unit flags, which drive notices and semiannual reporting. |
+| Interview | Investigation Interview, Investigation Interview Participant | Partial | Scheduling, location, recording, transcript and summary all match. The module lacks the warning given to the person (Miranda, Garrity or Kalkines) and when it was signed, and whether the person asked for confidentiality. |
+| Evidence item | Evidence Item, Evidence Custody Record | Close | The module is richer: it records custody as separate events rather than one log field. It lacks the library's disposition, disposal date and barcode. |
+| Report of investigation | Investigation Report | Partial | Versions, approval, distribution and security classification match. The module lacks exculpatory information, control weaknesses and the record of drafts returned for changes. |
+| Agency referral | Investigation Referral | Partial | The module's referral hangs off a case. The library's comes from a complaint, before any case exists. The module lacks the sufficiency review of the agency's response, the inquiry official and the independence statement. |
+| Prosecutive referral | Investigation Referral | Partial | One module table serves both kinds of referral, told apart by type. The module doesn't record the prosecutor's decision or the results: indictments, convictions, restitution and fines. Some recoveries land in Investigation Recovery Record. |
+| Agency action | Investigation Recommendation, Investigation Corrective Action | Partial | The module splits the recommendation, with management's response, from the corrective action. The library has one record for the agency's action on a finding, with the amount recovered and whether it was appealed. |
+| Case document | Core's Document table | Partial | Module tables link to a shared document through "Supporting Document" lookups. The library's case document has a purpose, a hash, a version, named readers and restrictions. |
+| Time entry | Investigation (hours fields) | Partial | The module keeps estimated and actual hours as totals on the case. The library records each person's hours per day. Time, Travel & Expenses already has a time entry table that could serve here. |
+| Public release | Investigation Report (flags) | Partial | The report has "Is Public" and "External Release Authorized" flags. The library has a separate approved public summary, with editions and corrections. |
+
+## In the library, not in the module
+
+These are candidates to add to the module. The groups are a suggested order.
+
+**Protecting complainants.** These come first, because the library treats source protection as a design principle rather than a feature.
+
+- **Complainant**, which keeps the person's identity apart from the complaints they make.
+- **Identity disclosure**, which logs each time a complainant's identity is shared, why, and with whose approval.
+- **Reprisal complaint**, which follows a whistleblower reprisal complaint from receipt through findings to a decision and relief. It has its own lifecycle and statutory deadlines.
+
+**Running an investigation.**
+
+- **Subpoena** and **Customer notice**, which cover requests for records and the notice owed to bank customers.
+- **Records request**, which asks an agency office for records or help, including refusals reported to the agency head.
+- **Case review**, the quarterly supervisory check of each open case.
+- **Assignment**, a history of which agents worked a case, so reassignments aren't lost.
+- **Conflict declaration**, each agent's statement about conflicts with a case's people.
+- **FBI notice**, which tells the FBI about criminal cases.
+- **Task** and **Message**, which cover the leads in a case and letters to complainants. Dataverse's own tasks and emails, or Process Automation's action items, may cover these. That's a design choice, not a missing table.
+
+**Reporting and oversight.**
+
+- **Semiannual report**, **Serious problem report** and **Interference with the office**, which cover reporting to the agency head and Congress.
+- **Peer review**, which covers external quality reviews that sample closed cases.
+
+**Records.**
+
+- **Retention** and **Records search**, which cover the case file's retention schedule, legal holds, and searches for public records requests.
+
+**Analytics and AI.**
+
+- **Data lead**, which covers leads that rules find in agency data, before anyone complains.
+- **Suggestion**, which records what an AI assistant proposed and whether a person accepted it.
+
+## In the module, not in the library
+
+These are candidates to offer the library's investigations domain.
+
+- **Evidence custody in detail.** Evidence Custody Record records each transfer, with the custodians and locations on both sides, the seal number, whether the seal was intact, the condition before and after, and a witness. Evidence Access Log records each time someone viewed or downloaded an item. Evidence Storage Location describes the places evidence is kept. The library compresses all of this into one "custody log" field.
+- **Evidence links.** Evidence Link ties an item to the allegations, findings, interviews and issues it supports. That's how a report can show its evidence for each finding.
+- **Allegations and findings as records.** Investigation Allegation, Investigation Finding and Investigation Issue break a case into individual allegations, the questions each one raises, and a finding for each. The library keeps allegations and violations as fields.
+- **Recommendations and recoveries.** Investigation Recommendation records management's response. Investigation Recovery Record itemizes each monetary recovery, with its method and status.
+- **The investigation plan.** Investigation Plan records scope, objectives, methodology, resources, risks and approval. The library has only the plan's approval date on the case.
+- **Related cases and locations.** Investigation Related Cases and Investigation Location link a case to other cases and places.
+- **The case outcome.** Investigation Outcome counts substantiated, unsubstantiated and inconclusive allegations, with lessons learned.
+- **Reference tables.** Investigative types carry a standard duration and flag legal review. Referral types carry a standard response time.
+
+## Decisions this crosswalk raises
+
+1. **How people are modeled.** Nearly every person lookup in the module points to Contact. That includes staff roles like Lead Investigator, Received By and Screened By, as well as subjects and witnesses. The library separates agents, who are staff, from people in a case. Staff lookups could point to users, or to a personnel table in Core, while case parties stay contacts.
+2. **How complainants are protected.** The module keeps the reporter's name and contact details on the intake record, where anyone who can read the intake can see them. The library keeps identities in a separate record, with a disclosure log. In Dataverse, that could be a Complainant table with its own security role, column-level security, or both.
+3. **How the lifecycles line up.** The module's case status has 11 values, and the first two, Intake and Screening, belong to the complaint in the library. The library's case moves through six states: Opened, Active, Reported, With prosecutors, With the agency and Closed. The module's intake status (Received, Under Review, Screened, Assigned, Converted to Investigation, Declined, Referred, Duplicate) maps more closely to the library's complaint lifecycle (Received, Screened, Referred, Investigating, Closed).
+4. **Where a referral starts.** The library lets a complaint go to the agency without a case ever opening. The module's referral needs an investigation. A referral could look up either an intake or an investigation.
+5. **Whether agency and prosecutive referrals stay one table.** They have different people, deadlines and results, which argues for splitting them.
+
+## Not compared yet
+
+- The library's 38 requirements and their acceptance criteria.
+- Choice values beyond the status fields, such as allegation types, finding results and evidence categories.
+- The library's 25 components and how the module's forms, views and app map to them.
