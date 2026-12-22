@@ -39,7 +39,7 @@ Other lookups that sound like actions point to contacts. Some fit the convention
 
 ## Protecting complainants
 
-*Built.* The tables, the access team template and the intake change are in 2.0.0.0, and the [security roles](#security-roles), including the hotline analyst's, are built for the next release. Before 2.0.0.0, Investigation Intake stored the reporter's name and contact details, so anyone who could read an intake could see who made the complaint. The design:
+*Built.* The tables, the access team template and the intake change are in 2.0.0.0, and the [security roles](#security-roles), including the hotline analyst's, followed in 2.1.0.0. Before 2.0.0.0, Investigation Intake stored the reporter's name and contact details, so anyone who could read an intake could see who made the complaint. The design:
 
 1. Remove the four reporter fields from the intake: Reporter Person, Reporter Contact, Reporter Name and Reporter Account. Keep Is Anonymous. *Done.*
 2. Add a complainant record that links the intake to the contact, with confidentiality requested and consent to disclose. The contact stays an ordinary contact; the link is what's secret. *Done: Investigation Complainant.*
