@@ -19,6 +19,7 @@ fields:
   - Notes: Memo; appbase_notes
   - Priority: Choice; appbase_priority
   - Progress Notes: Memo; appbase_progressnotes
+  - Reprisal Complaint: Lookup (appbase_InvestigationReprisalComplaint); appbase_reprisalcomplaint
   - Verification Date: Date Time; appbase_verificationdate
   - Verification Notes: Memo; appbase_verificationnotes
   - Verification Required: Choice; appbase_verificationrequired

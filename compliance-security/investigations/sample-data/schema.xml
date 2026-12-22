@@ -1031,6 +1031,54 @@
     </fields>
     <relationships />
   </entity>
+  <entity name="appbase_investigationreprisalcomplaint" displayname="Reprisal Complaint" etc="10922" primaryidfield="appbase_investigationreprisalcomplaintid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Alleged Harm" name="appbase_allegedharm" type="string" customfield="true" />
+      <field displayname="Complainant" name="appbase_complainant" type="entityreference" lookupType="appbase_investigationcomplainant" customfield="true" />
+      <field displayname="Complaint Status" name="appbase_complaintstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Contract Or Grant" name="appbase_contractorgrant" type="entityreference" lookupType="appbase_agreement" customfield="true" />
+      <field displayname="Court Access Date" name="appbase_courtaccessdate" type="datetime" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Currency" name="transactioncurrencyid" type="entityreference" lookupType="transactioncurrency" />
+      <field displayname="Decision Date" name="appbase_decisiondate" type="datetime" customfield="true" />
+      <field displayname="Decision Due Date" name="appbase_decisionduedate" type="datetime" customfield="true" />
+      <field displayname="Decision Rationale" name="appbase_decisionrationale" type="string" customfield="true" />
+      <field displayname="Decline Reason" name="appbase_declinereason" type="optionsetvalue" customfield="true" />
+      <field displayname="Disclosed To" name="appbase_disclosedto" type="optionsetvalue" customfield="true" />
+      <field displayname="Disclosure Date" name="appbase_disclosuredate" type="datetime" customfield="true" />
+      <field displayname="Employer" name="appbase_employer" type="entityreference" lookupType="account" customfield="true" />
+      <field displayname="Employer Complied Date" name="appbase_employercomplieddate" type="datetime" customfield="true" />
+      <field displayname="Enforcement Filed Date" name="appbase_enforcementfileddate" type="datetime" customfield="true" />
+      <field displayname="Exchange Rate" name="exchangerate" type="decimal" />
+      <field displayname="Extended Due Date" name="appbase_extendedduedate" type="datetime" customfield="true" />
+      <field displayname="Extension Agreed Date" name="appbase_extensionagreeddate" type="datetime" customfield="true" />
+      <field displayname="Finding Result" name="appbase_findingresult" type="optionsetvalue" customfield="true" />
+      <field displayname="Findings" name="appbase_findings" type="string" customfield="true" />
+      <field displayname="Findings Due Date" name="appbase_findingsduedate" type="datetime" customfield="true" />
+      <field displayname="Findings Reported Date" name="appbase_findingsreporteddate" type="datetime" customfield="true" />
+      <field displayname="Investigation" name="appbase_investigation" type="entityreference" lookupType="appbase_investigation" customfield="true" />
+      <field displayname="Last Court Filing Date" name="appbase_lastcourtfilingdate" type="datetime" customfield="true" />
+      <field displayname="Legal Authority" name="appbase_legalauthority" type="entityreference" lookupType="appbase_legalauthority" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Protected Disclosure" name="appbase_protecteddisclosure" type="string" customfield="true" />
+      <field displayname="Received Date" name="appbase_receiveddate" type="datetime" customfield="true" />
+      <field displayname="Relief Amount" name="appbase_reliefamount" type="money" customfield="true" />
+      <field displayname="Relief Ordered" name="appbase_reliefordered" type="optionsetvaluecollection" customfield="true" />
+      <field displayname="Reprisal Complaint" name="appbase_investigationreprisalcomplaintid" type="guid" primaryKey="true" />
+      <field displayname="Reprisal Date" name="appbase_reprisaldate" type="datetime" customfield="true" />
+      <field displayname="Reprisal Found" name="appbase_reprisalfound" type="optionsetvalue" customfield="true" />
+      <field displayname="Screening Rationale" name="appbase_screeningrationale" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="appbase_investigativecategory" displayname="Investigative Category" etc="10809" primaryidfield="appbase_investigativecategoryid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Category Code" name="appbase_categorycode" type="string" customfield="true" />

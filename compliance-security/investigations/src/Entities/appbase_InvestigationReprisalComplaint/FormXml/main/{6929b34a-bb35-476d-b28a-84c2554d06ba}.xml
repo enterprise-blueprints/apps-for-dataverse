@@ -1,0 +1,461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{6929b34a-bb35-476d-b28a-84c2554d06ba}</formid>
+    <IntroducedVersion>1.2.1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{08923379-2C4E-4878-A22E-6995C0920754}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secComplaint" id="{4256DDCE-E3B9-4DEB-8375-0AA95FCDFA73}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Complaint" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7FD5B7B4-65BF-4162-84A5-6F71B7FDFA2B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{7095A2EC-7B5E-4490-8748-267C93A1528D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9105D1A9-4A01-4C7A-9C3F-22C8A2130CBF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Complainant" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_complainant" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_complainant" disabled="false" />
+                      </cell>
+                      <cell id="{BA7AD749-5E64-4A81-8D3D-9F85643E0AA6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1FAE267C-0A97-408A-A375-400532B99723}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                      <cell id="{3A251DED-044E-433F-9585-0727E004E921}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Legal Authority" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_legalauthority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_legalauthority" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{767EE3DF-6D54-4D93-B616-5443E190576A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Complaint Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_complaintstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_complaintstatus" disabled="false" />
+                      </cell>
+                      <cell id="{13FD0B9E-D155-4A08-8B5B-6EDE72160E9E}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secEmployer" id="{D62E446A-D848-4D30-82A8-CD6DF41195E7}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Employer" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{29B3EBE0-F53C-4321-9F45-14F6CB13E71B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Employer" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_employer" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_employer" disabled="false" />
+                      </cell>
+                      <cell id="{6BE2E450-03F4-4F62-A24E-A2A92BBA5470}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Contract Or Grant" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_contractorgrant" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_contractorgrant" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secDisclosureHarm" id="{4D3F4DB5-AD44-422D-87DB-31318C74E8F9}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Disclosure and Harm" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{97CFDC8E-ECF6-43F3-85E5-9F5AF36A3360}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disclosed To" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_disclosedto" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_disclosedto" disabled="false" />
+                      </cell>
+                      <cell id="{0AACD145-5A3B-4A85-A6DF-380B2C8252F8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disclosure Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_disclosuredate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_disclosuredate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{DEA47D4E-3569-4F43-9159-0277AA000EF3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reprisal Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reprisaldate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_reprisaldate" disabled="false" />
+                      </cell>
+                      <cell id="{A395B53C-58E5-4444-B8D9-A0F52197BC2D}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secDisclosureHarmDetails" id="{D365CCE6-5DBD-444C-8591-F921196D602A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="What Happened" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7447E9C6-D5C6-48CE-A3C4-400AB6A5AB94}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Protected Disclosure" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_protecteddisclosure" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_protecteddisclosure" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{90B27260-899F-4101-8021-81E5AB8D5AA0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Alleged Harm" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_allegedharm" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_allegedharm" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_investigation" id="{1A9AF695-A76E-4570-81A8-F01F59FBB238}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Investigation" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secScreening" id="{F8BDE850-AC07-4644-9DCB-833F26F2D193}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Screening" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{CB7381B2-4171-4EB2-8995-953923E42CEE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decline Reason" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_declinereason" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_declinereason" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{75F2CB0B-18A5-4067-9AE6-0151E5F64666}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Screening Rationale" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_screeningrationale" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_screeningrationale" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secDeadlines" id="{CE05CEA6-4E58-4698-888F-469572F76966}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Deadlines" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{B66F17F9-0623-4203-997C-B07EF65D60BF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Findings Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_findingsduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_findingsduedate" disabled="false" />
+                      </cell>
+                      <cell id="{C6B3F978-11B2-436B-A5CA-4C01280D5646}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Extended Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_extendedduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_extendedduedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{57E4DA26-4E1C-43AF-AB0E-E3917550299C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Extension Agreed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_extensionagreeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_extensionagreeddate" disabled="false" />
+                      </cell>
+                      <cell id="{83C76086-4A01-4DD7-B6C2-74258DF2C1E8}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secFindings" id="{F09CEAB4-F926-4554-8E19-056A8DDBAFA6}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Findings" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{C8148414-A5AC-46DD-8338-56343E07795B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Finding Result" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_findingresult" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_findingresult" disabled="false" />
+                      </cell>
+                      <cell id="{94091624-DEB0-4C1F-A786-2C9404C3A106}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Findings Reported Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_findingsreporteddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_findingsreporteddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secFindingsText" id="{4D6DE8E3-7DC4-4ED9-8A8D-52B9D37C0B91}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Findings Report" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{CBF70D62-8E1F-4D70-9A72-F7657BE6180E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Findings" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_findings" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_findings" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_decision" id="{E9D5DF30-1A68-4FED-A087-0CE7F157F6EE}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Decision" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secDecision" id="{5EA23EF0-5CB9-4703-B0FB-92AA03E984F9}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Decision" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{A0203785-36EB-4BB0-9B63-F9506DDC3E73}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reprisal Found" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reprisalfound" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_reprisalfound" disabled="false" />
+                      </cell>
+                      <cell id="{6CFA52D0-6700-4C43-9009-39C2ABA682A7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decisiondate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_decisiondate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8E88400C-4DCF-4F36-BDA6-155F9D00925D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decisionduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_decisionduedate" disabled="false" />
+                      </cell>
+                      <cell id="{DA1482B4-087F-4469-A979-0A371B7D7A42}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{F0000252-A9B5-4384-AFFF-0D7BB04F363C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Relief Ordered" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reliefordered" classid="{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}" datafieldname="appbase_reliefordered" disabled="false" />
+                      </cell>
+                      <cell id="{D9CD54F5-D64C-4DC9-9209-0464C2A07218}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Relief Amount" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reliefamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_reliefamount" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secDecisionRationale" id="{E7F03250-3AEE-4579-B1EF-46772A5FA5A1}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Decision Rationale" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{CE590EFD-7C09-475B-A7F6-ECBC1B9795E2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Rationale" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decisionrationale" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_decisionrationale" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secComplianceCourt" id="{32329DFE-913F-4D0C-997C-39091836BADD}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Compliance and Court" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0D983993-B175-4A12-940D-E5B0198993D4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Employer Complied Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_employercomplieddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_employercomplieddate" disabled="false" />
+                      </cell>
+                      <cell id="{B8BF22EE-A46D-4C6B-AA92-4D33BD21682D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Enforcement Filed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_enforcementfileddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_enforcementfileddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E17650D1-5760-4ACE-A654-FC5925A7C0F8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Court Access Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_courtaccessdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_courtaccessdate" disabled="false" />
+                      </cell>
+                      <cell id="{BD7D1BB4-482C-4056-808E-1BCAA7FB2CDE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Last Court Filing Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_lastcourtfilingdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_lastcourtfilingdate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secCorrectiveActions" id="{BBD08F3D-BCA7-4439-9AF1-D78E4E28F2A3}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Corrective Actions" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{29DC1B60-8476-4A86-A6BD-C5A58B241EDA}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Corrective Actions" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationcorrectiveaction_ReprisalComplaint" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationcorrectiveaction_ReprisalComplaint</RelationshipName>
+                            <TargetEntityType>appbase_investigationcorrectiveaction</TargetEntityType>
+                            <ViewId>{75be29ee-e6f0-4da3-ae2c-692e1cd6e5fb}</ViewId>
+                            <ViewIds>{75be29ee-e6f0-4da3-ae2c-692e1cd6e5fb}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{FA3B83D3-D520-44F0-AD98-73A89B36883F}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{40D0CB5D-460A-4826-A081-3F2E49361165}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Complaint Status" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_complaintstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_complaintstatus" disabled="false" />
+            </cell>
+            <cell id="{F99A35E1-9B5B-48EA-9937-786FF486B893}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Findings Due Date" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_findingsduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_findingsduedate" disabled="false" />
+            </cell>
+            <cell id="{0A83A42F-687B-4044-9359-1EA0A36233D0}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Decision Due Date" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_decisionduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_decisionduedate" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{0ACD959D-B461-4FD0-AE22-6DD84FA22DFB}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{637215AC-D555-4770-ABA0-32C80962D398}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{637215AC-D555-4770-ABA0-32C80962D398}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{637215AC-D555-4770-ABA0-32C80962D398}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

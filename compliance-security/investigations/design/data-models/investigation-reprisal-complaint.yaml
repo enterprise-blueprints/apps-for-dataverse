@@ -1,0 +1,36 @@
+name: Reprisal Complaint
+schema_name: appbase_InvestigationReprisalComplaint
+description: A complaint from an employee of a contractor or grantee who says they were harmed for reporting wrongdoing, followed from receipt through findings to the agency head's decision on relief. A child of its Investigation Complainant, so it is shared with exactly the people who can see the complainant.
+
+fields:
+  - Alleged Harm: Memo; appbase_allegedharm
+  - Complainant: Lookup (appbase_InvestigationComplainant), parental; appbase_complainant
+  - Complaint Status: Choice (Investigation Reprisal Status); appbase_complaintstatus
+  - Contract Or Grant: Lookup (appbase_Agreement); appbase_contractorgrant
+  - Court Access Date: Date Time; appbase_courtaccessdate
+  - Decision Date: Date Time; appbase_decisiondate
+  - Decision Due Date: Date Time; appbase_decisionduedate
+  - Decision Rationale: Memo; appbase_decisionrationale
+  - Decline Reason: Choice (Investigation Reprisal Decline Reason); appbase_declinereason
+  - Disclosed To: Choice (Investigation Disclosure Recipient); appbase_disclosedto
+  - Disclosure Date: Date Time; appbase_disclosuredate
+  - Employer: Lookup (Account); appbase_employer
+  - Employer Complied Date: Date Time; appbase_employercomplieddate
+  - Enforcement Filed Date: Date Time; appbase_enforcementfileddate
+  - Extended Due Date: Date Time; appbase_extendedduedate
+  - Extension Agreed Date: Date Time; appbase_extensionagreeddate
+  - Finding Result: Choice (Finding Result); appbase_findingresult
+  - Findings: Memo, rich text; appbase_findings
+  - Findings Due Date: Date Time; appbase_findingsduedate
+  - Findings Reported Date: Date Time; appbase_findingsreporteddate
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Last Court Filing Date: Date Time; appbase_lastcourtfilingdate
+  - Legal Authority: Lookup (appbase_LegalAuthority); appbase_legalauthority
+  - Name: Text; appbase_name
+  - Protected Disclosure: Memo; appbase_protecteddisclosure
+  - Received Date: Date Time; appbase_receiveddate
+  - Relief Amount: Currency; appbase_reliefamount
+  - Relief Ordered: Multi-select choice (Investigation Reprisal Relief); appbase_reliefordered
+  - Reprisal Date: Date Time; appbase_reprisaldate
+  - Reprisal Found: Choice; appbase_reprisalfound
+  - Screening Rationale: Memo; appbase_screeningrationale

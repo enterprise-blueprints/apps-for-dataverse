@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_investigationdisclosurerecipient" localizedName="Investigation Disclosure Recipient" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.2.1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Investigation Disclosure Recipient" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130072" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Legislator or Legislative Staff" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130073" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Inspector General" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130074" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Audit Office" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130075" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Official Overseeing the Contract or Grant" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130076" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Law Enforcement or Prosecutor" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130077" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Court or Grand Jury" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130078" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Manager at the Employer" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130079" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

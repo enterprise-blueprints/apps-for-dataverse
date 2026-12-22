@@ -105,6 +105,21 @@ def choice(dv, schema_name, display, choice_name, required=False):
             "RequiredLevel": required_level(required)}
 
 
+def multichoice(dv, schema_name, display, choice_name, required=False):
+    """A column that holds any number of a global choice's values, such as the remedies an order grants."""
+    body = choice(dv, schema_name, display, choice_name, required)
+    body["@odata.type"] = "Microsoft.Dynamics.CRM.MultiSelectPicklistAttributeMetadata"
+    return body
+
+
+def money(schema_name, display, required=False):
+    """Currency, in the record's currency with the currency's precision. The first one on a table adds
+    Currency and Exchange Rate columns."""
+    return {"@odata.type": "Microsoft.Dynamics.CRM.MoneyAttributeMetadata", "SchemaName": schema_name,
+            "DisplayName": label(display), "PrecisionSource": 2, "MinValue": 0, "MaxValue": 922337203685477,
+            "RequiredLevel": required_level(required)}
+
+
 def yesno(dv, schema_name, display, required=False):
     """Yes or no uses Core's appbase_yesno, not a true/false column."""
     return choice(dv, schema_name, display, "appbase_yesno", required)
@@ -121,9 +136,18 @@ def column(dv, table_name, body):
     print(f"  created: {ln}")
 
 
-def lookup(dv, table_name, schema_name, display, target, required=False):
+PARENTAL = {"Assign": "Cascade", "Delete": "Cascade", "Merge": "Cascade", "Reparent": "Cascade", "Share": "Cascade",
+            "Unshare": "Cascade", "RollupView": "NoCascade", "Archive": "Cascade"}
+REFERENTIAL = {"Assign": "NoCascade", "Delete": "RemoveLink", "Merge": "NoCascade", "Reparent": "NoCascade",
+               "Share": "NoCascade", "Unshare": "NoCascade", "RollupView": "NoCascade", "Archive": "RemoveLink"}
+
+
+def lookup(dv, table_name, schema_name, display, target, required=False, parental=False):
     """A lookup and its relationship, named <table>_<Column> without the prefix, such as
-    appbase_investigationjudicialaction_ProsecutiveReferral. Deleting the parent clears the lookup."""
+    appbase_investigationjudicialaction_ProsecutiveReferral. Deleting the parent clears the lookup.
+
+    parental=True makes the parent own the record: assigning, sharing or deleting the parent does the same to
+    it, so it's visible to exactly the people who can see the parent. A table can have one parental lookup."""
     tl, ln = table_name.lower(), schema_name.lower()
     if dv.exists(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')?$select=LogicalName"):
         print(f"  exists: {ln}")
@@ -132,8 +156,7 @@ def lookup(dv, table_name, schema_name, display, target, required=False):
     dv.post("RelationshipDefinitions", {
         "@odata.type": "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata", "SchemaName": name,
         "ReferencedEntity": target, "ReferencingEntity": tl,
-        "CascadeConfiguration": {"Assign": "NoCascade", "Delete": "RemoveLink", "Merge": "NoCascade", "Reparent": "NoCascade",
-                                 "Share": "NoCascade", "Unshare": "NoCascade", "RollupView": "NoCascade", "Archive": "RemoveLink"},
+        "CascadeConfiguration": PARENTAL if parental else REFERENTIAL,
         "Lookup": {"@odata.type": "Microsoft.Dynamics.CRM.LookupAttributeMetadata", "SchemaName": schema_name,
                    "DisplayName": label(display), "Description": label(""), "RequiredLevel": required_level(required)}})
     print(f"  created: lookup {ln} to {target}, relationship {name}")

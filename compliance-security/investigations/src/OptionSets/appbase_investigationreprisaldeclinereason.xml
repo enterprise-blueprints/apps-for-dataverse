@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_investigationreprisaldeclinereason" localizedName="Investigation Reprisal Decline Reason" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.2.1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Investigation Reprisal Decline Reason" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130080" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Frivolous" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130081" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Alleges No Violation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130082" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Decided in Another Proceeding" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130083" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Filed Too Late" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

@@ -107,6 +107,7 @@
       <RootComponent type="1" schemaName="appbase_investigationreferral" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationrelatedcases" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigationreport" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_investigationreprisalcomplaint" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigativecategory" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigativeissue" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigativepartyrole" behavior="0" />
@@ -119,22 +120,27 @@
       <RootComponent type="61" schemaName="appbase_evidencestoragelocationicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_evidencetypeicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationallegationicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_investigationcomplainanticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationcorrectiveactionicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationfindingicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_investigationidentitydisclosureicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationintakeicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationinterviewicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationinterviewparticipanticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationissueicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_investigationjudicialactionicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationlocationicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationoutcomeicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationpartyicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationplanicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_investigationprosecutivereferralicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationrecommendationicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationrecoveryrecordicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationreferralicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationrelatedcasesicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigationreporticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_investigationreprisalcomplainticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigativecategoryicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigativeissueicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_investigativepartyroleicon" behavior="0" />
@@ -147,6 +153,7 @@
       <RootComponent type="9" schemaName="appbase_investigationallegationtype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationcorrectiveactiontype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationcustodyeventtype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_investigationdisclosurerecipient" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationevidencecategory" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationevidencelinktype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationevidencestatus" behavior="0" />
@@ -165,9 +172,16 @@
       <RootComponent type="9" schemaName="appbase_investigationrecoverystatus" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationrecoverytype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationreferralcategory" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_investigationreprisaldeclinereason" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_investigationreprisalrelief" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_investigationreprisalstatus" behavior="0" />
       <RootComponent type="9" schemaName="appbase_investigationstatus" behavior="0" />
     </RootComponents>
     <MissingDependencies>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_agreement" parentDisplayName="Agreement" solution="appbase_core (1.2.1.1)" />
+        <Dependent type="10" schemaName="appbase_investigationreprisalcomplaint_ContractOrGrant" displayName="appbase_investigationreprisalcomplaint_ContractOrGrant" parentSchemaName="appbase_agreement" parentDisplayName="Agreement" />
+      </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_complianceframework" parentDisplayName="Compliance Framework" solution="appbase_core (1.2.1.1)" />
         <Dependent type="10" schemaName="appbase_investigation_ComplianceFramework" displayName="appbase_investigation_ComplianceFramework" parentSchemaName="appbase_complianceframework" parentDisplayName="Compliance Framework" />
@@ -227,6 +241,10 @@
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.2.1.1)" />
         <Dependent type="10" schemaName="appbase_investigationallegation_LegalAuthority" displayName="appbase_investigationallegation_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.2.1.1)" />
+        <Dependent type="10" schemaName="appbase_investigationreprisalcomplaint_LegalAuthority" displayName="appbase_investigationreprisalcomplaint_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.2.1.1)" />
@@ -357,6 +375,10 @@
       <MissingDependency>
         <Required type="9" schemaName="appbase_findingresult" displayName="Finding Result" solution="appbase_core (1.2.1.1)" />
         <Dependent type="2" schemaName="appbase_findingresult" displayName="Finding Result" parentSchemaName="appbase_investigationfinding" parentDisplayName="Investigation Finding" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_findingresult" displayName="Finding Result" solution="appbase_core (1.2.1.1)" />
+        <Dependent type="2" schemaName="appbase_findingresult" displayName="Finding Result" parentSchemaName="appbase_investigationreprisalcomplaint" parentDisplayName="Reprisal Complaint" />
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="appbase_findingstatus" displayName="Finding Status" solution="appbase_core (1.2.1.1)" />
@@ -557,6 +579,10 @@
       <MissingDependency>
         <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.2.1.1)" />
         <Dependent type="2" schemaName="appbase_ispublic" displayName="Is Public" parentSchemaName="appbase_investigationreport" parentDisplayName="Investigation Report" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.2.1.1)" />
+        <Dependent type="2" schemaName="appbase_reprisalfound" displayName="Reprisal Found" parentSchemaName="appbase_investigationreprisalcomplaint" parentDisplayName="Reprisal Complaint" />
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.2.1.1)" />

@@ -142,6 +142,37 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secReprisalComplaints" id="{A526A367-1F00-4127-91FE-A88892BE0F73}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Reprisal Complaints" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6DF2C470-67E2-41C3-BF63-ED4CF1F20EA6}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Reprisal Complaints" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationreprisalcomplaint_Complainant" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationreprisalcomplaint_Complainant</RelationshipName>
+                            <TargetEntityType>appbase_investigationreprisalcomplaint</TargetEntityType>
+                            <ViewId>{15153d30-0102-42b4-b269-02f43aec7b9d}</ViewId>
+                            <ViewIds>{15153d30-0102-42b4-b269-02f43aec7b9d}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
                 <section name="secCaseAccess" id="{6E2B9D41-7A3C-4F85-9C1E-3B8D0F2A5C64}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
                   <labels>
                     <label description="Case Access" languagecode="1033" />

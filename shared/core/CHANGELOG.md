@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Added
+- Sample data: the contractor and grantee whistleblower law (41 U.S.C. 4712) as a legal authority, and two agreements, a contract and a grant, which Investigations' sample reprisal complaints use
+
 ## [1.3.0.0] - 2026-12-22
 
 ### Added

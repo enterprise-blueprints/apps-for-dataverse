@@ -12,7 +12,7 @@ Following the project's [people convention](../../docs/design-conventions.md#peo
 | --- | --- |
 | Staff on the case | Investigation: Lead Investigator. Intake: Received By, Screened By. Interview: Primary Interviewer. Finding: Determined By. |
 | People in the case, such as subjects, witnesses and victims | Investigation Party, with its role in Investigative Party Role |
-| The person who made the complaint | Investigation Complainant: Person (see [Protecting complainants](#protecting-complainants)) |
+| The person who made the complaint | Investigation Complainant: Person (see [Protecting complainants](#protecting-complainants)). A reprisal complaint names its complainant record, not the contact. |
 | People in interviews | Investigation Interview Participant |
 | Evidence custodians and witnesses | Evidence Item, Evidence Custody Record, Evidence Storage Location |
 
@@ -52,6 +52,18 @@ Other lookups that sound like actions point to contacts. Some fit the convention
 Column-level security was considered and set aside. It works by role across every record, so it can't limit the identity to the agents on one case.
 
 An anonymous intake (Is Anonymous = Yes) has no complainant record. A complaint from several people gets one complainant record each.
+
+## Reprisal complaints
+
+A reprisal complaint comes from an employee of a contractor or grantee who says they were fired, demoted or otherwise harmed for reporting wrongdoing. Reprisal Complaint follows it from receipt through screening and findings to the agency head's decision on relief. Its Complaint Status follows the library's lifecycle: Received, Investigating, Not Investigated, Findings Reported and Decided.
+
+- **It's a child of the complainant.** The lookup to Investigation Complainant is parental, so sharing, assigning or deleting a complainant does the same to its reprisal complaints. That includes the complainant's access team: the people on it can see the reprisal complaints too, and nobody else can. Dataverse records this as inherited access, which the record's Share dialog doesn't list.
+- **Deadlines are plain dates.** Federal law gives 180 days for findings, 30 more for the agency head's decision, and court access after 210 days with two years to file. State and local whistleblower laws set other clocks, so the module doesn't calculate the dates. Legal Authority names the law that applies. A flow could fill the dates in for a given law later.
+- **An extension needs the employee's agreement.** Record Extended Due Date with Extension Agreed Date. Nothing enforces that yet.
+- **The investigation is optional.** A reprisal complaint can be worked on its own or as an Investigation, which Investigation names.
+- **Relief is a multi-select choice,** so an order can grant any mix of the four remedies, with Relief Amount for back pay, benefits and costs. Action against officials is an Investigation Corrective Action that names the reprisal complaint.
+
+A reprisal complaint is never referred to the agency to look into. The module doesn't enforce that either.
 
 ## Referrals
 

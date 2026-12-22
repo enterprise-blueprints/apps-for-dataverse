@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+- Reprisal Complaint (`appbase_InvestigationReprisalComplaint`): a complaint from an employee of a contractor or grantee who says they were harmed for reporting wrongdoing. It records the employer and the contract or grant, the protected disclosure and whom it was made to, the harm, the screening decision, the findings with their deadline and any agreed extension, and the agency head's decision with the relief ordered, compliance, enforcement and court dates. A Legal Authority lookup names the law that sets its deadlines, which are plain dates rather than calculated ones, because state and local laws set different clocks.
+- Reprisal Complaint is a child of Investigation Complainant: sharing, assigning or deleting a complainant does the same to its reprisal complaints, so they're visible to exactly the people who can see the complainant, including the complainant's access team.
+- New choices: Investigation Reprisal Status (Received, Investigating, Not Investigated, Findings Reported, Decided), Investigation Disclosure Recipient, Investigation Reprisal Decline Reason and Investigation Reprisal Relief. Finding Result uses Core's choice.
+- Investigation Corrective Action: Reprisal Complaint, for action taken against officials after a reprisal finding.
+- Forms, views and navigation for reprisal complaints, including Open Reprisal Complaints and Reprisal Complaints With Findings Due Within 30 Days, and Reprisal Complaints subgrids on the complainant and investigation forms.
+- Icons for Reprisal Complaint, Investigation Complainant, Investigation Identity Disclosure, Investigation Prosecutive Referral and Investigation Judicial Action.
+- Sample data: three reprisal complaints, one being investigated with an agreed extension, one declined and one decided with relief ordered. Requires Core's sample data for the whistleblower law and the agreements.
+
 ## [2.0.0.0] - 2026-12-22
 
 ### Removed

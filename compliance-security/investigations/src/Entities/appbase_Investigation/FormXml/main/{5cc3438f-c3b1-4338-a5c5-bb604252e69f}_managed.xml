@@ -817,6 +817,37 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secReprisalComplaints" id="{19BFC971-DE8B-4A3D-B0B8-A7D5F64AE892}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Reprisal Complaints" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{72E297EC-710E-444E-B657-0432C234A4B5}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationreprisalcomplaint_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationreprisalcomplaint_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationreprisalcomplaint</TargetEntityType>
+                            <ViewId>{15153d30-0102-42b4-b269-02f43aec7b9d}</ViewId>
+                            <ViewIds>{15153d30-0102-42b4-b269-02f43aec7b9d}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

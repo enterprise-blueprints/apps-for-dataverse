@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{200f2e77-dca7-4ac1-a1aa-07e8b031f8e4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationreprisalcomplaintid">
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_complaintstatus" width="140" />
+          <cell name="appbase_employer" width="200" />
+          <cell name="appbase_receiveddate" width="110" />
+          <cell name="appbase_findingsduedate" width="120" />
+          <cell name="appbase_extendedduedate" width="120" />
+          <cell name="appbase_decisionduedate" width="120" />
+          <cell name="ownerid" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationreprisalcomplaint">
+          <attribute name="appbase_investigationreprisalcomplaintid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_complaintstatus" />
+          <attribute name="appbase_employer" />
+          <attribute name="appbase_receiveddate" />
+          <attribute name="appbase_findingsduedate" />
+          <attribute name="appbase_extendedduedate" />
+          <attribute name="appbase_decisionduedate" />
+          <attribute name="ownerid" />
+          <order attribute="appbase_findingsduedate" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="appbase_complaintstatus" operator="in">
+              <value>147130067</value>
+              <value>147130068</value>
+            </condition>
+            <filter type="or">
+              <filter type="and">
+                <condition attribute="appbase_extendedduedate" operator="null" />
+                <filter type="or">
+                  <condition attribute="appbase_findingsduedate" operator="today" />
+                  <condition attribute="appbase_findingsduedate" operator="next-x-days" value="30" />
+                  <condition attribute="appbase_findingsduedate" operator="olderthan-x-days" value="1" />
+                </filter>
+              </filter>
+              <filter type="or">
+                <condition attribute="appbase_extendedduedate" operator="today" />
+                <condition attribute="appbase_extendedduedate" operator="next-x-days" value="30" />
+                <condition attribute="appbase_extendedduedate" operator="olderthan-x-days" value="1" />
+              </filter>
+            </filter>
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>2.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Reprisal Complaints With Findings Due Within 30 Days" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Reprisal complaints whose findings are due within 30 days or overdue, counting an agreed extension in place of the original date." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

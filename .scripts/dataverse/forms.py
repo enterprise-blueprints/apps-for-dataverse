@@ -22,7 +22,9 @@ CONTROL = {
     "lookup": "{270BD3DB-D9AF-4782-9025-509E298DEC0A}",
     "choice": "{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}",
     "date": "{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}",
-    "memo": "{E0DECE4B-6FC8-4A8F-A065-082708572369}",
+    "memo": "{E0DECE4B-6FC8-4A8F-A065-082708572369}",  # rich text columns get the rich text editor on their own
+    "money": "{533B9E00-756B-4312-95A0-DC888637AC78}",
+    "multichoice": "{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}",
     "subgrid": "{E7A81278-8635-4D9E-8D4D-59480B391C5B}",
 }
 
@@ -36,7 +38,7 @@ def esc(s):
 
 
 def field(name, label, kind="text"):
-    """A form field: logical name, label and control kind (text, lookup, choice, date or memo)."""
+    """A form field: logical name, label and control kind (text, lookup, choice, date, memo, money or multichoice)."""
     return (name, label, kind)
 
 
@@ -129,7 +131,10 @@ def tab(name, label, sections):
 def _header_footer(header):
     ind = " " * 12
     cells = cell(None, ind) * 3
-    if header:
+    if isinstance(header, list):  # up to three fields, left to right
+        cells = "".join(cell(f, ind).replace(f'control id="{f[0]}"', f'control id="header_{f[0]}"', 1) for f in header)
+        cells += cell(None, ind) * (3 - len(header))
+    elif header:
         name, label, kind = header
         cells += cell((name, label, kind), ind).replace(f'control id="{name}"', f'control id="header_{name}"', 1)
     rows = lambda inner: f"        <rows>\n          <row>\n{inner}          </row>\n        </rows>\n"
@@ -142,7 +147,8 @@ def _header_footer(header):
 # Forms
 
 def main_form(src, table, tabs, header=None):
-    """Replace the tabs, header and footer of the table's main form, keeping its ID and everything else."""
+    """Replace the tabs, header and footer of the table's main form, keeping its ID and everything else.
+    header is one field, or a list of up to three."""
     form = _forms(src, table, "main")[0]
     body = "      <tabs>\n" + "".join(tabs) + "      </tabs>\n" + _header_footer(header)
     for path in _pair(form):

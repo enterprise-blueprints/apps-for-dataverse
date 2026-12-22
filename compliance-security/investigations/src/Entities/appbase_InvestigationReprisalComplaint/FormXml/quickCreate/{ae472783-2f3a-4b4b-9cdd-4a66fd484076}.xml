@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{ae472783-2f3a-4b4b-9cdd-4a66fd484076}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="6F93DBE4-E155-4793-821E-B38508DEA7FB" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="00AE190D-0CB8-4E7B-A237-0105339CA7A4" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Reprisal Complaint" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{312E3789-C863-4C6F-8B59-6A5BAEAED3A2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{235596ED-FCC1-4569-91F6-3E120927AA4D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Complainant" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_complainant" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_complainant" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E632EF00-4DA5-409F-B83F-74EAC8D28FE4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5278EEFC-87AE-4E7E-9501-6F4915721030}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Employer" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_employer" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_employer" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B702B8D7-4E8E-45C9-8956-2137A2E4D557}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disclosed To" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_disclosedto" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_disclosedto" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4BA31969-57D1-42DE-8E30-D468B95D6160}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reprisal Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reprisaldate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_reprisaldate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

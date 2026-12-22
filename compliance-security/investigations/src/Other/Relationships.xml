@@ -52,6 +52,7 @@
   <EntityRelationship Name="appbase_investigationcorrectiveaction_Investigation" />
   <EntityRelationship Name="appbase_investigationcorrectiveaction_InvestigationFinding" />
   <EntityRelationship Name="appbase_investigationcorrectiveaction_InvestigationRecommendation" />
+  <EntityRelationship Name="appbase_investigationcorrectiveaction_ReprisalComplaint" />
   <EntityRelationship Name="appbase_investigationcorrectiveaction_VerifiedBy" />
   <EntityRelationship Name="appbase_investigationfinding_DeterminedBy" />
   <EntityRelationship Name="appbase_investigationfinding_Investigation" />
@@ -131,6 +132,11 @@
   <EntityRelationship Name="appbase_investigationreport_Investigation" />
   <EntityRelationship Name="appbase_investigationreport_PreparedBy" />
   <EntityRelationship Name="appbase_investigationreport_ReportDocument" />
+  <EntityRelationship Name="appbase_investigationreprisalcomplaint_Complainant" />
+  <EntityRelationship Name="appbase_investigationreprisalcomplaint_ContractOrGrant" />
+  <EntityRelationship Name="appbase_investigationreprisalcomplaint_Employer" />
+  <EntityRelationship Name="appbase_investigationreprisalcomplaint_Investigation" />
+  <EntityRelationship Name="appbase_investigationreprisalcomplaint_LegalAuthority" />
   <EntityRelationship Name="appbase_investigativecategory_ParentCategory" />
   <EntityRelationship Name="appbase_investigativereferraltype_DefaultOrganizationUnit" />
   <EntityRelationship Name="business_unit_appbase_evidenceaccesslog" />
@@ -160,6 +166,7 @@
   <EntityRelationship Name="business_unit_appbase_investigationreferral" />
   <EntityRelationship Name="business_unit_appbase_investigationrelatedcases" />
   <EntityRelationship Name="business_unit_appbase_investigationreport" />
+  <EntityRelationship Name="business_unit_appbase_investigationreprisalcomplaint" />
   <EntityRelationship Name="business_unit_appbase_investigativecategory" />
   <EntityRelationship Name="business_unit_appbase_investigativeissue" />
   <EntityRelationship Name="business_unit_appbase_investigativepartyrole" />
@@ -219,6 +226,8 @@
   <EntityRelationship Name="lk_appbase_investigationrelatedcases_modifiedby" />
   <EntityRelationship Name="lk_appbase_investigationreport_createdby" />
   <EntityRelationship Name="lk_appbase_investigationreport_modifiedby" />
+  <EntityRelationship Name="lk_appbase_investigationreprisalcomplaint_createdby" />
+  <EntityRelationship Name="lk_appbase_investigationreprisalcomplaint_modifiedby" />
   <EntityRelationship Name="lk_appbase_investigativecategory_createdby" />
   <EntityRelationship Name="lk_appbase_investigativecategory_modifiedby" />
   <EntityRelationship Name="lk_appbase_investigativeissue_createdby" />
@@ -256,6 +265,7 @@
   <EntityRelationship Name="owner_appbase_investigationreferral" />
   <EntityRelationship Name="owner_appbase_investigationrelatedcases" />
   <EntityRelationship Name="owner_appbase_investigationreport" />
+  <EntityRelationship Name="owner_appbase_investigationreprisalcomplaint" />
   <EntityRelationship Name="owner_appbase_investigativecategory" />
   <EntityRelationship Name="owner_appbase_investigativeissue" />
   <EntityRelationship Name="owner_appbase_investigativepartyrole" />
@@ -288,6 +298,7 @@
   <EntityRelationship Name="team_appbase_investigationreferral" />
   <EntityRelationship Name="team_appbase_investigationrelatedcases" />
   <EntityRelationship Name="team_appbase_investigationreport" />
+  <EntityRelationship Name="team_appbase_investigationreprisalcomplaint" />
   <EntityRelationship Name="team_appbase_investigativecategory" />
   <EntityRelationship Name="team_appbase_investigativeissue" />
   <EntityRelationship Name="team_appbase_investigativepartyrole" />
@@ -299,6 +310,7 @@
   <EntityRelationship Name="TransactionCurrency_appbase_InvestigationOutcome" />
   <EntityRelationship Name="TransactionCurrency_appbase_InvestigationRecommendation" />
   <EntityRelationship Name="TransactionCurrency_appbase_InvestigationRecoveryRecord" />
+  <EntityRelationship Name="TransactionCurrency_appbase_InvestigationReprisalComplaint" />
   <EntityRelationship Name="user_appbase_evidenceaccesslog" />
   <EntityRelationship Name="user_appbase_evidencecustodyrecord" />
   <EntityRelationship Name="user_appbase_evidenceitem" />
@@ -326,6 +338,7 @@
   <EntityRelationship Name="user_appbase_investigationreferral" />
   <EntityRelationship Name="user_appbase_investigationrelatedcases" />
   <EntityRelationship Name="user_appbase_investigationreport" />
+  <EntityRelationship Name="user_appbase_investigationreprisalcomplaint" />
   <EntityRelationship Name="user_appbase_investigativecategory" />
   <EntityRelationship Name="user_appbase_investigativeissue" />
   <EntityRelationship Name="user_appbase_investigativepartyrole" />
