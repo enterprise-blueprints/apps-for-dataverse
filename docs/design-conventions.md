@@ -36,7 +36,9 @@ Before moving a choice out of the main Core, check that no other solution uses i
 
 ### Column types
 
-- **Dates:** use date only, unless the exact time could matter, such as when something was received.
+- **Names:** schema names use the `appbase_` prefix followed by PascalCase words, such as `appbase_ReferredToAccount`; logical names are the same in lower case. Display names are the schema name's words, each capitalized: "Referred To Account". Tables in a domain module start with the module's subject, such as `appbase_InvestigationReferral`, and every table's primary column is `appbase_Name`.
+- **Dates:** use date only, unless the exact time could matter, such as when something was received. End the name with Date for a date-only column, such as `appbase_ResponseDueDate`, and with DateTime for one that keeps the time, such as `appbase_IntakeDateTime`.
+- **Lookups to people:** name them for the role, such as Received By or Approved By. When a role can be a person or an organization, use a pair ending in Person and Account, such as Reporter Person and Reporter Account.
 - **Yes or no:** use the global choice `appbase_yesno` rather than a true/false column. Use a more specific choice only when it says something Yes and No can't.
 
 ### Installation
