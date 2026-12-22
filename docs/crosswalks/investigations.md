@@ -33,8 +33,8 @@ These are candidates to add to the module. The groups are a suggested order.
 
 **Protecting complainants.** These come first, because the library treats source protection as a design principle rather than a feature.
 
-- **Complainant**, which keeps the person's identity apart from the complaints they make. Under this project's modeling rule, a complainant is a contact, not a table of its own. The protection comes from securing the intake's link to that contact. See [decision 2](#decisions-this-crosswalk-raises).
-- **Identity disclosure**, which logs each time a complainant's identity is shared, why, and with whose approval.
+- **Complainant**, which keeps the person's identity apart from the complaints they make. The person stays a contact, under this project's modeling rule. A restricted Investigation Complainant record holds the link between the intake and that contact, and the protection comes from securing that record. Built in 2.0.0.0; see [decision 2](#decisions-this-crosswalk-raises).
+- **Identity disclosure**, which logs each time a complainant's identity is shared, why, and with whose approval. Built in 2.0.0.0 as Investigation Identity Disclosure.
 - **Reprisal complaint**, which follows a whistleblower reprisal complaint from receipt through findings to a decision and relief. It has its own lifecycle and statutory deadlines.
 
 **Running an investigation.**

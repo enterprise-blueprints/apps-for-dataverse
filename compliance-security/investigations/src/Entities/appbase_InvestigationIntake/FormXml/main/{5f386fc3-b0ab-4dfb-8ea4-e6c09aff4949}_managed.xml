@@ -106,7 +106,7 @@
                 </section>
                 <section name="secReporterInformation" id="{7740AD50-CFFB-4EBA-9798-A644B50245AD}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
                   <labels>
-                    <label description="Reporter Information" languagecode="1033" />
+                    <label description="Complainant" languagecode="1033" />
                   </labels>
                   <rows>
                     <row />
@@ -123,34 +123,37 @@
                         </labels>
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="secComplainants" id="{2F7C5B1E-8E2A-4C61-9B53-6A0D1E4C7F21}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Complainants" languagecode="1033" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell id="{6BBFC619-052A-46F9-95DF-107C73B8772D}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{9C1E4B7A-3D52-4F08-A6E9-0B7D2C5F8E13}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="Reporter Name" languagecode="1033" />
+                          <label description="Complainants" languagecode="1033" />
                         </labels>
-                        <control id="appbase_reportername" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_reportername" disabled="false" />
-                      </cell>
-                      <cell id="{B4BE3C94-0D7C-4AF4-92E8-0DC4112783BB}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Reporter Contact" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_reportercontact" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_reportercontact" disabled="false" />
+                        <control id="subgrid_appbase_investigationcomplainant_Intake" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationcomplainant_Intake</RelationshipName>
+                            <TargetEntityType>appbase_investigationcomplainant</TargetEntityType>
+                            <ViewId>{4b806cdb-89c5-4d91-8b6f-205e5241174b}</ViewId>
+                            <ViewIds>{4b806cdb-89c5-4d91-8b6f-205e5241174b}</ViewIds>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
-                    <row>
-                      <cell id="{3298D583-DE8F-448D-BF52-B710BEB85AE7}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Reporter Person" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_reporterperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_reporterperson" disabled="false" />
-                      </cell>
-                      <cell id="{9B2091F4-0CAA-4D35-B9C7-3EC6D04FD30A}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Reporter Account" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_reporteraccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_reporteraccount" disabled="false" />
-                      </cell>
-                    </row>
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
               </sections>

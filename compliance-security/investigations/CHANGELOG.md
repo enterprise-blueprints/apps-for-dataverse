@@ -2,10 +2,15 @@
 
 ## Unreleased
 
+### Removed
+- **Breaking:** Investigation Intake no longer has Reporter Person, Reporter Contact, Reporter Name or Reporter Account. Anyone who could read an intake could see who made the complaint. Record the person who complained as an Investigation Complainant instead. Upgrading deletes these columns and their data, so copy any reporter details into complainant records before you upgrade.
+
 ### Added
 - Investigation Complainant: links an intake to the contact who made the complaint, with confidentiality requested and consent to disclose. Access teams are enabled so the agents on a case can be given access. Audited.
 - Investigation Identity Disclosure: logs each time a complainant's identity is shared, with the reason, the recipient, consent, notice and who approved it. Audited.
 - Main, quick create and quick view forms and views for both, and Complainants and Identity Disclosures in the app's navigation.
+- A Complainants subgrid on the intake form, in place of the reporter fields.
+- Sample data: the twelve sample reporters are now complainant records, with one example identity disclosure.
 
 ## [1.2.1.0] - 2026-05-06
 
