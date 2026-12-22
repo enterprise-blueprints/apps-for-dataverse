@@ -10,6 +10,7 @@
 - Investigation Identity Disclosure: logs each time a complainant's identity is shared, with the reason, the recipient, consent, notice and who approved it. Audited.
 - Main, quick create and quick view forms and views for both, and Complainants and Identity Disclosures in the app's navigation.
 - A Complainants subgrid on the intake form, in place of the reporter fields.
+- Investigation Complainant Access: an access team template on Investigation Complainant with read, write and append to. Add the investigators on a case through the Case Access subgrid on the complainant form.
 - Sample data: the twelve sample reporters are now complainant records, with one example identity disclosure.
 
 ## [1.2.1.0] - 2026-05-06

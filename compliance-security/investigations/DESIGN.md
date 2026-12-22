@@ -39,11 +39,13 @@ Other lookups that sound like actions point to contacts. Some fit the convention
 
 ## Protecting complainants
 
-*Partly built in 2.0.0.0.* The tables are built and the intake's reporter fields are gone. The security role and the access team template don't exist yet, so for now the complainant record is protected only by ordinary user ownership. Before 2.0.0.0, Investigation Intake stored the reporter's name and contact details, so anyone who could read an intake could see who made the complaint. The design:
+*Partly built in 2.0.0.0.* The tables, the access team template and the intake change are built. The hotline analyst role doesn't exist yet. Before 2.0.0.0, Investigation Intake stored the reporter's name and contact details, so anyone who could read an intake could see who made the complaint. The design:
 
 1. Remove the four reporter fields from the intake: Reporter Person, Reporter Contact, Reporter Name and Reporter Account. Keep Is Anonymous. *Done.*
 2. Add a complainant record that links the intake to the contact, with confidentiality requested and consent to disclose. The contact stays an ordinary contact; the link is what's secret. *Done: Investigation Complainant.*
-3. Restrict the complainant record by record-level security. Hotline analysts read it through their security role. The agents on a case get it shared through the case's access team. Nobody else sees it, and a referral to the agency never carries it. *Not built: the table has access teams turned on, but the template and the role are still missing.*
+3. Restrict the complainant record by record-level security. Hotline analysts read it through their security role. The agents on a case get it shared through the case's access team. Nobody else sees it, and a referral to the agency never carries it. *Partly done.* The Investigation Complainant Access template gives a record's team read, write and append to; append to lets them log disclosures against it. Users are added through the Case Access subgrid on the complainant form. Two gaps remain:
+   - No module ships a security role yet, so there's no hotline analyst role. Until there is, nobody but administrators can read complainant records except through the access team. That role would be the project's first, so how roles are packaged comes first.
+   - The complainant's team is separate from the investigation's. Nothing copies the agents on a case to its complainants' teams, so someone has to add them by hand. A flow or plug-in could keep them in step.
 4. Add an Identity disclosure record that logs each time the identity is shared: the reason, the recipient, whether the complainant consented and who approved it. *Done: Investigation Identity Disclosure.*
 5. Never record the complainant as an Investigation Party, because parties are visible to everyone who can read the case.
 

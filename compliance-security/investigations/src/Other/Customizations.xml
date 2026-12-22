@@ -12,6 +12,16 @@
   <WebResources />
   <CustomControls />
   <AppModuleSiteMaps />
+  <teamtemplates>
+    <teamtemplate teamtemplateid="050002ef-10fe-f111-a2ce-7ced8d6f5ebe">
+      <entitylogicalname>appbase_investigationcomplainant</entitylogicalname>
+      <defaultaccessrightsmask>19</defaultaccessrightsmask>
+      <description>Investigators on the case who may see who made the complaint. Read, write and append to; no share, assign or delete.</description>
+      <iscustomizable>1</iscustomizable>
+      <issystem>0</issystem>
+      <teamtemplatename>Investigation Complainant Access</teamtemplatename>
+    </teamtemplate>
+  </teamtemplates>
   <AppModules />
   <EntityDataProviders />
   <Languages>
