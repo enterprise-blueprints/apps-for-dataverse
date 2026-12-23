@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+## [1.5.0.0] - 2026-12-22
+
 ### Added
 - Dataverse connection reference (`appbase_Dataverse`), which every module's flows use, so an environment picks its Dataverse connection once. Investigations' assignment flow is the first to use it.
 - Sample data: First County Bank, an FBI field office and an Inspector General, which Investigations' sample subpoenas and law enforcement notices use, and the Partner Agency Office of Inspector General, which did Investigations' sample peer review
