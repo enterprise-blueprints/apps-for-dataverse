@@ -24,7 +24,7 @@ Read these before starting, and follow them:
 4. **Publish and sync** from the module folder, never from inside `src`:
    `pac solution publish` then `pac solution sync --solution-folder . --packagetype Both --async`.
 5. **Write forms, views and navigation** with `forms.py`. Add new tables to `AppModule.xml` and the site map, and to their `_managed` copies.
-   For a cloud flow, follow "Cloud flows" in `docs/building.md`: the module gets its own connection reference, and the maintainer picks a connection and turns the flow on after import.
+   For a cloud flow, follow "Cloud flows" in `docs/building.md`: flows use Core's connection references, a new connector's reference goes in Core, and the maintainer picks a connection and turns the flow on after import.
 6. **Build and import:** run `dotnet build`, `pac solution import --path bin/Debug/<project>.zip --async`, then `pac solution publish`.
 7. **Sync again and read the whole diff.** Check `src/Other/Solution.xml` for shell tables (`behavior="1"`) and for dependencies outside Core and Shared.
 8. **For removals, follow the order in `docs/building.md`.**

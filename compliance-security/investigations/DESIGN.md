@@ -126,7 +126,7 @@ The cloud flow **Investigations - Add Assigned Agents to the Case Team** keeps t
 
 Both steps are safe to repeat: adding someone already on the team, or removing someone who isn't, does nothing.
 
-The flow runs as the owner of the Dataverse connection on the **Investigations - Dataverse** connection reference, so that person needs to be able to share investigations. The agent needs a role with Append on Investigation, which Special Agent and Special Agent in Charge have; without one, Dataverse refuses to add them and the run fails.
+The flow runs as the owner of the connection on Core's **Dataverse** connection reference, so that person needs to be able to share investigations. The agent needs a role with Append on Investigation, which Special Agent and Special Agent in Charge have; without one, Dataverse refuses to add them and the run fails.
 
 It leaves some things to a supervisor, on purpose:
 
