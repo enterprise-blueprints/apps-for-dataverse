@@ -125,6 +125,50 @@
                         <control id="appbase_rulingdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_rulingdate" disabled="false" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{F5A48351-D89F-49B5-A69B-6AFD60F6CC99}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Submitted Date Time" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_submitteddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_submitteddatetime" disabled="false" />
+                      </cell>
+                      <cell id="{4CE5B884-3377-4F19-875B-D26753030900}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secResponses" id="{F49A2E78-8608-4531-B66C-325C0BB25B85}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Responses" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4A9C24CC-3469-4F7E-A358-E1BCB051C62D}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Responses" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationfiling_RespondsToMotion" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationfiling_RespondsToMotion</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationfiling</TargetEntityType>
+                            <ViewId>{7edad6bf-574a-4c51-99a7-e626b5e2909f}</ViewId>
+                            <ViewIds>{7edad6bf-574a-4c51-99a7-e626b5e2909f}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
                 <section name="secBias" id="{DC6B7992-1110-4C2B-8729-0062F54A698E}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">

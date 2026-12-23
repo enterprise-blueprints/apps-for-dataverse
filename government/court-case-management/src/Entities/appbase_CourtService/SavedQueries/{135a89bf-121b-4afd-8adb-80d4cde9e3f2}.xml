@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{135a89bf-121b-4afd-8adb-80d4cde9e3f2}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_courtservices" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_courtservice" id="appbase_courtserviceid">
+          <cell name="appbase_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_courtservice">
+          <attribute name="appbase_courtserviceid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_adjudicationcase" />
+          <attribute name="appbase_partyserved" />
+          <attribute name="appbase_servicemethod" />
+          <attribute name="appbase_serveddatetime" />
+          <attribute name="appbase_servicestatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Service Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{4e21cb8d-0fff-f111-a2ce-6045bd094974}" Name="Court - Set the Response Deadline When Papers Are Served" Description="When a service's status becomes Served and it has no response deadline yet, creates an open Response deadline for the party served, due the case type's Response Period Days (30 when the case type has none) after the served date, and links it to the service. Where a rule adds days for the method, such as for service by mail, the clerk changes the due date." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Court-SettheResponseDeadlineWhenPapersAreServed-4E21CB8D-0FFF-F111-A2CE-6045BD094974.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Court - Set the Response Deadline When Papers Are Served" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a service's status becomes Served and it has no response deadline yet, creates an open Response deadline for the party served, due the case type's Response Period Days (30 when the case type has none) after the served date, and links it to the service. Where a rule adds days for the method, such as for service by mail, the clerk changes the due date." />
+  </Descriptions>
+</Workflow>

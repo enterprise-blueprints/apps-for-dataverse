@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationdeadlinetype" localizedName="Adjudication Deadline Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Deadline Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130189" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Response" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130190" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Service" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130191" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Disclosure" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130192" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Filing" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130193" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Hearing Preparation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130194" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Report" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130195" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Compliance" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130196" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Post Judgment Motion" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130197" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Appeal" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130198" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

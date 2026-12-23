@@ -81,7 +81,7 @@ Dataverse starts every new role with nine privileges of its own, such as reading
 
 An administrator sees everything, so a role can only be tested as someone else. The test user is an application user: an app registration added to the environment, which needs no license.
 
-- **Run the checks** with `python .scripts/dataverse/check_roles.py core` (in CORE) or `python .scripts/dataverse/check_roles.py investigations` (in DOMAINS, with Investigations' sample data). Each one gives the test user one role at a time and checks what it can read, create, change and delete, along with access teams and sharing. It ends with how many checks passed, and removes the records it made.
+- **Run the checks** with `python .scripts/dataverse/check_roles.py core` (in CORE) or `python .scripts/dataverse/check_roles.py investigations` (in DOMAINS, with Investigations' sample data); `appeals` and `courts` check the Adjudication foundation's roles with each module's, in DOMAINS with their sample data. Each one gives the test user one role at a time and checks what it can read, create, change and delete, along with access teams and sharing. It ends with how many checks passed, and removes the records it made.
 - **When a module's roles change,** add checks for it to `check_roles.py`. `test_user.py` sets the test user's roles, adds it to access teams, shares records with it, and calls the Web API as it.
 - **The test identity** is in `.config/test-identity.json`, which git ignores. To set one up, create an app registration and a client secret with the Azure CLI (`az ad app create`, `az ad sp create`, `az ad app credential reset`), and fill in a copy of `.config/test-identity-template.json`. `TestUser` adds it to each environment the first time. The secret expires, so make a new one with `az ad app credential reset` when it does.
 
@@ -138,6 +138,9 @@ Order matters, and getting it wrong either fails or loses data.
 - **An access team template is component type 511,** not 92. A template created with the solution header is already in the solution.
 - **An activity table has no privileges of its own,** so `set_privileges()` fails with "No such privileges" for one such as Core's Action Item. Activities use the shared Activity privileges.
 - **A managed install can't move to a lower version.** A dev environment with Core installed as managed at 1.3.0.0 can't take 1.2.1.1 back. See [Versions and releases](releasing.md#versions).
+- **A new choice value doesn't show in reads until it's published.** `GlobalOptionSetDefinitions` returns the published values, so a script that adds values with `schema.add_option()` and then orders them with `schema.order_options()` has to order them from the values it added, not from a fresh read.
+- **A view made through the Web API needs the table's type code in its layout.** A `savedqueries` record's `layoutxml` must have `<grid name="resultset" object="<ObjectTypeCode>" ...>`, or Dataverse answers "The required attribute 'object' is missing."
+- **Sharing a record only reaches tables a role already covers.** A user on a case's access team sees the records under it only if one of their roles has at least User-depth Read on those tables. A module whose records judges or other staff read through the case team needs a role that gives them those privileges.
 - **A `.gitignore` rule can hide new files.** A rule for `design` once hid new data model files. After committing, check `git status --ignored` for files you expected to add.
 
 ## Sample data

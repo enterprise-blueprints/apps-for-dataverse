@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_courtawardtype" localizedName="Court Award Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Court Award Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130022" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Money" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130023" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Possession Of Real Property" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130024" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Possession Of Personal Property" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130025" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Injunction" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130026" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

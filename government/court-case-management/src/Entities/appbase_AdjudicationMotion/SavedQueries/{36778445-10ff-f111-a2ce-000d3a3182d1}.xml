@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{36778445-10ff-f111-a2ce-000d3a3182d1}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_adjudicationmotionid">
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_motiontype" width="150" />
+          <cell name="appbase_submitteddatetime" width="150" />
+          <cell name="appbase_motionstatus" width="130" />
+          <cell name="appbase_assignedto" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adjudicationmotion">
+          <attribute name="appbase_adjudicationmotionid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_adjudicationcase" />
+          <attribute name="appbase_motiontype" />
+          <attribute name="appbase_submitteddatetime" />
+          <attribute name="appbase_motionstatus" />
+          <attribute name="appbase_assignedto" />
+          <order attribute="appbase_submitteddatetime" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="appbase_submitteddatetime" operator="not-null" />
+            <condition attribute="appbase_motionstatus" operator="in">
+              <value>147130114</value>
+              <value>147130115</value>
+            </condition>
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Motions Under Submission" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Motions submitted for decision and not yet ruled on, oldest first, for reporting matters under submission." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

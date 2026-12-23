@@ -2,7 +2,7 @@
 
 [Court case management crosswalk](../crosswalks/courts.md) · [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Adjudication first round](adjudication-first-round.md)
 
-**Proposed December 23, 2026.** Nothing here is built yet. New tables, columns and choices need the maintainer's review first.
+**Proposed and built December 23, 2026.** The maintainer approved this proposal and left individual fields to the build. What was built is in [Court Case Management's design notes](../../government/court-case-management/DESIGN.md). It differs in one way: judges hold a third role, Court - Judge, because sharing a case doesn't reach records their roles have no privileges on.
 
 This proposal turns the [Court case management crosswalk's](../crosswalks/courts.md#decisions-this-crosswalk-raises) first round into tables, columns and choices. It adds a **Court Case Management** module for state and local trial courts, built on the Adjudication foundation like Appeals. Its first round follows a civil case, such as a small claims or landlord-tenant case, from service through default or judgment to enforcement: the library's processes Serve the other side, Get a default, Manage the case, Decide and enter judgment and Enforce the judgment. Family and probate come in the second round, and access and the record in the third.
 

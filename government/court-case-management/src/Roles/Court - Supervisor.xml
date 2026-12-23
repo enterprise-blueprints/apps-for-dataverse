@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{886b9e51-0fff-f111-a2ce-70a8a5b12bf8}" name="Court - Supervisor" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Every Court Case Management record across the business unit, including delete, assign and share. Held with Adjudication - Supervisor.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_CourtDefaultRequest" level="Local" />
+    <RolePrivilege name="prvAppendappbase_CourtDisposition" level="Local" />
+    <RolePrivilege name="prvAppendappbase_CourtJudgmentAward" level="Local" />
+    <RolePrivilege name="prvAppendappbase_CourtService" level="Local" />
+    <RolePrivilege name="prvAppendappbase_CourtWrit" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_CourtDefaultRequest" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_CourtDisposition" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_CourtJudgmentAward" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_CourtService" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_CourtWrit" level="Local" />
+    <RolePrivilege name="prvAssignappbase_CourtDefaultRequest" level="Local" />
+    <RolePrivilege name="prvAssignappbase_CourtDisposition" level="Local" />
+    <RolePrivilege name="prvAssignappbase_CourtJudgmentAward" level="Local" />
+    <RolePrivilege name="prvAssignappbase_CourtService" level="Local" />
+    <RolePrivilege name="prvAssignappbase_CourtWrit" level="Local" />
+    <RolePrivilege name="prvCreateappbase_CourtDefaultRequest" level="Local" />
+    <RolePrivilege name="prvCreateappbase_CourtDisposition" level="Local" />
+    <RolePrivilege name="prvCreateappbase_CourtJudgmentAward" level="Local" />
+    <RolePrivilege name="prvCreateappbase_CourtService" level="Local" />
+    <RolePrivilege name="prvCreateappbase_CourtWrit" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_CourtDefaultRequest" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_CourtDisposition" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_CourtJudgmentAward" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_CourtService" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_CourtWrit" level="Local" />
+    <RolePrivilege name="prvReadappbase_CourtDefaultRequest" level="Local" />
+    <RolePrivilege name="prvReadappbase_CourtDisposition" level="Local" />
+    <RolePrivilege name="prvReadappbase_CourtJudgmentAward" level="Local" />
+    <RolePrivilege name="prvReadappbase_CourtService" level="Local" />
+    <RolePrivilege name="prvReadappbase_CourtWrit" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_CourtDefaultRequest" level="Local" />
+    <RolePrivilege name="prvShareappbase_CourtDisposition" level="Local" />
+    <RolePrivilege name="prvShareappbase_CourtJudgmentAward" level="Local" />
+    <RolePrivilege name="prvShareappbase_CourtService" level="Local" />
+    <RolePrivilege name="prvShareappbase_CourtWrit" level="Local" />
+    <RolePrivilege name="prvWriteappbase_CourtDefaultRequest" level="Local" />
+    <RolePrivilege name="prvWriteappbase_CourtDisposition" level="Local" />
+    <RolePrivilege name="prvWriteappbase_CourtJudgmentAward" level="Local" />
+    <RolePrivilege name="prvWriteappbase_CourtService" level="Local" />
+    <RolePrivilege name="prvWriteappbase_CourtWrit" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

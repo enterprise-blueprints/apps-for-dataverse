@@ -367,6 +367,37 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secDeadlines" id="{245470BA-013C-4B27-ACCA-B57334E4352F}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Deadlines" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{A51B5456-E54B-4A24-90EC-96273941B190}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationdeadline_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationdeadline_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationdeadline</TargetEntityType>
+                            <ViewId>{b327d52f-8cb3-409c-bce2-504cb10cb6b5}</ViewId>
+                            <ViewIds>{b327d52f-8cb3-409c-bce2-504cb10cb6b5}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

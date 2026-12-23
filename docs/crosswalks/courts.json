@@ -1,7 +1,7 @@
 {
   "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
   "domain": "us.state.courts",
-  "module": "foundation/adjudication",
+  "module": "government/court-case-management",
   "entities": {
     "Case": {
       "tables": [
@@ -71,7 +71,8 @@
         "text": "appbase_entrytext",
         "filingId": "appbase_filing",
         "hearingId": "appbase_hearing",
-        "orderId": "appbase_caseorder"
+        "orderId": "appbase_caseorder",
+        "correctsId": "appbase_correctsentry"
       }
     },
     "Judicial assignment": {
@@ -134,7 +135,74 @@
       ],
       "fields": {
         "kind": "appbase_decisiontype",
-        "enteredAt": "appbase_issueddate"
+        "enteredAt": "appbase_entereddate",
+        "noticeSentAt": "appbase_noticeofentrydate",
+        "expiresAt": "appbase_expirationdate",
+        "stayedUntil": "appbase_enforcementstayeduntil",
+        "renewedAt": "appbase_reneweddate",
+        "amendsId": "appbase_replacesdecision",
+        "amount": null,
+        "satisfiedAt": null
+      }
+    },
+    "Service": {
+      "tables": [
+        "appbase_courtservice"
+      ],
+      "fields": {
+        "responseDueAt": "appbase_responsedeadline"
+      }
+    },
+    "Default request": {
+      "tables": [
+        "appbase_courtdefaultrequest"
+      ],
+      "fields": {
+        "militaryCheckedAt": "appbase_militarystatuscheckeddate",
+        "affidavitAt": "appbase_militaryaffidavitdate",
+        "ruling": "appbase_defaultruling"
+      }
+    },
+    "Disposition": {
+      "tables": [
+        "appbase_courtdisposition"
+      ],
+      "fields": {
+        "partyId": "appbase_party",
+        "kind": "appbase_dispositiontype",
+        "replacesId": "appbase_replacesdisposition"
+      }
+    },
+    "Judgment award": {
+      "tables": [
+        "appbase_courtjudgmentaward"
+      ],
+      "fields": {
+        "creditorPartyId": "appbase_creditor",
+        "debtorPartyId": "appbase_debtor",
+        "kind": "appbase_awardtype"
+      }
+    },
+    "Writ": {
+      "tables": [
+        "appbase_courtwrit"
+      ],
+      "fields": {
+        "kind": "appbase_writtype",
+        "collected": "appbase_amountcollected"
+      }
+    },
+    "Deadline": {
+      "tables": [
+        "appbase_adjudicationdeadline"
+      ],
+      "fields": {
+        "caseId": "appbase_adjudicationcase",
+        "kind": "appbase_deadlinetype",
+        "rule": "appbase_rule",
+        "dueAt": "appbase_duedate",
+        "metAt": "appbase_metdate",
+        "extendedTo": "appbase_extendedtodate"
       }
     }
   }

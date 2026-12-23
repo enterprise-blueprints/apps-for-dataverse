@@ -1,0 +1,162 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_service_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a service is added, or its status or served date changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_courtservice",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_servicestatus,appbase_serveddatetime"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_it_served_with_no_response_deadline": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_servicestatus']",
+                  147130012
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_appbase_responsedeadline_value']",
+                  "@null"
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/appbase_serveddatetime']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "Get_the_case_and_its_type": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationcases",
+                  "recordId": "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
+                  "$select": "appbase_adjudicationcaseid",
+                  "$expand": "appbase_CaseType($select=appbase_responseperioddays)"
+                }
+              }
+            },
+            "Response_period_days": {
+              "type": "Compose",
+              "runAfter": {
+                "Get_the_case_and_its_type": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@coalesce(body('Get_the_case_and_its_type')?['appbase_CaseType']?['appbase_responseperioddays'], 30)"
+            },
+            "Create_the_response_deadline": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Response_period_days": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationdeadlines",
+                  "item/appbase_name": "@{concat('Response due: ', triggerOutputs()?['body/_appbase_partyserved_value@OData.Community.Display.V1.FormattedValue'])}",
+                  "item/appbase_deadlinetype": 147130189,
+                  "item/appbase_rule": "@{concat(string(outputs('Response_period_days')), ' days after service')}",
+                  "item/appbase_duedate": "@{formatDateTime(addDays(formatDateTime(triggerOutputs()?['body/appbase_serveddatetime'], 'yyyy-MM-dd'), int(outputs('Response_period_days'))), 'yyyy-MM-dd')}",
+                  "item/appbase_deadlinestatus": 147130199,
+                  "item/appbase_AdjudicationCase@odata.bind": "/appbase_adjudicationcases(@{triggerOutputs()?['body/_appbase_adjudicationcase_value']})",
+                  "item/appbase_ResponsibleParty@odata.bind": "/appbase_adjudicationparties(@{triggerOutputs()?['body/_appbase_partyserved_value']})",
+                  "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                }
+              },
+              "description": "Owned by the service's owner, so the same people can see it."
+            },
+            "Link_the_deadline_to_the_service": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Create_the_response_deadline": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_courtservices",
+                  "recordId": "@triggerOutputs()?['body/appbase_courtserviceid']",
+                  "item/appbase_ResponseDeadline@odata.bind": "/appbase_adjudicationdeadlines(@{body('Create_the_response_deadline')?['appbase_adjudicationdeadlineid']})"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -4,7 +4,7 @@
 
 Notes for anyone implementing or extending this module. Appeals serves agency appeals boards, administrative law judge (ALJ) hearing offices and appellate courts: a party asks for a decision to be reviewed, the forum screens the appeal, frames its issues, decides each one and tells the agency what to do next.
 
-Appeals builds on the [Adjudication Foundation](../../foundation/adjudication/DESIGN.md), which holds the case, its parties and representatives, filings, docket, calendar, hearings, motions, orders, decisions, deliveries and adjudicators. Appeals adds what only appeals need. Trial courts will get their own Court Case Management module on the same foundation.
+Appeals builds on the [Adjudication Foundation](../../foundation/adjudication/DESIGN.md), which holds the case, its parties and representatives, filings, docket, calendar, hearings, motions, orders, decisions, deliveries and adjudicators. Appeals adds what only appeals need. Trial courts have their own [Court Case Management](../court-case-management/DESIGN.md) module on the same foundation.
 
 ## What Appeals adds
 

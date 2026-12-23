@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{072de18e-0fff-f111-a2ce-70a8a5b12bf8}" Name="Court - Update the Next Event Date When a Hearing Changes" Description="Sets the case's Next Event Date to the earliest of its scheduled hearings and its open or extended deadlines that are still to come, or clears it when there are none. Its twin runs on deadlines." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Court-UpdatetheNextEventDateWhenaHearingChanges-072DE18E-0FFF-F111-A2CE-70A8A5B12BF8.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Court - Update the Next Event Date When a Hearing Changes" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Sets the case's Next Event Date to the earliest of its scheduled hearings and its open or extended deadlines that are still to come, or clears it when there are none. Its twin runs on deadlines." />
+  </Descriptions>
+</Workflow>

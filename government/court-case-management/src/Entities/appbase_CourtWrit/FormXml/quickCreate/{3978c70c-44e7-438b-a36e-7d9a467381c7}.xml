@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{3978c70c-44e7-438b-a36e-7d9a467381c7}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="3F60B2EA-2BFD-490A-B885-5BD5B573A70D" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="6511CF50-4719-421B-B5CD-DCD58271BEC0" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Writ" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2967266E-4D56-4E7E-B311-561145B1C630}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9581B9F3-80FB-4EC8-919C-1F9040A809EF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{CD344E4F-F7BC-42ED-9263-5C3E2CBB5E66}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Judgment Award" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_judgmentaward" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_judgmentaward" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E48950F6-35B5-432D-98BF-27092FA90333}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Writ Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_writtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_writtype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A3BB8546-182E-4F56-BFB2-5A0DCF1E9BA4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Requested Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requesteddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_requesteddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

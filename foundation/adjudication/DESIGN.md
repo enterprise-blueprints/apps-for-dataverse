@@ -5,7 +5,7 @@
 Notes for anyone implementing or extending this solution. The Adjudication foundation holds the records every adjudication forum shares: agency appeals boards, administrative law judge (ALJ) hearing offices, trial courts and appellate courts. It's a [foundation solution](../../docs/design-conventions.md#foundation-solutions), so it depends only on Core, and domain modules build on it:
 
 - [Appeals](../../government/appeals/DESIGN.md) adds what only appeals need, such as the decision under review, issues, findings and review petitions.
-- Court Case Management, for trial courts, will build on it later, with Criminal Case Processing, Court Financials and Jury Management after that.
+- [Court Case Management](../../government/court-case-management/DESIGN.md) adds what state and local trial courts need for civil cases, such as service, defaults, dispositions by claim, judgment awards and writs. Criminal Case Processing, Court Financials and Jury Management come after it.
 
 The foundation ships tables, forms, views, a flow and security roles, but no app. Each domain module's app shows the foundation's tables next to its own.
 
@@ -29,6 +29,7 @@ All table names start with `appbase_Adjudication`. Every table has `appbase_Name
 | `appbase_AdjudicationDelivery` | Delivery | One attempt to send a decision or order to a party |
 | `appbase_AdjudicationAssignment` | Adjudicator Assignment | A board member, ALJ or judge assigned to decide a case, for a dated interval |
 | `appbase_AdjudicationConflictDeclaration` | Conflict Declaration | An adjudicator's signed declaration of any conflict of interest |
+| `appbase_AdjudicationDeadline` | Deadline | A due date the rules set from an event, such as the time to respond after service, and whether it was met |
 
 "Adjudication Case" avoids Dataverse's own Case table, and "Case Party" and "Case Order" avoid the vague "Party" and Dynamics 365 Sales' Order table. Investigations also has a table called Conflict Declaration, so an environment with both shows two tables of that name.
 
@@ -36,7 +37,7 @@ All table names start with `appbase_Adjudication`. Every table has `appbase_Name
 
 | Table | Column | Values |
 | --- | --- | --- |
-| Adjudication Case | Case Status | Received, Docketed, Active, Decided, Dismissed, Closed |
+| Adjudication Case | Case Status | Received, Docketed, Served, At Issue, Active, Decided, Dismissed, Reopened, Closed |
 | Calendar Session | Session Status | Scheduled, Held, Cancelled |
 | Hearing | Hearing Status | Scheduled, Held, Postponed, Cancelled, Withdrawn, No Show |
 | Motion | Motion Status | Pending, Under Advisement, Granted, Granted In Part, Denied, Withdrawn, Moot, Returned |
@@ -44,10 +45,11 @@ All table names start with `appbase_Adjudication`. Every table has `appbase_Name
 | Decision | Decision Status | Draft, In Review, Returned, Signed, Issued, Superseded |
 | Delivery | Delivery Status | Pending, Delivered, Returned, Failed |
 | Adjudicator Assignment | Eligibility Status | Declaration Pending, Eligible, Recused, Disqualified |
+| Deadline | Deadline Status | Open, Met, Missed, Extended, Vacated |
 
-Case Status's middle value is Active rather than the library's "In review", because a trial court's open case isn't "in review". Adjudication Result (`appbase_adjudicationresult`) is shared: a decision's result, the results a case type permits, and in Appeals each finding's result and what became of a challenged finding.
+Case Status's middle value is Active rather than the library's "In review", because a trial court's open case isn't "in review". Served and At Issue are for trial courts, whose time standards and caseflow reports treat a case differently before the other side is served and has answered. Reopened is for a case that comes back after it was decided or dismissed, such as when a default is set aside. Appeals doesn't use those three. Adjudication Result (`appbase_adjudicationresult`) is shared: a decision's result, the results a case type permits, and in Appeals each finding's result and what became of a challenged finding.
 
-The foundation's 25 choices are global and start with `appbase_adjudication`. Their values run in one series from 147130000. The foundation also uses Core's Yes or No, Priority, Case Relationship Type, Method Of Contact, Item Acceptance Status, Payment Status, Participation Mode and Compliance Status.
+The foundation's 27 choices are global and start with `appbase_adjudication`. Their values run in one series from 147130000. The foundation also uses Core's Yes or No, Priority, Case Relationship Type, Method Of Contact, Item Acceptance Status, Payment Status, Participation Mode and Compliance Status.
 
 ### Records that replace or follow other records
 
@@ -58,8 +60,10 @@ Several tables keep history by pointing to the record they replace instead of ov
 - A later decision on the same case points to the decision it **replaces**.
 - A substituted party points to the party it **substitutes for**, and to the order that approved it.
 - A retried delivery is a new delivery with the next **attempt number**; the failed one stays.
+- A correcting docket entry points to the entry it **corrects**, and the earlier entry stays.
+- An opposition or reply filing points to the motion it **responds to**.
 
-Received Date Time on the case and on each filing records when it arrived, and never changes.
+Received Date Time on the case and on each filing records when it arrived, and never changes. A motion's Submitted Date Time records when it was submitted for decision, which starts the count of days under submission.
 
 ## People
 
@@ -100,10 +104,12 @@ Staff roles work at User depth, so they reach a case they don't own through its 
 
 ## Work on a case
 
-Work on a case, such as reviewing a filing or drafting a section, is a Core Action Item regarding the case. The case has activities enabled for that. Deadlines come in the second round.
+Work on a case, such as reviewing a filing or drafting a section, is a Core Action Item regarding the case. The case has activities enabled for that.
+
+A **Deadline** is different: it's a due date that a rule sets from an event in the case, such as 30 days to respond after personal service. It points to the docket entry it runs from, the party that must act (blank when the court must), and any order that extended it. Extended To Date keeps the original Due Date, and Deadline Status records whether it was met, missed, extended or vacated. Court Case Management computes response deadlines from service; Appeals will use deadlines for briefing schedules. Deadlines sit under the case, so the case team sees them, and every foundation role works on them as it does on motions.
 
 ## Later rounds
 
-- **The record:** record versions, index entries, document versions and citations to a page, record transfers, receipts, deadlines, exchange items and resolutions.
+- **The record:** record versions, index entries, document versions and citations to a page, record transfers, receipts, exchange items and resolutions.
 - **Hearings, groups and publication:** attendance and participation events, group proceedings, public releases, the public docket and precedential designations.
 - **Shared patterns:** letters, fees, notes, quality reviews, public contacts, retention and records searches, as Shared features or Core records that every domain can use.

@@ -1,0 +1,180 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_disposition_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a disposition is added, or its claim, type, date or state changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_courtdisposition",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_claim,appbase_dispositiontype,appbase_disposeddate,statecode"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_it_an_active_disposition": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/statecode']",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "List_the_case's_claims": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationfilings",
+                  "$select": "appbase_adjudicationfilingid",
+                  "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and statecode eq 0 and (appbase_filingtype eq 147130048 or appbase_filingtype eq 147130047)"
+                }
+              }
+            },
+            "List_the_case's_dispositions": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_courtdispositions",
+                  "$select": "_appbase_claim_value",
+                  "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and statecode eq 0"
+                }
+              }
+            },
+            "Claims_disposed_of": {
+              "type": "Select",
+              "runAfter": {
+                "List_the_case's_dispositions": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@outputs('List_the_case's_dispositions')?['body/value']",
+                "select": "@coalesce(item()?['_appbase_claim_value'], 'whole case')"
+              }
+            },
+            "Claims_not_yet_disposed_of": {
+              "type": "Query",
+              "runAfter": {
+                "List_the_case's_claims": [
+                  "Succeeded"
+                ],
+                "Claims_disposed_of": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@outputs('List_the_case's_claims')?['body/value']",
+                "where": "@not(contains(body('Claims_disposed_of'), item()?['appbase_adjudicationfilingid']))"
+              }
+            },
+            "Is_the_whole_case_disposed_of": {
+              "type": "If",
+              "runAfter": {
+                "Claims_not_yet_disposed_of": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "or": [
+                  {
+                    "contains": [
+                      "@body('Claims_disposed_of')",
+                      "whole case"
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@length(body('Claims_not_yet_disposed_of'))",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Set_the_case's_disposition": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_adjudicationcases",
+                      "recordId": "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
+                      "item/appbase_dispositiontype": "@triggerOutputs()?['body/appbase_dispositiontype']",
+                      "item/appbase_dispositiondate": "@triggerOutputs()?['body/appbase_disposeddate']"
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

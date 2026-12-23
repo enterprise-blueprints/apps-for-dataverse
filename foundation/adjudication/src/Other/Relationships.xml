@@ -12,6 +12,10 @@
   <EntityRelationship Name="appbase_adjudicationcasetype_OrganizationUnit" />
   <EntityRelationship Name="appbase_adjudicationconflictdeclaration_AdjudicatorAssignment" />
   <EntityRelationship Name="appbase_adjudicationconflictdeclaration_DeclaredBy" />
+  <EntityRelationship Name="appbase_adjudicationdeadline_AdjudicationCase" />
+  <EntityRelationship Name="appbase_adjudicationdeadline_ExtensionOrder" />
+  <EntityRelationship Name="appbase_adjudicationdeadline_ResponsibleParty" />
+  <EntityRelationship Name="appbase_adjudicationdeadline_TriggeringEntry" />
   <EntityRelationship Name="appbase_adjudicationdecision_AdjudicationCase" />
   <EntityRelationship Name="appbase_adjudicationdecision_Document" />
   <EntityRelationship Name="appbase_adjudicationdecision_Hearing" />
@@ -27,6 +31,7 @@
   <EntityRelationship Name="appbase_adjudicationdelivery_RecipientPerson" />
   <EntityRelationship Name="appbase_adjudicationdocketentry_AdjudicationCase" />
   <EntityRelationship Name="appbase_adjudicationdocketentry_CaseOrder" />
+  <EntityRelationship Name="appbase_adjudicationdocketentry_CorrectsEntry" />
   <EntityRelationship Name="appbase_adjudicationdocketentry_Decision" />
   <EntityRelationship Name="appbase_adjudicationdocketentry_Document" />
   <EntityRelationship Name="appbase_adjudicationdocketentry_EnteredBy" />
@@ -38,6 +43,7 @@
   <EntityRelationship Name="appbase_adjudicationfiling_FiledByParty" />
   <EntityRelationship Name="appbase_adjudicationfiling_FiledByPerson" />
   <EntityRelationship Name="appbase_adjudicationfiling_ReplacesFiling" />
+  <EntityRelationship Name="appbase_adjudicationfiling_RespondsToMotion" />
   <EntityRelationship Name="appbase_adjudicationhearing_AdjudicationCase" />
   <EntityRelationship Name="appbase_adjudicationhearing_CalendarSession" />
   <EntityRelationship Name="appbase_adjudicationhearing_CourtReporter" />
@@ -76,6 +82,7 @@
   <EntityRelationship Name="business_unit_appbase_adjudicationassignment" />
   <EntityRelationship Name="business_unit_appbase_adjudicationcase" />
   <EntityRelationship Name="business_unit_appbase_adjudicationconflictdeclaration" />
+  <EntityRelationship Name="business_unit_appbase_adjudicationdeadline" />
   <EntityRelationship Name="business_unit_appbase_adjudicationdecision" />
   <EntityRelationship Name="business_unit_appbase_adjudicationdelivery" />
   <EntityRelationship Name="business_unit_appbase_adjudicationdocketentry" />
@@ -94,6 +101,8 @@
   <EntityRelationship Name="lk_appbase_adjudicationcasetype_modifiedby" />
   <EntityRelationship Name="lk_appbase_adjudicationconflictdeclaration_createdby" />
   <EntityRelationship Name="lk_appbase_adjudicationconflictdeclaration_modifiedby" />
+  <EntityRelationship Name="lk_appbase_adjudicationdeadline_createdby" />
+  <EntityRelationship Name="lk_appbase_adjudicationdeadline_modifiedby" />
   <EntityRelationship Name="lk_appbase_adjudicationdecision_createdby" />
   <EntityRelationship Name="lk_appbase_adjudicationdecision_modifiedby" />
   <EntityRelationship Name="lk_appbase_adjudicationdelivery_createdby" />
@@ -118,6 +127,7 @@
   <EntityRelationship Name="owner_appbase_adjudicationassignment" />
   <EntityRelationship Name="owner_appbase_adjudicationcase" />
   <EntityRelationship Name="owner_appbase_adjudicationconflictdeclaration" />
+  <EntityRelationship Name="owner_appbase_adjudicationdeadline" />
   <EntityRelationship Name="owner_appbase_adjudicationdecision" />
   <EntityRelationship Name="owner_appbase_adjudicationdelivery" />
   <EntityRelationship Name="owner_appbase_adjudicationdocketentry" />
@@ -131,6 +141,7 @@
   <EntityRelationship Name="team_appbase_adjudicationassignment" />
   <EntityRelationship Name="team_appbase_adjudicationcase" />
   <EntityRelationship Name="team_appbase_adjudicationconflictdeclaration" />
+  <EntityRelationship Name="team_appbase_adjudicationdeadline" />
   <EntityRelationship Name="team_appbase_adjudicationdecision" />
   <EntityRelationship Name="team_appbase_adjudicationdelivery" />
   <EntityRelationship Name="team_appbase_adjudicationdocketentry" />
@@ -146,6 +157,7 @@
   <EntityRelationship Name="user_appbase_adjudicationassignment" />
   <EntityRelationship Name="user_appbase_adjudicationcase" />
   <EntityRelationship Name="user_appbase_adjudicationconflictdeclaration" />
+  <EntityRelationship Name="user_appbase_adjudicationdeadline" />
   <EntityRelationship Name="user_appbase_adjudicationdecision" />
   <EntityRelationship Name="user_appbase_adjudicationdelivery" />
   <EntityRelationship Name="user_appbase_adjudicationdocketentry" />

@@ -249,7 +249,14 @@
       "tables": []
     },
     "Deadline": {
-      "tables": []
+      "tables": [
+        "appbase_adjudicationdeadline"
+      ],
+      "fields": {
+        "appealId": "appbase_adjudicationcase",
+        "eventId": "appbase_triggeringentry",
+        "dueAt": "appbase_duedate"
+      }
     },
     "Group proceeding": {
       "tables": []

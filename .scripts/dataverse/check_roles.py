@@ -3,6 +3,7 @@
     python .scripts/dataverse/check_roles.py core             # in CORE
     python .scripts/dataverse/check_roles.py investigations   # in DOMAINS, with Investigations' sample data
     python .scripts/dataverse/check_roles.py appeals          # in DOMAINS, with Appeals' sample data
+    python .scripts/dataverse/check_roles.py courts           # in DOMAINS, with Court Case Management's sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
 passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
@@ -315,8 +316,79 @@ def appeals():
     user.set_roles(["Basic User"])
 
 
+def courts():
+    """The foundation's Deadline privileges and Court Case Management's roles, on the sample Johnson v. Chen."""
+    user = TestUser("DOMAINS")
+    a = user.admin
+    F = "appbase_adjudication"
+    sets = {"case": f"{F}cases", "deadline": f"{F}deadlines", "service": "appbase_courtservices", "default request": "appbase_courtdefaultrequests",
+            "disposition": "appbase_courtdispositions", "award": "appbase_courtjudgmentawards", "writ": "appbase_courtwrits"}
+    temp = [(f"{F}deadlines", f"{F}deadlineid"), ("appbase_courtservices", "appbase_courtserviceid"),
+            ("appbase_courtdispositions", "appbase_courtdispositionid"), ("appbase_courtjudgmentawards", "appbase_courtjudgmentawardid")]
+    template = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'Adjudication Case Team'")["value"][0]["teamtemplateid"]
+    case = a.get(f"{F}cases?$select={F}caseid&$filter=appbase_casenumber eq 'SC-2026-1547'")["value"][0][f"{F}caseid"]
+    judgment = a.get(f"{F}decisions?$select={F}decisionid&$filter=appbase_decisionnumber eq 'SC-2026-1547-J'")["value"][0][f"{F}decisionid"]
+    party = a.get(f"{F}parties?$select={F}partyid&$filter=_appbase_adjudicationcase_value eq {case} and appbase_name eq 'Linda Chen, Defendant'")["value"][0][f"{F}partyid"]
+    try:
+        user.record_team(f"{F}case", case, template, join=False)
+    except Exception:
+        pass  # wasn't on it
+    cleanup(user, temp)
+    under = {k: len(a.all(f"{sets[k]}?$select=createdon&$filter=_appbase_adjudicationcase_value eq {case}"))
+             for k in ("deadline", "service", "disposition", "writ")}
+    under["award"] = len(a.all(f"appbase_courtjudgmentawards?$select=createdon&$filter=_appbase_judgment_value eq {judgment}"))
+    seen = lambda k: user.count(sets[k])
+    on_case = {"appbase_name": TEMP, "appbase_AdjudicationCase@odata.bind": f"/{F}cases({case})"}
+    service = {**on_case, "appbase_PartyServed@odata.bind": f"/{F}parties({party})"}
+    deadline = {**on_case, "appbase_duedate": "2026-05-10"}
+    disposition = {**on_case, "appbase_disposeddate": "2026-06-10"}
+    award = {"appbase_name": TEMP, "appbase_Judgment@odata.bind": f"/{F}decisions({judgment})",
+             "appbase_Creditor@odata.bind": f"/{F}parties({party})", "appbase_Debtor@odata.bind": f"/{F}parties({party})"}
+
+    print("\nBasic User only")
+    user.set_roles(["Basic User"])
+    for k in ("deadline", "service", "writ"):
+        check(f"{k}s", seen(k), "denied")
+
+    print("\nDocket Clerk and Court - Clerk, on no case team")
+    user.set_roles(["Basic User", "Adjudication - Docket Clerk", "Court - Clerk"])
+    for k in ("deadline", "service", "default request", "disposition", "award", "writ"):
+        check(f"{k}s", seen(k), 0)
+
+    print("\nDocket Clerk and Court - Clerk on the sample case's Case Team")
+    user.record_team(f"{F}case", case, template)
+    for k in ("deadline", "service", "disposition", "writ"):
+        check(f"{k}s on the case", seen(k), under[k])
+    check("awards under the case's judgment", seen("award"), under["award"])
+    check("add a deadline", user.call("POST", f"{F}deadlines", deadline)[0], 204)
+    check("add a service", user.call("POST", "appbase_courtservices", service)[0], 204)
+    check("add a disposition", user.call("POST", "appbase_courtdispositions", disposition)[0], 204)
+    writ = a.get(f"appbase_courtwrits?$select=appbase_courtwritid&$filter=_appbase_adjudicationcase_value eq {case}")["value"][0]["appbase_courtwritid"]
+    check("update the writ", user.call("PATCH", f"appbase_courtwrits({writ})", {"appbase_exemptionclaimeddate": None})[0], 204)
+    check("delete the writ", user.call("DELETE", f"appbase_courtwrits({writ})")[0], 403)
+
+    print("\nAdjudicator and Court - Judge on the team")
+    user.set_roles(["Basic User", "Adjudication - Adjudicator", "Court - Judge"])
+    for k in ("service", "writ"):
+        check(f"{k}s on the case", seen(k), under[k] + (1 if k == "service" else 0))  # with the clerk's own service
+    check("add a service", user.call("POST", "appbase_courtservices", service)[0], 403)
+    check("add a disposition", user.call("POST", "appbase_courtdispositions", disposition)[0], 204)
+    check("add a judgment award", user.call("POST", "appbase_courtjudgmentawards", award)[0], 204)
+    check("update the writ", user.call("PATCH", f"appbase_courtwrits({writ})", {"appbase_exemptionclaimeddate": None})[0], 403)
+    user.record_team(f"{F}case", case, template, join=False)
+    check("services after leaving the team", seen("service"), 1)  # only the one the clerk role created, which the user owns
+
+    print("\nSupervisors")
+    user.set_roles(["Basic User", "Adjudication - Supervisor", "Court - Supervisor"])
+    for k in ("deadline", "service", "default request", "disposition", "award", "writ"):
+        check(f"{k}s (business unit)", seen(k), len(a.all(f"{sets[k]}?$select=createdon")))
+
+    cleanup(user, temp)
+    user.set_roles(["Basic User"])
+
+
 if __name__ == "__main__":
-    suites = {"core": core, "investigations": investigations, "appeals": appeals}
+    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts}
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         raise SystemExit(f"Usage: check_roles.py {'|'.join(suites)}")
     suites[sys.argv[1]]()

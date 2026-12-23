@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{09da9476-5c24-4a91-a339-700a623df604}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="D649C3BB-3CDF-457A-9EED-D6E8915E8663" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="3705BE5A-1AAC-4FED-8EA0-93C6FB2671DD" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Service" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{B273CAF8-DB49-42D3-BBC4-D97CFCA1FCC2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{D5593A80-AE4B-4E56-947D-78B870D45AD5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{66234DA0-6CB6-4BED-9EE7-77B492990DAC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Party Served" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_partyserved" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_partyserved" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C11D8508-5A10-40E3-BE74-71E6A676F794}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Service Method" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_servicemethod" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_servicemethod" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3B69D423-C178-498B-B7BC-4BCB67D419A7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Served Date Time" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_serveddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_serveddatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BB4AF508-0FFB-47E9-BCB8-CAF2F1244737}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Service Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_servicestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_servicestatus" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -1,0 +1,158 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_hearing_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a hearing is added, or its case, date, status or state changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_adjudicationhearing",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_adjudicationcase,appbase_scheduleddatetime,appbase_hearingstatus,statecode"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_it_on_a_case": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "List_the_next_scheduled_hearing": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationhearings",
+                  "$select": "appbase_scheduleddatetime",
+                  "$top": 1,
+                  "$orderby": "appbase_scheduleddatetime asc",
+                  "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and statecode eq 0 and appbase_hearingstatus eq 147130095 and appbase_scheduleddatetime ge @{formatDateTime(utcNow(), 'yyyy-MM-dd')}"
+                }
+              }
+            },
+            "List_the_open_deadlines_still_to_come": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationdeadlines",
+                  "$select": "appbase_duedate,appbase_extendedtodate",
+                  "$top": 250,
+                  "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and statecode eq 0 and (appbase_deadlinestatus eq 147130199 or appbase_deadlinestatus eq 147130202) and (appbase_extendedtodate ge @{formatDateTime(utcNow(), 'yyyy-MM-dd')} or (appbase_extendedtodate eq null and appbase_duedate ge @{formatDateTime(utcNow(), 'yyyy-MM-dd')}))"
+                }
+              }
+            },
+            "Their_effective_dates": {
+              "type": "Select",
+              "runAfter": {
+                "List_the_open_deadlines_still_to_come": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@outputs('List_the_open_deadlines_still_to_come')?['body/value']",
+                "select": "@ticks(coalesce(item()?['appbase_extendedtodate'], item()?['appbase_duedate']))"
+              }
+            },
+            "Candidate_dates": {
+              "type": "Compose",
+              "runAfter": {
+                "Their_effective_dates": [
+                  "Succeeded"
+                ],
+                "List_the_next_scheduled_hearing": [
+                  "Succeeded"
+                ]
+              },
+              "description": "Each upcoming date in ticks, so the earliest is the smallest.",
+              "inputs": "@union(body('Their_effective_dates'), if(empty(outputs('List_the_next_scheduled_hearing')?['body/value']), createArray(), createArray(ticks(first(outputs('List_the_next_scheduled_hearing')?['body/value'])?['appbase_scheduleddatetime']))))"
+            },
+            "Set_the_case's_next_event_date": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Candidate_dates": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationcases",
+                  "recordId": "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
+                  "item/appbase_nexteventdate": "@if(empty(outputs('Candidate_dates')), null, formatDateTime(addSeconds('0001-01-01T00:00:00Z', div(min(outputs('Candidate_dates')), 10000000)), 'yyyy-MM-dd'))"
+                }
+              },
+              "description": "Blank when nothing is coming up, which puts the case on the list of cases with no next event."
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

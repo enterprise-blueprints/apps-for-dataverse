@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{0c543312-10ff-f111-a2ce-70a8a5b12bf8}" Name="Court - Set the Case's Disposition When Its Last Claim Is Disposed Of" Description="When a disposition is added or changed, checks the case's claims: its active Complaint and Petition filings. When every claim has an active disposition, or a disposition names no claim and so disposes of the whole case, sets the case's Disposition Type and Disposition Date from this disposition. It leaves Case Status to the clerk." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Court-SettheCasesDispositionWhenItsLastClaimIsDisp-0C543312-10FF-F111-A2CE-70A8A5B12BF8.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Court - Set the Case's Disposition When Its Last Claim Is Disposed Of" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a disposition is added or changed, checks the case's claims: its active Complaint and Petition filings. When every claim has an active disposition, or a disposition names no claim and so disposes of the whole case, sets the case's Disposition Type and Disposition Date from this disposition. It leaves Case Status to the clerk." />
+  </Descriptions>
+</Workflow>

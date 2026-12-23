@@ -71,9 +71,11 @@ class TestUser:
                 time.sleep(10)
 
     def count(self, entity_set):
-        """How many records the test user can read, or "denied"."""
+        """How many records the test user can read, "denied" for a 403, or the status and message of any other error."""
         status, r = self.call("GET", f"{entity_set}?$select=createdon")
-        return len(r["value"]) if status == 200 else "denied"
+        if status == 200:
+            return len(r["value"])
+        return "denied" if status == 403 else f"error {status}: {str(r)[:200]}"
 
     def set_roles(self, names):
         """Give the test user exactly these roles, by name, from the root business unit."""
@@ -85,7 +87,7 @@ class TestUser:
             rid = self.admin.get(f"roles?$select=roleid&$filter=name eq '{n}' and _businessunitid_value eq {self.root_bu}")["value"][0]["roleid"]
             self.admin.call("POST", f"systemusers({self.id})/systemuserroles_association/$ref",
                             {"@odata.id": f"{self.url}api/data/v9.2/roles({rid})"}, in_solution=False)
-        time.sleep(5)  # privileges are cached briefly
+        time.sleep(15)  # privileges are cached for a few seconds, sometimes longer than 5
 
     def record_team(self, table, record_id, template_id, join=True):
         """Add the test user to a record's access team, or take them off it."""

@@ -6,7 +6,7 @@
       <LocalizedName description="App Base - Adjudication Foundation" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.0</Version>
+    <Version>1.0.0.2</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>appbase</UniqueName>
@@ -84,6 +84,7 @@
       <RootComponent type="1" schemaName="appbase_adjudicationcase" behavior="0" />
       <RootComponent type="1" schemaName="appbase_adjudicationcasetype" behavior="0" />
       <RootComponent type="1" schemaName="appbase_adjudicationconflictdeclaration" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationdeadline" behavior="0" />
       <RootComponent type="1" schemaName="appbase_adjudicationdecision" behavior="0" />
       <RootComponent type="1" schemaName="appbase_adjudicationdelivery" behavior="0" />
       <RootComponent type="1" schemaName="appbase_adjudicationdocketentry" behavior="0" />
@@ -102,6 +103,7 @@
       <RootComponent type="61" schemaName="appbase_adjudicationcaseicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_adjudicationcasetypeicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_adjudicationconflictdeclarationicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationdeadlineicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_adjudicationdecisionicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_adjudicationdeliveryicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_adjudicationdocketentryicon" behavior="0" />
@@ -118,6 +120,8 @@
       <RootComponent type="9" schemaName="appbase_adjudicationcaseaccess" behavior="0" />
       <RootComponent type="9" schemaName="appbase_adjudicationcasecategory" behavior="0" />
       <RootComponent type="9" schemaName="appbase_adjudicationcasestatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationdeadlinestatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationdeadlinetype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_adjudicationdecisionstatus" behavior="0" />
       <RootComponent type="9" schemaName="appbase_adjudicationdecisiontype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_adjudicationdeliverystatus" behavior="0" />
@@ -243,6 +247,10 @@
       <MissingDependency>
         <Required type="9" schemaName="appbase_priority" displayName="Priority" solution="appbase_core (1.5.0.0)" />
         <Dependent type="2" schemaName="appbase_priority" displayName="Priority" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_priority" displayName="Priority" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_priority" displayName="Priority" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />

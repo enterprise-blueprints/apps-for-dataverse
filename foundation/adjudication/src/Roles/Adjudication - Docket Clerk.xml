@@ -5,6 +5,7 @@
   <Description>Opens cases and keeps their records: parties, representations, filings, the docket, calendar sessions, hearings, motions, orders and deliveries. Works on cases they own or are on the team for.</Description>
   <RolePrivileges>
     <RolePrivilege name="prvAppendappbase_AdjudicationCase" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationDeadline" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationDelivery" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationDocketEntry" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationFiling" level="Basic" />
@@ -17,6 +18,7 @@
     <RolePrivilege name="prvAppendToappbase_AdjudicationAssignment" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationCase" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationCaseType" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationDeadline" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationDecision" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationDelivery" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationDocketEntry" level="Basic" />
@@ -28,6 +30,7 @@
     <RolePrivilege name="prvAppendToappbase_AdjudicationRepresentation" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationSession" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationCase" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationDeadline" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationDelivery" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationDocketEntry" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationFiling" level="Basic" />
@@ -41,6 +44,7 @@
     <RolePrivilege name="prvReadappbase_AdjudicationAssignment" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationCase" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationCaseType" level="Global" />
+    <RolePrivilege name="prvReadappbase_AdjudicationDeadline" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationDecision" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationDelivery" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationDocketEntry" level="Basic" />
@@ -59,6 +63,7 @@
     <RolePrivilege name="prvReadSharePointData" level="Global" />
     <RolePrivilege name="prvReadSharePointDocument" level="Global" />
     <RolePrivilege name="prvWriteappbase_AdjudicationCase" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationDeadline" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationDelivery" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationDocketEntry" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationFiling" level="Basic" />

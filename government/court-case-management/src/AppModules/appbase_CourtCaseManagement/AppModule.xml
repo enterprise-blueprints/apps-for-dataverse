@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>appbase_CourtCaseManagement</UniqueName>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="appbase_actionitem" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationassignment" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationcase" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationcasetype" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationconflictdeclaration" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationdeadline" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationdecision" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationdelivery" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationdocketentry" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationfiling" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationhearing" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationmotion" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationorder" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationparty" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationrepresentation" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationsession" />
+    <AppModuleComponent type="1" schemaName="appbase_courtdefaultrequest" />
+    <AppModuleComponent type="1" schemaName="appbase_courtdisposition" />
+    <AppModuleComponent type="1" schemaName="appbase_courtjudgmentaward" />
+    <AppModuleComponent type="1" schemaName="appbase_courtservice" />
+    <AppModuleComponent type="1" schemaName="appbase_courtwrit" />
+    <AppModuleComponent type="60" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
+    <AppModuleComponent type="60" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
+    <AppModuleComponent type="60" id="{cede4559-a48a-4b3d-9b56-cd4e3e63cc64}" />
+    <AppModuleComponent type="60" id="{59485853-8392-4392-8471-d6a41b370612}" />
+    <AppModuleComponent type="62" schemaName="appbase_CourtCaseManagement" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{20dd4749-0fff-f111-a2ce-000d3a3182d1}" />
+    <Role id="{085c404f-0fff-f111-a2ce-000d3a3182d1}" />
+    <Role id="{886b9e51-0fff-f111-a2ce-70a8a5b12bf8}" />
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Court Case Management" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Run civil cases in a trial court: open the case, record service and deadlines, keep the record and the docket, enter defaults, hold hearings, enter judgment by claim and party, and enforce the awards." languagecode="1033" />
+  </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>
