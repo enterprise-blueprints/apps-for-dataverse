@@ -99,6 +99,8 @@ Each decision below is *proposed* until the maintainer decides it. New tables, c
 
 ### Proposed rounds
 
+The first round's tables, columns and choices are in the [first round proposal](../proposals/adjudication-first-round.md), for the maintainer's review.
+
 - **First round: the case and its decision.** Decisions 1 to 4, 6 and 7: the recreated tables, Case Type, the case states, Issue, Finding, Instruction, Panel Assignment, Conflict Declaration, Motion, Preliminary Question, Delivery and Review Petition.
 - **Second round: the record.** Record versions, index entries, document versions and citations, record transfers, receipts, deadlines, exchange items and resolutions.
 - **Third round: hearings, groups and publication.** Attendance and participation events, group proceedings, public releases, the public docket and designations.
