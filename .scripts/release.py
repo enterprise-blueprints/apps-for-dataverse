@@ -2,14 +2,17 @@
 
 Usage (from the repository root):
     python .scripts/release.py status
-    python .scripts/release.py check <module-folder>
-    python .scripts/release.py prepare <module-folder> [--version 1.3.0.0]
+    python .scripts/release.py check <module-folder> [--major]
+    python .scripts/release.py prepare <module-folder> [--major | --version 1.3.0.0]
     python .scripts/release.py publish <module-folder>
 
 check    runs the release checks and changes nothing.
-The release version comes from the changelog's Unreleased section: a
-**Breaking:** entry raises Major, any other Added, Changed or Removed entry
-raises Minor, and Fixed alone raises Build, counted from the last release.
+The release version comes from the changelog's Unreleased section: any
+Added, Changed or Removed entry raises Minor, including **Breaking:** ones,
+and Fixed alone raises Build, counted from the last release. Major goes up
+only with --major, which the maintainer asks for at a public release, so
+several breaking changes between public releases don't add up to several
+major versions.
 If Solution.xml is already higher, because a dev environment needed a managed
 upgrade, its version is used. --version overrides both.
 
@@ -97,14 +100,15 @@ class Solution:
         return m.group(1).strip() if m else None
 
 
-def next_version(sol):
-    """The version the next release gets, worked out from the Unreleased entries."""
+def next_version(sol, major=False):
+    """The version the next release gets, worked out from the Unreleased entries. Major goes up only when asked."""
     base = sol.last_release()
     section = sol.unreleased_section() or ""
     if not base:
         return sol.version if VERSION_RE.match(sol.version) else None
+    major_release = major
     major, minor, build, _ = vtuple(base)
-    if "**Breaking:**" in section:
+    if major_release:
         computed = f"{major + 1}.0.0.0"
     elif re.search(r"^### (Added|Changed|Removed)", section, re.M):
         computed = f"{major}.{minor + 1}.0.0"
@@ -198,7 +202,7 @@ def cmd_status(_):
 
 def cmd_check(args):
     sol = find(args.module)
-    version = args.version or next_version(sol) or sol.version
+    version = args.version or next_version(sol, args.major) or sol.version
     errors, warnings = checks(sol, version)
     report(sol, version, errors, warnings)
     return 1 if errors else 0
@@ -228,7 +232,7 @@ def release_notes(sol, version, section):
 
 def cmd_prepare(args):
     sol = find(args.module)
-    version = args.version or next_version(sol) or sol.version
+    version = args.version or next_version(sol, args.major) or sol.version
     errors, warnings = checks(sol, version)
     report(sol, version, errors, warnings)
     if errors:
@@ -309,7 +313,9 @@ def main():
     for name, func in (("check", cmd_check), ("prepare", cmd_prepare)):
         p = sub.add_parser(name)
         p.add_argument("module")
-        p.add_argument("--version")
+        g = p.add_mutually_exclusive_group()
+        g.add_argument("--version", help="release as this exact version")
+        g.add_argument("--major", action="store_true", help="raise Major, for a public release")
         p.set_defaults(func=func)
     p = sub.add_parser("publish")
     p.add_argument("module")

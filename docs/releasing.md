@@ -10,18 +10,20 @@ Every solution has a four-part version in its `src/Other/Solution.xml`: Major.Mi
 
 | Part | Goes up when | Example |
 | --- | --- | --- |
-| Major | The release removes something existing installations have or rely on, such as a table, a column, a choice value or a flow, or the solution's unique name changes. | Removing the intake's reporter fields |
-| Minor | The release adds or changes something, such as a table, a column, a form or a view. | Adding the complainant tables |
+| Major | The maintainer makes a public release, a milestone meant for agencies to adopt. | A module's first public release |
+| Minor | The release adds, changes or removes something, such as a table, a column, a form, a view or a flow, including breaking changes. | Adding the complainant tables, or removing the intake's reporter fields |
 | Build | The release only fixes things. | Correcting a view's columns |
 | Revision | A managed copy in a dev environment needs an upgrade between releases. | Removing a component from a managed install in APP BASE - APPS |
 
-**Versions change at release, not while work is in progress.** Between releases, `Solution.xml` keeps the last release's version. Breaking changes pile up under Unreleased, and the release raises Major once for all of them.
+**Versions change at release, not while work is in progress.** Between releases, `Solution.xml` keeps the last release's version.
 
-The release script works out the version from the Unreleased section. A **Breaking:** entry raises Major. Otherwise any Added, Changed or Removed entry raises Minor, and Fixed alone raises Build. `--version` overrides it.
+**Major goes up only for a public release, when the maintainer asks for it.** Working releases happen often, and a breaking change in one of them raises Minor, so several breaking changes don't add up to several major versions between public releases. Dataverse doesn't mind: a managed upgrade from 2.1 to 2.2 removes a column just as one to 3.0 would. Each breaking change is still marked **Breaking:** in the changelog and the release notes, with what an installation loses and what to do before upgrading.
+
+The release script works out the version from the Unreleased section. Any Added, Changed or Removed entry raises Minor, **Breaking:** ones included, and Fixed alone raises Build. `--major` raises Major instead, for a public release. `--version` sets an exact version.
 
 The one change between releases is Revision. When a dev environment has the solution installed as managed and needs an upgrade, raise Revision in `Solution.xml`. The release keeps any version that's higher than the computed one, so it never falls below what a dev environment has installed. That's why Core is at 1.3.0.0 and Knowledge Management at 1.9.0.0 ahead of their releases: dev environments installed those versions as managed.
 
-A new unique name makes Dataverse treat the solution as a different one, so a renamed solution releases as its next Major. Hiring, Learning, Contact Center and Adjudication each have a breaking entry saying so.
+A new unique name makes Dataverse treat the solution as a different one. Hiring, Learning, Contact Center and Adjudication each have a breaking entry saying so. Whether that release raises Major is the maintainer's call, as for any other release.
 
 ## Changelog
 
@@ -44,14 +46,14 @@ A solution's `Solution.xml` lists the other solutions it requires, with the vers
 
 Run these from the repository root.
 
-1. **Check.** `python .scripts/release.py check <folder>` changes nothing. It confirms these:
+1. **Check.** `python .scripts/release.py check <folder>` changes nothing. Add `--major` for a public release. It confirms these:
    - The version is above the last release.
    - The Unreleased section has entries.
    - The module has no uncommitted changes.
    - Every required solution sits in a lower layer and has a released version that's high enough.
 
    `python .scripts/release.py status` lists every solution with its version, last release, next version and Unreleased entries.
-2. **Prepare.** `python .scripts/release.py prepare <folder>` does these:
+2. **Prepare.** `python .scripts/release.py prepare <folder>`, with `--major` for a public release, does these:
    - Works out the version and runs the checks.
    - Sets the version in `Solution.xml`.
    - Stamps the changelog with the version and today's date.
