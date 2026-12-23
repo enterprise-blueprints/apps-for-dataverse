@@ -9,6 +9,7 @@ run if a run stops partway. It leaves the test user with Basic User only. See te
 in docs/building.md.
 """
 import sys
+import time
 
 from test_user import TestUser
 
@@ -26,6 +27,16 @@ def cleanup(user, sets):
         for r in user.admin.get(f"{entity_set}?$select={key}&$filter=startswith({'lastname' if entity_set == 'contacts' else 'appbase_name'},'TEMP')")["value"]:
             user.admin.delete(f"{entity_set}({r[key]})")
             print(f"  deleted {entity_set}({r[key]})")
+
+
+def wait_for(get, want, seconds=180):
+    """Poll get() until it returns want or time runs out, for changes a flow makes after a while. Returns the last value."""
+    end = time.time() + seconds
+    while True:
+        got = get()
+        if got == want or time.time() > end:
+            return got
+        time.sleep(10)
 
 
 def created(status_and_body, key):
@@ -84,7 +95,8 @@ def investigations():
             "corrective": "appbase_investigationcorrectiveactions", "interview": "appbase_investigationinterviews",
             "evidence type": "appbase_evidencetypes", "subpoena": "appbase_investigationsubpoenas", "case review": "appbase_investigationcasereviews"}
     temp = [("appbase_investigationfindings", "appbase_investigationfindingid"), ("appbase_evidencecustodyrecords", "appbase_evidencecustodyrecordid"),
-            ("appbase_investigationsubpoenas", "appbase_investigationsubpoenaid"), ("appbase_investigationcasereviews", "appbase_investigationcasereviewid")]
+            ("appbase_investigationsubpoenas", "appbase_investigationsubpoenaid"), ("appbase_investigationcasereviews", "appbase_investigationcasereviewid"),
+            ("appbase_investigationassignments", "appbase_investigationassignmentid")]
     template = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'Investigation Case Team'")["value"][0]["teamtemplateid"]
     case = a.get("appbase_investigations?$select=appbase_investigationid&$filter=appbase_name eq 'Procurement Fraud Investigation - IT Equipment'")["value"][0]["appbase_investigationid"]
     try:
@@ -138,6 +150,19 @@ def investigations():
     user.record_team("appbase_investigation", case, template, join=False)
     check("cases after leaving the team", seen("case"), 0)
     check("findings after leaving, only its own", seen("finding"), 1 if fid else 0)
+
+    print("\nSpecial Agent assigned to the sample case, through the assignment flow")
+    flow = a.get("workflows?$select=statecode&$filter=name eq 'Investigations - Add Assigned Agents to the Case Team' and type eq 1")["value"]
+    if not flow or flow[0]["statecode"] != 1:
+        print("  SKIP  the flow is off; pick a connection for Investigations - Dataverse and turn it on")
+    else:
+        rep_id = {"Prefer": "return=representation"}
+        assignment = a.post("appbase_investigationassignments?$select=appbase_investigationassignmentid", {
+            "appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})",
+            "appbase_Agent@odata.bind": f"/systemusers({user.id})"}, rep_id)["appbase_investigationassignmentid"]
+        check("cases once assigned", wait_for(lambda: seen("case"), 1), 1)
+        a.patch(f"appbase_investigationassignments({assignment})", {"appbase_enddate": time.strftime("%Y-%m-%d")})
+        check("cases once the assignment ends", wait_for(lambda: seen("case"), 0), 0)
 
     print("\nSpecial Agent in Charge")
     user.set_roles(["Basic User", "Investigations - Special Agent in Charge"])

@@ -73,7 +73,7 @@ Evidence custody records and access logs can be added to but never changed or de
 
 ### Who sees a case
 
-An agent sees a case they own, or one whose Case Team they're on. A supervisor adds agents on the Case Team grid on the investigation's General tab. The Investigation Case Team template gives read, write, append and append to, but not delete, share or assign.
+An agent sees a case they own, or one whose Case Team they're on. Assigning an agent to the case puts them on the Case Team, through the flow described in [Running a case](#running-a-case). A supervisor can also add people on the Case Team grid on the investigation's General tab. The Investigation Case Team template gives read, write, append and append to, but not delete, share or assign.
 
 Sharing cascades from the investigation to the records under it, so joining the Case Team reaches all of them, including records added later. Leaving it takes the access away. That covers evidence items and links, allegations, findings, issues, interviews, parties, locations, plans, reports, outcomes, recommendations, corrective actions, recovery records, agency and prosecutive referrals, the case's related-case links, and the case management records: subpoenas, records requests, case reviews, assignments, conflict declarations and law enforcement notices. It also covers the records under those: customer notices under subpoenas, custody records and access logs under evidence items, participants under interviews, and judicial actions under prosecutive referrals. Dataverse records this as inherited access, which the Share dialog doesn't list.
 
@@ -113,8 +113,25 @@ The case management records cover the work an office does around a case, as the 
 - **Subpoena and Customer Notice.** A subpoena demands documents, not testimony, from a person or company outside the federal government, after counsel's review and the Inspector General's signature. When the recipient is a bank, credit union or card issuer (Financial Institution = Yes), each customer whose records are sought gets a Customer Notice. Under the Right to Financial Privacy Act, the customer has 10 days to object after the notice is delivered in person, or 14 after it's mailed, and the records aren't taken in before then. Objection Due Date is a plain date, as the reprisal deadlines are, so other laws fit too.
 - **Records Request.** An agent asks an agency office for records or help. When the office refuses or doesn't answer, the request is marked Refused or Delayed and the Inspector General reports it to the agency head, which Reported To Agency Head Date records. Overdue Records Requests lists the ones past due.
 - **Case Review.** A supervisor reviews each open case at least every quarter and records the decision. Cases Due for Review lists open cases with no review in the last 90 days.
-- **Assignment.** Each agent's time on a case is a record, so a reassignment keeps the earlier agent in the history. Agent is a user, because agents sign in and work the case. That leaves room for a flow that adds the assigned agent to the case's Case Team. Investigation's Lead Investigator is still a contact. It could become a user, or be filled from the lead agent's current assignment, in a later change.
+- **Assignment.** Each agent's time on a case is a record, so a reassignment keeps the earlier agent in the history. Agent is a user, because agents sign in and work the case, and the assignment flow below gives them access. Investigation's Lead Investigator is still a contact. It could become a user, or be filled from the lead agent's current assignment, in a later change.
 - **Conflict Declaration.** Each agent declares any conflict with the case's people before working it. Has Conflict and Recused let a supervisor list the conflicts and see what was done.
 - **Law Enforcement Notice.** The library's FBI notice under a general name, because state and local offices notify a state police agency or an attorney general. An office with law enforcement authority tells the FBI within 30 days of opening a criminal case both could investigate. Direction records whether the office sent the notice or received one, and an incoming notice can be recorded before there's a case.
+
+### The assignment flow
+
+The cloud flow **Investigations - Add Assigned Agents to the Case Team** keeps the Case Team in step with the assignments. It runs when an assignment is added, or its case, agent, end date or status changes. It then looks for any open assignment for that agent on that case: active, with no End Date.
+
+- If there is one, it adds the agent to the case's Investigation Case Team.
+- If there isn't, it takes the agent off. Filling in End Date or deactivating the assignment ends the agent's access, unless they have another open assignment on the case.
+
+Both steps are safe to repeat: adding someone already on the team, or removing someone who isn't, does nothing.
+
+The flow runs as the owner of the Dataverse connection on the **Investigations - Dataverse** connection reference, so that person needs to be able to share investigations. The agent needs a role with Append on Investigation, which Special Agent and Special Agent in Charge have; without one, Dataverse refuses to add them and the run fails.
+
+It leaves some things to a supervisor, on purpose:
+
+- **Deleting an assignment** doesn't take the agent off, because Dataverse doesn't tell the flow which case or agent a deleted row had. Fill in End Date instead. Special Agents can't delete assignments.
+- **Changing an assignment's agent or case** adds the new agent or case, but leaves the earlier agent on the earlier case's team, for the same reason. End the assignment and add a new one instead, which also keeps the history.
+- **People added by hand** on the Case Team grid stay on it. The flow only adds and removes the agent on the assignment that changed.
 
 The sample assignments and conflict declarations have no Agent, and the sample case reviews have no Reviewed By, because a lookup to a user only loads in an environment where that user exists.

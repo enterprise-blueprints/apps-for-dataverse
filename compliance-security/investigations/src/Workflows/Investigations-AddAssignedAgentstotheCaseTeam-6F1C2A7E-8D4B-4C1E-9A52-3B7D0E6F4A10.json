@@ -1,0 +1,134 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_InvestigationsDataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_an_assignment_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when an assignment is added, or its case, agent, end date or status changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_investigationassignment",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_agent,appbase_enddate,appbase_investigation,statecode"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "List_the_agent's_open_assignments_on_the_case": {
+          "type": "OpenApiConnection",
+          "description": "An agent can have more than one assignment on a case, so check them all rather than only this one.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "parameters": {
+              "entityName": "appbase_investigationassignments",
+              "$select": "appbase_investigationassignmentid",
+              "$filter": "_appbase_investigation_value eq @{triggerOutputs()?['body/_appbase_investigation_value']} and _appbase_agent_value eq @{triggerOutputs()?['body/_appbase_agent_value']} and statecode eq 0 and appbase_enddate eq null",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Is_the_agent_still_assigned": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(outputs('List_the_agent''s_open_assignments_on_the_case')?['body/value'])",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Add_the_agent_to_the_Case_Team": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "PerformBoundAction"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "actionName": "Microsoft.Dynamics.CRM.AddUserToRecordTeam",
+                  "recordId": "@{triggerOutputs()?['body/_appbase_agent_value']}",
+                  "item/Record": "appbase_investigations(@{triggerOutputs()?['body/_appbase_investigation_value']})",
+                  "item/TeamTemplate": "teamtemplates(154dd9de-45fe-f111-a2ce-7ced8d6f5ebe)"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            }
+          },
+          "else": {
+            "actions": {
+              "Remove_the_agent_from_the_Case_Team": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "PerformBoundAction"
+                  },
+                  "parameters": {
+                    "entityName": "systemusers",
+                    "actionName": "Microsoft.Dynamics.CRM.RemoveUserFromRecordTeam",
+                    "recordId": "@{triggerOutputs()?['body/_appbase_agent_value']}",
+                    "item/Record": "appbase_investigations(@{triggerOutputs()?['body/_appbase_investigation_value']})",
+                    "item/TeamTemplate": "teamtemplates(154dd9de-45fe-f111-a2ce-7ced8d6f5ebe)"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                },
+                "runAfter": {}
+              }
+            }
+          },
+          "runAfter": {
+            "List_the_agent's_open_assignments_on_the_case": [
+              "Succeeded"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

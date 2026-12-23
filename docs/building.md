@@ -84,6 +84,17 @@ An administrator sees everything, so a role can only be tested as someone else. 
 - **When a module's roles change,** add checks for it to `check_roles.py`. `test_user.py` sets the test user's roles, adds it to access teams, shares records with it, and calls the Web API as it.
 - **The test identity** is in `.config/test-identity.json`, which git ignores. To set one up, create an app registration and a client secret with the Azure CLI (`az ad app create`, `az ad sp create`, `az ad app credential reset`), and fill in a copy of `.config/test-identity-template.json`. `TestUser` adds it to each environment the first time. The secret expires, so make a new one with `az ad app credential reset` when it does.
 
+## Cloud flows
+
+A cloud flow is a solution component like a table: the sync writes it to `src/Workflows/<name>-<id>.json`, with a `.json.data.xml` beside it, and lists it in `Solution.xml` as type 29. Its connection goes through a connection reference, which the sync writes to `src/Other/Customizations.xml`. A connection reference names the connector but not the connection, so each environment picks its own connection on import.
+
+- **Make it in the dev environment** with a short script that posts to `workflows` with `category` 5 and the flow's JSON in `clientdata`, as the Web API's [cloud flow docs](https://learn.microsoft.com/en-us/power-automate/manage-flows-with-code) describe. Post the connection reference to `connectionreferences` first. Send both with the solution header, as `Dataverse(..., solution=...)` does, so they land in the module. Then publish and sync as in [the loop](#the-loop). The maker portal's designer works too, and gives the same files.
+- **Give each module its own connection reference,** named `appbase_<Module><Connector>`, such as `appbase_InvestigationsDataverse`. One in Core would save a step on import, but would tie each module to a Core release.
+- **Name flows** `<Module> - <What it does>`, like roles.
+- **A connection needs someone to sign in,** so a script can't make one. After the first import, open the solution in the maker portal, pick a connection for each connection reference, and turn the flow on. Flows stay off until then. A flow runs as its connection's user, so choose one who has the rights the flow needs.
+- **A flow's runs are in the `flowruns` table,** with each run's status and any error, so a script can check a run without opening the portal.
+- **Test what the flow does,** not only that it saved. `check_roles.py investigations` assigns the test user to a case and checks that the assignment flow gives it the case, then ends the assignment and checks that the case goes away. It skips that check while the flow is off.
+
 ## Removing things
 
 Order matters, and getting it wrong either fails or loses data.

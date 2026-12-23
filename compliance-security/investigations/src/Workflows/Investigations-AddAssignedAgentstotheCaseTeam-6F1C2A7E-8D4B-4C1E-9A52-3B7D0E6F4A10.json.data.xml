@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{6f1c2a7e-8d4b-4c1e-9a52-3b7d0e6f4a10}" Name="Investigations - Add Assigned Agents to the Case Team" Description="Adds an assignment's agent to the case's Investigation Case Team while the assignment is open, and takes them off when it ends (End Date filled in, or deactivated)." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Investigations-AddAssignedAgentstotheCaseTeam-6F1C2A7E-8D4B-4C1E-9A52-3B7D0E6F4A10.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>2.1.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Investigations - Add Assigned Agents to the Case Team" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Adds an assignment's agent to the case's Investigation Case Team while the assignment is open, and takes them off when it ends (End Date filled in, or deactivated)." />
+  </Descriptions>
+</Workflow>
