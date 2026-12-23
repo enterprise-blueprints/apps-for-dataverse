@@ -1,0 +1,228 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.investigations",
+  "module": "compliance-security/investigations",
+  "entities": {
+    "Complaint": {
+      "tables": [
+        "appbase_investigationintake"
+      ],
+      "fields": {
+        "referenceCode": "appbase_intakenumber",
+        "receivedAt": "appbase_intakedatetime",
+        "channel": "appbase_methodofcontact",
+        "reason": "appbase_dispositionrationale",
+        "decidedBy": "appbase_screenedby",
+        "decidedAt": "appbase_screeningdate"
+      }
+    },
+    "Data lead": {
+      "tables": []
+    },
+    "Complainant": {
+      "tables": [
+        "appbase_investigationcomplainant"
+      ]
+    },
+    "Identity disclosure": {
+      "tables": [
+        "appbase_investigationidentitydisclosure"
+      ]
+    },
+    "Agency referral": {
+      "tables": [
+        "appbase_investigationreferral"
+      ],
+      "fields": {
+        "office": "appbase_referredtoorganizationunit",
+        "allegations": "appbase_referralsummary",
+        "dueAt": "appbase_responseduedate",
+        "sentAt": "appbase_referraldate",
+        "findings": "appbase_responsesummary",
+        "respondedAt": "appbase_responsereceiveddate",
+        "reviewedAt": "appbase_sufficiencydecisiondate",
+        "independenceSignedAt": "appbase_independencestatementsigned"
+      }
+    },
+    "Reprisal complaint": {
+      "tables": [
+        "appbase_investigationreprisalcomplaint"
+      ],
+      "fields": {
+        "complaintId": null,
+        "decidedAt": "appbase_decisiondate",
+        "dueAt": "appbase_findingsduedate",
+        "extendedTo": "appbase_extendedduedate",
+        "courtOpenFrom": "appbase_courtaccessdate",
+        "suitDeadline": "appbase_lastcourtfilingdate",
+        "relief": "appbase_reliefordered"
+      }
+    },
+    "Investigation": {
+      "tables": [
+        "appbase_investigation"
+      ],
+      "fields": {
+        "openedAt": "appbase_investigationstartdate",
+        "kind": "appbase_investigativetype"
+      }
+    },
+    "Person in a case": {
+      "tables": [
+        "appbase_investigationparty"
+      ]
+    },
+    "Interview": {
+      "tables": [
+        "appbase_investigationinterview",
+        "appbase_investigationinterviewparticipant"
+      ],
+      "fields": {
+        "interviewedAt": "appbase_actualdatetime",
+        "memorandum": "appbase_interviewsummary"
+      }
+    },
+    "Case document": {
+      "tables": [
+        "appbase_document"
+      ]
+    },
+    "Evidence item": {
+      "tables": [
+        "appbase_evidenceitem",
+        "appbase_evidencecustodyrecord"
+      ],
+      "fields": {
+        "obtainedBy": "appbase_collectedby",
+        "obtainedAt": "appbase_collectiondate",
+        "custodyLog": null
+      }
+    },
+    "Subpoena": {
+      "tables": [
+        "appbase_investigationsubpoena"
+      ]
+    },
+    "Customer notice": {
+      "tables": [
+        "appbase_investigationcustomernotice"
+      ]
+    },
+    "FBI notice": {
+      "tables": [
+        "appbase_investigationlawenforcementnotice"
+      ],
+      "fields": {
+        "fieldOffice": "appbase_agencyoffice",
+        "sentAt": "appbase_noticedate"
+      }
+    },
+    "Records request": {
+      "tables": [
+        "appbase_investigationrecordsrequest"
+      ],
+      "fields": {
+        "refused": "appbase_requeststatus",
+        "reportedToHeadAt": "appbase_reportedtoagencyheaddate"
+      }
+    },
+    "Case review": {
+      "tables": [
+        "appbase_investigationcasereview"
+      ]
+    },
+    "Assignment": {
+      "tables": [
+        "appbase_investigationassignment"
+      ],
+      "fields": {
+        "assignedAt": "appbase_startdate",
+        "endedAt": "appbase_enddate"
+      }
+    },
+    "Time entry": {
+      "tables": [
+        "appbase_investigation"
+      ]
+    },
+    "Report of investigation": {
+      "tables": [
+        "appbase_investigationreport"
+      ],
+      "fields": {
+        "approvedAt": "appbase_approvaldate",
+        "draftedAt": "appbase_prepareddate",
+        "copies": "appbase_distributionlist"
+      }
+    },
+    "Prosecutive referral": {
+      "tables": [
+        "appbase_investigationprosecutivereferral",
+        "appbase_investigationjudicialaction"
+      ],
+      "fields": {
+        "office": "appbase_prosecutoraccount",
+        "decidedAt": "appbase_decisiondate",
+        "consultedAt": "appbase_consultationdate"
+      }
+    },
+    "Agency action": {
+      "tables": [
+        "appbase_investigationrecommendation",
+        "appbase_investigationcorrectiveaction"
+      ]
+    },
+    "Conflict declaration": {
+      "tables": [
+        "appbase_investigationconflictdeclaration"
+      ]
+    },
+    "Public release": {
+      "tables": [
+        "appbase_investigationreport"
+      ]
+    },
+    "Serious problem report": {
+      "tables": [
+        "appbase_investigationseriousproblemreport"
+      ],
+      "fields": {
+        "problem": "appbase_description",
+        "sentToHeadAt": "appbase_senttoagencyheaddate"
+      }
+    },
+    "Semiannual report": {
+      "tables": [
+        "appbase_investigationsemiannualreport"
+      ],
+      "fields": {
+        "dojReferrals": "appbase_justicereferrals",
+        "stateReferrals": "appbase_stateandlocalreferrals",
+        "seniorCases": "appbase_senioremployeecasessubstantiated",
+        "undisclosedSeniorCases": "appbase_senioremployeecasesnotdisclosed",
+        "retaliationConsequences": "appbase_retaliationaccountability",
+        "sentToHeadAt": "appbase_senttoagencyheaddate",
+        "accessReports": "appbase_recordsrefusalsreported",
+        "seriousReports": "appbase_seriousproblemreports"
+      }
+    },
+    "Interference with the office": {
+      "tables": [
+        "appbase_investigationinterference"
+      ],
+      "fields": {
+        "kind": "appbase_interferencetype",
+        "endedAt": "appbase_enddate"
+      }
+    },
+    "Peer review": {
+      "tables": [
+        "appbase_investigationpeerreview",
+        "appbase_investigationpeerreviewcase"
+      ],
+      "fields": {
+        "sampledCases": "appbase_casessampled"
+      }
+    }
+  }
+}
