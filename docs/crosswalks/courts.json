@@ -1,0 +1,141 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.state.courts",
+  "module": "foundation/adjudication",
+  "entities": {
+    "Case": {
+      "tables": [
+        "appbase_adjudicationcase"
+      ],
+      "fields": {
+        "filedAt": "appbase_receiveddatetime",
+        "courtLocation": "appbase_location",
+        "confidential": "appbase_caseaccess",
+        "status": "appbase_casestatus",
+        "dispositionKind": "appbase_dispositiontype",
+        "disposedAt": "appbase_dispositiondate",
+        "closedAt": "appbase_closeddate",
+        "caption": "appbase_name"
+      }
+    },
+    "Person": {
+      "tables": [
+        "contact"
+      ]
+    },
+    "Party": {
+      "tables": [
+        "appbase_adjudicationparty"
+      ],
+      "fields": {
+        "eServiceConsent": "appbase_servicemethod"
+      }
+    },
+    "Representation": {
+      "tables": [
+        "appbase_adjudicationrepresentation"
+      ],
+      "fields": {
+        "attorneyName": "appbase_representativeperson",
+        "endsAt": "appbase_enddate",
+        "startsAt": "appbase_startdate"
+      }
+    },
+    "Filing": {
+      "tables": [
+        "appbase_adjudicationfiling"
+      ],
+      "fields": {
+        "documentType": "appbase_filingtype",
+        "submittedAt": "appbase_receiveddatetime",
+        "returnReason": "appbase_rejectionreason",
+        "replacesId": "appbase_replacesfiling",
+        "status": "appbase_acceptancestatus"
+      }
+    },
+    "Document": {
+      "tables": [
+        "appbase_document"
+      ],
+      "fields": {
+        "status": null
+      }
+    },
+    "Register entry": {
+      "tables": [
+        "appbase_adjudicationdocketentry"
+      ],
+      "fields": {
+        "kind": "appbase_entrytype",
+        "occurredAt": "appbase_entrydatetime",
+        "text": "appbase_entrytext",
+        "filingId": "appbase_filing",
+        "hearingId": "appbase_hearing",
+        "orderId": "appbase_caseorder"
+      }
+    },
+    "Judicial assignment": {
+      "tables": [
+        "appbase_adjudicationassignment"
+      ],
+      "fields": {
+        "judicialOfficer": "appbase_adjudicator",
+        "assignedAt": "appbase_startdate",
+        "endedAt": "appbase_enddate"
+      }
+    },
+    "Calendar session": {
+      "tables": [
+        "appbase_adjudicationsession"
+      ],
+      "fields": {
+        "courtroom": "appbase_room",
+        "judicialOfficer": "appbase_presidingofficial",
+        "endsAt": "appbase_enddatetime",
+        "remoteLink": "appbase_conferencelink",
+        "startsAt": "appbase_startdatetime"
+      }
+    },
+    "Hearing": {
+      "tables": [
+        "appbase_adjudicationhearing"
+      ],
+      "fields": {
+        "kind": "appbase_hearingtype",
+        "remote": "appbase_participationmode",
+        "outcome": "appbase_hearingstatus",
+        "continuanceReason": "appbase_changereason"
+      }
+    },
+    "Motion": {
+      "tables": [
+        "appbase_adjudicationmotion"
+      ],
+      "fields": {
+        "kind": "appbase_motiontype",
+        "ruledAt": "appbase_rulingdate",
+        "ruling": "appbase_motionstatus",
+        "judicialOfficer": "appbase_assignedto",
+        "filingId": "appbase_filing"
+      }
+    },
+    "Order": {
+      "tables": [
+        "appbase_adjudicationorder"
+      ],
+      "fields": {
+        "kind": "appbase_ordertype",
+        "signedAt": "appbase_issueddate"
+      }
+    },
+    "Judgment": {
+      "tables": [
+        "appbase_adjudicationdecision"
+      ],
+      "fields": {
+        "kind": "appbase_decisiontype",
+        "enteredAt": "appbase_issueddate"
+      }
+    }
+  }
+}
