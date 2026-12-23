@@ -1,0 +1,10 @@
+name: Peer Review Case
+schema_name: appbase_InvestigationPeerReviewCase
+description: One closed case a peer review sampled, with any exception the reviewers found in its file.
+
+fields:
+  - Exception Details: Memo; appbase_exceptiondetails
+  - Exception Found: Choice (Yes No); appbase_exceptionfound
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Peer Review: Lookup (appbase_InvestigationPeerReview); appbase_peerreview

@@ -1,4 +1,23 @@
 <entities >
+  <entity name="appbase_actionitem" displayname="Action Item" etc="10610" primaryidfield="activityid" primarynamefield="subject" disableplugins="false">
+    <fields>
+      <field displayname="Activity" name="activityid" type="guid" primaryKey="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="description" type="string" />
+      <field displayname="Due" name="scheduledend" type="datetime" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Regarding" name="regardingobjectid" type="entityreference" lookupType="appbase_investigationpeerreview" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Subject" name="subject" type="string" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="appbase_evidenceaccesslog" displayname="Evidence Access Log" etc="10787" primaryidfield="appbase_evidenceaccesslogid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Access Date Time" name="appbase_accessdatetime" type="datetime" customfield="true" />
@@ -245,7 +264,6 @@
       <field displayname="Investigative Type" name="appbase_investigativetype" type="entityreference" lookupType="appbase_investigativetype" customfield="true" />
       <field displayname="Is Confidential" name="appbase_isconfidential" type="optionsetvalue" customfield="true" />
       <field displayname="Judicial District" name="appbase_judicialdistrict" type="entityreference" lookupType="appbase_judicialdistrict" customfield="true" />
-      <field displayname="Lead Investigator" name="appbase_leadinvestigator" type="entityreference" lookupType="contact" customfield="true" />
       <field displayname="Legal Authority" name="appbase_legalauthority" type="entityreference" lookupType="appbase_legalauthority" customfield="true" />
       <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
       <field displayname="Modified By (Delegate)" name="modifiedonbehalfby" type="entityreference" lookupType="systemuser" />
@@ -599,6 +617,30 @@
     </fields>
     <relationships />
   </entity>
+  <entity name="appbase_investigationinterference" displayname="Interference" etc="10934" primaryidfield="appbase_investigationinterferenceid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Agency Reason" name="appbase_agencyreason" type="string" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="End Date" name="appbase_enddate" type="datetime" customfield="true" />
+      <field displayname="Interference" name="appbase_investigationinterferenceid" type="guid" primaryKey="true" />
+      <field displayname="Interference Type" name="appbase_interferencetype" type="optionsetvalue" customfield="true" />
+      <field displayname="Investigation" name="appbase_investigation" type="entityreference" lookupType="appbase_investigation" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Records Request" name="appbase_recordsrequest" type="entityreference" lookupType="appbase_investigationrecordsrequest" customfield="true" />
+      <field displayname="Semiannual Report" name="appbase_semiannualreport" type="entityreference" lookupType="appbase_investigationsemiannualreport" customfield="true" />
+      <field displayname="Start Date" name="appbase_startdate" type="datetime" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="appbase_investigationinterview" displayname="Investigation Interview" etc="10798" primaryidfield="appbase_investigationinterviewid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Actual Date Time" name="appbase_actualdatetime" type="datetime" customfield="true" />
@@ -868,6 +910,50 @@
       <field displayname="Time Zone Rule Version Number" name="timezoneruleversionnumber" type="number" />
       <field displayname="UTC Conversion Time Zone Code" name="utcconversiontimezonecode" type="number" />
       <field displayname="Version Number" name="versionnumber" type="bigint" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_investigationpeerreview" displayname="Peer Review" etc="10930" primaryidfield="appbase_investigationpeerreviewid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Cases Closed" name="appbase_casesclosed" type="number" customfield="true" />
+      <field displayname="Cases Sampled" name="appbase_casessampled" type="number" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Exceptions Found" name="appbase_exceptionsfound" type="number" customfield="true" />
+      <field displayname="Issued Date" name="appbase_issueddate" type="datetime" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Peer Review" name="appbase_investigationpeerreviewid" type="guid" primaryKey="true" />
+      <field displayname="Peer Review Rating" name="appbase_peerreviewrating" type="optionsetvalue" customfield="true" />
+      <field displayname="Review Period End Date" name="appbase_reviewperiodenddate" type="datetime" customfield="true" />
+      <field displayname="Review Period Start Date" name="appbase_reviewperiodstartdate" type="datetime" customfield="true" />
+      <field displayname="Reviewing Office" name="appbase_reviewingoffice" type="entityreference" lookupType="account" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_investigationpeerreviewcase" displayname="Peer Review Case" etc="10931" primaryidfield="appbase_investigationpeerreviewcaseid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Exception Details" name="appbase_exceptiondetails" type="string" customfield="true" />
+      <field displayname="Exception Found" name="appbase_exceptionfound" type="optionsetvalue" customfield="true" />
+      <field displayname="Investigation" name="appbase_investigation" type="entityreference" lookupType="appbase_investigation" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Peer Review" name="appbase_peerreview" type="entityreference" lookupType="appbase_investigationpeerreview" customfield="true" />
+      <field displayname="Peer Review Case" name="appbase_investigationpeerreviewcaseid" type="guid" primaryKey="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
     </fields>
     <relationships />
   </entity>
@@ -1215,6 +1301,70 @@
       <field displayname="Screening Rationale" name="appbase_screeningrationale" type="string" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_investigationsemiannualreport" displayname="Semiannual Report" etc="10932" primaryidfield="appbase_investigationsemiannualreportid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Agency Head Comments" name="appbase_agencyheadcomments" type="string" customfield="true" />
+      <field displayname="Agency Head Due Date" name="appbase_agencyheadduedate" type="datetime" customfield="true" />
+      <field displayname="Congress Due Date" name="appbase_congressduedate" type="datetime" customfield="true" />
+      <field displayname="Convictions" name="appbase_convictions" type="number" customfield="true" />
+      <field displayname="Counting Method" name="appbase_countingmethod" type="string" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Currency" name="transactioncurrencyid" type="entityreference" lookupType="transactioncurrency" />
+      <field displayname="Indictments" name="appbase_indictments" type="number" customfield="true" />
+      <field displayname="Justice Referrals" name="appbase_justicereferrals" type="number" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Peer Review" name="appbase_peerreview" type="entityreference" lookupType="appbase_investigationpeerreview" customfield="true" />
+      <field displayname="Period End Date" name="appbase_periodenddate" type="datetime" customfield="true" />
+      <field displayname="Period Start Date" name="appbase_periodstartdate" type="datetime" customfield="true" />
+      <field displayname="Records Refusals Reported" name="appbase_recordsrefusalsreported" type="number" customfield="true" />
+      <field displayname="Recoveries" name="appbase_recoveries" type="money" customfield="true" />
+      <field displayname="Report Status" name="appbase_reportstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Reports Issued" name="appbase_reportsissued" type="number" customfield="true" />
+      <field displayname="Retaliation Accountability" name="appbase_retaliationaccountability" type="string" customfield="true" />
+      <field displayname="Retaliation Findings" name="appbase_retaliationfindings" type="number" customfield="true" />
+      <field displayname="Semiannual Report" name="appbase_investigationsemiannualreportid" type="guid" primaryKey="true" />
+      <field displayname="Senior Employee Cases Not Disclosed" name="appbase_senioremployeecasesnotdisclosed" type="number" customfield="true" />
+      <field displayname="Senior Employee Cases Substantiated" name="appbase_senioremployeecasessubstantiated" type="number" customfield="true" />
+      <field displayname="Sent To Agency Head Date" name="appbase_senttoagencyheaddate" type="datetime" customfield="true" />
+      <field displayname="Sent To Congress Date" name="appbase_senttocongressdate" type="datetime" customfield="true" />
+      <field displayname="Serious Problem Reports" name="appbase_seriousproblemreports" type="number" customfield="true" />
+      <field displayname="Signed Date" name="appbase_signeddate" type="datetime" customfield="true" />
+      <field displayname="State And Local Referrals" name="appbase_stateandlocalreferrals" type="number" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_investigationseriousproblemreport" displayname="Serious Problem Report" etc="10933" primaryidfield="appbase_investigationseriousproblemreportid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Agency Head Comments" name="appbase_agencyheadcomments" type="string" customfield="true" />
+      <field displayname="Congress Due Date" name="appbase_congressduedate" type="datetime" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="Investigation" name="appbase_investigation" type="entityreference" lookupType="appbase_investigation" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Semiannual Report" name="appbase_semiannualreport" type="entityreference" lookupType="appbase_investigationsemiannualreport" customfield="true" />
+      <field displayname="Sent To Agency Head Date" name="appbase_senttoagencyheaddate" type="datetime" customfield="true" />
+      <field displayname="Sent To Congress Date" name="appbase_senttocongressdate" type="datetime" customfield="true" />
+      <field displayname="Serious Problem Report" name="appbase_investigationseriousproblemreportid" type="guid" primaryKey="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Supporting Facts" name="appbase_supportingfacts" type="string" customfield="true" />
     </fields>
     <relationships />
   </entity>

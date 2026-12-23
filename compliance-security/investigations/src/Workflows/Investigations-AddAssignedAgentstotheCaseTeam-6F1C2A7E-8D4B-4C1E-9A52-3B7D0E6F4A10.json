@@ -27,7 +27,7 @@
       "triggers": {
         "When_an_assignment_is_added_or_changed": {
           "type": "OpenApiConnectionWebhook",
-          "description": "Runs when an assignment is added, or its case, agent, end date or status changes.",
+          "description": "Runs when an assignment is added, or its case, agent, role, dates or status change.",
           "inputs": {
             "host": {
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
@@ -38,7 +38,7 @@
               "subscriptionRequest/message": 4,
               "subscriptionRequest/entityname": "appbase_investigationassignment",
               "subscriptionRequest/scope": 4,
-              "subscriptionRequest/filteringattributes": "appbase_agent,appbase_enddate,appbase_investigation,statecode"
+              "subscriptionRequest/filteringattributes": "appbase_agent,appbase_assignmentrole,appbase_enddate,appbase_investigation,appbase_startdate,statecode"
             },
             "authentication": "@parameters('$authentication')"
           }
@@ -134,6 +134,119 @@
           },
           "runAfter": {
             "List_the_agent's_open_assignments_on_the_case": [
+              "Succeeded"
+            ]
+          }
+        },
+        "List_the_case's_open_lead_assignments": {
+          "type": "OpenApiConnection",
+          "description": "The latest open assignment on the case whose role is Lead Agent.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_investigationassignments",
+              "$select": "_appbase_agent_value",
+              "$filter": "_appbase_investigation_value eq @{triggerOutputs()?['body/_appbase_investigation_value']} and appbase_assignmentrole eq 147130109 and _appbase_agent_value ne null and statecode eq 0 and appbase_enddate eq null",
+              "$orderby": "appbase_startdate desc",
+              "$top": 1
+            }
+          },
+          "runAfter": {
+            "Is_the_agent_still_assigned": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Get_the_case": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_investigations",
+              "recordId": "@{triggerOutputs()?['body/_appbase_investigation_value']}",
+              "$select": "_appbase_leadagent_value"
+            }
+          },
+          "runAfter": {
+            "List_the_case's_open_lead_assignments": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Is_the_lead_agent_out_of_date": {
+          "type": "If",
+          "expression": {
+            "not": {
+              "equals": [
+                "@coalesce(first(outputs('List_the_case''s_open_lead_assignments')?['body/value'])?['_appbase_agent_value'], '')",
+                "@coalesce(outputs('Get_the_case')?['body/_appbase_leadagent_value'], '')"
+              ]
+            }
+          },
+          "actions": {
+            "Is_there_a_lead_agent": {
+              "type": "If",
+              "expression": {
+                "equals": [
+                  "@empty(coalesce(first(outputs('List_the_case''s_open_lead_assignments')?['body/value'])?['_appbase_agent_value'], ''))",
+                  false
+                ]
+              },
+              "actions": {
+                "Set_the_lead_agent": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_investigations",
+                      "recordId": "@{triggerOutputs()?['body/_appbase_investigation_value']}",
+                      "item/appbase_LeadAgent@odata.bind": "systemusers(@{first(outputs('List_the_case''s_open_lead_assignments')?['body/value'])?['_appbase_agent_value']})"
+                    }
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": {
+                "actions": {
+                  "Clear_the_lead_agent": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateRecord"
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "parameters": {
+                        "entityName": "appbase_investigations",
+                        "recordId": "@{triggerOutputs()?['body/_appbase_investigation_value']}",
+                        "item/appbase_LeadAgent@odata.bind": null
+                      }
+                    },
+                    "runAfter": {}
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          },
+          "runAfter": {
+            "Get_the_case": [
               "Succeeded"
             ]
           }

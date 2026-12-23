@@ -21,7 +21,7 @@ fields:
   - Investigative Type: Lookup (Investigative Type); appbase_investigativetype
   - Is Confidential: Choice; appbase_isconfidential
   - Judicial District: Lookup (appbase_JudicialDistrict); appbase_judicialdistrict
-  - Lead Investigator: Lookup (Contact); appbase_leadinvestigator
+  - Lead Agent: Lookup (SystemUser); appbase_leadagent
   - Legal Authority: Lookup (appbase_LegalAuthority); appbase_legalauthority
   - Name: Text; appbase_name
   - Notes: Memo; appbase_notes

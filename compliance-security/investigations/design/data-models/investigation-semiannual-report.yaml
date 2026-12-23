@@ -1,0 +1,30 @@
+name: Semiannual Report
+schema_name: appbase_InvestigationSemiannualReport
+description: The office's report of its results for a six-month period, ending March 31 or September 30, to the agency head, who sends it to Congress.
+
+fields:
+  - Agency Head Comments: Memo; appbase_agencyheadcomments
+  - Agency Head Due Date: Date Time; appbase_agencyheadduedate
+  - Congress Due Date: Date Time; appbase_congressduedate
+  - Convictions: Integer; appbase_convictions
+  - Counting Method: Memo; appbase_countingmethod
+  - Indictments: Integer; appbase_indictments
+  - Justice Referrals: Integer; appbase_justicereferrals
+  - Name: Text; appbase_name
+  - Peer Review: Lookup (appbase_InvestigationPeerReview); appbase_peerreview
+  - Period End Date: Date Time; appbase_periodenddate
+  - Period Start Date: Date Time; appbase_periodstartdate
+  - Records Refusals Reported: Integer; appbase_recordsrefusalsreported
+  - Recoveries: Currency; appbase_recoveries
+  - Report Document: Lookup (appbase_Document); appbase_reportdocument
+  - Report Status: Choice (Investigation Semiannual Report Status); appbase_reportstatus
+  - Reports Issued: Integer; appbase_reportsissued
+  - Retaliation Accountability: Memo; appbase_retaliationaccountability
+  - Retaliation Findings: Integer; appbase_retaliationfindings
+  - Senior Employee Cases Not Disclosed: Integer; appbase_senioremployeecasesnotdisclosed
+  - Senior Employee Cases Substantiated: Integer; appbase_senioremployeecasessubstantiated
+  - Sent To Agency Head Date: Date Time; appbase_senttoagencyheaddate
+  - Sent To Congress Date: Date Time; appbase_senttocongressdate
+  - Serious Problem Reports: Integer; appbase_seriousproblemreports
+  - Signed Date: Date Time; appbase_signeddate
+  - State And Local Referrals: Integer; appbase_stateandlocalreferrals

@@ -13,7 +13,7 @@
           <cell name="appbase_name" width="250" />
           <cell name="appbase_casenumber" width="120" />
           <cell name="appbase_casestatus" width="120" />
-          <cell name="appbase_leadinvestigator" width="150" />
+          <cell name="appbase_leadagent" width="150" />
           <cell name="appbase_investigationstartdate" width="120" />
           <cell name="ownerid" width="150" />
         </row>
@@ -27,7 +27,7 @@
           <attribute name="appbase_name" />
           <attribute name="appbase_casenumber" />
           <attribute name="appbase_casestatus" />
-          <attribute name="appbase_leadinvestigator" />
+          <attribute name="appbase_leadagent" />
           <attribute name="appbase_investigationstartdate" />
           <attribute name="ownerid" />
           <order attribute="appbase_investigationstartdate" descending="false" />

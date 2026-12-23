@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{ba7db166-6b21-4e36-b5ad-3c1f0b751b09}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_investigationseriousproblemreports" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_investigationseriousproblemreport" id="appbase_investigationseriousproblemreportid">
+          <cell name="appbase_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationseriousproblemreport">
+          <attribute name="appbase_investigationseriousproblemreportid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_senttoagencyheaddate" />
+          <attribute name="appbase_congressduedate" />
+          <attribute name="appbase_senttocongressdate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>2.1.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Serious Problem Report Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -93,7 +93,9 @@ def investigations():
             "finding": "appbase_investigationfindings", "evidence": "appbase_evidenceitems", "referral": "appbase_investigationreferrals",
             "reprisal": "appbase_investigationreprisalcomplaints", "disclosure": "appbase_investigationidentitydisclosures",
             "corrective": "appbase_investigationcorrectiveactions", "interview": "appbase_investigationinterviews",
-            "evidence type": "appbase_evidencetypes", "subpoena": "appbase_investigationsubpoenas", "case review": "appbase_investigationcasereviews"}
+            "evidence type": "appbase_evidencetypes", "subpoena": "appbase_investigationsubpoenas", "case review": "appbase_investigationcasereviews",
+            "serious problem": "appbase_investigationseriousproblemreports", "semiannual": "appbase_investigationsemiannualreports",
+            "peer review": "appbase_investigationpeerreviews"}
     temp = [("appbase_investigationfindings", "appbase_investigationfindingid"), ("appbase_evidencecustodyrecords", "appbase_evidencecustodyrecordid"),
             ("appbase_investigationsubpoenas", "appbase_investigationsubpoenaid"), ("appbase_investigationcasereviews", "appbase_investigationcasereviewid"),
             ("appbase_investigationassignments", "appbase_investigationassignmentid")]
@@ -106,7 +108,7 @@ def investigations():
     cleanup(user, temp)
     total = {k: len(a.all(f"{s}?$select=createdon")) for k, s in sets.items()}
     under = {k: len(a.all(f"{sets[k]}?$select=createdon&$filter=_appbase_investigation_value eq {case}"))
-             for k in ("finding", "evidence", "interview", "subpoena", "case review")}
+             for k in ("finding", "evidence", "interview", "subpoena", "case review", "serious problem")}
     seen = lambda k: user.count(sets[k])
     rep = {"Prefer": "return=representation"}
 
@@ -123,11 +125,12 @@ def investigations():
     check("complainants", seen("complainant"), 0)
     check("evidence types (organization)", seen("evidence type"), total["evidence type"])
     check("create a case", user.call("POST", "appbase_investigations", {"appbase_name": TEMP})[0], 403)
+    check("semiannual reports", seen("semiannual"), "denied")
 
     print("\nSpecial Agent on the sample case's Case Team")
     user.record_team("appbase_investigation", case, template)
     check("cases", seen("case"), 1)
-    for k in ("finding", "evidence", "interview", "subpoena", "case review"):
+    for k in ("finding", "evidence", "interview", "subpoena", "case review", "serious problem"):
         check(f"{k}s on the case", seen(k), under[k])
     check("complainants (their own team)", seen("complainant"), 0)
     check("update the case", user.call("PATCH", f"appbase_investigations({case})", {"appbase_name": "Procurement Fraud Investigation - IT Equipment"})[0], 204)
@@ -159,10 +162,14 @@ def investigations():
         rep_id = {"Prefer": "return=representation"}
         assignment = a.post("appbase_investigationassignments?$select=appbase_investigationassignmentid", {
             "appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})",
-            "appbase_Agent@odata.bind": f"/systemusers({user.id})"}, rep_id)["appbase_investigationassignmentid"]
+            "appbase_Agent@odata.bind": f"/systemusers({user.id})", "appbase_assignmentrole": 147130109, "appbase_startdate": time.strftime("%Y-%m-%d")}, rep_id)["appbase_investigationassignmentid"]
+        lead = lambda: a.get(f"appbase_investigations({case})?$select=_appbase_leadagent_value").get("_appbase_leadagent_value")
+        before = lead()
         check("cases once assigned", wait_for(lambda: seen("case"), 1), 1)
+        check("the case's lead agent once assigned as lead", wait_for(lead, user.id), user.id)
         a.patch(f"appbase_investigationassignments({assignment})", {"appbase_enddate": time.strftime("%Y-%m-%d")})
         check("cases once the assignment ends", wait_for(lambda: seen("case"), 0), 0)
+        check("the case's lead agent once the assignment ends", wait_for(lead, before), before)
 
     print("\nSpecial Agent in Charge")
     user.set_roles(["Basic User", "Investigations - Special Agent in Charge"])
@@ -172,6 +179,8 @@ def investigations():
     check("complainants", seen("complainant"), 0)
     check("reprisal complaints", seen("reprisal"), 0)
     check("case reviews (business unit)", seen("case review"), total["case review"])
+    for k in ("semiannual", "serious problem", "peer review"):
+        check(f"{k}s (business unit)", seen(k), total[k])
     check("add a case review", user.call("POST", "appbase_investigationcasereviews",
                                          {"appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})"})[0], 204)
     if fid:

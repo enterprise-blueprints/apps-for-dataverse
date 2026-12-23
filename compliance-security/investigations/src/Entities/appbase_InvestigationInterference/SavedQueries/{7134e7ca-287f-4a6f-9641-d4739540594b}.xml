@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{7134e7ca-287f-4a6f-9641-d4739540594b}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_investigationinterferences" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_investigationinterference" id="appbase_investigationinterferenceid">
+          <cell name="appbase_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationinterference">
+          <attribute name="appbase_investigationinterferenceid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_interferencetype" />
+          <attribute name="appbase_startdate" />
+          <attribute name="appbase_enddate" />
+          <attribute name="appbase_semiannualreport" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>2.1.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Interference Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -4,6 +4,7 @@
   <IsAutoAssigned>0</IsAutoAssigned>
   <Description>Opens, assigns, reviews and closes cases across the business unit, manages case teams and maintains the reference tables. Sees complainants only when on a complainant's access team.</Description>
   <RolePrivileges>
+    <RolePrivilege name="prvAppendActivity" level="Local" />
     <RolePrivilege name="prvAppendappbase_EvidenceAccessLog" level="Local" />
     <RolePrivilege name="prvAppendappbase_EvidenceCustodyRecord" level="Local" />
     <RolePrivilege name="prvAppendappbase_EvidenceItem" level="Local" />
@@ -20,6 +21,7 @@
     <RolePrivilege name="prvAppendappbase_InvestigationFinding" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationIdentityDisclosure" level="Basic" />
     <RolePrivilege name="prvAppendappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvAppendappbase_InvestigationInterference" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationInterview" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationInterviewParticipant" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationIssue" level="Local" />
@@ -28,6 +30,8 @@
     <RolePrivilege name="prvAppendappbase_InvestigationLocation" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationOutcome" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationParty" level="Local" />
+    <RolePrivilege name="prvAppendappbase_InvestigationPeerReview" level="Local" />
+    <RolePrivilege name="prvAppendappbase_InvestigationPeerReviewCase" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationPlan" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationProsecutiveReferral" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationRecommendation" level="Local" />
@@ -37,12 +41,15 @@
     <RolePrivilege name="prvAppendappbase_InvestigationRelatedCases" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationReport" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationReprisalComplaint" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_InvestigationSemiannualReport" level="Local" />
+    <RolePrivilege name="prvAppendappbase_InvestigationSeriousProblemReport" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigationSubpoena" level="Local" />
     <RolePrivilege name="prvAppendappbase_InvestigativeCategory" level="Global" />
     <RolePrivilege name="prvAppendappbase_InvestigativeIssue" level="Global" />
     <RolePrivilege name="prvAppendappbase_InvestigativePartyRole" level="Global" />
     <RolePrivilege name="prvAppendappbase_InvestigativeReferralType" level="Global" />
     <RolePrivilege name="prvAppendappbase_InvestigativeType" level="Global" />
+    <RolePrivilege name="prvAppendToActivity" level="Local" />
     <RolePrivilege name="prvAppendToappbase_EvidenceAccessLog" level="Local" />
     <RolePrivilege name="prvAppendToappbase_EvidenceCustodyRecord" level="Local" />
     <RolePrivilege name="prvAppendToappbase_EvidenceItem" level="Local" />
@@ -60,6 +67,7 @@
     <RolePrivilege name="prvAppendToappbase_InvestigationFinding" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationIdentityDisclosure" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationInterference" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationInterview" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationInterviewParticipant" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationIssue" level="Local" />
@@ -68,6 +76,8 @@
     <RolePrivilege name="prvAppendToappbase_InvestigationLocation" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationOutcome" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationParty" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationPeerReview" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationPeerReviewCase" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationPlan" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationProsecutiveReferral" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationRecommendation" level="Local" />
@@ -77,12 +87,15 @@
     <RolePrivilege name="prvAppendToappbase_InvestigationRelatedCases" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationReport" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationReprisalComplaint" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationSemiannualReport" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_InvestigationSeriousProblemReport" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigationSubpoena" level="Local" />
     <RolePrivilege name="prvAppendToappbase_InvestigativeCategory" level="Global" />
     <RolePrivilege name="prvAppendToappbase_InvestigativeIssue" level="Global" />
     <RolePrivilege name="prvAppendToappbase_InvestigativePartyRole" level="Global" />
     <RolePrivilege name="prvAppendToappbase_InvestigativeReferralType" level="Global" />
     <RolePrivilege name="prvAppendToappbase_InvestigativeType" level="Global" />
+    <RolePrivilege name="prvAssignActivity" level="Local" />
     <RolePrivilege name="prvAssignappbase_EvidenceItem" level="Local" />
     <RolePrivilege name="prvAssignappbase_EvidenceLink" level="Local" />
     <RolePrivilege name="prvAssignappbase_Investigation" level="Local" />
@@ -94,6 +107,7 @@
     <RolePrivilege name="prvAssignappbase_InvestigationCustomerNotice" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationFinding" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvAssignappbase_InvestigationInterference" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationInterview" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationInterviewParticipant" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationIssue" level="Local" />
@@ -102,6 +116,8 @@
     <RolePrivilege name="prvAssignappbase_InvestigationLocation" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationOutcome" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationParty" level="Local" />
+    <RolePrivilege name="prvAssignappbase_InvestigationPeerReview" level="Local" />
+    <RolePrivilege name="prvAssignappbase_InvestigationPeerReviewCase" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationPlan" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationProsecutiveReferral" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationRecommendation" level="Local" />
@@ -110,7 +126,10 @@
     <RolePrivilege name="prvAssignappbase_InvestigationReferral" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationRelatedCases" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationReport" level="Local" />
+    <RolePrivilege name="prvAssignappbase_InvestigationSemiannualReport" level="Local" />
+    <RolePrivilege name="prvAssignappbase_InvestigationSeriousProblemReport" level="Local" />
     <RolePrivilege name="prvAssignappbase_InvestigationSubpoena" level="Local" />
+    <RolePrivilege name="prvCreateActivity" level="Local" />
     <RolePrivilege name="prvCreateappbase_EvidenceAccessLog" level="Local" />
     <RolePrivilege name="prvCreateappbase_EvidenceCustodyRecord" level="Local" />
     <RolePrivilege name="prvCreateappbase_EvidenceItem" level="Local" />
@@ -127,6 +146,7 @@
     <RolePrivilege name="prvCreateappbase_InvestigationFinding" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationIdentityDisclosure" level="Basic" />
     <RolePrivilege name="prvCreateappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvCreateappbase_InvestigationInterference" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationInterview" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationInterviewParticipant" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationIssue" level="Local" />
@@ -135,6 +155,8 @@
     <RolePrivilege name="prvCreateappbase_InvestigationLocation" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationOutcome" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationParty" level="Local" />
+    <RolePrivilege name="prvCreateappbase_InvestigationPeerReview" level="Local" />
+    <RolePrivilege name="prvCreateappbase_InvestigationPeerReviewCase" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationPlan" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationProsecutiveReferral" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationRecommendation" level="Local" />
@@ -143,6 +165,8 @@
     <RolePrivilege name="prvCreateappbase_InvestigationReferral" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationRelatedCases" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationReport" level="Local" />
+    <RolePrivilege name="prvCreateappbase_InvestigationSemiannualReport" level="Local" />
+    <RolePrivilege name="prvCreateappbase_InvestigationSeriousProblemReport" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigationSubpoena" level="Local" />
     <RolePrivilege name="prvCreateappbase_InvestigativeCategory" level="Global" />
     <RolePrivilege name="prvCreateappbase_InvestigativeIssue" level="Global" />
@@ -163,6 +187,7 @@
     <RolePrivilege name="prvDeleteappbase_InvestigationCustomerNotice" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationFinding" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_InvestigationInterference" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationInterview" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationInterviewParticipant" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationIssue" level="Local" />
@@ -171,6 +196,8 @@
     <RolePrivilege name="prvDeleteappbase_InvestigationLocation" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationOutcome" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationParty" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_InvestigationPeerReview" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_InvestigationPeerReviewCase" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationPlan" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationProsecutiveReferral" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationRecommendation" level="Local" />
@@ -179,12 +206,15 @@
     <RolePrivilege name="prvDeleteappbase_InvestigationReferral" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationRelatedCases" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationReport" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_InvestigationSemiannualReport" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_InvestigationSeriousProblemReport" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigationSubpoena" level="Local" />
     <RolePrivilege name="prvDeleteappbase_InvestigativeCategory" level="Global" />
     <RolePrivilege name="prvDeleteappbase_InvestigativeIssue" level="Global" />
     <RolePrivilege name="prvDeleteappbase_InvestigativePartyRole" level="Global" />
     <RolePrivilege name="prvDeleteappbase_InvestigativeReferralType" level="Global" />
     <RolePrivilege name="prvDeleteappbase_InvestigativeType" level="Global" />
+    <RolePrivilege name="prvReadActivity" level="Local" />
     <RolePrivilege name="prvReadappbase_EvidenceAccessLog" level="Local" />
     <RolePrivilege name="prvReadappbase_EvidenceCustodyRecord" level="Local" />
     <RolePrivilege name="prvReadappbase_EvidenceItem" level="Local" />
@@ -202,6 +232,7 @@
     <RolePrivilege name="prvReadappbase_InvestigationFinding" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationIdentityDisclosure" level="Basic" />
     <RolePrivilege name="prvReadappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigationInterference" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationInterview" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationInterviewParticipant" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationIssue" level="Local" />
@@ -210,6 +241,8 @@
     <RolePrivilege name="prvReadappbase_InvestigationLocation" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationOutcome" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationParty" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigationPeerReview" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigationPeerReviewCase" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationPlan" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationProsecutiveReferral" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationRecommendation" level="Local" />
@@ -219,6 +252,8 @@
     <RolePrivilege name="prvReadappbase_InvestigationRelatedCases" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationReport" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationReprisalComplaint" level="Basic" />
+    <RolePrivilege name="prvReadappbase_InvestigationSemiannualReport" level="Local" />
+    <RolePrivilege name="prvReadappbase_InvestigationSeriousProblemReport" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigationSubpoena" level="Local" />
     <RolePrivilege name="prvReadappbase_InvestigativeCategory" level="Global" />
     <RolePrivilege name="prvReadappbase_InvestigativeIssue" level="Global" />
@@ -243,6 +278,7 @@
     <RolePrivilege name="prvShareappbase_InvestigationCustomerNotice" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationFinding" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvShareappbase_InvestigationInterference" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationInterview" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationInterviewParticipant" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationIssue" level="Local" />
@@ -251,6 +287,8 @@
     <RolePrivilege name="prvShareappbase_InvestigationLocation" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationOutcome" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationParty" level="Local" />
+    <RolePrivilege name="prvShareappbase_InvestigationPeerReview" level="Local" />
+    <RolePrivilege name="prvShareappbase_InvestigationPeerReviewCase" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationPlan" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationProsecutiveReferral" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationRecommendation" level="Local" />
@@ -259,7 +297,10 @@
     <RolePrivilege name="prvShareappbase_InvestigationReferral" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationRelatedCases" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationReport" level="Local" />
+    <RolePrivilege name="prvShareappbase_InvestigationSemiannualReport" level="Local" />
+    <RolePrivilege name="prvShareappbase_InvestigationSeriousProblemReport" level="Local" />
     <RolePrivilege name="prvShareappbase_InvestigationSubpoena" level="Local" />
+    <RolePrivilege name="prvWriteActivity" level="Local" />
     <RolePrivilege name="prvWriteappbase_EvidenceItem" level="Local" />
     <RolePrivilege name="prvWriteappbase_EvidenceLink" level="Local" />
     <RolePrivilege name="prvWriteappbase_EvidenceStorageLocation" level="Global" />
@@ -275,6 +316,7 @@
     <RolePrivilege name="prvWriteappbase_InvestigationFinding" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationIdentityDisclosure" level="Basic" />
     <RolePrivilege name="prvWriteappbase_InvestigationIntake" level="Local" />
+    <RolePrivilege name="prvWriteappbase_InvestigationInterference" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationInterview" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationInterviewParticipant" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationIssue" level="Local" />
@@ -283,6 +325,8 @@
     <RolePrivilege name="prvWriteappbase_InvestigationLocation" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationOutcome" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationParty" level="Local" />
+    <RolePrivilege name="prvWriteappbase_InvestigationPeerReview" level="Local" />
+    <RolePrivilege name="prvWriteappbase_InvestigationPeerReviewCase" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationPlan" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationProsecutiveReferral" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationRecommendation" level="Local" />
@@ -292,6 +336,8 @@
     <RolePrivilege name="prvWriteappbase_InvestigationRelatedCases" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationReport" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationReprisalComplaint" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_InvestigationSemiannualReport" level="Local" />
+    <RolePrivilege name="prvWriteappbase_InvestigationSeriousProblemReport" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigationSubpoena" level="Local" />
     <RolePrivilege name="prvWriteappbase_InvestigativeCategory" level="Global" />
     <RolePrivilege name="prvWriteappbase_InvestigativeIssue" level="Global" />

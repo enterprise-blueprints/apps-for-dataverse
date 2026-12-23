@@ -137,6 +137,31 @@
           </Titles>
         </SubArea>
       </Group>
+      <Group Id="group_48e5e794" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
+        <Titles>
+          <Title LCID="1033" Title="Oversight" />
+        </Titles>
+        <SubArea Id="subarea_a248f34c" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationsemiannualreport" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Semiannual Reports" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_65c60e3a" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationseriousproblemreport" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Serious Problem Reports" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_986e4078" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationinterference" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Interferences" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_27ce5c4d" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationpeerreview" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Peer Reviews" />
+          </Titles>
+        </SubArea>
+      </Group>
       <Group Id="group_97347c27" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
         <Titles>
           <Title LCID="1033" Title="Setup" />

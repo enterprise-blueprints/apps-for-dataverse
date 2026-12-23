@@ -809,10 +809,10 @@
             <Description description="" languagecode="1033" />
           </Descriptions>
         </attribute>
-        <attribute PhysicalName="appbase_LeadInvestigator">
+        <attribute PhysicalName="appbase_LeadAgent">
           <Type>lookup</Type>
-          <Name>appbase_leadinvestigator</Name>
-          <LogicalName>appbase_leadinvestigator</LogicalName>
+          <Name>appbase_leadagent</Name>
+          <LogicalName>appbase_leadagent</LogicalName>
           <RequiredLevel>none</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
           <ImeMode>auto</ImeMode>
@@ -822,7 +822,7 @@
           <IsCustomField>1</IsCustomField>
           <IsAuditEnabled>0</IsAuditEnabled>
           <IsSecured>0</IsSecured>
-          <IntroducedVersion>1.0</IntroducedVersion>
+          <IntroducedVersion>2.1.0.0</IntroducedVersion>
           <IsCustomizable>1</IsCustomizable>
           <IsRenameable>1</IsRenameable>
           <CanModifySearchSettings>1</CanModifySearchSettings>
@@ -833,7 +833,6 @@
           <IsSortableEnabled>0</IsSortableEnabled>
           <CanModifyGlobalFilterSettings>1</CanModifyGlobalFilterSettings>
           <CanModifyIsSortableSettings>1</CanModifyIsSortableSettings>
-          <ExternalName>appbase_leadinvestigator</ExternalName>
           <IsDataSourceSecret>0</IsDataSourceSecret>
           <AutoNumberFormat></AutoNumberFormat>
           <IsSearchable>0</IsSearchable>
@@ -843,10 +842,10 @@
           <LookupStyle>single</LookupStyle>
           <LookupTypes />
           <displaynames>
-            <displayname description="Lead Investigator" languagecode="1033" />
+            <displayname description="Lead Agent" languagecode="1033" />
           </displaynames>
           <Descriptions>
-            <Description description="" languagecode="1033" />
+            <Description description="The agent leading the case. The assignment flow fills it in from the open assignment whose role is Lead Agent, and clears it when that assignment ends." languagecode="1033" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="appbase_LegalAuthority">

@@ -10,7 +10,7 @@ Following the project's [people convention](../../docs/design-conventions.md#peo
 
 | Role | Where it's recorded |
 | --- | --- |
-| Staff on the case | Investigation: Lead Investigator. Intake: Received By, Screened By. Interview: Primary Interviewer. Finding: Determined By. |
+| Staff on the case | Intake: Received By, Screened By. Interview: Primary Interviewer. Finding: Determined By. Agents who sign in are users instead; see below. |
 | People in the case, such as subjects, witnesses and victims | Investigation Party, with its role in Investigative Party Role |
 | The person who made the complaint | Investigation Complainant: Person (see [Protecting complainants](#protecting-complainants)). A reprisal complaint names its complainant record, not the contact. |
 | People in interviews | Investigation Interview Participant |
@@ -28,6 +28,9 @@ These lookups point to users on purpose, because they record the app user who pe
 | Case Review | Reviewed By |
 | Assignment | Agent, Assigned By |
 | Conflict Declaration | Agent |
+| Investigation | Lead Agent, filled in by the assignment flow |
+| Serious Problem Report | Drafted By |
+| Interference | Recorded By |
 
 Other lookups that sound like actions point to contacts. Some fit the convention, because the person may not use the app, like the agency manager who gives Response By on a recommendation. Others look like staff acting in the app and may belong with the exception. Which is which is still open:
 
@@ -63,8 +66,8 @@ Following the [security roles convention](../../docs/design-conventions.md#secur
 | --- | --- | --- |
 | Investigations - Hotline Analyst | Hotline staff who receive, screen and refer complaints | Intakes, complainants, identity disclosures and agency referrals across the business unit. Reads investigations, to link an intake to one. |
 | Investigations - Whistleblower Protection Coordinator | Staff who take in reprisal complaints | Reprisal complaints, complainants and intakes across the business unit. Reads investigations and corrective actions. |
-| Investigations - Special Agent | Agents who work cases | The cases they own or whose Case Team they're on, and everything under them, including subpoenas, records requests and conflict declarations. Reads the case's reviews and assignments, which supervisors write. Reads intakes across the business unit. Can't create or delete a case. Sees complainants, identity disclosures and reprisal complaints only through a complainant's access team. |
-| Investigations - Special Agent in Charge | Supervisors | Every case, intake and agency referral in the business unit, with delete, assign and share, and the module's reference tables. Sees complainants the same way an agent does. |
+| Investigations - Special Agent | Agents who work cases | The cases they own or whose Case Team they're on, and everything under them, including subpoenas, records requests and conflict declarations. Reads the case's reviews, assignments and serious problem reports, which supervisors write, and records interference. Doesn't see semiannual reports or peer reviews. Reads intakes across the business unit. Can't create or delete a case. Sees complainants, identity disclosures and reprisal complaints only through a complainant's access team. |
+| Investigations - Special Agent in Charge | Supervisors | Every case, intake and agency referral in the business unit, with delete, assign and share, and the module's reference tables. Semiannual reports, serious problem reports, interference and peer reviews, and the activities in the business unit, which include peer review recommendations. Sees complainants the same way an agent does. |
 | Investigations - Agency Action Official | Agency managers who answer referrals and recommendations | Only the agency referrals, recommendations and corrective actions assigned or shared to them. Never the case file or complainants. |
 
 Every role reads the module's reference tables, such as evidence types and investigative categories. Only the Special Agent in Charge changes them.
@@ -75,7 +78,7 @@ Evidence custody records and access logs can be added to but never changed or de
 
 An agent sees a case they own, or one whose Case Team they're on. Assigning an agent to the case puts them on the Case Team, through the flow described in [Running a case](#running-a-case). A supervisor can also add people on the Case Team grid on the investigation's General tab. The Investigation Case Team template gives read, write, append and append to, but not delete, share or assign.
 
-Sharing cascades from the investigation to the records under it, so joining the Case Team reaches all of them, including records added later. Leaving it takes the access away. That covers evidence items and links, allegations, findings, issues, interviews, parties, locations, plans, reports, outcomes, recommendations, corrective actions, recovery records, agency and prosecutive referrals, the case's related-case links, and the case management records: subpoenas, records requests, case reviews, assignments, conflict declarations and law enforcement notices. It also covers the records under those: customer notices under subpoenas, custody records and access logs under evidence items, participants under interviews, and judicial actions under prosecutive referrals. Dataverse records this as inherited access, which the Share dialog doesn't list.
+Sharing cascades from the investigation to the records under it, so joining the Case Team reaches all of them, including records added later. Leaving it takes the access away. That covers evidence items and links, allegations, findings, issues, interviews, parties, locations, plans, reports, outcomes, recommendations, corrective actions, recovery records, agency and prosecutive referrals, the case's related-case links, the case management records: subpoenas, records requests, case reviews, assignments, conflict declarations and law enforcement notices, and the serious problem reports and interference recorded against the case. It also covers the records under those: customer notices under subpoenas, custody records and access logs under evidence items, participants under interviews, and judicial actions under prosecutive referrals. Dataverse records this as inherited access, which the Share dialog doesn't list.
 
 Some records don't cascade, on purpose:
 
@@ -106,6 +109,17 @@ A referral goes one of two ways, and each has its own table.
 
 Both decisions use Core's Item Acceptance Status (Pending, Accepted, Accepted with Modifications, Rejected, Deferred), following the convention to [use Core's choices](../../docs/design-conventions.md#choices) where they fit.
 
+## Oversight
+
+The oversight records cover what the office reports about itself, as the library describes it. They sit in the Oversight group of the app's navigation.
+
+- **Semiannual Report.** Twice a year, for the six months ending March 31 and September 30, the office reports its results to the agency head, who sends the report to Congress within 30 days. The report holds the counts the law asks for, how each was made, and what the agency did about each retaliation finding, without naming the whistleblower. The special agent in charge enters the counts for now, and they stay as signed. A flow or report that draws them from the cases, as the library asks, is a later step. The senior employee counts need a way to mark a party as a senior government employee, which Investigation Party doesn't have yet.
+- **Serious Problem Report.** The library's "seven-day letter": a particularly serious or flagrant problem a case revealed goes to the agency head at once, and the agency head sends it to Congress within 7 calendar days. Serious Problem Reports Awaiting Congress lists the ones sent to the agency head and not yet sent on. Congress Due Date is a plain date, as the other deadlines are.
+- **Interference.** Each attempt by the agency to limit or delay the office's work, such as records refused, access restricted or a budget limit, with the agency's reason, for the semiannual report. A refusal can link the records request it started with. Ongoing Interference lists the ones that haven't ended.
+- **Peer Review and Peer Review Case.** At least every three years another office reviews the investigations, sampling the cases closed in the past 12 months, and rates the office compliant or noncompliant. Each sampled case is a Peer Review Case, with any exception found in its file. Each recommendation is a Core Action Item regarding the review, so it has an owner, a due date and an open or completed status, and the semiannual report can list the open ones. The library also asks that reviewers see only the cases in their sample; Peer Review Case is the list a later flow or role can grant access from.
+
+The sample peer review samples two cases that aren't closed, because the sample data has no closed cases.
+
 ## Running a case
 
 The case management records cover the work an office does around a case, as the library describes it. They sit on the Case Management tab of the investigation form.
@@ -113,7 +127,7 @@ The case management records cover the work an office does around a case, as the 
 - **Subpoena and Customer Notice.** A subpoena demands documents, not testimony, from a person or company outside the federal government, after counsel's review and the Inspector General's signature. When the recipient is a bank, credit union or card issuer (Financial Institution = Yes), each customer whose records are sought gets a Customer Notice. Under the Right to Financial Privacy Act, the customer has 10 days to object after the notice is delivered in person, or 14 after it's mailed, and the records aren't taken in before then. Objection Due Date is a plain date, as the reprisal deadlines are, so other laws fit too.
 - **Records Request.** An agent asks an agency office for records or help. When the office refuses or doesn't answer, the request is marked Refused or Delayed and the Inspector General reports it to the agency head, which Reported To Agency Head Date records. Overdue Records Requests lists the ones past due.
 - **Case Review.** A supervisor reviews each open case at least every quarter and records the decision. Cases Due for Review lists open cases with no review in the last 90 days.
-- **Assignment.** Each agent's time on a case is a record, so a reassignment keeps the earlier agent in the history. Agent is a user, because agents sign in and work the case, and the assignment flow below gives them access. Investigation's Lead Investigator is still a contact. It could become a user, or be filled from the lead agent's current assignment, in a later change.
+- **Assignment.** Each agent's time on a case is a record, so a reassignment keeps the earlier agent in the history. Agent is a user, because agents sign in and work the case, and the assignment flow below gives them access. The case's Lead Agent comes from its open assignment whose role is Lead Agent, so the case and its assignments can't disagree.
 - **Conflict Declaration.** Each agent declares any conflict with the case's people before working it. Has Conflict and Recused let a supervisor list the conflicts and see what was done.
 - **Law Enforcement Notice.** The library's FBI notice under a general name, because state and local offices notify a state police agency or an attorney general. An office with law enforcement authority tells the FBI within 30 days of opening a criminal case both could investigate. Direction records whether the office sent the notice or received one, and an incoming notice can be recorded before there's a case.
 
@@ -125,6 +139,8 @@ The cloud flow **Investigations - Add Assigned Agents to the Case Team** keeps t
 - If there isn't, it takes the agent off. Filling in End Date or deactivating the assignment ends the agent's access, unless they have another open assignment on the case.
 
 Both steps are safe to repeat: adding someone already on the team, or removing someone who isn't, does nothing.
+
+The flow then sets the case's **Lead Agent** to the agent on its open Lead Agent assignment, the latest one by start date if there are several, and clears it when there's none. Assignments with no agent are skipped. Lead Agent is read-only on the form, because the flow would overwrite a change made by hand.
 
 The flow runs as the owner of the connection on Core's **Dataverse** connection reference, so that person needs to be able to share investigations. The agent needs a role with Append on Investigation, which Special Agent and Special Agent in Charge have; without one, Dataverse refuses to add them and the run fails.
 

@@ -35,8 +35,9 @@ def managed(value, name):
 
 # Tables
 
-def table(dv, schema_name, display, plural, access_teams=False, audit=True):
-    """A user-owned table with the conventional primary column, appbase_Name (text, 850)."""
+def table(dv, schema_name, display, plural, access_teams=False, audit=True, activities=False):
+    """A user-owned table with the conventional primary column, appbase_Name (text, 850). activities=True lets
+    activities, such as Core's Action Items, be set regarding its records; it can't be turned off later."""
     ln = schema_name.lower()
     if dv.exists(f"EntityDefinitions(LogicalName='{ln}')?$select=LogicalName"):
         print(f"exists: table {schema_name}")
@@ -44,7 +45,7 @@ def table(dv, schema_name, display, plural, access_teams=False, audit=True):
     dv.post("EntityDefinitions", {
         "@odata.type": "Microsoft.Dynamics.CRM.EntityMetadata", "SchemaName": schema_name,
         "DisplayName": label(display), "DisplayCollectionName": label(plural), "Description": label(""),
-        "OwnershipType": "UserOwned", "HasActivities": False, "HasNotes": False, "IsActivity": False,
+        "OwnershipType": "UserOwned", "HasActivities": activities, "HasNotes": False, "IsActivity": False,
         "AutoCreateAccessTeams": access_teams, "ChangeTrackingEnabled": True, "IsQuickCreateEnabled": True,
         "IsAuditEnabled": managed(audit, "canmodifyauditsettings"),
         "IsDuplicateDetectionEnabled": managed(True, "canmodifyduplicatedetectionsettings"),
@@ -117,6 +118,13 @@ def money(schema_name, display, required=False):
     Currency and Exchange Rate columns."""
     return {"@odata.type": "Microsoft.Dynamics.CRM.MoneyAttributeMetadata", "SchemaName": schema_name,
             "DisplayName": label(display), "PrecisionSource": 2, "MinValue": 0, "MaxValue": 922337203685477,
+            "RequiredLevel": required_level(required)}
+
+
+def whole(schema_name, display, required=False):
+    """A whole number of zero or more, such as a count."""
+    return {"@odata.type": "Microsoft.Dynamics.CRM.IntegerAttributeMetadata", "SchemaName": schema_name,
+            "DisplayName": label(display), "Format": "None", "MinValue": 0, "MaxValue": 2147483647,
             "RequiredLevel": required_level(required)}
 
 

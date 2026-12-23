@@ -1,0 +1,15 @@
+name: Serious Problem Report
+schema_name: appbase_InvestigationSeriousProblemReport
+description: A report of a particularly serious or flagrant problem a case revealed, which goes to the agency head at once. The agency head sends it to Congress within 7 calendar days.
+
+fields:
+  - Agency Head Comments: Memo; appbase_agencyheadcomments
+  - Congress Due Date: Date Time; appbase_congressduedate
+  - Description: Memo; appbase_description
+  - Drafted By: Lookup (SystemUser); appbase_draftedby
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Semiannual Report: Lookup (appbase_InvestigationSemiannualReport); appbase_semiannualreport
+  - Sent To Agency Head Date: Date Time; appbase_senttoagencyheaddate
+  - Sent To Congress Date: Date Time; appbase_senttocongressdate
+  - Supporting Facts: Memo; appbase_supportingfacts

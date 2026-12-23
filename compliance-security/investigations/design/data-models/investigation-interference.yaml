@@ -1,0 +1,15 @@
+name: Interference
+schema_name: appbase_InvestigationInterference
+description: An attempt by the agency to limit or delay the office's work, such as records refused, access restricted or a budget limit meant to hold back its work, for the semiannual report.
+
+fields:
+  - Agency Reason: Memo; appbase_agencyreason
+  - Description: Memo; appbase_description
+  - End Date: Date Time; appbase_enddate
+  - Interference Type: Choice (Investigation Interference Type); appbase_interferencetype
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Recorded By: Lookup (SystemUser); appbase_recordedby
+  - Records Request: Lookup (appbase_InvestigationRecordsRequest); appbase_recordsrequest
+  - Semiannual Report: Lookup (appbase_InvestigationSemiannualReport); appbase_semiannualreport
+  - Start Date: Date Time; appbase_startdate

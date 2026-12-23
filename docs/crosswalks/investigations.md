@@ -15,7 +15,7 @@ In short, the two agree on the core case file: the complaint, the investigation,
 | Library entity | Module table | Fit | Differences |
 | --- | --- | --- | --- |
 | Complaint | Investigation Intake | Close | The module has the anonymous flag, contact method, priority, disposition with a rationale, and who screened it and when. It lacks a confidentiality flag, category, program, estimated loss, a link to a data lead and a reprisal flag. Allegations stay a text summary at intake. They become records only once a case opens. |
-| Investigation | Investigation | Close | Case number, category, judicial district, lead investigator, priority, status, and open and close dates all match. The module lacks a litigation hold, a retention date, what the case is waiting on and its last activity. |
+| Investigation | Investigation | Close | Case number, category, judicial district, lead agent, priority, status, and open and close dates all match. The module lacks a litigation hold, a retention date, what the case is waiting on and its last activity. |
 | Person in a case | Investigation Party | Close | Both record a person's role in one case. The module uses a role table. It lacks the library's employee, senior employee and bargaining unit flags, which drive notices and semiannual reporting. |
 | Interview | Investigation Interview, Investigation Interview Participant | Partial | Scheduling, location, recording, transcript and summary all match. The module lacks the warning given to the person (Miranda, Garrity or Kalkines) and when it was signed, and whether the person asked for confidentiality. |
 | Evidence item | Evidence Item, Evidence Custody Record | Close | The module is richer: it records custody as separate events rather than one log field. It lacks the library's disposition, disposal date and barcode. |
@@ -27,9 +27,13 @@ In short, the two agree on the core case file: the complaint, the investigation,
 | Customer notice | Customer Notice (`appbase_InvestigationCustomerNotice`) | Close | Built for the next release, with every field the library lists. Delivery Method uses Core's choice, since in person or by mail sets a 10- or 14-day objection period. The objection due date is a plain date. |
 | Records request | Records Request (`appbase_InvestigationRecordsRequest`) | Close | Built for the next release. The office is a Core Organization Unit. The library's "refused" flag is a value of Request Status, which also covers partial answers. |
 | Case review | Case Review (`appbase_InvestigationCaseReview`) | Close | Built for the next release, with every field the library lists. Review Decision has the library's four outcomes: continue, reassign, add resources or escalate. The Cases Due for Review view lists open cases with no review in 90 days. |
-| Assignment | Assignment (`appbase_InvestigationAssignment`) | Close | Built for the next release. The agent is a user, because agents sign in to work the case. It adds the agent's role on the case: lead, co-agent or support. Investigation's Lead Investigator stays a contact. |
+| Assignment | Assignment (`appbase_InvestigationAssignment`) | Close | Built for the next release. The agent is a user, because agents sign in to work the case. It adds the agent's role on the case: lead, co-agent or support. A flow puts the agent on the case's Case Team and sets Investigation's Lead Agent, a user, from the open lead assignment. |
 | Conflict declaration | Conflict Declaration (`appbase_InvestigationConflictDeclaration`) | Close | Built for the next release. The agent is a user. It adds whether there's a conflict and whether the agent was recused, so both can be listed and counted. |
 | FBI notice | Law Enforcement Notice (`appbase_InvestigationLawEnforcementNotice`) | Close | Built for the next release, under a general name so state and local offices can record notices to a state police agency or an attorney general. The FBI field office is an account. Direction uses Core's Referral Direction, and the investigation is optional because an incoming notice can come before any case. |
+| Semiannual report | Semiannual Report (`appbase_InvestigationSemiannualReport`) | Close | Built for the next release, with the counts, due dates and sending dates the library lists. The counts are entered by hand; the library asks for them to be drawn from the cases. The library's access reports and serious reports are the interference and serious problem reports that point to the report, and its peer review is a lookup. |
+| Serious problem report | Serious Problem Report (`appbase_InvestigationSeriousProblemReport`) | Close | Built for the next release, with every field the library lists. Drafted By is a user. It adds the 7-day due date and links the semiannual report that lists it. |
+| Interference with the office | Interference (`appbase_InvestigationInterference`) | Close | Built for the next release, with every field the library lists. Interference Type holds the library's kind. It adds a link to the records request a refusal started with. |
+| Peer review | Peer Review (`appbase_InvestigationPeerReview`), Peer Review Case | Close | Built for the next release. Each sampled case is a Peer Review Case with any exception found, and each recommendation is a Core Action Item regarding the review. Limiting reviewers to the sampled cases is still to build. |
 | Agency action | Investigation Recommendation, Investigation Corrective Action | Partial | The module splits the recommendation, with management's response, from the corrective action. The library has one record for the agency's action on a finding, with the amount recovered and whether it was appealed. A corrective action can also point to a reprisal complaint, as the library's agency action does. |
 | Case document | Core's Document table | Partial | Module tables link to a shared document through "Supporting Document" lookups. The library's case document has a purpose, a hash, a version, named readers and restrictions. |
 | Time entry | Investigation (hours fields) | Partial | The module keeps estimated and actual hours as totals on the case. The library records each person's hours per day. Time, Travel & Expenses already has a time entry table that could serve here. |
@@ -51,10 +55,7 @@ These are candidates to add to the module. The groups are a suggested order.
 
 - **Task** and **Message**, which cover the leads in a case and letters to complainants. Dataverse's own tasks and emails, or Process Automation's action items, may cover these. That's a design choice, not a missing table.
 
-**Reporting and oversight.**
-
-- **Semiannual report**, **Serious problem report** and **Interference with the office**, which cover reporting to the agency head and Congress.
-- **Peer review**, which covers external quality reviews that sample closed cases.
+**Reporting and oversight.** Semiannual reports, serious problem reports, interference with the office and peer reviews are built for the next release; see [Records that match](#records-that-match).
 
 **Records.**
 

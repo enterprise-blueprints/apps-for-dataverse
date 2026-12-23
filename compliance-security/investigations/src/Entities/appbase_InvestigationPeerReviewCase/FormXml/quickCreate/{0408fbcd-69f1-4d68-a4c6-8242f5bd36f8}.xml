@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{0408fbcd-69f1-4d68-a4c6-8242f5bd36f8}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="3DAEF272-4651-4BDD-984A-B684E5EB1EC8" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="0FB525BE-7487-496D-B620-C56B07A7D99B" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Peer Review Case" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{CCF56B67-AEFD-4F56-A4D3-8D688C3E60AA}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{680916ED-B08B-4102-A576-68B422352263}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Peer Review" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_peerreview" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_peerreview" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{EFE015A7-8811-4888-98CB-1E53857D6BF1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5E862B43-28AB-4459-B902-14B6D9C02B95}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Exception Found" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_exceptionfound" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_exceptionfound" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{88180469-1E91-4B34-BA09-6DF5E09B5EC1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Exception Details" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_exceptiondetails" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_exceptiondetails" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

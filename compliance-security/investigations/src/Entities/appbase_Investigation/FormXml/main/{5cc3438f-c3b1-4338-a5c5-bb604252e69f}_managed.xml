@@ -91,9 +91,9 @@
                     <row>
                       <cell id="{F1B1F13A-C1C3-4309-A204-E4D1B0CFBD76}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Lead Investigator" languagecode="1033" />
+                          <label description="Lead Agent" languagecode="1033" />
                         </labels>
-                        <control id="appbase_leadinvestigator" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_leadinvestigator" disabled="false" />
+                        <control id="appbase_leadagent" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_leadagent" disabled="true" />
                       </cell>
                       <cell id="{7D795BE1-0EB1-4766-9C82-F85EB96479A5}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
@@ -731,6 +731,68 @@
                             <TargetEntityType>appbase_investigationlawenforcementnotice</TargetEntityType>
                             <ViewId>{45119c99-09df-49b0-8731-d6d777c0ed58}</ViewId>
                             <ViewIds>{45119c99-09df-49b0-8731-d6d777c0ed58}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secSeriousProblemReports" id="{03873428-D92F-4F38-8B2D-DF168F9F1D76}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Serious Problem Reports" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{65E2494D-0B6E-4C72-8CF5-4342B06ED778}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationseriousproblemreport_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationseriousproblemreport_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationseriousproblemreport</TargetEntityType>
+                            <ViewId>{ba7db166-6b21-4e36-b5ad-3c1f0b751b09}</ViewId>
+                            <ViewIds>{ba7db166-6b21-4e36-b5ad-3c1f0b751b09}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secInterference" id="{231E24D0-5902-432A-AF56-DB663D432DB5}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Interference" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{F4BEB71E-7F1B-4D60-B643-BD845E40815E}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Interference" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationinterference_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationinterference_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationinterference</TargetEntityType>
+                            <ViewId>{7134e7ca-287f-4a6f-9641-d4739540594b}</ViewId>
+                            <ViewIds>{7134e7ca-287f-4a6f-9641-d4739540594b}</ViewIds>
                           </parameters>
                         </control>
                       </cell>

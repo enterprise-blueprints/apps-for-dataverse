@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b8f6b3ee-2b22-442d-984b-6ec1dcecc314}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="7864400E-C99E-413B-9B36-5614A019DC78" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="135C1076-7077-452D-A967-E12CB20F4437" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Semiannual Report" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1D73DDC7-B5C4-4948-B533-14BC2F62EAB1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7CADDF38-4607-4BD9-9CCB-DC5C0E55051A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Period Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_periodstartdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_periodstartdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E4B0B40E-EB2E-40E3-B36D-03B392D2BE80}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Period End Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_periodenddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_periodenddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{34FE18E6-AC14-46EE-93A5-F6BF632680CB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Report Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reportstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_reportstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1BC77F65-FBA5-4989-B581-AA73B9060B14}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agency Head Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_agencyheadduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_agencyheadduedate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

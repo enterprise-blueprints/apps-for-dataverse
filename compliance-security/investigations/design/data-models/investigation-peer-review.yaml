@@ -1,0 +1,15 @@
+name: Peer Review
+schema_name: appbase_InvestigationPeerReview
+description: Another office's review of the investigations, at least every three years, which samples the cases closed in the past 12 months and rates the office compliant or noncompliant. Each recommendation is an Action Item regarding the review.
+
+fields:
+  - Cases Closed: Integer; appbase_casesclosed
+  - Cases Sampled: Integer; appbase_casessampled
+  - Exceptions Found: Integer; appbase_exceptionsfound
+  - Issued Date: Date Time; appbase_issueddate
+  - Name: Text; appbase_name
+  - Peer Review Rating: Choice (Investigation Peer Review Rating); appbase_peerreviewrating
+  - Report Document: Lookup (appbase_Document); appbase_reportdocument
+  - Review Period End Date: Date Time; appbase_reviewperiodenddate
+  - Review Period Start Date: Date Time; appbase_reviewperiodstartdate
+  - Reviewing Office: Lookup (Account); appbase_reviewingoffice

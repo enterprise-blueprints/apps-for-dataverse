@@ -24,6 +24,7 @@ CONTROL = {
     "date": "{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}",
     "memo": "{E0DECE4B-6FC8-4A8F-A065-082708572369}",  # rich text columns get the rich text editor on their own
     "money": "{533B9E00-756B-4312-95A0-DC888637AC78}",
+    "number": "{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}",  # whole number
     "multichoice": "{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}",
     "subgrid": "{E7A81278-8635-4D9E-8D4D-59480B391C5B}",
 }
