@@ -38,7 +38,7 @@ REPO = "https://github.com/enterprise-blueprints/apps-for-dataverse"
 LIBRARY = "https://enterprise-blueprints.github.io/"
 
 AREAS = {
-    "shared": "Shared features",
+    "features": "Shared features",
     "foundation": "Foundation",
     "administrative": "Administrative",
     "compliance-security": "Compliance and security",
@@ -150,7 +150,7 @@ def releases(sol):
 # ---------- Build ----------
 
 def area_of(sol):
-    if sol.rel == "shared/core":
+    if sol.rel == "core":
         return "core", "Core"
     top = sol.rel.split("/")[0]
     return top, AREAS.get(top, top.replace("-", " ").capitalize())

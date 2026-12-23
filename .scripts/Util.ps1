@@ -224,6 +224,11 @@ function Get-AllModulePaths {
     # Get all category folders
     $categories = Get-ModuleCategories -projectRoot $projectRoot
     
+    # Core sits directly under the root, as core/, rather than in a category folder.
+    Get-ChildItem -Path $projectRoot -Directory -Exclude $excludeFolders |
+        Where-Object { (Get-ChildItem -Path $_.FullName -Filter '*.cdsproj' -ErrorAction SilentlyContinue).Count -gt 0 } |
+        ForEach-Object { $modules[$_.Name] = $_.FullName }
+
     foreach ($category in $categories) {
         $categoryPath = Join-Path $projectRoot $category
         $categoryModules = Get-ChildItem -Path $categoryPath -Directory -Exclude $excludeFolders |

@@ -2,7 +2,7 @@
 
     from dv import Dataverse
     import schema as s
-    apps = Dataverse("APPS", solution="appbase_investigations")
+    apps = Dataverse("DOMAINS", solution="appbase_investigations")
     s.table(apps, "appbase_InvestigationJudicialAction", "Investigation Judicial Action", "Investigation Judicial Actions")
     s.lookup(apps, "appbase_InvestigationJudicialAction", "appbase_ProsecutiveReferral", "Prosecutive Referral",
              "appbase_investigationprosecutivereferral", required=True)

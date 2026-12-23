@@ -1,7 +1,7 @@
 """Act as a test user, to check what a security role lets someone do.
 
     from test_user import TestUser
-    user = TestUser("APPS")
+    user = TestUser("DOMAINS")
     user.set_roles(["Basic User", "Investigations - Special Agent"])
     user.call("GET", "appbase_investigations?$select=appbase_name")   # -> (200, {...}) or (403, "message")
 

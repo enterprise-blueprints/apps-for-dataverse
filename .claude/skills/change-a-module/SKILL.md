@@ -1,6 +1,6 @@
 ---
 name: change-a-module
-description: Use when adding, changing or removing tables, columns, choices, forms, views, navigation, security roles or sample data in this repository's Dataverse solutions (Core, Shared features or domain modules), or when porting a record from the Enterprise Blueprints library into a module. Covers the dev environment loop, the order for removals, and the changelog, docs and docs site that go with each change.
+description: Use when adding, changing or removing tables, columns, choices, forms, views, navigation, security roles or sample data in this repository's Dataverse solutions (Core, Shared features, foundation solutions or domain modules), or when porting a record from the Enterprise Blueprints library into a module. Covers the dev environment loop, the order for removals, and the changelog, docs and docs site that go with each change.
 ---
 
 # Changing a module
@@ -18,7 +18,7 @@ Read these before starting, and follow them:
    - New tables, columns and choices go to the maintainer for review before they're built.
    - Prefer a Core choice when its values fit.
    - Say which changes are breaking.
-2. **Find the environment** where the solution is unmanaged: CORE for Core, SHARED for Shared features, APPS for domain modules. URLs are in `.config/environments.json`. Use `pac` with `--environment <url>`.
+2. **Find the environment** where the solution is unmanaged: CORE for Core, FEATURES for Shared features, FOUNDATION for foundation solutions, DOMAINS for domain modules. URLs are in `.config/environments.json`. Use `pac` with `--environment <url>`.
 3. **Change the schema** with a short script in the session's scratch folder that imports `.scripts/dataverse/dv.py` and `schema.py`, with `Dataverse("<ENV>", solution="<unique name>")`. After adding lookups, run `schema.remove_shells()`.
    - When the module has security roles (`src/Roles`), give each new table's privileges to the roles that need it with `schema.set_privileges()`. A new table under a case with an access team needs `schema.cascade_sharing()` on its relationship to the case. See "Security roles and access" in `docs/building.md`. After changing roles or cascades, run `python .scripts/dataverse/check_roles.py <module>` and add checks for anything new.
 4. **Publish and sync** from the module folder, never from inside `src`:
@@ -26,7 +26,7 @@ Read these before starting, and follow them:
 5. **Write forms, views and navigation** with `forms.py`. Add new tables to `AppModule.xml` and the site map, and to their `_managed` copies.
    For a cloud flow, follow "Cloud flows" in `docs/building.md`: flows use Core's connection references, a new connector's reference goes in Core, and the maintainer picks a connection and turns the flow on after import.
 6. **Build and import:** run `dotnet build`, `pac solution import --path bin/Debug/<project>.zip --async`, then `pac solution publish`.
-7. **Sync again and read the whole diff.** Check `src/Other/Solution.xml` for shell tables (`behavior="1"`) and for dependencies outside Core and Shared.
+7. **Sync again and read the whole diff.** Check `src/Other/Solution.xml` for shell tables (`behavior="1"`) and for dependencies on solutions outside the layers below this one.
 8. **For removals, follow the order in `docs/building.md`.**
    - For a column: take it off forms and views, import, then delete.
    - For a choice value: add the new values, remap the records, then delete the old values.

@@ -15,10 +15,12 @@ Solutions are organized into domain-based categories:
 - **administrative/** - Executive coordination, member organizations
 - **compliance-security/** - Investigations, personnel security
 - **external-engagement/** - Event management, external interactions, programs and services
+- **core/** - Core: people, organization units, locations and the reference data every module uses
+- **features/** - Shared features: data integration, process automation, knowledge management, shift scheduling
+- **foundation/** - Foundation solutions: records several domain modules in one business area share
 - **financial/** - Financial management and accounting
 - **government/** - Civic engagement, court case management, legislative operations, gov-core
 - **operations/** - Asset management, facilities, IT service management, operational excellence, project tracking, request tracker
-- **shared/** - Core shared components, data integration, process automation, knowledge management
 - **workforce/** - HR administration, benefits, recruiting, training, time tracking, gamification
 
 ### Supporting Tools

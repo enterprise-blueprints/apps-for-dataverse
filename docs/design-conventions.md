@@ -13,13 +13,13 @@ Modules sit in four layers, and a module may depend only on the layers below it:
 | Layer | Holds | May depend on |
 | --- | --- | --- |
 | Core | Reference data and records every module uses, such as people, organization units, locations and fiscal periods. | Nothing in this repository |
-| Shared | Cross-functional features any module can use, such as process automation, knowledge management and document management. Shared features don't hold domain records, and they don't depend on each other. | Core |
-| Foundation | Records that several domain modules in one business area share, such as the case, parties, filings and hearings that appeals and courts both use. Foundation solutions don't depend on each other. | Core and Shared |
-| Domain modules | One domain's records and apps | Core, Shared and Foundation |
+| Features | Shared features: cross-functional features any module can use, such as process automation, knowledge management and document management. Shared features don't hold domain records, and they don't depend on each other. | Core |
+| Foundation | Records that several domain modules in one business area share, such as the case, parties, filings and hearings that appeals and courts both use. Foundation solutions don't depend on each other. | Core and Features |
+| Domains | Domain modules: one domain's records and apps | Core, Features and Foundation |
 
 **No domain module depends on another domain module.** That covers solution dependencies, lookups, forms, views and sample data. A lookup that would point sideways or upward is dropped.
 
-Each layer has its own development environment, where its solutions are unmanaged and everything below them is installed managed. See [Building and changing modules](building.md#before-you-start).
+Each layer has a folder and a development environment of its own: `core/` in APP BASE - CORE, `features/` in APP BASE - FEATURES, `foundation/` in APP BASE - FOUNDATION, and the domain modules, grouped by business area, in APP BASE - DOMAINS. Each layer's solutions are unmanaged in its environment, and everything below them is installed managed. See [Building and changing modules](building.md#before-you-start).
 
 ### Foundation solutions
 

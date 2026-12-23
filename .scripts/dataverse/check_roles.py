@@ -1,7 +1,7 @@
 """Check what each module's security roles let a user do, by acting as the test user.
 
     python .scripts/dataverse/check_roles.py core             # in CORE
-    python .scripts/dataverse/check_roles.py investigations   # in APPS, with Investigations' sample data
+    python .scripts/dataverse/check_roles.py investigations   # in DOMAINS, with Investigations' sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
 passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
@@ -87,7 +87,7 @@ def core():
 
 
 def investigations():
-    user = TestUser("APPS")
+    user = TestUser("DOMAINS")
     a = user.admin
     sets = {"case": "appbase_investigations", "intake": "appbase_investigationintakes", "complainant": "appbase_investigationcomplainants",
             "finding": "appbase_investigationfindings", "evidence": "appbase_evidenceitems", "referral": "appbase_investigationreferrals",

@@ -83,7 +83,7 @@ function tiles(items, here) {
 
 // ---------- Home ----------
 
-const AREA_ORDER = ['core', 'shared', 'foundation', 'administrative', 'compliance-security', 'external-engagement', 'financial', 'government', 'operations', 'workforce']
+const AREA_ORDER = ['core', 'features', 'foundation', 'administrative', 'compliance-security', 'external-engagement', 'financial', 'government', 'operations', 'workforce']
 function moduleCard(m) {
   const latest = m.releases[0]
   return `<a href="#${m.key}" class="card area-${esc(m.area)}"><div class="line">${badge(m.icon, 32)}<span class="kicker">${esc(m.areaTitle)}</span></div>
@@ -101,9 +101,9 @@ function home() {
   const groups = []
   const add = (id, title, lead, list) => list.length && groups.push(`<section class="catalog" id="${id}"><h2>${esc(title)}</h2>${lead ? `<p class="section-lead">${esc(lead)}</p>` : ''}<div class="cards">${list.map(moduleCard).join('')}</div></section>`)
   const order = m => AREA_ORDER.indexOf(m.area)
-  add('base', 'Core and shared features', 'Install Core first. Every other module builds on its shared records and choices, and shared features add what several modules use.', SITE.modules.filter(m => m.area === 'core' || m.area === 'shared'))
+  add('base', 'Core and shared features', 'Install Core first. Every other module builds on its shared records and choices, and shared features add what several modules use.', SITE.modules.filter(m => m.area === 'core' || m.area === 'features'))
   add('foundation', 'Foundation solutions', 'Each foundation solution holds the records several domain modules in one area share, such as the case records that appeals and courts both use. A domain module brings the ones it needs.', SITE.modules.filter(m => m.area === 'foundation'))
-  add('domains', 'Domain modules', 'Each domain module covers one area of agency work. Install only the ones you need.', SITE.modules.filter(m => !['core', 'shared', 'foundation'].includes(m.area)).sort((a, b) => order(a) - order(b)))
+  add('domains', 'Domain modules', 'Each domain module covers one area of agency work. Install only the ones you need.', SITE.modules.filter(m => !['core', 'features', 'foundation'].includes(m.area)).sort((a, b) => order(a) - order(b)))
   $('view').innerHTML = `<div id="results" aria-live="polite"></div><div id="catalog">${groups.join('')}</div>`
   $('bands').innerHTML = `<section class="section-band section-band--muted" aria-labelledby="layersHeading"><div class="wrap">
   <div class="section-intro"><h2 id="layersHeading">How the modules fit together</h2><p>The modules come in four layers. An agency installs Core, then any shared features and foundation solutions a module needs, then only the domain modules it uses. A domain module depends on the layers below it, never on another domain module.</p></div>
@@ -159,7 +159,7 @@ function moduleHeader(m, tab, extraCrumbs = []) {
   <nav class="tabs" aria-label="${esc(m.title)} pages">${MODULE_TABS.map(([k, title]) => `<a href="#${m.key}${k ? '/' + k : ''}"${k === tab ? ' class="active" aria-current="page"' : ''}>${title}${counts[k] != null ? ` <span class="count">${counts[k]}</span>` : ''}</a>`).join('')}</nav>`
 }
 
-const kicker = m => m.area === 'core' ? 'Core · installs first' : m.area === 'shared' ? 'Shared feature' : m.area === 'foundation' ? 'Foundation solution' : `${m.areaTitle} · Domain module`
+const kicker = m => m.area === 'core' ? 'Core · installs first' : m.area === 'features' ? 'Shared feature' : m.area === 'foundation' ? 'Foundation solution' : `${m.areaTitle} · Domain module`
 
 // The module's downloads, requirements, library links and source. On a wide screen the Details panel
 // starts on these; on a narrow one they sit on the page.
@@ -755,7 +755,7 @@ const inspector = createInspector()
 
 const railIcon = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>'
 function railGroups() {
-  const groups = [['Core and shared features', SITE.modules.filter(m => m.area === 'core' || m.area === 'shared')]]
+  const groups = [['Core and shared features', SITE.modules.filter(m => m.area === 'core' || m.area === 'features')]]
   for (const area of AREA_ORDER.slice(2)) {
     const list = SITE.modules.filter(m => m.area === area)
     if (list.length) groups.push([list[0].areaTitle, list])

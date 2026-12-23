@@ -13,7 +13,7 @@ Every solution has a four-part version in its `src/Other/Solution.xml`: Major.Mi
 | Major | The maintainer makes a public release, a milestone meant for agencies to adopt. | A module's first public release |
 | Minor | The release adds, changes or removes something, such as a table, a column, a form, a view or a flow, including breaking changes. | Adding the complainant tables, or removing the intake's reporter fields |
 | Build | The release only fixes things. | Correcting a view's columns |
-| Revision | A managed copy in a dev environment needs an upgrade between releases. | Removing a component from a managed install in APP BASE - APPS |
+| Revision | A managed copy in a dev environment needs an upgrade between releases. | Removing a component from a managed install in APP BASE - DOMAINS |
 
 **Versions change at release, not while work is in progress.** Between releases, `Solution.xml` keeps the last release's version.
 

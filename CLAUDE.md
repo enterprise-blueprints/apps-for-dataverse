@@ -2,14 +2,14 @@
 
 Dataverse solutions for public sector agencies, continuing Microsoft's archived FAST project (microsoft/industry-apps). Each module serves a domain in the Enterprise Blueprints library.
 
-- `shared/core` is Core, and the other folders under `shared/` are Shared features. `foundation/` holds foundation solutions, which hold the records several domain modules in one business area share. The remaining top-level folders (`administrative`, `compliance-security`, `workforce` and so on) hold domain modules. Each solution's unpacked source is in its `src` folder, with its `.cdsproj` alongside.
+- The solutions sit in four layers: `core/` is Core, `features/` holds the Shared features, and `foundation/` holds foundation solutions, which hold the records several domain modules in one business area share. The remaining top-level folders (`administrative`, `compliance-security`, `workforce` and so on) hold domain modules. Each solution's unpacked source is in its `src` folder, with its `.cdsproj` alongside.
 - `docs/backlog.md` lists what's next. `docs/design-conventions.md` sets the rules for tables, columns, choices and layering. `docs/building.md` gives the build workflow and its pitfalls. `docs/releasing.md` covers versions and changelogs. `docs/crosswalks/` compares modules with the library. `site/` and `.scripts/site/build.py` generate the docs site from the solution source; GitHub Pages deploys it on each push to `main` (see the end of `docs/building.md`).
 - To change a module, use the `change-a-module` skill.
 
 Rules for working here:
 
 - New tables, columns and choices go to the maintainer for review before they're built. Straight ports can go ahead.
-- Domain modules depend only on Core and Shared, never on each other.
+- Each layer depends only on the layers below it, and domain modules never depend on each other.
 - Every person is a Contact. The exception is lookups that record an app user's own action, which point to a user.
 - Add each change to the module's `CHANGELOG.md` under `## Unreleased` in the same commit. Leave versions alone; the release sets them.
 - Commit locally. Push and publish releases only when the maintainer says so.

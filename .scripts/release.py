@@ -72,10 +72,10 @@ class Solution:
 
     @property
     def layer(self):
-        if self.rel == "shared/core":
+        if self.rel == "core":
             return 0, "Core"
-        if self.rel.startswith("shared/"):
-            return 1, "Shared"
+        if self.rel.startswith("features/"):
+            return 1, "Features"
         if self.rel.startswith("foundation/"):
             return 2, "Foundation"
         return 3, "Domain"
@@ -123,7 +123,8 @@ def next_version(sol, major=False):
 
 def all_solutions():
     found = []
-    for xml in sorted(ROOT.glob("*/*/src/Other/Solution.xml"), key=lambda p: p.as_posix().casefold()):
+    xmls = list(ROOT.glob("*/src/Other/Solution.xml")) + list(ROOT.glob("*/*/src/Other/Solution.xml"))  # core/, then <group>/<module>
+    for xml in sorted(xmls, key=lambda p: p.as_posix().casefold()):
         folder = xml.parent.parent.parent
         if folder.parts[-2] == "test":
             continue
@@ -136,7 +137,7 @@ def find(module):
     for s in all_solutions():
         if s.folder.resolve() == path or s.key == module or s.unique_name == module:
             return s
-    raise SystemExit(f"No solution found for '{module}'. Use a folder such as shared/core, or a unique name.")
+    raise SystemExit(f"No solution found for '{module}'. Use a folder such as core or workforce/hiring, or a unique name.")
 
 
 def checks(sol, version=None):

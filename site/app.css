@@ -3,7 +3,8 @@
 
 /* Each module area has a color: --dc for text and lines, --dc-bg for its badge. */
 .area-core { --dc: var(--c-blue); --dc-bg: var(--c-blue-bg); }
-.area-shared { --dc: var(--c-slate); --dc-bg: var(--c-slate-bg); }
+.area-features { --dc: var(--c-slate); --dc-bg: var(--c-slate-bg); }
+.area-foundation { --dc: var(--c-brown); --dc-bg: var(--c-brown-bg); }
 .area-administrative { --dc: var(--c-cyan); --dc-bg: var(--c-cyan-bg); }
 .area-compliance-security { --dc: var(--c-rose); --dc-bg: var(--c-rose-bg); }
 .area-external-engagement { --dc: var(--c-teal); --dc-bg: var(--c-teal-bg); }

@@ -1,7 +1,7 @@
 """A small Dataverse Web API client for the build scripts.
 
     from dv import Dataverse
-    apps = Dataverse("APPS", solution="appbase_investigations")
+    apps = Dataverse("DOMAINS", solution="appbase_investigations")
     apps.get("EntityDefinitions(LogicalName='appbase_investigation')?$select=SchemaName")
 
 An environment is a full URL, such as https://contoso.crm.dynamics.com/, or a
