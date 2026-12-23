@@ -1,5 +1,0 @@
-# ⚖️ Adjudication
-
-# Completed
-
-# Planned

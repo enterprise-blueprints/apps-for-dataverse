@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{5bb1a7ae-8f38-4337-9664-b1f2701db5b4}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="9AD2119D-DA04-480F-97DC-561ABEB13FAE" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="82AA6CC9-3C8F-498D-AD23-193D8C1F7F37" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Conflict Declaration" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5CA7A592-CBA7-4100-BA87-7DD0820C84BE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{10F10DAB-7C01-4F4D-85E9-7B5CFD23C5E5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudicator Assignment" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicatorassignment" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicatorassignment" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9CF94B16-7B67-44E9-A3EB-EF1D2A27EEF2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Has Conflict" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_hasconflict" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_hasconflict" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{613818B7-A98F-421A-9D07-B70B22FA0F86}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recused" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recused" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_recused" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

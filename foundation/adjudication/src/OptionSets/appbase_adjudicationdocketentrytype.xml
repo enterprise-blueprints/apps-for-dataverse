@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationdocketentrytype" localizedName="Adjudication Docket Entry Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Docket Entry Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130061" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Filing Received" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130062" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Filing Rejected" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130063" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Party Added" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130064" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Motion Filed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130065" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Motion Ruled" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130066" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Hearing Scheduled" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130067" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Hearing Held" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130068" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Order Issued" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130069" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Decision Issued" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130070" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Notice Sent" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130071" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Status Changed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130072" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Minute Entry" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130073" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

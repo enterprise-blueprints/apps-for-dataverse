@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{2e2e5319-58d2-4ee0-b323-9bd2d894f1ea}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="F1CE23DF-A8AC-4526-8E5D-B908B3B99490" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="1A80288D-D0E6-4A93-8F2A-FE2EB34650AA" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Finding" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{D26BB0A0-0BA6-45CA-BC5D-C352EC51F55D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9640FD73-5D14-4F92-89FE-0CFC6E9388F7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decision" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_decision" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E2C4DC91-DD73-4EF4-A4D8-8DE6B64999B2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Issue" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_issue" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_issue" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4D81EC69-0685-4314-83D6-340394A77C95}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Finding Result" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_findingresult" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_findingresult" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{6d7818ac-f6fe-f111-a2ce-000d3a3182d1}" name="Appeals - Supervisor" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Every Appeals record across the business unit, including delete, assign and share.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_AppealChallengedFinding" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AppealFinding" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AppealInstruction" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AppealIssue" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AppealPreliminaryQuestion" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AppealReviewPetition" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AppealChallengedFinding" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AppealFinding" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AppealInstruction" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AppealIssue" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AppealPreliminaryQuestion" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AppealReviewPetition" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AppealChallengedFinding" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AppealFinding" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AppealInstruction" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AppealIssue" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AppealPreliminaryQuestion" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AppealReviewPetition" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AppealChallengedFinding" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AppealFinding" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AppealInstruction" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AppealIssue" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AppealPreliminaryQuestion" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AppealReviewPetition" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_AppealChallengedFinding" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AppealFinding" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AppealInstruction" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AppealIssue" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AppealPreliminaryQuestion" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AppealReviewPetition" level="Local" />
+    <RolePrivilege name="prvReadappbase_AppealChallengedFinding" level="Local" />
+    <RolePrivilege name="prvReadappbase_AppealFinding" level="Local" />
+    <RolePrivilege name="prvReadappbase_AppealInstruction" level="Local" />
+    <RolePrivilege name="prvReadappbase_AppealIssue" level="Local" />
+    <RolePrivilege name="prvReadappbase_AppealPreliminaryQuestion" level="Local" />
+    <RolePrivilege name="prvReadappbase_AppealReviewPetition" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_AppealChallengedFinding" level="Local" />
+    <RolePrivilege name="prvShareappbase_AppealFinding" level="Local" />
+    <RolePrivilege name="prvShareappbase_AppealInstruction" level="Local" />
+    <RolePrivilege name="prvShareappbase_AppealIssue" level="Local" />
+    <RolePrivilege name="prvShareappbase_AppealPreliminaryQuestion" level="Local" />
+    <RolePrivilege name="prvShareappbase_AppealReviewPetition" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AppealChallengedFinding" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AppealFinding" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AppealInstruction" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AppealIssue" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AppealPreliminaryQuestion" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AppealReviewPetition" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

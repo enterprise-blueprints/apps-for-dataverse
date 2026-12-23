@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{ced1ab85-47ca-48d3-8a70-09090edbfea0}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{EEF5C70A-3949-4EA2-91FD-3CC777C53D2E}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secEntry" id="{7C0815C1-33E0-4934-BC17-E8A23ACFBDFD}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Entry" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{F9DDE360-41E4-41C1-AB63-BEAF22FB7CA1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{FDCF40C0-0622-422B-8015-C92B28105638}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{462CAE4E-7CA9-4E42-8925-8D52167F8FCF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entry Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_entrynumber" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_entrynumber" disabled="false" />
+                      </cell>
+                      <cell id="{BC06F907-3CD9-47C9-A04E-5389E09F5B73}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entry Date Time" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_entrydatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_entrydatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{14B14F3A-B1F6-487A-B794-9937FE802A37}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entry Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_entrytype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_entrytype" disabled="false" />
+                      </cell>
+                      <cell id="{1C92396E-98AD-42DE-AC0C-46BE3FC76E7B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Is Public" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_ispublic" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_ispublic" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6F5C800A-C073-4D59-B482-E611E96A9EAC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entered By" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_enteredby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_enteredby" disabled="false" />
+                      </cell>
+                      <cell id="{C4D7A19C-8019-403F-A194-EC788CAD93D3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secEntryText" id="{27C7CFB6-C477-41DA-AB92-3507DFCC79AC}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Entry Text" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{DE19BA0B-5E74-48BB-9701-2C12981D214E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entry Text" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_entrytext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_entrytext" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secRelated" id="{7BCA571A-7767-4370-9C2B-72BDD37284BB}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Related Records" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3E3BE8F3-3258-447A-8EB3-7E1E20A818BC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Filing" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_filing" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_filing" disabled="false" />
+                      </cell>
+                      <cell id="{A37FD798-64E4-4F07-80F9-FC7DDBAF82B8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Hearing" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_hearing" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_hearing" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{31655C4B-CD0A-4DBF-A166-294B12BB22F5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Motion" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_motion" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_motion" disabled="false" />
+                      </cell>
+                      <cell id="{189C1C0A-ABC7-4E5C-8548-14B394554CEA}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Order" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_caseorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_caseorder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B6B5961C-5778-4CA6-90D0-7D1C276B8E15}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decision" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_decision" disabled="false" />
+                      </cell>
+                      <cell id="{662D27B7-31A6-4F67-9E6C-66D2B351629D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Document" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_document" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_document" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{7B06193E-97F2-4E95-BCAB-99D831B3C51C}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{F278C6A4-E9A9-4E80-BFE0-B7BC8437031C}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Entry Type" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_entrytype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_entrytype" disabled="false" />
+            </cell>
+            <cell id="{3B51A119-3DF3-43E9-B0FC-9ED42486397E}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Entry Date Time" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_entrydatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_entrydatetime" disabled="false" />
+            </cell>
+            <cell id="{A003FDA3-EDA0-40C5-B9D1-5E3D6AE3DE74}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{69BBD795-229E-40A3-98F2-94C21D88A972}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{838BB5A9-1B64-4595-A402-82774D875D59}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{838BB5A9-1B64-4595-A402-82774D875D59}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{838BB5A9-1B64-4595-A402-82774D875D59}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

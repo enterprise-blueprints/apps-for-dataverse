@@ -1,0 +1,5 @@
+# ⚖️ Adjudication Foundation
+
+# Completed
+
+# Planned

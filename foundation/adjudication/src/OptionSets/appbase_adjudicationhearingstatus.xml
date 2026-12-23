@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationhearingstatus" localizedName="Adjudication Hearing Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Hearing Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130095" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Scheduled" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130096" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Held" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130097" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Postponed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130098" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Cancelled" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130099" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Withdrawn" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130100" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="No Show" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

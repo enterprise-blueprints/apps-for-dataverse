@@ -1,76 +1,211 @@
 {
   "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
   "domain": "us.federal.appeals",
-  "module": "government/adjudication",
+  "module": "government/appeals",
   "entities": {
     "Appeal": {
       "tables": [
-        "appbase_courtcase"
+        "appbase_adjudicationcase"
       ],
       "fields": {
         "docketNumber": "appbase_casenumber",
-        "receivedAt": "appbase_filingdate",
-        "typeId": "appbase_casetype"
+        "receivedAt": "appbase_receiveddatetime",
+        "typeId": "appbase_casetype",
+        "stage": "appbase_casestatus",
+        "originalDecisionId": "appbase_decisionunderreview"
       }
     },
     "Party": {
       "tables": [
-        "appbase_courtcaseparty"
-      ]
+        "appbase_adjudicationparty"
+      ],
+      "fields": {
+        "substitutesFor": "appbase_substitutesforparty",
+        "effectiveFrom": "appbase_startdate",
+        "contactRef": "appbase_serviceaddress"
+      }
     },
     "Filing": {
       "tables": [
-        "appbase_courtcasefiling"
+        "appbase_adjudicationfiling"
       ],
       "fields": {
-        "receivedAt": "appbase_filingdatetime",
+        "receivedAt": "appbase_receiveddatetime",
+        "partyId": "appbase_filedbyparty",
         "documentVersionId": "appbase_document"
       }
     },
     "Decision": {
       "tables": [
-        "appbase_courtcasedecision"
+        "appbase_adjudicationdecision"
       ],
       "fields": {
-        "authorizedAt": "appbase_decisiondatetime",
-        "authorizedBy": "appbase_decidingofficial"
+        "authorizedAt": "appbase_signeddatetime",
+        "authorizedBy": "appbase_signedby",
+        "version": "appbase_versionnumber",
+        "priorDecisionId": "appbase_replacesdecision"
       }
     },
     "Representation": {
       "tables": [
-        "appbase_courtcaserepresentation"
+        "appbase_adjudicationrepresentation"
       ],
       "fields": {
-        "endsAt": "appbase_enddate"
+        "representativeId": "appbase_representativeperson",
+        "startsAt": "appbase_startdate",
+        "endsAt": "appbase_enddate",
+        "authorityRef": "appbase_appointmentdocument"
       }
     },
     "Hearing": {
       "tables": [
-        "appbase_courtcasehearing"
+        "appbase_adjudicationhearing"
       ],
       "fields": {
-        "status": "appbase_hearingstage",
-        "outcome": "appbase_overallresult",
-        "channel": "appbase_participationmode"
+        "status": "appbase_hearingstatus",
+        "channel": "appbase_participationmode",
+        "replacesId": "appbase_replaceshearing",
+        "transcriptVersionId": "appbase_transcriptdocument",
+        "conferenceRef": "appbase_conferencelink",
+        "outcome": null
       }
     },
     "Procedural order": {
       "tables": [
-        "appbase_courtcaseorder"
+        "appbase_adjudicationorder"
       ],
       "fields": {
         "validFrom": "appbase_effectivedate",
         "validUntil": "appbase_expirationdate",
-        "signedBy": "appbase_issuingofficial"
+        "signedBy": "appbase_signedby",
+        "motionId": "appbase_motion"
+      }
+    },
+    "Motion": {
+      "tables": [
+        "appbase_adjudicationmotion"
+      ],
+      "fields": {
+        "requesterId": "appbase_filedbyparty",
+        "action": "appbase_requestedrelief",
+        "filedAt": "appbase_fileddatetime",
+        "kind": "appbase_motiontype",
+        "assignmentId": "appbase_challengedassignment",
+        "swornStatementAt": "appbase_swornstatementdate"
+      }
+    },
+    "Panel assignment": {
+      "tables": [
+        "appbase_adjudicationassignment"
+      ],
+      "fields": {
+        "memberId": "appbase_adjudicator",
+        "startsAt": "appbase_startdate",
+        "endsAt": "appbase_enddate",
+        "restrictedReasonRef": "appbase_restrictedreason"
+      }
+    },
+    "Conflict declaration": {
+      "tables": [
+        "appbase_adjudicationconflictdeclaration"
+      ],
+      "fields": {
+        "signedAt": "appbase_signeddatetime",
+        "conflicts": "appbase_declaredconflicts"
+      }
+    },
+    "Delivery": {
+      "tables": [
+        "appbase_adjudicationdelivery"
+      ],
+      "fields": {
+        "partyId": "appbase_caseparty",
+        "sentAt": "appbase_sentdatetime",
+        "status": "appbase_deliverystatus",
+        "recipientId": "appbase_recipientperson",
+        "confirmedAt": "appbase_confirmeddatetime"
+      }
+    },
+    "Case type": {
+      "tables": [
+        "appbase_adjudicationcasetype"
+      ],
+      "fields": {
+        "title": "appbase_name",
+        "timeStandards": "appbase_targetdaystodecision",
+        "permittedResults": "appbase_permittedresults",
+        "decisionSections": "appbase_requireddecisionsections",
+        "effectiveFrom": "appbase_effectivedate",
+        "feeSchedule": "appbase_filingfeeamount"
+      }
+    },
+    "Issue": {
+      "tables": [
+        "appbase_appealissue"
+      ],
+      "fields": {
+        "noticePassage": "appbase_sourcepassage",
+        "status": "appbase_issuestatus"
+      }
+    },
+    "Decision issue": {
+      "tables": [
+        "appbase_appealfinding"
+      ],
+      "fields": {
+        "disposition": "appbase_findingresult"
+      }
+    },
+    "Instruction": {
+      "tables": [
+        "appbase_appealinstruction"
+      ],
+      "fields": {
+        "action": "appbase_requiredaction",
+        "ownerId": "appbase_responsibleparty",
+        "reviewAt": "appbase_reviewdate"
+      }
+    },
+    "Preliminary question": {
+      "tables": [
+        "appbase_appealpreliminaryquestion"
+      ],
+      "fields": {
+        "kind": "appbase_questiontype",
+        "requestedAt": "appbase_raiseddatetime",
+        "responseRef": "appbase_responsefiling",
+        "officialId": "appbase_ruledby",
+        "finding": "appbase_ruling"
+      }
+    },
+    "Review petition": {
+      "tables": [
+        "appbase_appealreviewpetition"
+      ],
+      "fields": {
+        "officeId": "appbase_reviewingoffice",
+        "receivedAt": "appbase_receiveddate",
+        "disposition": "appbase_petitionstatus"
+      }
+    },
+    "Challenged finding": {
+      "tables": [
+        "appbase_appealchallengedfinding"
+      ],
+      "fields": {
+        "petitionId": "appbase_reviewpetition",
+        "result": "appbase_challengeresult",
+        "resultingFindingId": "appbase_resultingfinding",
+        "instructionId": "appbase_instruction"
       }
     },
     "Task": {
       "tables": [
-        "appbase_courtcaseworkitem"
+        "appbase_actionitem"
       ],
       "fields": {
-        "ownerId": "appbase_assignedto",
-        "state": "appbase_actionstatus"
+        "ownerId": "ownerid",
+        "dueAt": "scheduledend"
       }
     },
     "Source document": {
@@ -83,7 +218,76 @@
         "contact"
       ]
     },
-    "Case type": {
+    "Record version": {
+      "tables": []
+    },
+    "Index entry": {
+      "tables": []
+    },
+    "Receipt": {
+      "tables": []
+    },
+    "Issue history": {
+      "tables": []
+    },
+    "Task event": {
+      "tables": []
+    },
+    "Document version": {
+      "tables": []
+    },
+    "Citation": {
+      "tables": []
+    },
+    "Attendance": {
+      "tables": []
+    },
+    "Finding citation": {
+      "tables": []
+    },
+    "Review comment": {
+      "tables": []
+    },
+    "Deadline": {
+      "tables": []
+    },
+    "Group proceeding": {
+      "tables": []
+    },
+    "Group membership": {
+      "tables": []
+    },
+    "Shared exhibit": {
+      "tables": []
+    },
+    "Exchange item": {
+      "tables": []
+    },
+    "Resolution": {
+      "tables": []
+    },
+    "Record transfer": {
+      "tables": []
+    },
+    "Participation event": {
+      "tables": []
+    },
+    "Docket publication": {
+      "tables": []
+    },
+    "Designation": {
+      "tables": []
+    },
+    "Office handoff": {
+      "tables": []
+    },
+    "Program reference": {
+      "tables": []
+    },
+    "Note": {
+      "tables": []
+    },
+    "Fee entry": {
       "tables": []
     }
   }

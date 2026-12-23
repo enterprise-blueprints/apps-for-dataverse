@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationsessiontype" localizedName="Adjudication Session Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Session Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130074" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Regular Calendar" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130075" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Motion Calendar" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130076" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Trial Calendar" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130077" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Hearing Docket" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130078" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Oral Argument Calendar" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130079" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Settlement Conference" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130080" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Special Session" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130081" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Emergency Session" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

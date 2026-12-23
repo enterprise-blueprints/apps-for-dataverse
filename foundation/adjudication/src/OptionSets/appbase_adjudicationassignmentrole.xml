@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationassignmentrole" localizedName="Adjudication Assignment Role" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Assignment Role" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130168" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Presiding" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130169" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Member" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130170" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Sole Adjudicator" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130171" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Alternate" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{fd817bf2-ac84-4eca-8317-8c37c6c2672f}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="4885AD72-3A80-4B22-BA3F-D6498CD92489" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="DE6F3075-5C04-46F7-9859-1900FB2432CD" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Hearing" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{39C1D784-4B4F-4F42-AE35-593F37069318}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9D82529C-5128-43CF-953D-70EFCCAB8214}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{59016D82-C61D-4459-8F02-373D50BB05D4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Hearing Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_hearingtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_hearingtype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4FA6B8FD-A6A8-4F02-8CD5-E44432EF38B3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Scheduled Date Time" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_scheduleddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_scheduleddatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{408DBFE0-6070-407C-AD2A-7FC33B012ED4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Calendar Session" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_calendarsession" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_calendarsession" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

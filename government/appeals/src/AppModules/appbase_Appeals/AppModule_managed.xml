@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>appbase_Appeals</UniqueName>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="appbase_actionitem" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationassignment" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationcase" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationcasetype" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationconflictdeclaration" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationdecision" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationdelivery" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationdocketentry" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationfiling" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationhearing" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationmotion" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationorder" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationparty" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationrepresentation" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationsession" />
+    <AppModuleComponent type="1" schemaName="appbase_appealchallengedfinding" />
+    <AppModuleComponent type="1" schemaName="appbase_appealfinding" />
+    <AppModuleComponent type="1" schemaName="appbase_appealinstruction" />
+    <AppModuleComponent type="1" schemaName="appbase_appealissue" />
+    <AppModuleComponent type="1" schemaName="appbase_appealpreliminaryquestion" />
+    <AppModuleComponent type="1" schemaName="appbase_appealreviewpetition" />
+    <AppModuleComponent type="60" id="{95b250bf-f6fe-f111-a2ce-000d3a3182d1}" />
+    <AppModuleComponent type="60" id="{8149dac0-f6fe-f111-a2ce-70a8a5b12bf8}" />
+    <AppModuleComponent type="60" id="{cede4559-a48a-4b3d-9b56-cd4e3e63cc64}" />
+    <AppModuleComponent type="60" id="{59485853-8392-4392-8471-d6a41b370612}" />
+    <AppModuleComponent type="62" schemaName="appbase_Appeals" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{b713d6a6-f6fe-f111-a2ce-70a8a5b12bf8}" />
+    <Role id="{c613d6a6-f6fe-f111-a2ce-70a8a5b12bf8}" />
+    <Role id="{6d7818ac-f6fe-f111-a2ce-000d3a3182d1}" />
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Appeals" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Screen appeals of agency and lower-body decisions, frame their issues, keep the record and the docket, hold hearings, decide each issue and follow up on what the decision requires." languagecode="1033" />
+  </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

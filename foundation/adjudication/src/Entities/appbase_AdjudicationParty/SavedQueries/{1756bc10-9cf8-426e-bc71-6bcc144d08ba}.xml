@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{1756bc10-9cf8-426e-bc71-6bcc144d08ba}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_adjudicationpartyid">
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_partyrole" width="200" />
+          <cell name="appbase_person" width="200" />
+          <cell name="appbase_account" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adjudicationparty">
+          <attribute name="appbase_adjudicationpartyid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_adjudicationcase" />
+          <attribute name="appbase_partyrole" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_account" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Case Parties" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

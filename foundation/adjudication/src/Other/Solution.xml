@@ -1,0 +1,301 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.26112.167" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.167" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26112.00171">
+  <SolutionManifest>
+    <UniqueName>appbase_adjudicationfoundation</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="App Base - Adjudication Foundation" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.0.0</Version>
+    <Managed>2</Managed>
+    <Publisher>
+      <UniqueName>appbase</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="App Base" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions>
+        <Description description="App Base Modules" languagecode="1033" />
+      </Descriptions>
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>appbase</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>14713</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="appbase_adjudicationassignment" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationcase" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationcasetype" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationconflictdeclaration" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationdecision" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationdelivery" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationdocketentry" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationfiling" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationhearing" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationmotion" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationorder" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationparty" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationrepresentation" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_adjudicationsession" behavior="0" />
+      <RootComponent type="20" id="{14497213-f2fe-f111-a2ce-000d3a343d3e}" behavior="0" />
+      <RootComponent type="20" id="{2f4b7219-f2fe-f111-a2ce-000d3a343d3e}" behavior="0" />
+      <RootComponent type="20" id="{554b7219-f2fe-f111-a2ce-000d3a343d3e}" behavior="0" />
+      <RootComponent type="29" id="{cdf3f93f-f2fe-f111-a2ce-000d3a343d3e}" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationassignmenticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationcaseicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationcasetypeicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationconflictdeclarationicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationdecisionicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationdeliveryicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationdocketentryicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationfilingicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationhearingicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationmotionicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationordericon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationpartyicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationrepresentationicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_adjudicationsessionicon" behavior="0" />
+      <RootComponent type="70" id="{614b7219-f2fe-f111-a2ce-000d3a343d3e}" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationassignmentendreason" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationassignmentrole" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationcaseaccess" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationcasecategory" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationcasestatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationdecisionstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationdecisiontype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationdeliverystatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationdispositiontype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationdocketentrytype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationeligibilitystatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationevidencepolicy" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationfilingtype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationforumtype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationhearingstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationhearingtype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationmotionstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationmotiontype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationorderstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationordertype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationpartyrole" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationrepresentationtype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationresult" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationsessionstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_adjudicationsessiontype" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationdecision_Document" displayName="appbase_adjudicationdecision_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationdocketentry_Document" displayName="appbase_adjudicationdocketentry_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationfiling_Document" displayName="appbase_adjudicationfiling_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationhearing_TranscriptDocument" displayName="appbase_adjudicationhearing_TranscriptDocument" parentSchemaName="appbase_document" parentDisplayName="Document" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationorder_Document" displayName="appbase_adjudicationorder_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationrepresentation_AppointmentDocument" displayName="appbase_adjudicationrepresentation_AppointmentDocument" parentSchemaName="appbase_document" parentDisplayName="Document" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_judicialdistrict" parentDisplayName="Judicial District" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationcase_JudicialDistrict" displayName="appbase_adjudicationcase_JudicialDistrict" parentSchemaName="appbase_judicialdistrict" parentDisplayName="Judicial District" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationcasetype_LegalAuthority" displayName="appbase_adjudicationcasetype_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationdecision_LegalAuthority" displayName="appbase_adjudicationdecision_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationcase_Location" displayName="appbase_adjudicationcase_Location" parentSchemaName="appbase_location" parentDisplayName="Location" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationhearing_Location" displayName="appbase_adjudicationhearing_Location" parentSchemaName="appbase_location" parentDisplayName="Location" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationsession_Location" displayName="appbase_adjudicationsession_Location" parentSchemaName="appbase_location" parentDisplayName="Location" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationcase_OrganizationUnit" displayName="appbase_adjudicationcase_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationcasetype_OrganizationUnit" displayName="appbase_adjudicationcasetype_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationsession_OrganizationUnit" displayName="appbase_adjudicationsession_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Abbreviation" parentSchemaName="appbase_stateorprovince" parentDisplayName="State or Province" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="10" schemaName="appbase_adjudicationrepresentation_BarState" displayName="appbase_adjudicationrepresentation_BarState" parentSchemaName="appbase_stateorprovince" parentDisplayName="State or Province" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_caserelationshiptype" displayName="Case Relationship Type" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_caserelationshiptype" displayName="Case Relationship Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_compliancestatus" displayName="Compliance Status" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_compliancestatus" displayName="Compliance Status" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_itemacceptancestatus" displayName="Item Acceptance Status" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_acceptancestatus" displayName="Acceptance Status" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_methodofcontact" displayName="Method of Contact" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_deliverymethod" displayName="Delivery Method" parentSchemaName="appbase_adjudicationdelivery" parentDisplayName="Delivery" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_methodofcontact" displayName="Method of Contact" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_receivedmethod" displayName="Received Method" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_methodofcontact" displayName="Method of Contact" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_servicemethod" displayName="Service Method" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_participationmode" displayName="Participation Mode" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_participationmode" displayName="Participation Mode" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_participationmode" displayName="Participation Mode" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_participationmode" displayName="Participation Mode" parentSchemaName="appbase_adjudicationsession" parentDisplayName="Calendar Session" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_paymentstatus" displayName="Payment Status" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_paymentstatus" displayName="Payment Status" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_priority" displayName="Priority" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_priority" displayName="Priority" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_hasconflict" displayName="Has Conflict" parentSchemaName="appbase_adjudicationconflictdeclaration" parentDisplayName="Conflict Declaration" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_recused" displayName="Recused" parentSchemaName="appbase_adjudicationconflictdeclaration" parentDisplayName="Conflict Declaration" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_isfinaldecision" displayName="Is Final Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_ispublic" displayName="Is Public" parentSchemaName="appbase_adjudicationdocketentry" parentDisplayName="Docket Entry" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_ispublic" displayName="Is Public" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_closedtopublic" displayName="Closed To Public" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_transcriptrequired" displayName="Transcript Required" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_isprimaryparty" displayName="Is Primary Party" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_isselfrepresented" displayName="Is Self Represented" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_isleadrepresentative" displayName="Is Lead Representative" parentSchemaName="appbase_adjudicationrepresentation" parentDisplayName="Representation" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_prohacvice" displayName="Pro Hac Vice" parentSchemaName="appbase_adjudicationrepresentation" parentDisplayName="Representation" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_ispublicsession" displayName="Is Public Session" parentSchemaName="appbase_adjudicationsession" parentDisplayName="Calendar Session" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.0)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Adjudication - Add Eligible Adjudicators to the Case Team" id="{cdf3f93f-f2fe-f111-a2ce-000d3a343d3e}" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

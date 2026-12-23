@@ -2,6 +2,7 @@
 
     python .scripts/dataverse/check_roles.py core             # in CORE
     python .scripts/dataverse/check_roles.py investigations   # in DOMAINS, with Investigations' sample data
+    python .scripts/dataverse/check_roles.py appeals          # in DOMAINS, with Appeals' sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
 passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
@@ -214,8 +215,108 @@ def investigations():
     user.set_roles(["Basic User"])
 
 
+def appeals():
+    """The Adjudication foundation's roles and Appeals' roles, on Appeals' sample grant appeal."""
+    user = TestUser("DOMAINS")
+    a = user.admin
+    F = "appbase_adjudication"
+    sets = {"case": f"{F}cases", "case type": f"{F}casetypes", "party": f"{F}parties", "filing": f"{F}filings",
+            "docket entry": f"{F}docketentries", "session": f"{F}sessions", "decision": f"{F}decisions", "declaration": f"{F}conflictdeclarations",
+            "issue": "appbase_appealissues", "question": "appbase_appealpreliminaryquestions", "finding": "appbase_appealfindings",
+            "instruction": "appbase_appealinstructions"}
+    temp = [(f"{F}cases", f"{F}caseid"), (f"{F}casetypes", f"{F}casetypeid"), ("appbase_appealissues", "appbase_appealissueid"),
+            ("appbase_appealfindings", "appbase_appealfindingid"), (f"{F}assignments", f"{F}assignmentid")]
+    template = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'Adjudication Case Team'")["value"][0]["teamtemplateid"]
+    case = a.get(f"{F}cases?$select={F}caseid&$filter=appbase_casenumber eq 'GAB-2026-0042'")["value"][0][f"{F}caseid"]
+    decision = a.get(f"{F}decisions?$select={F}decisionid&$filter=_appbase_adjudicationcase_value eq {case}")["value"][0][f"{F}decisionid"]
+    try:
+        user.record_team(f"{F}case", case, template, join=False)
+    except Exception:
+        pass  # wasn't on it
+    cleanup(user, temp)
+    total = {k: len(a.all(f"{s}?$select=createdon")) for k, s in sets.items()}
+    under = {k: len(a.all(f"{sets[k]}?$select=createdon&$filter=_appbase_adjudicationcase_value eq {case}"))
+             for k in ("party", "filing", "docket entry", "decision", "issue", "question")}
+    under["finding"] = len(a.all(f"appbase_appealfindings?$select=createdon&$filter=_appbase_decision_value eq {decision}"))
+    seen = lambda k: user.count(sets[k])
+
+    def seen_on_case(k):
+        status, r = user.call("GET", f"{sets[k]}?$select=createdon&$filter=_appbase_adjudicationcase_value eq {case}")
+        return len(r["value"]) if status == 200 else "denied"
+    rep = {"Prefer": "return=representation"}
+    on_case = {"appbase_name": TEMP, "appbase_AdjudicationCase@odata.bind": f"/{F}cases({case})"}
+
+    print("\nBasic User only")
+    user.set_roles(["Basic User"])
+    for k in ("case", "issue"):
+        check(k, seen(k), "denied")
+
+    print("\nDocket Clerk, on no case team")
+    user.set_roles(["Basic User", "Adjudication - Docket Clerk"])
+    check("cases", seen("case"), 0)
+    check("case types (organization)", seen("case type"), total["case type"])
+    check("calendar sessions (business unit)", seen("session"), total["session"])
+    check("conflict declarations", seen("declaration"), "denied")
+    check("issues", seen("issue"), "denied")
+    check("create a case", user.call("POST", f"{F}cases", {"appbase_name": TEMP})[0], 204)
+    check("create a case type", user.call("POST", f"{F}casetypes", {"appbase_name": TEMP})[0], 403)
+
+    print("\nDocket Clerk on the sample appeal's Case Team")
+    user.record_team(f"{F}case", case, template)
+    check("cases, with its own", seen("case"), 2)
+    for k in ("party", "filing", "docket entry", "decision"):
+        check(f"{k[:-1] + 'ies' if k.endswith('y') else k + 's'} on the case", seen_on_case(k), under[k])
+    check("update the case", user.call("PATCH", f"{F}cases({case})", {"appbase_priorityreason": None})[0], 204)
+    check("update the decision", user.call("PATCH", f"{F}decisions({decision})", {"appbase_returnedreason": None})[0], 403)
+    check("delete the case", user.call("DELETE", f"{F}cases({case})")[0], 403)
+    cleanup(user, temp[:1])  # the clerk's own case, so later counts are only the sample appeal
+
+    print("\nDocket Clerk and Appeals - Case Analyst on the team")
+    user.set_roles(["Basic User", "Adjudication - Docket Clerk", "Appeals - Case Analyst"])
+    for k in ("issue", "question"):
+        check(f"{k}s on the case", seen(k), under[k])
+    check("findings under the case's decision", seen("finding"), under["finding"])
+    check("instructions under its findings", seen("instruction"), total["instruction"])
+    check("add an issue", user.call("POST", "appbase_appealissues", on_case)[0], 204)
+    check("add a finding", user.call("POST", "appbase_appealfindings",
+                                     {"appbase_name": TEMP, "appbase_Decision@odata.bind": f"/{F}decisions({decision})"})[0], 403)
+
+    print("\nAdjudicator and Appeals - Docket Attorney on the team")
+    user.set_roles(["Basic User", "Adjudication - Adjudicator", "Appeals - Docket Attorney"])
+    check("cases", seen("case"), 1)
+    check("update the decision", user.call("PATCH", f"{F}decisions({decision})", {"appbase_returnedreason": None})[0], 204)
+    check("add a finding", user.call("POST", "appbase_appealfindings",
+                                     {"appbase_name": TEMP, "appbase_Decision@odata.bind": f"/{F}decisions({decision})"})[0], 204)
+    check("create a case", user.call("POST", f"{F}cases", {"appbase_name": TEMP})[0], 403)
+    user.record_team(f"{F}case", case, template, join=False)
+    check("cases after leaving the team", seen("case"), 0)
+
+    print("\nAdjudicator assigned to the sample appeal, through the assignment flow")
+    flow = a.get("workflows?$select=statecode&$filter=name eq 'Adjudication - Add Eligible Adjudicators to the Case Team' and type eq 1")["value"]
+    if not flow or flow[0]["statecode"] != 1:
+        print("  SKIP  the flow is off; pick a connection for the Dataverse connection reference and turn it on")
+    else:
+        eligible = 147130173
+        assignment = a.post(f"{F}assignments?$select={F}assignmentid", {
+            **on_case, "appbase_Adjudicator@odata.bind": f"/systemusers({user.id})", "appbase_eligibilitystatus": eligible,
+            "appbase_startdate": time.strftime("%Y-%m-%d")}, rep)[f"{F}assignmentid"]
+        check("cases once eligible", wait_for(lambda: seen("case"), 1), 1)
+        a.patch(f"{F}assignments({assignment})", {"appbase_eligibilitystatus": eligible + 1})  # Recused
+        check("cases once recused", wait_for(lambda: seen("case"), 0), 0)
+
+    print("\nSupervisors")
+    user.set_roles(["Basic User", "Adjudication - Supervisor", "Appeals - Supervisor"])
+    for k in ("case", "decision", "declaration", "issue", "finding", "instruction"):
+        check(f"{k}s (business unit)", seen(k), len(a.all(f"{sets[k]}?$select=createdon")))
+    s, tid = created(user.call("POST", f"{F}casetypes?$select={F}casetypeid", {"appbase_name": TEMP}, rep), f"{F}casetypeid")
+    check("create a case type", s, 201)
+
+    cleanup(user, temp)
+    user.set_roles(["Basic User"])
+
+
 if __name__ == "__main__":
-    suites = {"core": core, "investigations": investigations}
+    suites = {"core": core, "investigations": investigations, "appeals": appeals}
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         raise SystemExit(f"Usage: check_roles.py {'|'.join(suites)}")
     suites[sys.argv[1]]()

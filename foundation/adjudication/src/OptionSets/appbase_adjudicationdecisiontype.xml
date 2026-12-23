@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationdecisiontype" localizedName="Adjudication Decision Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Decision Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130139" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Initial Decision" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130140" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Recommended Decision" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130141" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Final Decision" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130142" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Judgment" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130143" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Dismissal" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130144" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Remand" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130145" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Decision On Reconsideration" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130146" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Consent Decision" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130147" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Default Decision" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

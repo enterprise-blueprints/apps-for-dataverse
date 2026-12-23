@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationrepresentationtype" localizedName="Adjudication Representation Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Representation Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130037" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Retained Attorney" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130038" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Pro Bono Attorney" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130039" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Legal Aid" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130040" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Court Appointed Attorney" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130041" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Agency Counsel" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130042" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Accredited Representative" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130043" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Non-Attorney Representative" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130044" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Guardian Ad Litem" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130045" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Power Of Attorney" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

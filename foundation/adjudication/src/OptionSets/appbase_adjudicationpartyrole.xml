@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationpartyrole" localizedName="Adjudication Party Role" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Party Role" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130028" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Appellant" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130029" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Respondent" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130030" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Petitioner" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130031" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Plaintiff" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130032" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Defendant" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130033" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Intervenor" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130034" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Amicus" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130035" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Real Party In Interest" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130036" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Third Party" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

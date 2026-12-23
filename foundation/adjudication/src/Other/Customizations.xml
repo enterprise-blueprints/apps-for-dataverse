@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.167" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26112.00171">
+  <Entities />
+  <Roles />
+  <Workflows />
+  <FieldSecurityProfiles />
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <WebResources />
+  <CustomControls />
+  <teamtemplates>
+    <teamtemplate teamtemplateid="00774bab-f1fe-f111-a2ce-000d3a343d3e">
+      <entitylogicalname>appbase_adjudicationcase</entitylogicalname>
+      <defaultaccessrightsmask>23</defaultaccessrightsmask>
+      <description>People working on one adjudication case, including its eligible adjudicators.</description>
+      <iscustomizable>1</iscustomizable>
+      <issystem>0</issystem>
+      <teamtemplatename>Adjudication Case Team</teamtemplatename>
+    </teamtemplate>
+  </teamtemplates>
+  <EntityDataProviders />
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>

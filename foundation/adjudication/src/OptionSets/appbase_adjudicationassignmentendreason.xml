@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationassignmentendreason" localizedName="Adjudication Assignment End Reason" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Assignment End Reason" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130176" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Recused" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130177" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Disqualified" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130178" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Reassigned" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130179" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Unavailable" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130180" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Case Closed" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

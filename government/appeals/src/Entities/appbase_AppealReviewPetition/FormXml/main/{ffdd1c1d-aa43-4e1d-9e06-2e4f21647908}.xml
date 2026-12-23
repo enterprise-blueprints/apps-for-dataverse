@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{ffdd1c1d-aa43-4e1d-9e06-2e4f21647908}</formid>
+    <IntroducedVersion>1.3.1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{7DC39512-4EF6-45E5-9BCA-93FB86C2D53C}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secPetition" id="{BDB5D24D-9A77-4517-99B7-CFB2D48C7BC8}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Petition" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2C7A81A7-2168-42F1-848E-95EB6D2A02AB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{72B0EE2E-1D0A-4B0E-8ABD-E309E5342B32}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2A882C88-7A72-471D-96C2-84EFBCE23972}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decision" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_decision" disabled="false" />
+                      </cell>
+                      <cell id="{56AAA3E6-7C86-486E-B37D-E55D217834C0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Petitioner Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_petitionerparty" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_petitionerparty" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{FC44B2B6-BCEF-4ADE-B110-54D3EE4FD0FC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Filing" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_filing" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_filing" disabled="false" />
+                      </cell>
+                      <cell id="{9B71BF65-E035-47B0-8458-CE1D22A9F6CF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1FC0BC68-61CF-403E-A68A-5C4F78171447}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reviewing Office" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reviewingoffice" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_reviewingoffice" disabled="false" />
+                      </cell>
+                      <cell id="{DC407580-3536-4907-9AFD-1BC9A898E13C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reviewing Organization" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reviewingorganization" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_reviewingorganization" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{30A3F0F8-B690-4C65-8640-0E3B9EBF1F8D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Petition Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_petitionstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_petitionstatus" disabled="false" />
+                      </cell>
+                      <cell id="{09B92995-EBE6-47E6-863D-340928EBE77C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Completed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_completeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_completeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{56303B7A-3876-4F4E-996B-0F964CA3A6E9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                      <cell id="{7195AAE1-A638-4434-B2E9-2D53E9FE716C}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secDetails" id="{896681D1-1F2A-43DB-8700-B9F310C1BA89}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{FEA8ED25-B2C5-445A-91B4-69A9FC4836A8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Details" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_details" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_details" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secChallenged" id="{0A91FDE0-5E78-4C9F-A61A-BBF0997D7C7D}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Challenged Findings" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{E35C697A-C9F1-4578-8F41-934C03B88520}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Challenged Findings" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_appealchallengedfinding_ReviewPetition" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_appealchallengedfinding_ReviewPetition</RelationshipName>
+                            <TargetEntityType>appbase_appealchallengedfinding</TargetEntityType>
+                            <ViewId>{aa4a7357-d6e4-45ce-a848-1c9eebd45374}</ViewId>
+                            <ViewIds>{aa4a7357-d6e4-45ce-a848-1c9eebd45374}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{DD77AD37-62B2-4AB2-A225-1C489AE5B122}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{7DE7FC28-B9F0-4378-AF8E-3A3EC799345D}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Petition Status" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_petitionstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_petitionstatus" disabled="false" />
+            </cell>
+            <cell id="{B98CC7C7-8157-46BE-8BF2-89ACF48EDB29}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Received Date" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+            </cell>
+            <cell id="{C9AE0A3F-B3BF-448E-8E18-763BFCFE330A}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{CB45B18D-7BC9-4A9F-8520-55492C9E5EE5}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{D32AF29E-9088-49CF-8E35-4DF92A1F83D6}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{D32AF29E-9088-49CF-8E35-4DF92A1F83D6}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{D32AF29E-9088-49CF-8E35-4DF92A1F83D6}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

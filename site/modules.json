@@ -11,6 +11,17 @@
       "library": "investigations",
       "crosswalk": "investigations"
     },
+    "adjudication": {
+      "summary": "The records every adjudication forum shares, for agency appeals boards, administrative law judge hearing offices and courts: the case and its type, parties and their representatives, filings, the docket, calendar sessions and hearings, motions, orders, decisions and their delivery, and the adjudicators assigned to decide.",
+      "icon": "appbase_adjudicationcase",
+      "crosswalk": "adjudication"
+    },
+    "appeals": {
+      "summary": "Case management for agency appeals boards and hearing offices, on the Adjudication foundation. It records the decision under appeal, splits the appeal into issues, decides each issue with its own finding, follows up on the instructions a decision gives, and handles preliminary questions and petitions for further review.",
+      "icon": "appbase_appealissue",
+      "library": "appeals",
+      "crosswalk": "adjudication"
+    },
     "asset-management": {
       "summary": "Tracks an agency's physical assets from acquisition through assignment, custody, service and inspection, to audits and final disposal.",
       "icon": "appbase_asset"

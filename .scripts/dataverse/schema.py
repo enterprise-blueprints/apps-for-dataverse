@@ -35,17 +35,19 @@ def managed(value, name):
 
 # Tables
 
-def table(dv, schema_name, display, plural, access_teams=False, audit=True, activities=False):
+def table(dv, schema_name, display, plural, access_teams=False, audit=True, activities=False, description="",
+          organization_owned=False):
     """A user-owned table with the conventional primary column, appbase_Name (text, 850). activities=True lets
-    activities, such as Core's Action Items, be set regarding its records; it can't be turned off later."""
+    activities, such as Core's Action Items, be set regarding its records; it can't be turned off later.
+    organization_owned=True is for reference tables that everyone reads, such as types; it can't be changed later."""
     ln = schema_name.lower()
     if dv.exists(f"EntityDefinitions(LogicalName='{ln}')?$select=LogicalName"):
         print(f"exists: table {schema_name}")
         return
     dv.post("EntityDefinitions", {
         "@odata.type": "Microsoft.Dynamics.CRM.EntityMetadata", "SchemaName": schema_name,
-        "DisplayName": label(display), "DisplayCollectionName": label(plural), "Description": label(""),
-        "OwnershipType": "UserOwned", "HasActivities": activities, "HasNotes": False, "IsActivity": False,
+        "DisplayName": label(display), "DisplayCollectionName": label(plural), "Description": label(description),
+        "OwnershipType": "OrganizationOwned" if organization_owned else "UserOwned", "HasActivities": activities, "HasNotes": False, "IsActivity": False,
         "AutoCreateAccessTeams": access_teams, "ChangeTrackingEnabled": True, "IsQuickCreateEnabled": True,
         "IsAuditEnabled": managed(audit, "canmodifyauditsettings"),
         "IsDuplicateDetectionEnabled": managed(True, "canmodifyduplicatedetectionsettings"),
@@ -67,9 +69,10 @@ def rename_table(dv, table_name, display, plural):
 
 # Columns: build a body with one of these, then pass it to column()
 
-def text(schema_name, display, max_length=200, required=False):
+def text(schema_name, display, max_length=200, required=False, fmt="Text"):
+    """Single line of text. fmt is Text, Email, Url or Phone."""
     return {"@odata.type": "Microsoft.Dynamics.CRM.StringAttributeMetadata", "SchemaName": schema_name,
-            "DisplayName": label(display), "MaxLength": max_length, "FormatName": {"Value": "Text"},
+            "DisplayName": label(display), "MaxLength": max_length, "FormatName": {"Value": fmt},
             "RequiredLevel": required_level(required)}
 
 
@@ -121,16 +124,28 @@ def money(schema_name, display, required=False):
             "RequiredLevel": required_level(required)}
 
 
-def whole(schema_name, display, required=False):
-    """A whole number of zero or more, such as a count."""
+def whole(schema_name, display, required=False, duration=False):
+    """A whole number of zero or more, such as a count. duration=True shows it as minutes, hours or days."""
     return {"@odata.type": "Microsoft.Dynamics.CRM.IntegerAttributeMetadata", "SchemaName": schema_name,
-            "DisplayName": label(display), "Format": "None", "MinValue": 0, "MaxValue": 2147483647,
+            "DisplayName": label(display), "Format": "Duration" if duration else "None", "MinValue": 0, "MaxValue": 2147483647,
             "RequiredLevel": required_level(required)}
 
 
 def yesno(dv, schema_name, display, required=False):
     """Yes or no uses Core's appbase_yesno, not a true/false column."""
     return choice(dv, schema_name, display, "appbase_yesno", required)
+
+
+def described(body, description):
+    """Give a column body a description, which the app's tooltips and the docs site show."""
+    body["Description"] = label(description)
+    return body
+
+
+def secured(body):
+    """Make a column secured: only people with a field security profile that grants it can read or change it."""
+    body["IsSecured"] = True
+    return body
 
 
 def column(dv, table_name, body):
@@ -150,7 +165,7 @@ REFERENTIAL = {"Assign": "NoCascade", "Delete": "RemoveLink", "Merge": "NoCascad
                "Share": "NoCascade", "Unshare": "NoCascade", "RollupView": "NoCascade", "Archive": "RemoveLink"}
 
 
-def lookup(dv, table_name, schema_name, display, target, required=False, parental=False):
+def lookup(dv, table_name, schema_name, display, target, required=False, parental=False, description=""):
     """A lookup and its relationship, named <table>_<Column> without the prefix, such as
     appbase_investigationjudicialaction_ProsecutiveReferral. Deleting the parent clears the lookup.
 
@@ -166,7 +181,7 @@ def lookup(dv, table_name, schema_name, display, target, required=False, parenta
         "ReferencedEntity": target, "ReferencingEntity": tl,
         "CascadeConfiguration": PARENTAL if parental else REFERENTIAL,
         "Lookup": {"@odata.type": "Microsoft.Dynamics.CRM.LookupAttributeMetadata", "SchemaName": schema_name,
-                   "DisplayName": label(display), "Description": label(""), "RequiredLevel": required_level(required)}})
+                   "DisplayName": label(display), "Description": label(description), "RequiredLevel": required_level(required)}})
     print(f"  created: lookup {ln} to {target}, relationship {name}")
 
 

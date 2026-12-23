@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{c613d6a6-f6fe-f111-a2ce-70a8a5b12bf8}" name="Appeals - Docket Attorney" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Drafts decisions with their findings and instructions, and rulings on preliminary questions and challenged findings. Board members who write findings hold it too. Works on appeals they own or are on the case team for.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_AppealChallengedFinding" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AppealFinding" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AppealInstruction" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AppealIssue" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AppealPreliminaryQuestion" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AppealChallengedFinding" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AppealFinding" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AppealInstruction" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AppealIssue" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AppealPreliminaryQuestion" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AppealReviewPetition" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_AppealChallengedFinding" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_AppealFinding" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_AppealInstruction" level="Basic" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_AppealChallengedFinding" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AppealFinding" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AppealInstruction" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AppealIssue" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AppealPreliminaryQuestion" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AppealReviewPetition" level="Basic" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_AppealChallengedFinding" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AppealFinding" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AppealInstruction" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AppealIssue" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AppealPreliminaryQuestion" level="Basic" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

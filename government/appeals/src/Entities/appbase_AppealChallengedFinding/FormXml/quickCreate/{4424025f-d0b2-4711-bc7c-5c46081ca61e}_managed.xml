@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{4424025f-d0b2-4711-bc7c-5c46081ca61e}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="CB09FAF9-CC1A-448C-A42F-20E8C5533584" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="02E3BA1D-3C12-44AE-A880-7B8311364BBC" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Challenged Finding" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9703E6FC-7338-44D4-A270-7AA47E41A81C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{CD07528F-0A0E-48A4-AF53-AF480C9EC944}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Review Petition" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reviewpetition" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_reviewpetition" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{71199B1C-C7E8-48F5-83CC-8B3A5D58F234}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Finding" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_finding" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_finding" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

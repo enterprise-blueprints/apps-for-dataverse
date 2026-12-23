@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Added
+- Sample data: Riverside Regional Library and the Department of Education, the Grant Appeals Board, the Office of Grants Management and a county court's Small Claims Division as organization units, and the Library Services Grant Program, which the Adjudication foundation's and Appeals' sample cases use
+
 ## [1.5.0.0] - 2026-12-22
 
 ### Added

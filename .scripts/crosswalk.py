@@ -128,8 +128,14 @@ class Tables:
             for table in extract.tables(src, "appbase_"):
                 table["solution"] = s.short_name
                 known = self.by_name.get(table["logical"])
-                if known is None or (known["extends"] and not table["extends"]):
+                if known is None:
                     self.by_name[table["logical"]] = table
+                else:
+                    # A module can add columns to a table from a layer below: keep the full table, with every column.
+                    full, added = (table, known) if known["extends"] and not table["extends"] else (known, table)
+                    have = {c["logical"] for c in full["columns"]}
+                    full = dict(full, columns=full["columns"] + [c for c in added["columns"] if c["logical"] not in have])
+                    self.by_name[table["logical"]] = full
                 if s is sol and not table["standard"] and not table["extends"]:
                     self.own.append(table)
 
@@ -255,6 +261,9 @@ def match_fields(entity, tables, catalog, entity_tables, pins):
                 found[field] = (None, "none", None)
                 continue
             hit = next(((t, c) for t, c in columns if c["logical"] == target.lower()), None)
+            if not hit and target.lower() in extract.STANDARD_FIELD_TITLES and tables:
+                # A column every table has, such as ownerid, which the solution source leaves out.
+                hit = (tables[0], {"logical": target.lower(), "title": extract.STANDARD_FIELD_TITLES[target.lower()], "type": "Standard"})
             found[field] = (hit[1], "pinned", hit[0]) if hit else (None, "missing", target)
             if hit:
                 used.add((hit[0]["logical"], hit[1]["logical"]))

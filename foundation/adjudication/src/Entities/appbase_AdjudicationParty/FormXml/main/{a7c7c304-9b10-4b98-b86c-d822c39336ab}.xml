@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{a7c7c304-9b10-4b98-b86c-d822c39336ab}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{28549BCF-522C-4BCE-8C59-9C5AC7626CF4}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secParty" id="{1A6FEE9F-B11F-439B-BCE5-C60C32D0FA5A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Party" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8A570408-B042-47DE-A6A8-4C9652F76295}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{425CF945-1C18-4F0E-B83F-EEEE1EADD622}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{514B2AA4-7C9D-43DA-9674-7BB3672411FC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Party Role" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_partyrole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_partyrole" disabled="false" />
+                      </cell>
+                      <cell id="{EE8897CD-95A1-4D82-B76F-5F6F457A19E1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Is Primary Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_isprimaryparty" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_isprimaryparty" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4300A9C1-684F-4826-8862-B0B7B796B805}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
+                      </cell>
+                      <cell id="{7030E190-3651-4613-B582-2BAF99A604F8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Account" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_account" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_account" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E3AC39D1-2F66-4311-A40D-CB2E5FC94247}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Is Self Represented" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_isselfrepresented" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_isselfrepresented" disabled="false" />
+                      </cell>
+                      <cell id="{4151C1CA-22CC-4166-9660-419823C3E017}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2B94BB57-C4B5-4B27-8D3F-31880C68A096}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_startdate" disabled="false" />
+                      </cell>
+                      <cell id="{9384BE95-B016-4954-9959-8BB1364E3731}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="End Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_enddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_enddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secService" id="{55B85908-DD5C-40E7-BDA6-6B34A1E3C46E}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Service" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{29AF0823-27EE-41AE-934B-5C7237FAED52}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Service Method" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_servicemethod" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_servicemethod" disabled="false" />
+                      </cell>
+                      <cell id="{69D1A228-20F9-440F-84E7-13F394250115}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Service Email" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_serviceemail" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_serviceemail" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secServiceAddress" id="{7CB90AA8-C04A-440B-9C69-7D104DF0CE2A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Service Address" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{31522D57-4BE5-4176-BB3B-E3A245407EAF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Service Address" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_serviceaddress" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_serviceaddress" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secSubstitution" id="{68244C2C-8AEC-4682-8A08-4942D4FD0622}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Substitution" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7B1A67C5-70A8-4802-B7C9-8DA179238247}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Substitutes For Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_substitutesforparty" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_substitutesforparty" disabled="false" />
+                      </cell>
+                      <cell id="{5C7F7018-7BAF-4C83-B4CF-6DA3F4472F06}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Substitution Order" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_substitutionorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_substitutionorder" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secRepresentations" id="{D5EF521B-4D03-4CFA-B120-78ECD91E013F}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Representations" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{127F6069-5ED5-46AF-A760-F9A45C8D8419}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Representations" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationrepresentation_CaseParty" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationrepresentation_CaseParty</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationrepresentation</TargetEntityType>
+                            <ViewId>{3507e60d-7291-4b44-8d6c-a370688cfbae}</ViewId>
+                            <ViewIds>{3507e60d-7291-4b44-8d6c-a370688cfbae}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{A1B6AB08-9D82-458B-8B84-408BC0E97DF8}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{9D6FD45B-A71C-43C2-A04F-9B6B263ABDF9}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Party Role" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_partyrole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_partyrole" disabled="false" />
+            </cell>
+            <cell id="{ED0BA9AB-B94C-44C4-9090-A443C0BDE1EE}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Adjudication Case" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+            </cell>
+            <cell id="{0367BBCF-BD12-41D1-BBFD-BEF538C08D3B}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{CFEA5668-D10E-4B49-8A2A-1E5045F69E7E}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{88E4E1A8-22AB-4425-8D16-C0292E272273}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{88E4E1A8-22AB-4425-8D16-C0292E272273}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{88E4E1A8-22AB-4425-8D16-C0292E272273}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FieldSecurityProfile name="Adjudication - Restricted Information" description="Reads and changes the reason for a recusal on an adjudicator assignment and the conflicts on a conflict declaration. Add the users or teams who need them." fieldsecurityprofileid="{614b7219-f2fe-f111-a2ce-000d3a343d3e}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>appbase_adjudicationconflictdeclaration</EntityName>
+        <AttributeName>appbase_declaredconflicts</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+      <FieldPermission>
+        <EntityName>appbase_adjudicationassignment</EntityName>
+        <AttributeName>appbase_restrictedreason</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+</FieldSecurityProfiles>

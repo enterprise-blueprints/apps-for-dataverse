@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{cdf3f93f-f2fe-f111-a2ce-000d3a343d3e}" Name="Adjudication - Add Eligible Adjudicators to the Case Team" Description="Adds an assignment's adjudicator to the case's Adjudication Case Team while they have an active, eligible assignment with no end date, and takes them off when that ends, such as when they're recused." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Adjudication-AddEligibleAdjudicatorstotheCaseTeam-CDF3F93F-F2FE-F111-A2CE-000D3A343D3E.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Adjudication - Add Eligible Adjudicators to the Case Team" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Adds an assignment's adjudicator to the case's Adjudication Case Team while they have an active, eligible assignment with no end date, and takes them off when that ends, such as when they're recused." />
+  </Descriptions>
+</Workflow>

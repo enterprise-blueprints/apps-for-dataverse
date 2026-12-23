@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationdispositiontype" localizedName="Adjudication Disposition Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Disposition Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130018" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Decided On The Merits" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130019" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Dismissed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130020" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Withdrawn" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130021" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Settled" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130022" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Default" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130023" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Transferred" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130024" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Consolidated" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

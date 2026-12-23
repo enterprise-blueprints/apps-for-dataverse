@@ -1,0 +1,191 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_decision's_status_changes": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a decision's Decision Status changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "appbase_adjudicationdecision",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_decisionstatus"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_the_decision_issued": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_decisionstatus']",
+                  147130162
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "List_the_decision's_findings": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_appealfindings",
+                  "$select": "appbase_appealfindingid",
+                  "$filter": "_appbase_decision_value eq @{triggerOutputs()?['body/appbase_adjudicationdecisionid']}"
+                }
+              }
+            },
+            "Apply_to_each_finding": {
+              "type": "Foreach",
+              "foreach": "@outputs('List_the_decision''s_findings')?['body/value']",
+              "runAfter": {
+                "List_the_decision's_findings": [
+                  "Succeeded"
+                ]
+              },
+              "actions": {
+                "List_the_finding's_instructions": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_appealinstructions",
+                      "$select": "appbase_appealinstructionid,appbase_name,appbase_requiredaction,appbase_duedate",
+                      "$filter": "_appbase_finding_value eq @{items('Apply_to_each_finding')?['appbase_appealfindingid']} and statecode eq 0"
+                    }
+                  }
+                },
+                "Apply_to_each_instruction": {
+                  "type": "Foreach",
+                  "foreach": "@outputs('List_the_finding''s_instructions')?['body/value']",
+                  "runAfter": {
+                    "List_the_finding's_instructions": [
+                      "Succeeded"
+                    ]
+                  },
+                  "actions": {
+                    "List_the_instruction's_action_items": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {},
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "ListRecords"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "parameters": {
+                          "entityName": "appbase_actionitems",
+                          "$select": "activityid",
+                          "$top": 1,
+                          "$filter": "_regardingobjectid_value eq @{items('Apply_to_each_instruction')?['appbase_appealinstructionid']}"
+                        }
+                      },
+                      "description": "An instruction gets one action item, even if the decision is issued again."
+                    },
+                    "Does_the_instruction_have_no_action_item": {
+                      "type": "If",
+                      "runAfter": {
+                        "List_the_instruction's_action_items": [
+                          "Succeeded"
+                        ]
+                      },
+                      "expression": {
+                        "and": [
+                          {
+                            "equals": [
+                              "@length(outputs('List_the_instruction''s_action_items')?['body/value'])",
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      "actions": {
+                        "Create_the_action_item": {
+                          "type": "OpenApiConnection",
+                          "runAfter": {},
+                          "inputs": {
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "CreateRecord"
+                            },
+                            "authentication": "@parameters('$authentication')",
+                            "parameters": {
+                              "entityName": "appbase_actionitems",
+                              "item/subject": "@{concat('Instruction: ', items('Apply_to_each_instruction')?['appbase_name'])}",
+                              "item/description": "@items('Apply_to_each_instruction')?['appbase_requiredaction']",
+                              "item/scheduledend": "@items('Apply_to_each_instruction')?['appbase_duedate']",
+                              "item/regardingobjectid_appbase_appealinstruction_appbase_actionitem@odata.bind": "/appbase_appealinstructions(@{items('Apply_to_each_instruction')?['appbase_appealinstructionid']})",
+                              "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                            }
+                          },
+                          "description": "One action item regarding the instruction, owned by the decision's owner, due when the instruction is."
+                        }
+                      },
+                      "else": {
+                        "actions": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

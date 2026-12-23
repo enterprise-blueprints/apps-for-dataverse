@@ -83,66 +83,6 @@
     "icon_source": "tabler",
     "module": "operations/asset-management"
   },
-  "appbase_CourtCaseDecision": {
-    "display_name": "Court Case Decision",
-    "icon_name": "arrow-decision",
-    "icon_source": "material-design",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtCase": {
-    "display_name": "Court Case",
-    "icon_name": "gavel",
-    "icon_source": "phosphor",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtCaseDocketEntry": {
-    "display_name": "Court Case Docket Entry",
-    "icon_name": "calendar-expand-horizontal-outline",
-    "icon_source": "material-design",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtCaseFiling": {
-    "display_name": "Court Case Filing",
-    "icon_name": "file-cabinet",
-    "icon_source": "material-design",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtCaseHearing": {
-    "display_name": "Court Case Hearing",
-    "icon_name": "podium",
-    "icon_source": "tabler",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtCaseOrder": {
-    "display_name": "Court Case Order",
-    "icon_name": "gavel",
-    "icon_source": "tabler",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtCaseParty": {
-    "display_name": "Court Case Party",
-    "icon_name": "human-queue",
-    "icon_source": "material-design",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtCaseWorkItem": {
-    "display_name": "Court Case Work Item",
-    "icon_name": "subtask",
-    "icon_source": "tabler",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtSession": {
-    "display_name": "Court Session",
-    "icon_name": "calendar",
-    "icon_source": "material-design",
-    "module": "government/adjudication"
-  },
-  "appbase_CourtCaseRepresentation": {
-    "display_name": "Court Case Representation",
-    "icon_name": "scales",
-    "icon_source": "phosphor",
-    "module": "government/adjudication"
-  },
   "appbase_DisputeAppeal": {
     "display_name": "Dispute Appeal",
     "icon_name": "arrow-decision-auto",
@@ -1882,5 +1822,125 @@
     "icon_name": "file-search",
     "icon_source": "tabler",
     "module": "compliance-security/investigations"
+  },
+  "appbase_AdjudicationCaseType": {
+    "display_name": "Case Type",
+    "icon_name": "category",
+    "icon_source": "tabler",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationCase": {
+    "display_name": "Adjudication Case",
+    "icon_name": "gavel",
+    "icon_source": "phosphor",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationParty": {
+    "display_name": "Case Party",
+    "icon_name": "human-queue",
+    "icon_source": "material-design",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationRepresentation": {
+    "display_name": "Representation",
+    "icon_name": "scales",
+    "icon_source": "phosphor",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationFiling": {
+    "display_name": "Filing",
+    "icon_name": "file-cabinet",
+    "icon_source": "material-design",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationDocketEntry": {
+    "display_name": "Docket Entry",
+    "icon_name": "calendar-expand-horizontal-outline",
+    "icon_source": "material-design",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationSession": {
+    "display_name": "Calendar Session",
+    "icon_name": "calendar",
+    "icon_source": "material-design",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationHearing": {
+    "display_name": "Hearing",
+    "icon_name": "podium",
+    "icon_source": "tabler",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationMotion": {
+    "display_name": "Motion",
+    "icon_name": "file-pencil",
+    "icon_source": "tabler",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationOrder": {
+    "display_name": "Case Order",
+    "icon_name": "gavel",
+    "icon_source": "tabler",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationDecision": {
+    "display_name": "Decision",
+    "icon_name": "arrow-decision",
+    "icon_source": "material-design",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationDelivery": {
+    "display_name": "Delivery",
+    "icon_name": "send",
+    "icon_source": "tabler",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationAssignment": {
+    "display_name": "Adjudicator Assignment",
+    "icon_name": "user-check",
+    "icon_source": "tabler",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AdjudicationConflictDeclaration": {
+    "display_name": "Conflict Declaration",
+    "icon_name": "user-exclamation",
+    "icon_source": "tabler",
+    "module": "foundation/adjudication"
+  },
+  "appbase_AppealIssue": {
+    "display_name": "Issue",
+    "icon_name": "help-circle",
+    "icon_source": "tabler",
+    "module": "government/appeals"
+  },
+  "appbase_AppealFinding": {
+    "display_name": "Finding",
+    "icon_name": "clipboard-check",
+    "icon_source": "tabler",
+    "module": "government/appeals"
+  },
+  "appbase_AppealInstruction": {
+    "display_name": "Instruction",
+    "icon_name": "list-check",
+    "icon_source": "tabler",
+    "module": "government/appeals"
+  },
+  "appbase_AppealPreliminaryQuestion": {
+    "display_name": "Preliminary Question",
+    "icon_name": "zoom-question",
+    "icon_source": "tabler",
+    "module": "government/appeals"
+  },
+  "appbase_AppealReviewPetition": {
+    "display_name": "Review Petition",
+    "icon_name": "file-arrow-left",
+    "icon_source": "tabler",
+    "module": "government/appeals"
+  },
+  "appbase_AppealChallengedFinding": {
+    "display_name": "Challenged Finding",
+    "icon_name": "file-alert",
+    "icon_source": "tabler",
+    "module": "government/appeals"
   }
 }

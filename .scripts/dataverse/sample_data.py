@@ -125,6 +125,21 @@ class SampleData:
         self.data = re.sub(rf'[ \t]*<field name="({pattern})" [^\n]*/>\n', "", self.data)
         self.schema = re.sub(rf'[ \t]*<field [^\n]*name="({pattern})"[^\n]*/>\n', "", self.schema)
 
+    OWNER_FIELDS = ("ownerid", "owningbusinessunit", "owninguser", "owningteam")
+
+    def organization_owned(self, entity):
+        """Remove the owner columns from one table's records and schema: an organization-owned table has none,
+        and pac data import fails schema validation when they're listed."""
+        pattern = "|".join(self.OWNER_FIELDS)
+        for attr, field_re in (("data", rf'[ \t]*<field name="({pattern})" [^\n]*/>\n'),
+                               ("schema", rf'[ \t]*<field [^\n]*name="({pattern})"[^\n]*/>\n')):
+            text = getattr(self, attr)
+            start = text.find(f'<entity name="{entity}"')
+            if start < 0:
+                continue
+            end = text.index("</entity>", start)
+            setattr(self, attr, text[:start] + re.sub(field_re, "", text[start:end]) + text[end:])
+
     def remap(self, name, mapping):
         """Change a choice column's values, {old: new}, in every record."""
         for old, new in mapping.items():

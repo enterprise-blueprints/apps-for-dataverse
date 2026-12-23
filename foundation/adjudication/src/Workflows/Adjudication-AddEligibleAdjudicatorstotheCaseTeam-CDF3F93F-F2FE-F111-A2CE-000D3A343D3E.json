@@ -1,0 +1,146 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_an_adjudicator_assignment_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when an assignment is added, or its case, adjudicator, eligibility, end date or status change.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_adjudicationassignment",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_adjudicationcase,appbase_adjudicator,appbase_eligibilitystatus,appbase_enddate,statecode"
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_the_adjudicator's_eligible_assignments_on_the_case": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "description": "An adjudicator can have more than one assignment on a case, so check them all rather than only this one.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_adjudicationassignments",
+              "$select": "appbase_adjudicationassignmentid",
+              "$top": 1,
+              "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and _appbase_adjudicator_value eq @{triggerOutputs()?['body/_appbase_adjudicator_value']} and statecode eq 0 and appbase_enddate eq null and appbase_eligibilitystatus eq 147130173"
+            }
+          }
+        },
+        "Is_the_adjudicator_still_eligible": {
+          "type": "If",
+          "runAfter": {
+            "List_the_adjudicator's_eligible_assignments_on_the_case": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(outputs('List_the_adjudicator''s_eligible_assignments_on_the_case')?['body/value'])",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Add_the_adjudicator_to_the_Case_Team": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "PerformBoundAction"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "systemusers",
+                  "actionName": "Microsoft.Dynamics.CRM.AddUserToRecordTeam",
+                  "recordId": "@{triggerOutputs()?['body/_appbase_adjudicator_value']}",
+                  "item/Record": {
+                    "@@odata.type": "Microsoft.Dynamics.CRM.appbase_adjudicationcase",
+                    "appbase_adjudicationcaseid": "@{triggerOutputs()?['body/_appbase_adjudicationcase_value']}"
+                  },
+                  "item/TeamTemplate": {
+                    "@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate",
+                    "teamtemplateid": "00774bab-f1fe-f111-a2ce-000d3a343d3e"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Remove_the_adjudicator_from_the_Case_Team": {
+                "type": "OpenApiConnection",
+                "runAfter": {},
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "PerformBoundAction"
+                  },
+                  "authentication": "@parameters('$authentication')",
+                  "parameters": {
+                    "entityName": "systemusers",
+                    "actionName": "Microsoft.Dynamics.CRM.RemoveUserFromRecordTeam",
+                    "recordId": "@{triggerOutputs()?['body/_appbase_adjudicator_value']}",
+                    "item/Record": {
+                      "@@odata.type": "Microsoft.Dynamics.CRM.appbase_adjudicationcase",
+                      "appbase_adjudicationcaseid": "@{triggerOutputs()?['body/_appbase_adjudicationcase_value']}"
+                    },
+                    "item/TeamTemplate": {
+                      "@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate",
+                      "teamtemplateid": "00774bab-f1fe-f111-a2ce-000d3a343d3e"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

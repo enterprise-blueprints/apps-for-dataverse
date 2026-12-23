@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationresult" localizedName="Adjudication Result" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Result" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130148" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Granted" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130149" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Granted In Part" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130150" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Denied" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130151" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Affirmed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130152" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Affirmed In Part" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130153" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Reversed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130154" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Modified" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130155" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Remanded" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130156" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Dismissed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130157" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Moot" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>
