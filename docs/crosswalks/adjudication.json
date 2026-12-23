@@ -1,0 +1,90 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.appeals",
+  "module": "government/adjudication",
+  "entities": {
+    "Appeal": {
+      "tables": [
+        "appbase_courtcase"
+      ],
+      "fields": {
+        "docketNumber": "appbase_casenumber",
+        "receivedAt": "appbase_filingdate",
+        "typeId": "appbase_casetype"
+      }
+    },
+    "Party": {
+      "tables": [
+        "appbase_courtcaseparty"
+      ]
+    },
+    "Filing": {
+      "tables": [
+        "appbase_courtcasefiling"
+      ],
+      "fields": {
+        "receivedAt": "appbase_filingdatetime",
+        "documentVersionId": "appbase_document"
+      }
+    },
+    "Decision": {
+      "tables": [
+        "appbase_courtcasedecision"
+      ],
+      "fields": {
+        "authorizedAt": "appbase_decisiondatetime",
+        "authorizedBy": "appbase_decidingofficial"
+      }
+    },
+    "Representation": {
+      "tables": [
+        "appbase_courtcaserepresentation"
+      ],
+      "fields": {
+        "endsAt": "appbase_enddate"
+      }
+    },
+    "Hearing": {
+      "tables": [
+        "appbase_courtcasehearing"
+      ],
+      "fields": {
+        "status": "appbase_hearingstage",
+        "outcome": "appbase_overallresult",
+        "channel": "appbase_participationmode"
+      }
+    },
+    "Procedural order": {
+      "tables": [
+        "appbase_courtcaseorder"
+      ],
+      "fields": {
+        "validFrom": "appbase_effectivedate",
+        "validUntil": "appbase_expirationdate",
+        "signedBy": "appbase_issuingofficial"
+      }
+    },
+    "Task": {
+      "tables": [
+        "appbase_courtcaseworkitem"
+      ],
+      "fields": {
+        "ownerId": "appbase_assignedto",
+        "state": "appbase_actionstatus"
+      }
+    },
+    "Source document": {
+      "tables": [
+        "appbase_document"
+      ]
+    },
+    "Person": {
+      "tables": [
+        "contact"
+      ]
+    },
+    "Case type": {
+      "tables": []
+    }
+  }
+}
