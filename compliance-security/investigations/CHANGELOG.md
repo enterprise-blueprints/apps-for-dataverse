@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [3.0.0.0] - 2026-12-22
+
 ### Changed
 - **Breaking:** Investigation's Lead Investigator (`appbase_leadinvestigator`, a contact) is replaced by Lead Agent (`appbase_leadagent`, a user), which the assignment flow fills in from the case's open assignment whose role is Lead Agent, and clears when that assignment ends. Lead Agent is read-only on the form. Upgrade: before upgrading, record each case's lead investigator as an assignment with the role Lead Agent; the flow then sets Lead Agent. The column's values are lost when it's removed.
 
@@ -26,7 +28,7 @@
 - A Case Management tab on the investigation form lists the case's assignments, conflict declarations, case reviews, subpoenas, records requests and law enforcement notices, and a Case Management group in the app's navigation holds all seven tables.
 - Views: Subpoenas Awaiting Compliance, Customer Notices With Objection Period Open, Overdue Records Requests, and Cases Due for Review, which lists open cases with no case review in the last 90 days.
 - The new records are shared with an investigation's Case Team, and customer notices with the people who can see their subpoena. Special Agents work subpoenas, customer notices, records requests, conflict declarations and law enforcement notices on their cases and read case reviews and assignments. Special Agents in Charge have all seven across the business unit.
-- A cloud flow, Investigations - Add Assigned Agents to the Case Team, adds an assignment's agent to the case's Case Team while the assignment is open, and takes them off when End Date is filled in or the assignment is deactivated. It also keeps the case's Lead Agent set. It uses Core's Dataverse connection reference, so it needs the next Core release, and runs as that connection's user, who needs to be able to share investigations.
+- A cloud flow, Investigations - Add Assigned Agents to the Case Team, adds an assignment's agent to the case's Case Team while the assignment is open, and takes them off when End Date is filled in or the assignment is deactivated. It also keeps the case's Lead Agent set. It uses Core's Dataverse connection reference, so it needs Core 1.5.0.0 or later. On import, pick a Dataverse connection for that reference whose user can share investigations; the flow runs as that user.
 - Sample data: subpoenas, a customer notice, records requests, case reviews, assignments, conflict declarations and law enforcement notices on the sample cases. Requires Core's sample data for First County Bank, the FBI field office and the Inspector General.
 
 ## [2.1.0.0] - 2026-12-22
