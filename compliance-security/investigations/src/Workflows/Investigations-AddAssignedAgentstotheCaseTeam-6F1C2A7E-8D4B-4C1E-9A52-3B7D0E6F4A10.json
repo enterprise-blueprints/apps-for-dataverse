@@ -89,8 +89,14 @@
                   "entityName": "systemusers",
                   "actionName": "Microsoft.Dynamics.CRM.AddUserToRecordTeam",
                   "recordId": "@{triggerOutputs()?['body/_appbase_agent_value']}",
-                  "item/Record": "appbase_investigations(@{triggerOutputs()?['body/_appbase_investigation_value']})",
-                  "item/TeamTemplate": "teamtemplates(154dd9de-45fe-f111-a2ce-7ced8d6f5ebe)"
+                  "item/Record": {
+                    "@@odata.type": "Microsoft.Dynamics.CRM.appbase_investigation",
+                    "appbase_investigationid": "@{triggerOutputs()?['body/_appbase_investigation_value']}"
+                  },
+                  "item/TeamTemplate": {
+                    "@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate",
+                    "teamtemplateid": "154dd9de-45fe-f111-a2ce-7ced8d6f5ebe"
+                  }
                 },
                 "authentication": "@parameters('$authentication')"
               },
@@ -111,8 +117,14 @@
                     "entityName": "systemusers",
                     "actionName": "Microsoft.Dynamics.CRM.RemoveUserFromRecordTeam",
                     "recordId": "@{triggerOutputs()?['body/_appbase_agent_value']}",
-                    "item/Record": "appbase_investigations(@{triggerOutputs()?['body/_appbase_investigation_value']})",
-                    "item/TeamTemplate": "teamtemplates(154dd9de-45fe-f111-a2ce-7ced8d6f5ebe)"
+                    "item/Record": {
+                      "@@odata.type": "Microsoft.Dynamics.CRM.appbase_investigation",
+                      "appbase_investigationid": "@{triggerOutputs()?['body/_appbase_investigation_value']}"
+                    },
+                    "item/TeamTemplate": {
+                      "@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate",
+                      "teamtemplateid": "154dd9de-45fe-f111-a2ce-7ced8d6f5ebe"
+                    }
                   },
                   "authentication": "@parameters('$authentication')"
                 },
