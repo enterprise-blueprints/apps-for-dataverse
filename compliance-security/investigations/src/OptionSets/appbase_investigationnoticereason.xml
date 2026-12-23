@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_investigationnoticereason" localizedName="Investigation Notice Reason" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>2.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Investigation Notice Reason" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130112" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="New Case" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130113" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="New Subject" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

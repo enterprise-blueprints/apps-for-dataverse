@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{3b38fb88-d7c5-4a38-99e9-b940e5d5b7f5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationcustomernoticeid">
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_customer" width="150" />
+          <cell name="appbase_subpoena" width="180" />
+          <cell name="appbase_sentdate" width="100" />
+          <cell name="appbase_objectionduedate" width="120" />
+          <cell name="appbase_challengeresult" width="120" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationcustomernotice">
+          <attribute name="appbase_investigationcustomernoticeid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_customer" />
+          <attribute name="appbase_subpoena" />
+          <attribute name="appbase_sentdate" />
+          <attribute name="appbase_objectionduedate" />
+          <attribute name="appbase_challengeresult" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>2.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Customer Notices" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

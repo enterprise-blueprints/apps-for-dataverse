@@ -1,0 +1,13 @@
+name: Assignment
+schema_name: appbase_InvestigationAssignment
+description: One agent's time on a case, so a reassignment keeps the history of who worked it.
+
+fields:
+  - Agent: Lookup (SystemUser); appbase_agent
+  - Assigned By: Lookup (SystemUser); appbase_assignedby
+  - Assignment Role: Choice (Investigation Assignment Role); appbase_assignmentrole
+  - End Date: Date Time; appbase_enddate
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Reassignment Reason: Memo; appbase_reassignmentreason
+  - Start Date: Date Time; appbase_startdate

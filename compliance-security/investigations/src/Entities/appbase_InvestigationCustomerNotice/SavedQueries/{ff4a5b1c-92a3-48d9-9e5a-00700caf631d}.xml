@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{ff4a5b1c-92a3-48d9-9e5a-00700caf631d}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationcustomernoticeid">
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_customer" width="150" />
+          <cell name="appbase_subpoena" width="180" />
+          <cell name="appbase_sentdate" width="100" />
+          <cell name="appbase_objectionduedate" width="120" />
+          <cell name="appbase_challengeresult" width="120" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationcustomernotice">
+          <attribute name="appbase_investigationcustomernoticeid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_customer" />
+          <attribute name="appbase_subpoena" />
+          <attribute name="appbase_sentdate" />
+          <attribute name="appbase_objectionduedate" />
+          <attribute name="appbase_challengeresult" />
+          <order attribute="appbase_objectionduedate" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <filter type="or">
+              <condition attribute="appbase_objectionduedate" operator="today" />
+              <condition attribute="appbase_objectionduedate" operator="next-x-days" value="14" />
+            </filter>
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>2.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Customer Notices With Objection Period Open" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Customer notices whose objection period ends today or in the next 14 days. The bank's records aren't taken in before it ends." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

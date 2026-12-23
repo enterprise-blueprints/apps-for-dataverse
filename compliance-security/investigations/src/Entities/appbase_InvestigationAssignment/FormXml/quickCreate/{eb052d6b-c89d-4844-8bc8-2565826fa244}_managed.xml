@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{eb052d6b-c89d-4844-8bc8-2565826fa244}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="06968387-E8F4-453F-87A8-2E22C989FA3D" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="02F3C42C-72C9-4676-B1AE-E1E87D6C0646" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Assignment" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{BAF13FEA-16F6-4788-A823-9DBECF6383D3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{558A06AB-7D1A-43CF-9443-E5DCCD56D861}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A26DFFD5-764F-49D1-BE9B-7934D1BEA885}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agent" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_agent" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_agent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3DFF5DA4-BADC-468E-86F5-CBBC57D02161}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Assignment Role" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_assignmentrole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_assignmentrole" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0B702784-0667-43AE-827A-0B8664766E01}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_startdate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{faef379b-81e7-4eae-a55b-f5b2de27e673}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="6E16F6C4-55DC-4B02-BA70-DFA550E2FE10" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="C43D8A71-6D72-44BE-AE03-CF60815FDE77" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Subpoena" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{54EC7917-EA1E-4D41-B71B-E1F084AD313A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C6E4AFEC-AC0D-4586-B550-0559BCFA8EF2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B0EA44F1-A411-4B31-AF6B-D1B7088CE149}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Subpoena Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_subpoenanumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_subpoenanumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6F3B37A0-8DE9-48AF-A527-2D51593DFCE4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Subpoena Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_subpoenastatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_subpoenastatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{DEEC43EB-3D70-4C24-9456-43AD93D38729}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recipient Account" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recipientaccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recipientaccount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2FB48D69-C5A4-465F-961F-F44A7459C2B0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recipient Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recipientperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recipientperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{CB5B432E-0C52-46A8-AD2D-FBA2F9F573CC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_duedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_duedate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

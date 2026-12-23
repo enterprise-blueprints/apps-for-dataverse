@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{6a046c86-2bfa-430e-9152-00ba4e35760f}</formid>
+    <IntroducedVersion>2.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{62044E8B-EF27-4875-BFD7-08A4115C89B5}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secSubpoena" id="{8F875EAA-1DC2-4BEE-9AC6-4FB436E0DB4D}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Subpoena" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4C51641D-10D3-4D8C-93EB-A3B53382462B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{9FAF49D9-5B30-4EA9-9FD2-018549CA6F00}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C5A40084-76B0-4E2A-8AFC-E0EC27AE84C5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                      <cell id="{D38884F4-2386-4205-BB02-F68DDC806301}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Subpoena Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_subpoenanumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_subpoenanumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{777BE4D5-6E6C-489B-917F-EF661AAB651A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Subpoena Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_subpoenastatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_subpoenastatus" disabled="false" />
+                      </cell>
+                      <cell id="{F1980C9D-F23E-47DB-BA75-051FFB80C7D7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Financial Institution" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_financialinstitution" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_financialinstitution" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secRecipient" id="{B54FCC41-5ADF-4B20-B686-B3F1BB9F6973}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Recipient" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{F0BD377E-D7EA-42FB-8F22-AA0CC0F2DD4D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recipient Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recipientperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recipientperson" disabled="false" />
+                      </cell>
+                      <cell id="{986A58DE-6E52-4B96-95FC-A603221AF13F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recipient Account" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recipientaccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recipientaccount" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secRecordsRequested" id="{4BB4383D-D010-45F7-863F-4F0D36AC2882}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Records Requested" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{A21F46C0-6F77-459F-944F-1D8474C332A7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Records Requested" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recordsrequested" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_recordsrequested" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secReviewService" id="{55CDBDA5-D0B2-4314-9C66-2AD992C52C77}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Review and Service" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{C552DDEF-5698-41E4-ADA1-ADF81A26F54B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reviewed By" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reviewedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_reviewedby" disabled="false" />
+                      </cell>
+                      <cell id="{AD5014EE-0101-4673-A718-E4963D40DC4E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Signed By" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_signedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_signedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{08B17316-B866-42F3-9F9A-5D6CC087BA79}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Signed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_signeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_signeddate" disabled="false" />
+                      </cell>
+                      <cell id="{1BEC4915-C1F9-4007-9005-8A8674BB8AE3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Served Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_serveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_serveddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{66152C4D-9757-4D28-BC59-C28EB49028E7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_duedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_duedate" disabled="false" />
+                      </cell>
+                      <cell id="{74BE3822-5E91-41B0-A1EB-7845AD86557C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Complied Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_complieddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_complieddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secCustomerNotices" id="{D9334477-7189-4D25-95F0-D796BC103370}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Customer Notices" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{32353B80-F34A-47E0-B870-BC5A304AE7E1}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Customer Notices" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationcustomernotice_Subpoena" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationcustomernotice_Subpoena</RelationshipName>
+                            <TargetEntityType>appbase_investigationcustomernotice</TargetEntityType>
+                            <ViewId>{e593d99d-2edf-4338-afa1-f9d413f1134a}</ViewId>
+                            <ViewIds>{e593d99d-2edf-4338-afa1-f9d413f1134a}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{F3B0E1BA-E9CC-422F-9D59-E1E34CE453C6}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{41DFEFBC-05A9-4840-AC0B-2CB609A98D6E}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Subpoena Status" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_subpoenastatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_subpoenastatus" disabled="false" />
+            </cell>
+            <cell id="{6F49D4D6-4F31-4C2C-84F2-56D74FB176BD}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Served Date" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_serveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_serveddate" disabled="false" />
+            </cell>
+            <cell id="{F6B75C15-0D92-4AE3-8613-CA84227D1553}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Due Date" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_duedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_duedate" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{7BADBB9D-3A53-484D-9C8D-E929E02C3F36}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{001A3461-A9D8-48B7-8056-920E281475AA}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{001A3461-A9D8-48B7-8056-920E281475AA}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{001A3461-A9D8-48B7-8056-920E281475AA}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

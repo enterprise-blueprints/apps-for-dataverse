@@ -117,6 +117,7 @@ Order matters, and getting it wrong either fails or loses data.
 - **A lookup to a user in sample data doesn't load** in another environment, because the user doesn't exist there. The import drops it without an error, so leave those lookups out.
 - **The data import fills some lookups in a second pass,** when the target record comes later in the file. Its log shows "queued for second pass updates", and that's normal.
 - **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.
+- **A script that runs longer than an hour outlives its token,** and Dataverse answers 401. `dv.py` gets a new token after 45 minutes, and once more on a 401.
 - **Access team templates are solution components.** They land in `src/Other/Customizations.xml`, and a form's access team grid refers to the template by ID. Removing a record's last team member deletes that record's team.
 - **Cascaded access doesn't show in the Share dialog.** Dataverse records it as inherited access, which neither the dialog nor `RetrieveSharedPrincipalsAndAccess` lists. Query `principalobjectaccessset` for the record and look at `inheritedaccessrightsmask` to see it.
 - **`AddPrivilegesRole` never removes a privilege.** `schema.set_privileges()` uses it, so rerunning it with fewer rights leaves the old ones. Take a privilege away in the role editor or with `RemovePrivilegeRole`.

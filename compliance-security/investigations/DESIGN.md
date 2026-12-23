@@ -16,7 +16,7 @@ Following the project's [people convention](../../docs/design-conventions.md#peo
 | People in interviews | Investigation Interview Participant |
 | Evidence custodians and witnesses | Evidence Item, Evidence Custody Record, Evidence Storage Location |
 
-These lookups point to users on purpose, because they record the app user who performed the action ([the convention's exception](../../docs/design-conventions.md#the-exception-users-acting-in-the-app)):
+These lookups point to users on purpose, because they record the app user who performed the action or the agent who works the case in the app ([the convention's exception](../../docs/design-conventions.md#the-exception-users-acting-in-the-app)):
 
 | Table | User lookups |
 | --- | --- |
@@ -25,6 +25,9 @@ These lookups point to users on purpose, because they record the app user who pe
 | Evidence Custody Record | Recorded By |
 | Investigation Recovery Record | Recorded By |
 | Investigation Identity Disclosure | Approved By |
+| Case Review | Reviewed By |
+| Assignment | Agent, Assigned By |
+| Conflict Declaration | Agent |
 
 Other lookups that sound like actions point to contacts. Some fit the convention, because the person may not use the app, like the agency manager who gives Response By on a recommendation. Others look like staff acting in the app and may belong with the exception. Which is which is still open:
 
@@ -60,7 +63,7 @@ Following the [security roles convention](../../docs/design-conventions.md#secur
 | --- | --- | --- |
 | Investigations - Hotline Analyst | Hotline staff who receive, screen and refer complaints | Intakes, complainants, identity disclosures and agency referrals across the business unit. Reads investigations, to link an intake to one. |
 | Investigations - Whistleblower Protection Coordinator | Staff who take in reprisal complaints | Reprisal complaints, complainants and intakes across the business unit. Reads investigations and corrective actions. |
-| Investigations - Special Agent | Agents who work cases | The cases they own or whose Case Team they're on, and everything under them. Reads intakes across the business unit. Can't create or delete a case. Sees complainants, identity disclosures and reprisal complaints only through a complainant's access team. |
+| Investigations - Special Agent | Agents who work cases | The cases they own or whose Case Team they're on, and everything under them, including subpoenas, records requests and conflict declarations. Reads the case's reviews and assignments, which supervisors write. Reads intakes across the business unit. Can't create or delete a case. Sees complainants, identity disclosures and reprisal complaints only through a complainant's access team. |
 | Investigations - Special Agent in Charge | Supervisors | Every case, intake and agency referral in the business unit, with delete, assign and share, and the module's reference tables. Sees complainants the same way an agent does. |
 | Investigations - Agency Action Official | Agency managers who answer referrals and recommendations | Only the agency referrals, recommendations and corrective actions assigned or shared to them. Never the case file or complainants. |
 
@@ -72,7 +75,7 @@ Evidence custody records and access logs can be added to but never changed or de
 
 An agent sees a case they own, or one whose Case Team they're on. A supervisor adds agents on the Case Team grid on the investigation's General tab. The Investigation Case Team template gives read, write, append and append to, but not delete, share or assign.
 
-Sharing cascades from the investigation to the records under it, so joining the Case Team reaches all of them, including records added later. Leaving it takes the access away. That covers evidence items and links, allegations, findings, issues, interviews, parties, locations, plans, reports, outcomes, recommendations, corrective actions, recovery records, agency and prosecutive referrals, and the case's related-case links. It also covers the records under those: custody records and access logs under evidence items, participants under interviews, and judicial actions under prosecutive referrals. Dataverse records this as inherited access, which the Share dialog doesn't list.
+Sharing cascades from the investigation to the records under it, so joining the Case Team reaches all of them, including records added later. Leaving it takes the access away. That covers evidence items and links, allegations, findings, issues, interviews, parties, locations, plans, reports, outcomes, recommendations, corrective actions, recovery records, agency and prosecutive referrals, the case's related-case links, and the case management records: subpoenas, records requests, case reviews, assignments, conflict declarations and law enforcement notices. It also covers the records under those: customer notices under subpoenas, custody records and access logs under evidence items, participants under interviews, and judicial actions under prosecutive referrals. Dataverse records this as inherited access, which the Share dialog doesn't list.
 
 Some records don't cascade, on purpose:
 
@@ -102,3 +105,16 @@ A referral goes one of two ways, and each has its own table.
 - **Investigation Prosecutive Referral** sends a case to prosecutors. It records the early consultation, when the case was presented, and the decision with its date and any declination reason. Each indictment, plea, conviction or sentence is an Investigation Judicial Action against a subject. Restitution and fines are Investigation Recovery Records with the referral in Prosecutive Referral, so the money isn't recorded twice.
 
 Both decisions use Core's Item Acceptance Status (Pending, Accepted, Accepted with Modifications, Rejected, Deferred), following the convention to [use Core's choices](../../docs/design-conventions.md#choices) where they fit.
+
+## Running a case
+
+The case management records cover the work an office does around a case, as the library describes it. They sit on the Case Management tab of the investigation form.
+
+- **Subpoena and Customer Notice.** A subpoena demands documents, not testimony, from a person or company outside the federal government, after counsel's review and the Inspector General's signature. When the recipient is a bank, credit union or card issuer (Financial Institution = Yes), each customer whose records are sought gets a Customer Notice. Under the Right to Financial Privacy Act, the customer has 10 days to object after the notice is delivered in person, or 14 after it's mailed, and the records aren't taken in before then. Objection Due Date is a plain date, as the reprisal deadlines are, so other laws fit too.
+- **Records Request.** An agent asks an agency office for records or help. When the office refuses or doesn't answer, the request is marked Refused or Delayed and the Inspector General reports it to the agency head, which Reported To Agency Head Date records. Overdue Records Requests lists the ones past due.
+- **Case Review.** A supervisor reviews each open case at least every quarter and records the decision. Cases Due for Review lists open cases with no review in the last 90 days.
+- **Assignment.** Each agent's time on a case is a record, so a reassignment keeps the earlier agent in the history. Agent is a user, because agents sign in and work the case. That leaves room for a flow that adds the assigned agent to the case's Case Team. Investigation's Lead Investigator is still a contact. It could become a user, or be filled from the lead agent's current assignment, in a later change.
+- **Conflict Declaration.** Each agent declares any conflict with the case's people before working it. Has Conflict and Recused let a supervisor list the conflicts and see what was done.
+- **Law Enforcement Notice.** The library's FBI notice under a general name, because state and local offices notify a state police agency or an attorney general. An office with law enforcement authority tells the FBI within 30 days of opening a criminal case both could investigate. Direction records whether the office sent the notice or received one, and an incoming notice can be recorded before there's a case.
+
+The sample assignments and conflict declarations have no Agent, and the sample case reviews have no Reviewed By, because a lookup to a user only loads in an environment where that user exists.

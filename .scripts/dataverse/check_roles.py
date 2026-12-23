@@ -82,8 +82,9 @@ def investigations():
             "finding": "appbase_investigationfindings", "evidence": "appbase_evidenceitems", "referral": "appbase_investigationreferrals",
             "reprisal": "appbase_investigationreprisalcomplaints", "disclosure": "appbase_investigationidentitydisclosures",
             "corrective": "appbase_investigationcorrectiveactions", "interview": "appbase_investigationinterviews",
-            "evidence type": "appbase_evidencetypes"}
-    temp = [("appbase_investigationfindings", "appbase_investigationfindingid"), ("appbase_evidencecustodyrecords", "appbase_evidencecustodyrecordid")]
+            "evidence type": "appbase_evidencetypes", "subpoena": "appbase_investigationsubpoenas", "case review": "appbase_investigationcasereviews"}
+    temp = [("appbase_investigationfindings", "appbase_investigationfindingid"), ("appbase_evidencecustodyrecords", "appbase_evidencecustodyrecordid"),
+            ("appbase_investigationsubpoenas", "appbase_investigationsubpoenaid"), ("appbase_investigationcasereviews", "appbase_investigationcasereviewid")]
     template = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'Investigation Case Team'")["value"][0]["teamtemplateid"]
     case = a.get("appbase_investigations?$select=appbase_investigationid&$filter=appbase_name eq 'Procurement Fraud Investigation - IT Equipment'")["value"][0]["appbase_investigationid"]
     try:
@@ -92,7 +93,8 @@ def investigations():
         pass  # wasn't on it
     cleanup(user, temp)
     total = {k: len(a.all(f"{s}?$select=createdon")) for k, s in sets.items()}
-    under = {k: len(a.all(f"{sets[k]}?$select=createdon&$filter=_appbase_investigation_value eq {case}")) for k in ("finding", "evidence", "interview")}
+    under = {k: len(a.all(f"{sets[k]}?$select=createdon&$filter=_appbase_investigation_value eq {case}"))
+             for k in ("finding", "evidence", "interview", "subpoena", "case review")}
     seen = lambda k: user.count(sets[k])
     rep = {"Prefer": "return=representation"}
 
@@ -113,7 +115,7 @@ def investigations():
     print("\nSpecial Agent on the sample case's Case Team")
     user.record_team("appbase_investigation", case, template)
     check("cases", seen("case"), 1)
-    for k in ("finding", "evidence", "interview"):
+    for k in ("finding", "evidence", "interview", "subpoena", "case review"):
         check(f"{k}s on the case", seen(k), under[k])
     check("complainants (their own team)", seen("complainant"), 0)
     check("update the case", user.call("PATCH", f"appbase_investigations({case})", {"appbase_name": "Procurement Fraud Investigation - IT Equipment"})[0], 204)
@@ -130,6 +132,9 @@ def investigations():
     if cid:
         check("change its own custody record", user.call("PATCH", f"appbase_evidencecustodyrecords({cid})", {"appbase_name": TEMP + " changed"})[0], 403)
         check("delete its own custody record", user.call("DELETE", f"appbase_evidencecustodyrecords({cid})")[0], 403)
+    on_case = {"appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})"}
+    check("add a subpoena", user.call("POST", "appbase_investigationsubpoenas", on_case)[0], 204)
+    check("add a case review", user.call("POST", "appbase_investigationcasereviews", on_case)[0], 403)
     user.record_team("appbase_investigation", case, template, join=False)
     check("cases after leaving the team", seen("case"), 0)
     check("findings after leaving, only its own", seen("finding"), 1 if fid else 0)
@@ -141,6 +146,9 @@ def investigations():
     check("agency referrals", seen("referral"), total["referral"])
     check("complainants", seen("complainant"), 0)
     check("reprisal complaints", seen("reprisal"), 0)
+    check("case reviews (business unit)", seen("case review"), total["case review"])
+    check("add a case review", user.call("POST", "appbase_investigationcasereviews",
+                                         {"appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})"})[0], 204)
     if fid:
         check("delete the agent's finding", user.call("DELETE", f"appbase_investigationfindings({fid})")[0], 204)
 

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_investigationreviewdecision" localizedName="Investigation Review Decision" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>2.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Investigation Review Decision" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130105" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Continue" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130106" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Reassign" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130107" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Add Resources" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130108" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Escalate" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

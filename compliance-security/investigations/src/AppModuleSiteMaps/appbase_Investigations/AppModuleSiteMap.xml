@@ -42,6 +42,46 @@
         </SubArea>
         <SubArea Id="subarea_7dfbf1c3" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_evidenceitem" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
+      <Group Id="group_00a165cb" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
+        <Titles>
+          <Title LCID="1033" Title="Case Management" />
+        </Titles>
+        <SubArea Id="subarea_686cdc6c" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationcasereview" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Case Reviews" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_d3b9e1a1" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationassignment" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Assignments" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_f1e0fbda" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationconflictdeclaration" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Conflict Declarations" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_f43c6934" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationsubpoena" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Subpoenas" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_d236ecb2" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationcustomernotice" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Customer Notices" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_85199694" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationrecordsrequest" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Records Requests" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="subarea_5480e0e3" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_investigationlawenforcementnotice" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="Law Enforcement Notices" />
+          </Titles>
+        </SubArea>
+      </Group>
       <Group Id="group_70f304ae" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
         <Titles>
           <Title LCID="1033" Title="Conclusions" />

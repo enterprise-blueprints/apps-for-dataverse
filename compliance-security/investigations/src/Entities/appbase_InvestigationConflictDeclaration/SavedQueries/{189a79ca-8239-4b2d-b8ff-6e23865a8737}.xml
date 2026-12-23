@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{189a79ca-8239-4b2d-b8ff-6e23865a8737}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationconflictdeclarationid">
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_agent" width="150" />
+          <cell name="appbase_signeddate" width="100" />
+          <cell name="appbase_hasconflict" width="100" />
+          <cell name="appbase_recused" width="90" />
+          <cell name="appbase_investigation" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationconflictdeclaration">
+          <attribute name="appbase_investigationconflictdeclarationid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_agent" />
+          <attribute name="appbase_signeddate" />
+          <attribute name="appbase_hasconflict" />
+          <attribute name="appbase_recused" />
+          <attribute name="appbase_investigation" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>2.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Conflict Declarations" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

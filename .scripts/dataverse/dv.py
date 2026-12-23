@@ -43,9 +43,11 @@ class Dataverse:
         self.solution = solution
         self.retries = retries
         self._token = None
+        self._token_time = 0
 
     def token(self):
-        if not self._token:
+        # Tokens last about an hour, so get a new one after 45 minutes; a long script outlives the first.
+        if not self._token or time.time() - self._token_time > 45 * 60:
             az = shutil.which("az") or shutil.which("az.cmd")
             if not az:
                 raise SystemExit("The Azure CLI (az) isn't on PATH.")
@@ -54,6 +56,7 @@ class Dataverse:
             if result.returncode or not result.stdout.strip():
                 raise SystemExit(f"Couldn't get a token for {self.url}. Run `az login --tenant <tenant>` first.\n{result.stderr}")
             self._token = result.stdout.strip()
+            self._token_time = time.time()
         return self._token
 
     def call(self, method, path, body=None, headers=None, in_solution=True):
@@ -76,7 +79,13 @@ class Dataverse:
                 with urllib.request.urlopen(request, timeout=300) as response:
                     raw = response.read()
                     return json.loads(raw) if raw else {}
-            except urllib.error.HTTPError:
+            except urllib.error.HTTPError as e:
+                if e.code == 401 and attempt == 0:  # the token expired; get a new one and try once more
+                    self._token = None
+                    request = urllib.request.Request(url, method=method, data=data, headers={**h, "Authorization": "Bearer " + self.token()})
+                    with urllib.request.urlopen(request, timeout=300) as response:
+                        raw = response.read()
+                        return json.loads(raw) if raw else {}
                 raise
             except (urllib.error.URLError, TimeoutError) as e:
                 if attempt == self.retries - 1:

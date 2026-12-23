@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_investigationassignmentrole" localizedName="Investigation Assignment Role" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>2.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Investigation Assignment Role" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130109" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Lead Agent" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130110" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Co-Agent" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130111" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Support" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

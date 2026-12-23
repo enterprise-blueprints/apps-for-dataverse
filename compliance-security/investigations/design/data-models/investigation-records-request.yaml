@@ -1,0 +1,14 @@
+name: Records Request
+schema_name: appbase_InvestigationRecordsRequest
+description: A request to an agency office for records, documents or help on a case. A refusal is reported to the agency head.
+
+fields:
+  - Due Date: Date Time; appbase_duedate
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Office: Lookup (appbase_OrganizationUnit); appbase_office
+  - Received Date: Date Time; appbase_receiveddate
+  - Records Requested: Memo; appbase_recordsrequested
+  - Reported To Agency Head Date: Date Time; appbase_reportedtoagencyheaddate
+  - Request Status: Choice (Investigation Records Request Status); appbase_requeststatus
+  - Sent Date: Date Time; appbase_sentdate

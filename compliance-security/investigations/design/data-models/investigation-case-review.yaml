@@ -1,0 +1,12 @@
+name: Case Review
+schema_name: appbase_InvestigationCaseReview
+description: A supervisor's check of an open case, done at least every quarter, with the decision and next steps.
+
+fields:
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Next Review Date: Date Time; appbase_nextreviewdate
+  - Next Steps: Memo; appbase_nextsteps
+  - Review Date: Date Time; appbase_reviewdate
+  - Review Decision: Choice (Investigation Review Decision); appbase_reviewdecision
+  - Reviewed By: Lookup (SystemUser); appbase_reviewedby

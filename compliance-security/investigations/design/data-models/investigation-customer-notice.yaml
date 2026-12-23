@@ -1,0 +1,18 @@
+name: Customer Notice
+schema_name: appbase_InvestigationCustomerNotice
+description: The notice owed to a bank customer when a subpoena asks for their records, with the time they have to object in court. A child of its subpoena.
+
+fields:
+  - Certified By: Lookup (Contact); appbase_certifiedby
+  - Challenge Filed: Choice; appbase_challengefiled
+  - Challenge Result: Choice (Investigation Notice Challenge Result); appbase_challengeresult
+  - Customer: Lookup (Contact); appbase_customer
+  - Delay Order: Text; appbase_delayorder
+  - Delayed Until Date: Date Time; appbase_delayeduntildate
+  - Delivery Method: Choice (Delivery Method); appbase_deliverymethod
+  - Name: Text; appbase_name
+  - Objection Due Date: Date Time; appbase_objectionduedate
+  - Sent Date: Date Time; appbase_sentdate
+  - Share Notice Date: Date Time; appbase_sharenoticedate
+  - Shared With: Text; appbase_sharedwith
+  - Subpoena: Lookup (appbase_InvestigationSubpoena); appbase_subpoena

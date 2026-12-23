@@ -1,0 +1,19 @@
+name: Subpoena
+schema_name: appbase_InvestigationSubpoena
+description: A demand for documents from a person or company outside the federal government, served after counsel's review and the Inspector General's signature. A child of its investigation, shared with the case team.
+
+fields:
+  - Complied Date: Date Time; appbase_complieddate
+  - Due Date: Date Time; appbase_duedate
+  - Financial Institution: Choice; appbase_financialinstitution
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Recipient Account: Lookup (Account); appbase_recipientaccount
+  - Recipient Person: Lookup (Contact); appbase_recipientperson
+  - Records Requested: Memo; appbase_recordsrequested
+  - Reviewed By: Lookup (Contact); appbase_reviewedby
+  - Served Date: Date Time; appbase_serveddate
+  - Signed By: Lookup (Contact); appbase_signedby
+  - Signed Date: Date Time; appbase_signeddate
+  - Subpoena Number: Text; appbase_subpoenanumber
+  - Subpoena Status: Choice (Investigation Subpoena Status); appbase_subpoenastatus

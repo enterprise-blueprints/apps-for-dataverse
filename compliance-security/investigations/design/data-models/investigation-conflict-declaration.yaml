@@ -1,0 +1,12 @@
+name: Conflict Declaration
+schema_name: appbase_InvestigationConflictDeclaration
+description: An agent's statement about any conflict of interest with the people in a case, made before they work on it.
+
+fields:
+  - Agent: Lookup (SystemUser); appbase_agent
+  - Declared Conflicts: Memo; appbase_declaredconflicts
+  - Has Conflict: Choice; appbase_hasconflict
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Recused: Choice; appbase_recused
+  - Signed Date: Date Time; appbase_signeddate

@@ -1,0 +1,14 @@
+name: Law Enforcement Notice
+schema_name: appbase_InvestigationLawEnforcementNotice
+description: A notice to or from another law enforcement agency about a criminal case both could investigate, such as the notice to the FBI within 30 days of opening one.
+
+fields:
+  - Agency Office: Lookup (Account); appbase_agencyoffice
+  - Allegation Summary: Memo; appbase_allegationsummary
+  - Direction: Choice (Referral Direction); appbase_direction
+  - Due Date: Date Time; appbase_duedate
+  - Investigation: Lookup (appbase_Investigation); appbase_investigation
+  - Name: Text; appbase_name
+  - Notice Date: Date Time; appbase_noticedate
+  - Notice Reason: Choice (Investigation Notice Reason); appbase_noticereason
+  - Subjects: Memo; appbase_subjects

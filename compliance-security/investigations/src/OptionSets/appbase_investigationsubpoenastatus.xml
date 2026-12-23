@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_investigationsubpoenastatus" localizedName="Investigation Subpoena Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>2.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Investigation Subpoena Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130088" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Draft" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130089" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Under Legal Review" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130090" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Signed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130091" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Served" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130092" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Complied" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130093" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Partially Complied" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130094" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not Complied" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130095" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Withdrawn" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

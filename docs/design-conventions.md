@@ -61,7 +61,9 @@ Every person is a Contact, whatever their role: staff, investigators, complainan
 
 ### The exception: users acting in the app
 
-A lookup that records **which app user performed an action**, such as Approved By, Prepared By or Recorded By, points to the User table instead. These people are signed in and doing the work themselves, so the lookup names the account that took the action. The test is whether the person acts in the app or is someone the record is about. A person the record is about, or a staff member assigned to a role, stays a contact.
+A lookup that records **which app user performed an action**, such as Approved By, Prepared By or Recorded By, points to the User table instead. These people are signed in and doing the work themselves, so the lookup names the account that took the action. The test is whether the person acts in the app or is someone the record is about. A person the record is about stays a contact.
+
+The same goes for **staff who do the work in the app**, such as an agent assigned to a case or declaring a conflict on it. They sign in and need access to the record, and a user lookup lets an automation give it to them, such as adding the assigned agent to the case's access team. A staff member named in a role who may not use the app, such as the counsel who reviewed a subpoena, stays a contact.
 
 Each module's `DESIGN.md` lists its user lookups, so implementors know which ones are deliberate.
 

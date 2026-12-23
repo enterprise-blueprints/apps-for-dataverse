@@ -6,7 +6,7 @@
 
 This crosswalk compares the data model in the library's Inspector General investigations domain with the tables in the Investigations module. The library describes 32 entities, 3 lifecycles and 38 requirements. The module has 28 tables. This first pass compares records and their fields. It doesn't yet test the module against the library's 38 requirements.
 
-In short, the two agree on the core case file: the complaint, the investigation, the people in it, interviews, evidence and the report. The module goes deeper on evidence custody and on how allegations, findings, recommendations and recoveries connect. The library covers the work an Office of Inspector General must do around the case. That includes protecting complainants' identities and reprisal complaints, which the module has added since, and subpoenas, supervisory reviews and the semiannual report to Congress, which it doesn't have yet.
+In short, the two agree on the core case file: the complaint, the investigation, the people in it, interviews, evidence and the report. The module goes deeper on evidence custody and on how allegations, findings, recommendations and recoveries connect. The library covers the work an Office of Inspector General must do around the case. That includes protecting complainants' identities, reprisal complaints, subpoenas and supervisory reviews, which the module has added since, and the semiannual report to Congress, which it doesn't have yet.
 
 ## Records that match
 
@@ -23,6 +23,13 @@ In short, the two agree on the core case file: the complaint, the investigation,
 | Agency referral | Investigation Referral (Agency Referral) | Close | Built in 2.0.0.0: the referral starts from the intake, with an optional investigation, and has the inquiry official, independence statement and sufficiency review. It lacks the list of allegations the agency must address; Referral Summary holds them as text. |
 | Prosecutive referral | Investigation Prosecutive Referral, Investigation Judicial Action | Close | Built in 2.0.0.0: the prosecutor, district, consultation, presentation, decision and declination reason, with each indictment, plea, conviction and sentence as a judicial action. Restitution and fines are recovery records linked to the referral. The module lacks the date the Department of Justice received a case, which the semiannual report needs. |
 | Reprisal complaint | Reprisal Complaint (`appbase_InvestigationReprisalComplaint`) | Close | Built in 2.1.0.0, with every field the library lists. It links to the complainant, which carries the intake, rather than to the complaint directly, and it's a child of the complainant so it shares the complainant's protection. Its deadlines are plain dates, and a Legal Authority lookup names the law that sets them, so state and local whistleblower laws fit too. It adds the date of the disclosure, which the contributing factor test weighs. |
+| Subpoena | Subpoena (`appbase_InvestigationSubpoena`) | Close | Built for the next release, with every field the library lists. The recipient is a person or an organization, following the convention's pair of lookups. It adds a number, a status from draft to compliance, and a flag for a financial institution, which means each customer whose records are sought is owed a notice. |
+| Customer notice | Customer Notice (`appbase_InvestigationCustomerNotice`) | Close | Built for the next release, with every field the library lists. Delivery Method uses Core's choice, since in person or by mail sets a 10- or 14-day objection period. The objection due date is a plain date. |
+| Records request | Records Request (`appbase_InvestigationRecordsRequest`) | Close | Built for the next release. The office is a Core Organization Unit. The library's "refused" flag is a value of Request Status, which also covers partial answers. |
+| Case review | Case Review (`appbase_InvestigationCaseReview`) | Close | Built for the next release, with every field the library lists. Review Decision has the library's four outcomes: continue, reassign, add resources or escalate. The Cases Due for Review view lists open cases with no review in 90 days. |
+| Assignment | Assignment (`appbase_InvestigationAssignment`) | Close | Built for the next release. The agent is a user, because agents sign in to work the case. It adds the agent's role on the case: lead, co-agent or support. Investigation's Lead Investigator stays a contact. |
+| Conflict declaration | Conflict Declaration (`appbase_InvestigationConflictDeclaration`) | Close | Built for the next release. The agent is a user. It adds whether there's a conflict and whether the agent was recused, so both can be listed and counted. |
+| FBI notice | Law Enforcement Notice (`appbase_InvestigationLawEnforcementNotice`) | Close | Built for the next release, under a general name so state and local offices can record notices to a state police agency or an attorney general. The FBI field office is an account. Direction uses Core's Referral Direction, and the investigation is optional because an incoming notice can come before any case. |
 | Agency action | Investigation Recommendation, Investigation Corrective Action | Partial | The module splits the recommendation, with management's response, from the corrective action. The library has one record for the agency's action on a finding, with the amount recovered and whether it was appealed. A corrective action can also point to a reprisal complaint, as the library's agency action does. |
 | Case document | Core's Document table | Partial | Module tables link to a shared document through "Supporting Document" lookups. The library's case document has a purpose, a hash, a version, named readers and restrictions. |
 | Time entry | Investigation (hours fields) | Partial | The module keeps estimated and actual hours as totals on the case. The library records each person's hours per day. Time, Travel & Expenses already has a time entry table that could serve here. |
@@ -38,14 +45,10 @@ These are candidates to add to the module. The groups are a suggested order.
 - **Identity disclosure**, which logs each time a complainant's identity is shared, why, and with whose approval. Built in 2.0.0.0 as Investigation Identity Disclosure.
 - **Reprisal complaint**, which follows a whistleblower reprisal complaint from receipt through findings to a decision and relief. It has its own lifecycle and statutory deadlines. Built in 2.1.0.0 as Reprisal Complaint; see [Records that match](#records-that-match).
 
-**Running an investigation.**
+**Running an investigation.** Subpoenas, customer notices, records requests, case reviews, assignments, conflict declarations and FBI notices are built for the next release; see [Records that match](#records-that-match).
 
-- **Subpoena** and **Customer notice**, which cover requests for records and the notice owed to bank customers.
-- **Records request**, which asks an agency office for records or help, including refusals reported to the agency head.
-- **Case review**, the quarterly supervisory check of each open case.
-- **Assignment**, a history of which agents worked a case, so reassignments aren't lost.
-- **Conflict declaration**, each agent's statement about conflicts with a case's people.
-- **FBI notice**, which tells the FBI about criminal cases.
+**Still to decide.**
+
 - **Task** and **Message**, which cover the leads in a case and letters to complainants. Dataverse's own tasks and emails, or Process Automation's action items, may cover these. That's a design choice, not a missing table.
 
 **Reporting and oversight.**

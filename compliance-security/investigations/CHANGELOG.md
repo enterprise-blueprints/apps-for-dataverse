@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Added
+- Subpoena (`appbase_InvestigationSubpoena`): a demand for documents from a person or company outside the government, with its recipient, the records demanded, counsel's review, the signature, and the served, due and complied dates. Financial Institution flags a bank or card issuer, whose customers are owed a notice.
+- Customer Notice (`appbase_InvestigationCustomerNotice`): the Right to Financial Privacy Act notice to a bank customer whose records a subpoena seeks, with how and when it went out, the objection due date, any challenge and its result, a court-ordered delay, and any sharing of the records with another agency.
+- Records Request (`appbase_InvestigationRecordsRequest`): a request to an agency office for records or help, with its status, due date and the date a refusal was reported to the agency head.
+- Case Review (`appbase_InvestigationCaseReview`): a supervisor's quarterly check of a case, with the decision (continue, reassign, add resources or escalate), next steps and the next review date.
+- Assignment (`appbase_InvestigationAssignment`): one agent's time on a case and their role on it, so reassignments keep their history.
+- Conflict Declaration (`appbase_InvestigationConflictDeclaration`): an agent's statement about conflicts of interest with a case's people, and whether they were recused.
+- Law Enforcement Notice (`appbase_InvestigationLawEnforcementNotice`): a notice to or from another law enforcement agency about a criminal case both could investigate, such as the notice to the FBI within 30 days of opening one.
+- New choices: Investigation Subpoena Status, Investigation Records Request Status, Investigation Notice Challenge Result, Investigation Review Decision, Investigation Assignment Role and Investigation Notice Reason. Customer Notice uses Core's Delivery Method, Law Enforcement Notice uses Core's Referral Direction, and the yes or no columns use Core's Yes No.
+- A Case Management tab on the investigation form lists the case's assignments, conflict declarations, case reviews, subpoenas, records requests and law enforcement notices, and a Case Management group in the app's navigation holds all seven tables.
+- Views: Subpoenas Awaiting Compliance, Customer Notices With Objection Period Open, Overdue Records Requests, and Cases Due for Review, which lists open cases with no case review in the last 90 days.
+- The new records are shared with an investigation's Case Team, and customer notices with the people who can see their subpoena. Special Agents work subpoenas, customer notices, records requests, conflict declarations and law enforcement notices on their cases and read case reviews and assignments. Special Agents in Charge have all seven across the business unit.
+- Sample data: subpoenas, a customer notice, records requests, case reviews, assignments, conflict declarations and law enforcement notices on the sample cases. Requires Core's sample data for First County Bank, the FBI field office and the Inspector General.
+
 ## [2.1.0.0] - 2026-12-22
 
 ### Added

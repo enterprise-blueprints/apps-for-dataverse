@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{08220b56-95cd-4dd1-9773-0cc14eaa4cc6}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="862944A3-9D49-4717-A950-ECC75C0C0A0B" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="EFEE992D-9B57-40F1-8819-E96EBDD749CB" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Conflict Declaration" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5A39AAD7-AB3A-47AC-B3EF-BE3D9403AEF8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2A709C0F-CBAE-41C6-8659-7D34BDC03838}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8DD085E3-A31E-4CDB-8A51-756819DC8B04}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agent" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_agent" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_agent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{CC0DC3E4-549F-43FE-861A-1911F26C715D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Signed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_signeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_signeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{FBC85D5A-60E3-4DCF-AD56-A034EB661DD7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Has Conflict" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_hasconflict" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_hasconflict" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{D207EF8A-4932-4BA7-937E-A5F2F5D6D56D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Declared Conflicts" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_declaredconflicts" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_declaredconflicts" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

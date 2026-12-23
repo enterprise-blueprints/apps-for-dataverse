@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{4fffe26f-1430-457f-9edc-bd7e6f60f575}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_investigationlawenforcementnoticeid">
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_direction" width="100" />
+          <cell name="appbase_agencyoffice" width="180" />
+          <cell name="appbase_noticereason" width="110" />
+          <cell name="appbase_duedate" width="100" />
+          <cell name="appbase_noticedate" width="100" />
+          <cell name="appbase_investigation" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_investigationlawenforcementnotice">
+          <attribute name="appbase_investigationlawenforcementnoticeid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_direction" />
+          <attribute name="appbase_agencyoffice" />
+          <attribute name="appbase_noticereason" />
+          <attribute name="appbase_duedate" />
+          <attribute name="appbase_noticedate" />
+          <attribute name="appbase_investigation" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>2.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Law Enforcement Notices" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -547,6 +547,203 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_case_management" id="{D18C148B-C8BA-416B-9649-9A6E6E38EE8E}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Case Management" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secAssignments" id="{7F804F4D-50E1-4CD7-981B-8D22619DEB3A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Assignments" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{D912395A-7E6D-458E-A2DF-EF5EB0D01CD9}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationassignment_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationassignment_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationassignment</TargetEntityType>
+                            <ViewId>{a80af82f-21bf-414d-86c0-e6c434043875}</ViewId>
+                            <ViewIds>{a80af82f-21bf-414d-86c0-e6c434043875}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secConflictDeclarations" id="{8840A163-9AD7-482B-9292-5284C812021D}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Conflict Declarations" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{E0469287-D9B1-4857-B808-2ABAAFF64D33}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationconflictdeclaration_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationconflictdeclaration_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationconflictdeclaration</TargetEntityType>
+                            <ViewId>{da400ad3-dfd5-4258-a837-dad97f097fbd}</ViewId>
+                            <ViewIds>{da400ad3-dfd5-4258-a837-dad97f097fbd}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secCaseReviews" id="{7A370B55-355B-4037-9C30-4CF981A2850A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Case Reviews" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{38AA2945-4FF3-4BD0-A038-7B608A9899FF}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationcasereview_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationcasereview_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationcasereview</TargetEntityType>
+                            <ViewId>{0d973e1a-8b60-4038-84a1-3bcb679e2389}</ViewId>
+                            <ViewIds>{0d973e1a-8b60-4038-84a1-3bcb679e2389}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secSubpoenas" id="{95746B52-DCE5-4440-8FFE-6E304633D538}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Subpoenas" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0CC4BB3D-F24B-4BE7-B17D-DDBCB73855E1}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationsubpoena_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationsubpoena_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationsubpoena</TargetEntityType>
+                            <ViewId>{80486df5-309a-4dad-a8c6-ccb2cd130606}</ViewId>
+                            <ViewIds>{80486df5-309a-4dad-a8c6-ccb2cd130606}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secRecordsRequests" id="{1505EDC6-A1BC-4288-8B1D-88698EF32618}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Records Requests" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{F04562F4-795A-41A6-BF39-49C12DAEF727}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationrecordsrequest_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationrecordsrequest_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationrecordsrequest</TargetEntityType>
+                            <ViewId>{1d27e485-d788-4b60-9fc9-555231ce6796}</ViewId>
+                            <ViewIds>{1d27e485-d788-4b60-9fc9-555231ce6796}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secLawEnforcementNotices" id="{92C64A04-C339-4FB2-BE5D-8ECB3D396C4D}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Law Enforcement Notices" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8262F5A6-6910-41B9-B7DA-0616A2189492}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_investigationlawenforcementnotice_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_investigationlawenforcementnotice_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_investigationlawenforcementnotice</TargetEntityType>
+                            <ViewId>{45119c99-09df-49b0-8731-d6d777c0ed58}</ViewId>
+                            <ViewIds>{45119c99-09df-49b0-8731-d6d777c0ed58}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_findings" id="{D63B8BF5-96F8-4E82-AD0F-20D709BCC755}" IsUserDefined="0" locklevel="0" showlabel="true">
           <labels>
             <label description="Findings &amp; Issues" languagecode="1033" />

@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Added
+- Sample data: First County Bank, an FBI field office and an Inspector General, which Investigations' sample subpoenas and law enforcement notices use
+
 ## [1.4.0.0] - 2026-12-22
 
 ### Added

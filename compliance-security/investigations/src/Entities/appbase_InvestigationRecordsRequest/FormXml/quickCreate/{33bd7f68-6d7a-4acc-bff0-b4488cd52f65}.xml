@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{33bd7f68-6d7a-4acc-bff0-b4488cd52f65}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="A97FE387-E4D0-413C-B57B-EBE9CB099A53" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="1CFBD9E1-969A-44E7-9975-E5E284C7AED0" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Records Request" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9040E299-7BE6-47A2-86A9-AD43FFA35C62}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{FFCF28AE-D85B-409D-922F-99F1CE70A996}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_investigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_investigation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3ABE7317-77A7-41DD-BB8C-EED664C8AB3F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Office" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_office" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_office" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8EBFA76D-EF78-40ED-85EB-F713BFA3601C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Records Requested" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recordsrequested" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_recordsrequested" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{D6EC65ED-3CE8-4705-AD60-24C94AE9FF87}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Sent Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_sentdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_sentdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3473CF02-597A-490B-ABAE-BFDE7AFCA44A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_duedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_duedate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>
