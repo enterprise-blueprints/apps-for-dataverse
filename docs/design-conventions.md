@@ -8,33 +8,32 @@ These conventions apply to every module. A module's own `DESIGN.md`, next to its
 
 Modules are kept small, so an agency can compose a larger solution from only the pieces it needs. A library domain usually gets a module of its own rather than sharing one with other domains.
 
-Modules sit in layers, and a module may depend only on the layers below it:
+Modules sit in four layers, and a module may depend only on the layers below it:
 
 | Layer | Holds | May depend on |
 | --- | --- | --- |
-| Core | The main Core solution holds reference data and records every module uses, such as people, organization units, locations and fiscal periods. Area solutions beside it, such as Core Workforce and Core Financial, hold records that several domain modules in one business area share. | Main Core: nothing in this repository. An area solution: main Core only. |
-| Shared | Cross-functional features any module can use, such as process automation, knowledge management and document management. Shared modules don't hold domain records, and they don't depend on each other. | Core |
-| Domain modules | One domain's records and apps | Core and Shared |
+| Core | Reference data and records every module uses, such as people, organization units, locations and fiscal periods. | Nothing in this repository |
+| Shared | Cross-functional features any module can use, such as process automation, knowledge management and document management. Shared features don't hold domain records, and they don't depend on each other. | Core |
+| Foundation | Records that several domain modules in one business area share, such as the case, parties, filings and hearings that appeals and courts both use. Foundation solutions don't depend on each other. | Core and Shared |
+| Domain modules | One domain's records and apps | Core, Shared and Foundation |
 
 **No domain module depends on another domain module.** That covers solution dependencies, lookups, forms, views and sample data. A lookup that would point sideways or upward is dropped.
 
-### Records shared within a business area
+Each layer has its own development environment, where its solutions are unmanaged and everything below them is installed managed. See [Building and changing modules](building.md#before-you-start).
 
-When several domain modules in one business area need the same record, it goes in that area's Core solution. For example, Position belongs in Core Workforce, because Hiring, Positions and Personnel all work with positions. Contract belongs in Core Financial, because Acquisition awards contracts and Contract Administration manages them. Area solutions don't depend on each other, and the main Core doesn't depend on them. An installation includes only the area solutions its domain modules need.
+### Foundation solutions
 
-Area solutions are developed in the Core environment, next to the main Core. They sit below Shared, so their tables can't point to Shared features. A Shared feature can still point to them, and a domain module can add a column to an area table when it needs one.
+When several domain modules in one business area need the same record, it goes in that area's foundation solution, in `foundation/<area>`. For example, the case records belong in the Adjudication foundation, because Appeals and Court Case Management both work with cases. Position belongs in the Workforce foundation, because Hiring, Positions and Personnel all work with positions, and Contract belongs in the Financial foundation, because Acquisition awards contracts and Contract Administration manages them. An installation includes only the foundation solutions its domain modules need.
 
-A separate foundation layer, with its own environment between Shared and the domain modules, would let these records use Shared features too. It's left for later, because each layer needs its own development environment. If one is added, the area solutions move up to it whole, which is far easier than moving tables between solutions.
-
-Because the main Core and its area solutions are developed unmanaged in one environment, the main Core can pick up a reference to an area table without warning. Check each solution's dependencies after exporting it.
+A foundation solution can point to Shared features, but each one it depends on becomes required for every domain module above it. Keep those dependencies few and deliberate. A domain module can add a column to a foundation table when it needs one.
 
 ### Choices
 
 Before adding a choice, look for one in Core that fits, and use it when its values say what the column needs, even if its name is more general. For example, a decision that can be pending, accepted or rejected uses Core's `appbase_itemacceptancestatus`. When nothing in Core fits, a module-specific choice is fine.
 
-Global choices follow the same layering as tables. A choice that more than one area or domain module uses goes in the main Core, which everything can depend on. A choice that only one area solution or one domain module uses lives in that solution. When unsure, put it in the main Core: a choice there never creates a dependency problem, and choices cost almost nothing to carry.
+Global choices follow the same layering as tables. A choice that more than one foundation solution or domain module uses goes in Core, which everything can depend on. A choice that only one foundation solution or one domain module uses lives in that solution. When unsure, put it in Core: a choice there never creates a dependency problem, and choices cost almost nothing to carry.
 
-Before moving a choice out of the main Core, check that no other solution uses it. A choice in an area solution or a domain module must never be used by a column in another solution of the same layer or a lower one.
+Before moving a choice out of Core, check that no other solution uses it. A choice in a foundation solution or a domain module must never be used by a column in another solution of the same layer or a lower one.
 
 ### Column types
 
@@ -49,7 +48,7 @@ Before moving a choice out of the main Core, check that no other solution uses i
 Versions, changelogs and releases follow [Versions and releases](releasing.md).
 
 
-Each solution stays small, and installation stays one step: a package built with `pac package` bundles a domain module with everything below it that it needs, such as the main Core, the area solutions it uses and any Shared features, and imports them in order. Dataverse also refuses to import a solution whose dependencies are missing and names them, so a wrong order fails loudly. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of Core and Shared alone.
+Each solution stays small, and installation stays one step: a package built with `pac package` bundles a domain module with everything below it that it needs, such as Core, any Shared features and the foundation solutions it uses, and imports them in order. Dataverse also refuses to import a solution whose dependencies are missing and names them, so a wrong order fails loudly. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of the layers below it alone.
 
 ## People are contacts
 

@@ -74,10 +74,10 @@ class Solution:
     def layer(self):
         if self.rel == "shared/core":
             return 0, "Core"
-        if self.rel.startswith("shared/core-"):
-            return 1, "Core area"
         if self.rel.startswith("shared/"):
-            return 2, "Shared"
+            return 1, "Shared"
+        if self.rel.startswith("foundation/"):
+            return 2, "Foundation"
         return 3, "Domain"
 
     def released_versions(self):
@@ -169,7 +169,7 @@ def checks(sol, version=None):
             errors.append(f"Requires {name} {needed}, which isn't a solution in this repository.")
             continue
         dep_layer, dep_layer_name = dep.layer
-        if dep_layer >= my_layer and not (my_layer == 1 and dep_layer == 0):
+        if dep_layer >= my_layer:
             errors.append(f"Requires {dep.display_name}, but a {my_layer_name} solution can't depend on a {dep_layer_name} solution.")
         released = dep.released_versions()
         if not any(vtuple(r) >= vtuple(needed) for r in released):

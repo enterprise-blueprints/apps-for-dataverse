@@ -39,6 +39,7 @@ LIBRARY = "https://enterprise-blueprints.github.io/"
 
 AREAS = {
     "shared": "Shared features",
+    "foundation": "Foundation",
     "administrative": "Administrative",
     "compliance-security": "Compliance and security",
     "external-engagement": "External engagement",
@@ -149,7 +150,7 @@ def releases(sol):
 # ---------- Build ----------
 
 def area_of(sol):
-    if sol.rel == "shared/core" or sol.rel.startswith("shared/core-"):
+    if sol.rel == "shared/core":
         return "core", "Core"
     top = sol.rel.split("/")[0]
     return top, AREAS.get(top, top.replace("-", " ").capitalize())

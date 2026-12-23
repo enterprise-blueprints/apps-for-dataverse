@@ -24,7 +24,8 @@ Each script's docstring has an example. Write a short script for each change tha
   | --- | --- | --- |
   | CORE | Core | |
   | SHARED | Shared features | Core |
-  | APPS | Domain modules | Core, Shared features |
+  | FOUNDATION | Foundation solutions | Core, and the Shared features they use |
+  | APPS | Domain modules | Core, Shared features, foundation solutions |
 
 - **Set up the tools.**
   - Install the [Power Platform CLI](https://learn.microsoft.com/power-platform/developer/cli/introduction) (`pac`). The Power Platform Tools extension for VS Code bundles one.

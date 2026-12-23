@@ -83,6 +83,8 @@ These are candidates to offer the library, mostly for courts and hearing offices
 
 ## Decisions this crosswalk raises
 
+*Decided since:* the module splits. The records every forum shares go in an Adjudication foundation solution, this module becomes Appeals, for agency appeals boards, ALJ hearing offices and appellate courts, and a Court Case Management module for state and local trial courts follows; see the [backlog](../backlog.md#domains). The decisions below still apply, but the first round divides between the foundation and Appeals.
+
 Each decision below is *proposed* until the maintainer decides it. New tables, columns and choices go to the maintainer for review before they're built.
 
 1. **Rebuild the tables under forum-neutral names.** *Proposed.* "Court Case" misleads a board or a hearing office. Recreate the tables with the module's subject in front, following the [naming convention](../design-conventions.md#column-types), such as `appbase_AdjudicationCase`, `appbase_AdjudicationFiling` and `appbase_AdjudicationHearing`. Display names drop the subject where the name is clear on its own, as Investigations' Subpoena does. The case would be "Adjudication Case", because Dataverse already has a table called Case. While recreating them, rework the columns and choices that came from the general court model.

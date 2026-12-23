@@ -83,7 +83,7 @@ function tiles(items, here) {
 
 // ---------- Home ----------
 
-const AREA_ORDER = ['core', 'shared', 'administrative', 'compliance-security', 'external-engagement', 'financial', 'government', 'operations', 'workforce']
+const AREA_ORDER = ['core', 'shared', 'foundation', 'administrative', 'compliance-security', 'external-engagement', 'financial', 'government', 'operations', 'workforce']
 function moduleCard(m) {
   const latest = m.releases[0]
   return `<a href="#${m.key}" class="card area-${esc(m.area)}"><div class="line">${badge(m.icon, 32)}<span class="kicker">${esc(m.areaTitle)}</span></div>
@@ -101,12 +101,13 @@ function home() {
   const groups = []
   const add = (id, title, lead, list) => list.length && groups.push(`<section class="catalog" id="${id}"><h2>${esc(title)}</h2>${lead ? `<p class="section-lead">${esc(lead)}</p>` : ''}<div class="cards">${list.map(moduleCard).join('')}</div></section>`)
   const order = m => AREA_ORDER.indexOf(m.area)
-  add('foundation', 'Core and shared features', 'Install Core first. Every other module builds on its shared records and choices, and shared features add what several modules use.', SITE.modules.filter(m => m.area === 'core' || m.area === 'shared'))
-  add('domains', 'Domain modules', 'Each domain module covers one area of agency work. Install only the ones you need.', SITE.modules.filter(m => m.area !== 'core' && m.area !== 'shared').sort((a, b) => order(a) - order(b)))
+  add('base', 'Core and shared features', 'Install Core first. Every other module builds on its shared records and choices, and shared features add what several modules use.', SITE.modules.filter(m => m.area === 'core' || m.area === 'shared'))
+  add('foundation', 'Foundation solutions', 'Each foundation solution holds the records several domain modules in one area share, such as the case records that appeals and courts both use. A domain module brings the ones it needs.', SITE.modules.filter(m => m.area === 'foundation'))
+  add('domains', 'Domain modules', 'Each domain module covers one area of agency work. Install only the ones you need.', SITE.modules.filter(m => !['core', 'shared', 'foundation'].includes(m.area)).sort((a, b) => order(a) - order(b)))
   $('view').innerHTML = `<div id="results" aria-live="polite"></div><div id="catalog">${groups.join('')}</div>`
   $('bands').innerHTML = `<section class="section-band section-band--muted" aria-labelledby="layersHeading"><div class="wrap">
-  <div class="section-intro"><h2 id="layersHeading">How the modules fit together</h2><p>The modules come in three layers. An agency installs Core, then any shared features a module needs, then only the domain modules it uses. A domain module depends on Core and shared features, never on another domain module.</p></div>
-  <ol class="steps"><li><strong>Core</strong> holds the records every module shares, such as organization units, locations, programs and people.</li><li><strong>Shared features</strong> add capabilities several modules use, such as knowledge articles.</li><li><strong>Domain modules</strong> each cover one area of agency work, such as investigations or asset management.</li></ol>
+  <div class="section-intro"><h2 id="layersHeading">How the modules fit together</h2><p>The modules come in four layers. An agency installs Core, then any shared features and foundation solutions a module needs, then only the domain modules it uses. A domain module depends on the layers below it, never on another domain module.</p></div>
+  <ol class="steps"><li><strong>Core</strong> holds the records every module shares, such as organization units, locations, programs and people.</li><li><strong>Shared features</strong> add capabilities several modules use, such as knowledge articles.</li><li><strong>Foundation solutions</strong> hold the records several domain modules in one area share, such as cases that appeals and courts both use.</li><li><strong>Domain modules</strong> each cover one area of agency work, such as investigations or asset management.</li></ol>
   <p class="hero__actions"><a class="button button--primary" href="#docs/design-conventions">Read the design conventions</a><a class="button" href="${esc(SITE.library)}" rel="noopener">Explore the library ${ext}</a></p></div></section>
   <section class="section-band" aria-labelledby="sourceHeading"><div class="wrap"><div class="section-intro"><p class="kicker">Built from the source</p><h2 id="sourceHeading">What you see is what installs</h2><p>Every module page is generated from the solution files in the repository: the tables, columns, choices, forms, views and navigation are the ones the solution installs. Where a column has no description yet, the page says so, and filling those in is ongoing work.</p></div></div></section>`
   const q = $('query')
@@ -158,7 +159,7 @@ function moduleHeader(m, tab, extraCrumbs = []) {
   <nav class="tabs" aria-label="${esc(m.title)} pages">${MODULE_TABS.map(([k, title]) => `<a href="#${m.key}${k ? '/' + k : ''}"${k === tab ? ' class="active" aria-current="page"' : ''}>${title}${counts[k] != null ? ` <span class="count">${counts[k]}</span>` : ''}</a>`).join('')}</nav>`
 }
 
-const kicker = m => m.area === 'core' ? 'Foundation · installs first' : m.area === 'shared' ? 'Shared feature' : `${m.areaTitle} · Domain module`
+const kicker = m => m.area === 'core' ? 'Core · installs first' : m.area === 'shared' ? 'Shared feature' : m.area === 'foundation' ? 'Foundation solution' : `${m.areaTitle} · Domain module`
 
 // The module's downloads, requirements, library links and source. On a wide screen the Details panel
 // starts on these; on a narrow one they sit on the page.

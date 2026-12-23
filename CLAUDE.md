@@ -2,7 +2,7 @@
 
 Dataverse solutions for public sector agencies, continuing Microsoft's archived FAST project (microsoft/industry-apps). Each module serves a domain in the Enterprise Blueprints library.
 
-- `shared/core` and `shared/core-*` are Core and its area solutions. The other folders under `shared/` are Shared features. The remaining top-level folders (`administrative`, `compliance-security`, `workforce` and so on) hold domain modules. Each solution's unpacked source is in its `src` folder, with its `.cdsproj` alongside.
+- `shared/core` is Core, and the other folders under `shared/` are Shared features. `foundation/` holds foundation solutions, which hold the records several domain modules in one business area share. The remaining top-level folders (`administrative`, `compliance-security`, `workforce` and so on) hold domain modules. Each solution's unpacked source is in its `src` folder, with its `.cdsproj` alongside.
 - `docs/backlog.md` lists what's next. `docs/design-conventions.md` sets the rules for tables, columns, choices and layering. `docs/building.md` gives the build workflow and its pitfalls. `docs/releasing.md` covers versions and changelogs. `docs/crosswalks/` compares modules with the library. `site/` and `.scripts/site/build.py` generate the docs site from the solution source; GitHub Pages deploys it on each push to `main` (see the end of `docs/building.md`).
 - To change a module, use the `change-a-module` skill.
 

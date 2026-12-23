@@ -38,7 +38,7 @@ Each solution has a `CHANGELOG.md` in the [Keep a Changelog](https://keepachange
 
 A solution's `Solution.xml` lists the other solutions it requires, with the version installed in the dev environment it was exported from. A managed package can't install until those versions, or later ones, are installed.
 
-- Release in layer order: Core first, then Core area solutions, then Shared features, then domain modules.
+- Release in layer order: Core first, then Shared features, then foundation solutions, then domain modules.
 - A solution can only require released versions. If it requires a dev build, such as Core 1.2.1.1, release that solution first. Or install a released version in the dev environment and sync again, so the requirement changes.
 - Requirements follow the [layering rule](design-conventions.md#small-modules-in-layers). The release check fails a domain module that requires another domain module, or a Shared feature that requires another Shared feature.
 
