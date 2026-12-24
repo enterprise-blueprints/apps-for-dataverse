@@ -20,6 +20,14 @@
       <issystem>0</issystem>
       <teamtemplatename>Adjudication Case Team</teamtemplatename>
     </teamtemplate>
+    <teamtemplate teamtemplateid="13df30b7-4fff-f111-a2ce-000d3a343d3e">
+      <entitylogicalname>appbase_adjudicationinternalnote</entitylogicalname>
+      <defaultaccessrightsmask>1</defaultaccessrightsmask>
+      <description>The people the author lets read an internal note. Adding someone requires Read on internal notes.</description>
+      <iscustomizable>1</iscustomizable>
+      <issystem>0</issystem>
+      <teamtemplatename>Internal Note Readers</teamtemplatename>
+    </teamtemplate>
   </teamtemplates>
   <EntityDataProviders />
   <Languages>

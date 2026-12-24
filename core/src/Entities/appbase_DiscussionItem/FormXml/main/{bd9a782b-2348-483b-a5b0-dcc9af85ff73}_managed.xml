@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{B5F75E20-A2B2-46B9-9407-2FA342D89D7A}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{21EF5F23-8CAC-4117-9CE3-4CA80134C58D}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{5A42663D-85AF-41F2-9390-669E27E4C3C4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Discussion Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_discussionnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_discussionnumber" disabled="false" />
                       </cell>
                       <cell id="{E1392658-5F3B-4443-A004-C2536BDE6CD7}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="General Category" languagecode="1033" />
                         </labels>
                         <control id="appbase_generalcategory" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_generalcategory" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{117A4BB9-4386-4DF0-8157-3A2A1D74072A}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Priority" languagecode="1033" />
                         </labels>
                         <control id="appbase_priority" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_priority" disabled="false" />
                       </cell>
                       <cell id="{AF0B1F93-D5AE-4965-93C6-986AD708A594}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Action Status" languagecode="1033" />
                         </labels>
                         <control id="appbase_actionstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_actionstatus" disabled="false" />
                       </cell>
@@ -77,13 +77,13 @@
                     <row>
                       <cell id="{672B45ED-C49C-461C-A012-524CA50665A8}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Raised By" languagecode="1033" />
                         </labels>
                         <control id="appbase_raisedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_raisedby" disabled="false" />
                       </cell>
                       <cell id="{56461D54-E4B2-492D-8BB5-AC04F4B15E6F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Raised Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_raiseddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_raiseddate" disabled="false" />
                       </cell>
@@ -91,13 +91,13 @@
                     <row>
                       <cell id="{1780EC0E-46B0-43E8-AAAE-AA85F6200458}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Parent Discussion Item" languagecode="1033" />
                         </labels>
                         <control id="appbase_parentdiscussionitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_parentdiscussionitem" disabled="false" />
                       </cell>
                       <cell id="{0143A136-0C49-4D48-B295-EFB1659A53F8}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Related Decision" languagecode="1033" />
                         </labels>
                         <control id="appbase_relateddecision" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_relateddecision" disabled="false" />
                       </cell>
@@ -145,7 +145,7 @@
                     <row>
                       <cell id="{16502D08-BF33-403F-A189-9D625EF5014F}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -175,7 +175,7 @@
                     <row>
                       <cell id="{80D68067-4E8F-43BC-B65D-05FE40EC8AF3}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Discussion Notes" languagecode="1033" />
                         </labels>
                         <control id="appbase_discussionnotes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_discussionnotes" disabled="false" />
                       </cell>
@@ -194,7 +194,7 @@
                     <row>
                       <cell id="{1BDA1E83-D7F6-4BE0-9294-2AF7F90795E2}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Outcome" languagecode="1033" />
                         </labels>
                         <control id="appbase_outcome" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_outcome" disabled="false" />
                       </cell>
@@ -229,13 +229,13 @@
             </cell>
             <cell id="{a27a1ad3-1f19-4fd1-9e61-3529eeb27c3b}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Parent Discussion Item" languagecode="1033" />
               </labels>
               <control id="header_appbase_parentdiscussionitem" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_parentdiscussionitem" disabled="false" />
             </cell>
             <cell id="{02b3d0bb-ea4d-4355-ab5f-f243c2bb829c}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Action Status" languagecode="1033" />
               </labels>
               <control id="header_appbase_actionstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_actionstatus" disabled="false" />
             </cell>

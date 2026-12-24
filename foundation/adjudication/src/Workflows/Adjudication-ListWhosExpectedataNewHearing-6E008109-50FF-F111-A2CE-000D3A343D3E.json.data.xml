@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{6e008109-50ff-f111-a2ce-000d3a343d3e}" Name="Adjudication - List Who's Expected at a New Hearing" Description="When a hearing is created, adds an Expected appearance for each current party on the case, so the courtroom clerk can check them in. For each party whose contact needs an interpreter, it also adds a Requested interpreter request in their preferred language, for the coordinator to book. A rescheduled hearing is a new hearing, so it gets its own. The clerk adds witnesses and others by hand." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Adjudication-ListWhosExpectedataNewHearing-6E008109-50FF-F111-A2CE-000D3A343D3E.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.3</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Adjudication - List Who's Expected at a New Hearing" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a hearing is created, adds an Expected appearance for each current party on the case, so the courtroom clerk can check them in. For each party whose contact needs an interpreter, it also adds a Requested interpreter request in their preferred language, for the coordinator to book. A rescheduled hearing is a new hearing, so it gets its own. The clerk adds witnesses and others by hand." />
+  </Descriptions>
+</Workflow>

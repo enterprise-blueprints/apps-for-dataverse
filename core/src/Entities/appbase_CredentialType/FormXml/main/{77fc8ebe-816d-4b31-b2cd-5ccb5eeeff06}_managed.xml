@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{2CC1CBE3-DD26-4D47-8EAF-F719B6E7F097}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{3156B29E-C6AC-425F-8BDE-8F9465C70213}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{EA51FB1D-0215-4631-A1A1-D9B70AD7A6D0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Credential Code" languagecode="1033" />
                         </labels>
                         <control id="appbase_credentialcode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_credentialcode" disabled="false" />
                       </cell>
                       <cell id="{66C98FAC-7F79-45A4-889B-8E77FAAB0482}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="General Category" languagecode="1033" />
                         </labels>
                         <control id="appbase_generalcategory" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_generalcategory" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{3D01B86F-1176-40A6-966B-0113C8959CBC}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Issuing Authority" languagecode="1033" />
                         </labels>
                         <control id="appbase_issuingauthority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_issuingauthority" disabled="false" />
                       </cell>
                       <cell id="{1CB8A502-0675-4022-B26D-A68C61755FA4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Related Competency" languagecode="1033" />
                         </labels>
                         <control id="appbase_relatedcompetency" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_relatedcompetency" disabled="false" />
                       </cell>
@@ -77,13 +77,13 @@
                     <row>
                       <cell id="{54A64BA6-DA19-48D8-8CD8-F17925652439}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Requires Renewal" languagecode="1033" />
                         </labels>
                         <control id="appbase_requiresrenewal" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_requiresrenewal" disabled="false" />
                       </cell>
                       <cell id="{1A7E2B94-3063-449C-8C69-1B3C7E17DC16}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Parent Credential Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_parentcredentialtype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_parentcredentialtype" disabled="false" />
                       </cell>
@@ -131,7 +131,7 @@
                     <row>
                       <cell id="{C9AF76E0-582C-45DA-94A2-6A2EC0D1E69C}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -161,13 +161,13 @@
                     <row>
                       <cell id="{EF043F8D-125F-436F-B2B8-2629EE65F727}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Typical Validity Period (Months)" languagecode="1033" />
                         </labels>
                         <control id="appbase_typicalvalidityperiodmonths" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_typicalvalidityperiodmonths" disabled="false" />
                       </cell>
                       <cell id="{6D474779-22C4-4502-9377-6184850AC57B}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Renewal Frequency (Months)" languagecode="1033" />
                         </labels>
                         <control id="appbase_renewalfrequencymonths" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_renewalfrequencymonths" disabled="false" />
                       </cell>
@@ -183,7 +183,7 @@
                     <row>
                       <cell id="{8BE50AE8-4836-47BC-8B7B-94EBB0C03727}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Requirements" languagecode="1033" />
                         </labels>
                         <control id="appbase_requirements" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_requirements" disabled="false" />
                       </cell>
@@ -261,7 +261,7 @@
             </cell>
             <cell id="{3f9de674-e46a-40cd-bbda-46ad19265d43}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Parent Credential Type" languagecode="1033" />
               </labels>
               <control id="header_appbase_parentcredentialtype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_parentcredentialtype" disabled="false" />
             </cell>

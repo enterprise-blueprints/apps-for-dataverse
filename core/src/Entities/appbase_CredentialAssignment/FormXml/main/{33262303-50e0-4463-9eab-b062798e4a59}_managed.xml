@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{D33143C5-29A7-4C72-8BD7-AB9BA6215250}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{003C80C3-6367-40B9-B26D-D0E390B1BF22}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{AC91B180-AADE-44FA-92AD-E0564EE9A925}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Credential Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_credentialtype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_credentialtype" disabled="false" />
                       </cell>
                       <cell id="{0DC7786F-965E-4C00-AE03-D74E86B79408}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Person" languagecode="1033" />
                         </labels>
                         <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{F6C7195C-EADE-4AD7-8C2E-F359EE8F9349}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Credential Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_credentialnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_credentialnumber" disabled="false" />
                       </cell>
                       <cell id="{36084EEF-98FA-49BE-8A20-A562AADC9CE4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Certification Status" languagecode="1033" />
                         </labels>
                         <control id="appbase_certificationstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_certificationstatus" disabled="false" />
                       </cell>
@@ -85,13 +85,13 @@
                     <row>
                       <cell id="{2EB2901B-565E-45D1-998F-54856A167364}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Issue Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_issuedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_issuedate" disabled="false" />
                       </cell>
                       <cell id="{3B16DD59-4A3A-46C9-8CFD-0A7B73F99A77}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Expiration Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_expirationdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_expirationdate" disabled="false" />
                       </cell>
@@ -99,7 +99,7 @@
                     <row>
                       <cell id="{A802F3C6-201A-45D5-ACCE-CF8FFC17E8AB}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Renewal Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_renewaldate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_renewaldate" disabled="false" />
                       </cell>
@@ -131,7 +131,7 @@
                     <row>
                       <cell id="{3BB00362-A0F4-4AF7-81B4-610FD5C000D1}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Supporting Document" languagecode="1033" />
                         </labels>
                         <control id="appbase_supportingdocument" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_supportingdocument" disabled="false" />
                       </cell>
@@ -168,7 +168,7 @@
             </cell>
             <cell id="{84ff1e89-ad70-48bd-b964-d2174227505d}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Certification Status" languagecode="1033" />
               </labels>
               <control id="header_appbase_certificationstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_certificationstatus" disabled="false" />
             </cell>

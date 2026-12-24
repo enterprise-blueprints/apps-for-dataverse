@@ -23,7 +23,10 @@
     "Person": {
       "tables": [
         "contact"
-      ]
+      ],
+      "fields": {
+        "language": "appbase_preferredlanguage"
+      }
     },
     "Party": {
       "tables": [
@@ -31,7 +34,10 @@
       ],
       "fields": {
         "eServiceConsent": "appbase_servicemethod",
-        "role": "appbase_partyrole"
+        "role": "appbase_partyrole",
+        "noticeRole": "appbase_noticerole",
+        "custodyStatus": "appbase_incustody",
+        "needsInterpreter": null
       }
     },
     "Representation": {
@@ -270,6 +276,70 @@
         "kind": "appbase_bondkind",
         "filedAt": "appbase_fileddate",
         "releasedAt": "appbase_releaseddate"
+      }
+    },
+    "Interpreter request": {
+      "tables": [
+        "appbase_adjudicationinterpreterrequest"
+      ],
+      "fields": {
+        "partyId": "appbase_caseparty",
+        "hearingId": "appbase_hearing",
+        "language": "appbase_language",
+        "interpreter": "appbase_interpreter",
+        "bookedAt": "appbase_bookeddate",
+        "provided": "appbase_interpreterstatus"
+      }
+    },
+    "Accommodation request": {
+      "tables": [
+        "appbase_adjudicationaccommodationrequest"
+      ],
+      "fields": {
+        "partyId": "appbase_caseparty",
+        "hearingId": "appbase_hearing",
+        "request": "appbase_request",
+        "decision": "appbase_accommodationdecision",
+        "decidedAt": "appbase_decideddate",
+        "decidedBy": "appbase_decidedby"
+      }
+    },
+    "Appearance": {
+      "tables": [
+        "appbase_adjudicationappearance"
+      ],
+      "fields": {
+        "hearingId": "appbase_hearing",
+        "partyId": "appbase_caseparty",
+        "checkedInAt": "appbase_checkedindatetime",
+        "appeared": "appbase_appearancestatus",
+        "mode": "appbase_participationmode"
+      }
+    },
+    "Access restriction": {
+      "tables": [
+        "appbase_adjudicationaccessrestriction"
+      ],
+      "fields": {
+        "documentId": "appbase_document",
+        "level": "appbase_restrictionlevel",
+        "basis": "appbase_restrictionbasis",
+        "orderId": "appbase_orderingorder",
+        "effectiveAt": "appbase_effectivedate",
+        "endsAt": "appbase_scheduledenddate",
+        "endsWhen": "appbase_endcondition"
+      }
+    },
+    "Note": {
+      "tables": [
+        "appbase_adjudicationinternalnote"
+      ],
+      "fields": {
+        "subjectRef": "appbase_hearing",
+        "author": "ownerid",
+        "audience": null,
+        "text": "appbase_text",
+        "createdAt": "createdon"
       }
     }
   }

@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{7fb3f700-e9f0-42f8-bb84-c00359e2166f}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="B721FE5E-AE8F-4A9D-935B-04FE1ACAAE17" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="8FD57ABE-4BAB-4DC0-8F5A-8F50D2B7D42D" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Appearance" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{094FD47E-40F5-4682-B93A-0C470468A0B1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{812E7E63-A917-4F6D-890C-C5CC2A51D7BC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4E9379FA-18C6-4287-9C3C-2DA470854687}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Hearing" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_hearing" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_hearing" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3F3EBA64-F9EC-4EC2-A6F7-21675303EC75}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{D0ECB078-DBE4-4EB6-8B60-DCA139FDB8D2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_caseparty" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_caseparty" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{AF4DA2C8-5382-44BC-A291-CAAF40343A5B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Appearance Capacity" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_appearancecapacity" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_appearancecapacity" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6D3CCDD4-4DD2-456A-8625-CB9F87C22733}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Participation Mode" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_participationmode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_participationmode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{22CC20AA-DA2D-4B9B-9258-7B45E655E4D9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Appearance Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_appearancestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_appearancestatus" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

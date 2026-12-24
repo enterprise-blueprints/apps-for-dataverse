@@ -4,6 +4,8 @@
   <IsAutoAssigned>0</IsAutoAssigned>
   <Description>Runs the office or court: every adjudication record across the business unit, including delete, assign and share, adjudicator assignments, conflict declarations and case types.</Description>
   <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_AdjudicationAccessRestriction" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationAppearance" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationAssignment" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationCase" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationCaseType" level="Global" />
@@ -15,11 +17,15 @@
     <RolePrivilege name="prvAppendappbase_AdjudicationDocketEntry" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationFiling" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationInterpreterRequest" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationMotion" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationOrder" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationParty" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationRepresentation" level="Local" />
     <RolePrivilege name="prvAppendappbase_AdjudicationSession" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationAccessRestriction" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationAppearance" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationAssignment" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationCase" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationCaseType" level="Global" />
@@ -31,11 +37,15 @@
     <RolePrivilege name="prvAppendToappbase_AdjudicationDocketEntry" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationFiling" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationInterpreterRequest" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationMotion" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationOrder" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationParty" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationRepresentation" level="Local" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationSession" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdjudicationAccessRestriction" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdjudicationAppearance" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationAssignment" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationCase" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationCondition" level="Local" />
@@ -46,11 +56,14 @@
     <RolePrivilege name="prvAssignappbase_AdjudicationDocketEntry" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationFiling" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdjudicationInterpreterRequest" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationMotion" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationOrder" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationParty" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationRepresentation" level="Local" />
     <RolePrivilege name="prvAssignappbase_AdjudicationSession" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationAccessRestriction" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationAppearance" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationAssignment" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationCase" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationCaseType" level="Global" />
@@ -62,12 +75,16 @@
     <RolePrivilege name="prvCreateappbase_AdjudicationDocketEntry" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationFiling" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationInterpreterRequest" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationMotion" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationOrder" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationParty" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationRepresentation" level="Local" />
     <RolePrivilege name="prvCreateappbase_AdjudicationSession" level="Local" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_AdjudicationAccessRestriction" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AdjudicationAppearance" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationAssignment" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationCase" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationCaseType" level="Global" />
@@ -79,11 +96,15 @@
     <RolePrivilege name="prvDeleteappbase_AdjudicationDocketEntry" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationFiling" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvDeleteappbase_AdjudicationInterpreterRequest" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationMotion" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationOrder" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationParty" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationRepresentation" level="Local" />
     <RolePrivilege name="prvDeleteappbase_AdjudicationSession" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationAccessRestriction" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationAppearance" level="Local" />
     <RolePrivilege name="prvReadappbase_AdjudicationAssignment" level="Local" />
     <RolePrivilege name="prvReadappbase_AdjudicationCase" level="Local" />
     <RolePrivilege name="prvReadappbase_AdjudicationCaseType" level="Global" />
@@ -95,6 +116,8 @@
     <RolePrivilege name="prvReadappbase_AdjudicationDocketEntry" level="Local" />
     <RolePrivilege name="prvReadappbase_AdjudicationFiling" level="Local" />
     <RolePrivilege name="prvReadappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationInterpreterRequest" level="Local" />
     <RolePrivilege name="prvReadappbase_AdjudicationMotion" level="Local" />
     <RolePrivilege name="prvReadappbase_AdjudicationOrder" level="Local" />
     <RolePrivilege name="prvReadappbase_AdjudicationParty" level="Local" />
@@ -107,6 +130,8 @@
     <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
     <RolePrivilege name="prvReadSharePointData" level="Global" />
     <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_AdjudicationAccessRestriction" level="Local" />
+    <RolePrivilege name="prvShareappbase_AdjudicationAppearance" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationAssignment" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationCase" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationCondition" level="Local" />
@@ -117,11 +142,15 @@
     <RolePrivilege name="prvShareappbase_AdjudicationDocketEntry" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationFiling" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvShareappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvShareappbase_AdjudicationInterpreterRequest" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationMotion" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationOrder" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationParty" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationRepresentation" level="Local" />
     <RolePrivilege name="prvShareappbase_AdjudicationSession" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationAccessRestriction" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationAppearance" level="Local" />
     <RolePrivilege name="prvWriteappbase_AdjudicationAssignment" level="Local" />
     <RolePrivilege name="prvWriteappbase_AdjudicationCase" level="Local" />
     <RolePrivilege name="prvWriteappbase_AdjudicationCaseType" level="Global" />
@@ -133,6 +162,8 @@
     <RolePrivilege name="prvWriteappbase_AdjudicationDocketEntry" level="Local" />
     <RolePrivilege name="prvWriteappbase_AdjudicationFiling" level="Local" />
     <RolePrivilege name="prvWriteappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationInterpreterRequest" level="Local" />
     <RolePrivilege name="prvWriteappbase_AdjudicationMotion" level="Local" />
     <RolePrivilege name="prvWriteappbase_AdjudicationOrder" level="Local" />
     <RolePrivilege name="prvWriteappbase_AdjudicationParty" level="Local" />

@@ -19,3 +19,7 @@
 - Security roles: Court - Mediator and Court - Probate Examiner. Court - Clerk, Court - Judge and Court - Supervisor cover the new tables.
 - The app's Court Party form, Family and Probate tabs on the Court Case form, and Family and Probate groups in the site map, with the foundation's Conditions under Record.
 - Sample data: a protection order case and the custody case that follows it, a guardianship and an estate, with family and probate case types.
+- Participation and confidentiality. Columns on the foundation's Case Party: In Custody and Custody Facility, on the Court Party form with Notice Role and Address Confidential.
+- An Access tab on the Court Case form, with access restrictions, interpreter requests and internal notes, and an Access group in the site map, with interpreter requests, accommodation requests and access restrictions. Appearances are under Calendar and Internal Notes under Record.
+- Sample data: a sealed exhibit in the custody case and the order that seals it, the protection order case's confidential information form and Elena Varga's confidential address, the guardianship's confidential capacity declaration, an heir with a Required notice role in the estate, and the judge's note on the custody case.
+

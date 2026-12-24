@@ -1,0 +1,95 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Every_day": {
+          "type": "Recurrence",
+          "description": "Runs once a day, early in the morning.",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "schedule": {
+              "hours": [
+                "5"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_the_restrictions_due_to_end": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_adjudicationaccessrestrictions",
+              "$select": "appbase_adjudicationaccessrestrictionid,appbase_scheduledenddate",
+              "$filter": "appbase_restrictionstatus eq 147130274 and appbase_scheduledenddate le @{formatDateTime(utcNow(), 'yyyy-MM-dd')}"
+            }
+          }
+        },
+        "For_each_restriction": {
+          "type": "Foreach",
+          "runAfter": {
+            "List_the_restrictions_due_to_end": [
+              "Succeeded"
+            ]
+          },
+          "foreach": "@outputs('List_the_restrictions_due_to_end')?['body/value']",
+          "actions": {
+            "End_the_restriction": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationaccessrestrictions",
+                  "recordId": "@items('For_each_restriction')?['appbase_adjudicationaccessrestrictionid']",
+                  "item/appbase_restrictionstatus": 147130275,
+                  "item/appbase_endeddate": "@items('For_each_restriction')?['appbase_scheduledenddate']",
+                  "item/appbase_endedreason": "Ended on its scheduled end date."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

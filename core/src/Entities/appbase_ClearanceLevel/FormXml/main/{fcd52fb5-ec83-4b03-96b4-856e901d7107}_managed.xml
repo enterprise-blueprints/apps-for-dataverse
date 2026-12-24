@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{E363072F-5552-48B9-8FC6-A966AFFC34F0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{2096F063-38B6-4DA8-8D2B-E7B4BA4A1202}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{B9E66EBE-3604-45AF-B090-62F54D93A8DB}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Clearance Code" languagecode="1033" />
                         </labels>
                         <control id="appbase_clearancecode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_clearancecode" disabled="false" />
                       </cell>
                       <cell id="{48401741-D820-42FC-B177-022BE68E78F1}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Security Level" languagecode="1033" />
                         </labels>
                         <control id="appbase_securitylevel" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_securitylevel" disabled="false" />
                       </cell>
@@ -71,7 +71,7 @@
                     <row>
                       <cell id="{DDFD4CF7-4492-4D46-A7CB-458043A4D4E1}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>

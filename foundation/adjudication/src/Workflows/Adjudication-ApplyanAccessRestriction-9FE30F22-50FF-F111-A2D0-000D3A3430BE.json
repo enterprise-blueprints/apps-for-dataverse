@@ -1,0 +1,157 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_restriction_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a restriction is added, or its status, level, filing or document changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_adjudicationaccessrestriction",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_restrictionstatus,appbase_restrictionlevel,appbase_filing,appbase_document"
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_the_whole-case_restrictions_in_effect": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_adjudicationaccessrestrictions",
+              "$select": "appbase_restrictionlevel",
+              "$top": 1,
+              "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and _appbase_filing_value eq null and _appbase_document_value eq null and appbase_restrictionstatus eq 147130274",
+              "$orderby": "appbase_restrictionlevel desc"
+            }
+          }
+        },
+        "Set_the_case's_access": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "List_the_whole-case_restrictions_in_effect": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_adjudicationcases",
+              "recordId": "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
+              "item/appbase_caseaccess": "@if(empty(outputs('List_the_whole-case_restrictions_in_effect')?['body/value']), 147130025, if(equals(first(outputs('List_the_whole-case_restrictions_in_effect')?['body/value'])?['appbase_restrictionlevel'], 147130268), 147130228, if(equals(first(outputs('List_the_whole-case_restrictions_in_effect')?['body/value'])?['appbase_restrictionlevel'], 147130269), 147130026, 147130027)))"
+            }
+          }
+        },
+        "Is_it_on_a_filing": {
+          "type": "If",
+          "runAfter": {
+            "Set_the_case's_access": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_appbase_filing_value']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "List_the_filing's_restrictions_in_effect": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationaccessrestrictions",
+                  "$select": "appbase_adjudicationaccessrestrictionid",
+                  "$top": 1,
+                  "$filter": "_appbase_filing_value eq @{triggerOutputs()?['body/_appbase_filing_value']} and appbase_restrictionstatus eq 147130274"
+                }
+              }
+            },
+            "Set_the_filing's_Is_Public": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "List_the_filing's_restrictions_in_effect": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationfilings",
+                  "recordId": "@triggerOutputs()?['body/_appbase_filing_value']",
+                  "item/appbase_ispublic": "@if(empty(outputs('List_the_filing's_restrictions_in_effect')?['body/value']), 147130008, 147130009)"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

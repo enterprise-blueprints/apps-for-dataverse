@@ -137,9 +137,11 @@
   <EntityRelationship Name="business_unit_appbase_personneltype" />
   <EntityRelationship Name="business_unit_appbase_privacyconsent" />
   <EntityRelationship Name="business_unit_appbase_product" />
+  <EntityRelationship Name="business_unit_appbase_program" />
   <EntityRelationship Name="business_unit_appbase_riskitem" />
   <EntityRelationship Name="business_unit_appbase_stateorprovince" />
   <EntityRelationship Name="contact_appbase_ActionItems" />
+  <EntityRelationship Name="contact_PreferredLanguage" />
   <EntityRelationship Name="interactionforemail_appbase_ActionItems" />
   <EntityRelationship Name="knowledgearticle_appbase_ActionItems" />
   <EntityRelationship Name="knowledgebaserecord_appbase_ActionItems" />
@@ -183,6 +185,8 @@
   <EntityRelationship Name="lk_appbase_jobseries_modifiedby" />
   <EntityRelationship Name="lk_appbase_judicialdistrict_createdby" />
   <EntityRelationship Name="lk_appbase_judicialdistrict_modifiedby" />
+  <EntityRelationship Name="lk_appbase_language_createdby" />
+  <EntityRelationship Name="lk_appbase_language_modifiedby" />
   <EntityRelationship Name="lk_appbase_legalamendment_createdby" />
   <EntityRelationship Name="lk_appbase_legalamendment_modifiedby" />
   <EntityRelationship Name="lk_appbase_legalauthority_createdby" />
@@ -209,6 +213,8 @@
   <EntityRelationship Name="lk_appbase_privacyconsent_modifiedby" />
   <EntityRelationship Name="lk_appbase_product_createdby" />
   <EntityRelationship Name="lk_appbase_product_modifiedby" />
+  <EntityRelationship Name="lk_appbase_program_createdby" />
+  <EntityRelationship Name="lk_appbase_program_modifiedby" />
   <EntityRelationship Name="lk_appbase_riskitem_createdby" />
   <EntityRelationship Name="lk_appbase_riskitem_modifiedby" />
   <EntityRelationship Name="lk_appbase_stateorprovince_createdby" />
@@ -219,6 +225,7 @@
   <EntityRelationship Name="mspp_redirect_appbase_ActionItems" />
   <EntityRelationship Name="mspp_shortcut_appbase_ActionItems" />
   <EntityRelationship Name="mspp_website_appbase_ActionItems" />
+  <EntityRelationship Name="organization_appbase_language" />
   <EntityRelationship Name="owner_appbase_afteractionreport" />
   <EntityRelationship Name="owner_appbase_agreement" />
   <EntityRelationship Name="owner_appbase_analysis" />
@@ -252,6 +259,7 @@
   <EntityRelationship Name="owner_appbase_personneltype" />
   <EntityRelationship Name="owner_appbase_privacyconsent" />
   <EntityRelationship Name="owner_appbase_product" />
+  <EntityRelationship Name="owner_appbase_program" />
   <EntityRelationship Name="owner_appbase_riskitem" />
   <EntityRelationship Name="owner_appbase_stateorprovince" />
   <EntityRelationship Name="team_appbase_afteractionreport" />
@@ -287,6 +295,7 @@
   <EntityRelationship Name="team_appbase_personneltype" />
   <EntityRelationship Name="team_appbase_privacyconsent" />
   <EntityRelationship Name="team_appbase_product" />
+  <EntityRelationship Name="team_appbase_program" />
   <EntityRelationship Name="team_appbase_riskitem" />
   <EntityRelationship Name="team_appbase_stateorprovince" />
   <EntityRelationship Name="TransactionCurrency_appbase_Agreement" />
@@ -294,6 +303,7 @@
   <EntityRelationship Name="TransactionCurrency_appbase_OrganizationInitiative" />
   <EntityRelationship Name="TransactionCurrency_appbase_PayGrade" />
   <EntityRelationship Name="TransactionCurrency_appbase_Product" />
+  <EntityRelationship Name="TransactionCurrency_appbase_Program" />
   <EntityRelationship Name="user_appbase_afteractionreport" />
   <EntityRelationship Name="user_appbase_agreement" />
   <EntityRelationship Name="user_appbase_analysis" />
@@ -327,6 +337,7 @@
   <EntityRelationship Name="user_appbase_personneltype" />
   <EntityRelationship Name="user_appbase_privacyconsent" />
   <EntityRelationship Name="user_appbase_product" />
+  <EntityRelationship Name="user_appbase_program" />
   <EntityRelationship Name="user_appbase_riskitem" />
   <EntityRelationship Name="user_appbase_stateorprovince" />
 </EntityRelationships>

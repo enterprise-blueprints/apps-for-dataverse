@@ -1,0 +1,130 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_hearing's_status_changes": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a hearing's status changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "appbase_adjudicationhearing",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_hearingstatus"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Was_it_called_off": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_hearingstatus']",
+                  147130097
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_hearingstatus']",
+                  147130098
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_hearingstatus']",
+                  147130099
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "List_the_hearing's_open_interpreter_requests": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationinterpreterrequests",
+                  "$select": "appbase_adjudicationinterpreterrequestid",
+                  "$filter": "_appbase_hearing_value eq @{triggerOutputs()?['body/appbase_adjudicationhearingid']} and (appbase_interpreterstatus eq 147130246 or appbase_interpreterstatus eq 147130247 or appbase_interpreterstatus eq 147130248)"
+                }
+              }
+            },
+            "For_each_request": {
+              "type": "Foreach",
+              "runAfter": {
+                "List_the_hearing's_open_interpreter_requests": [
+                  "Succeeded"
+                ]
+              },
+              "foreach": "@outputs('List_the_hearing's_open_interpreter_requests')?['body/value']",
+              "actions": {
+                "Cancel_the_request": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_adjudicationinterpreterrequests",
+                      "recordId": "@items('For_each_request')?['appbase_adjudicationinterpreterrequestid']",
+                      "item/appbase_interpreterstatus": 147130251,
+                      "item/appbase_outcomenotes": "@{concat('The hearing was ', toLower(triggerOutputs()?['body/appbase_hearingstatus@OData.Community.Display.V1.FormattedValue']), '.')}"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

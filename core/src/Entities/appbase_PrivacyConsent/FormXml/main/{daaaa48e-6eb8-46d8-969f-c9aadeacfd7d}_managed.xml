@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{3647C8A1-009B-4039-A57F-611294F96155}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{111B63A7-385A-4363-8C56-2A3DA6FFE30E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{A19A291B-4E89-4C51-9E90-3726D96C1924}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Person" languagecode="1033" />
                         </labels>
                         <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
                       </cell>
                       <cell id="{95067615-AF2D-4565-B2BF-C3B7B3F67D9E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="User" languagecode="1033" />
                         </labels>
                         <control id="appbase_user" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_user" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{71A0F0A8-119A-419B-8B66-3B15B242C582}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="General Category" languagecode="1033" />
                         </labels>
                         <control id="appbase_generalcategory" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_generalcategory" disabled="false" />
                       </cell>
                       <cell id="{487A0156-84AD-4BF3-9112-A434E8ABDBEB}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Consent Status" languagecode="1033" />
                         </labels>
                         <control id="appbase_consentstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_consentstatus" disabled="false" />
                       </cell>
@@ -85,7 +85,7 @@
                     <row>
                       <cell id="{56696C82-2C76-413C-81A1-D6E639675E14}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Purpose" languagecode="1033" />
                         </labels>
                         <control id="appbase_purpose" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_purpose" disabled="false" />
                       </cell>
@@ -115,13 +115,13 @@
                     <row>
                       <cell id="{43A721A6-D2FF-4A6E-AA6A-4CE1F7169BC0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Consent Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_consentdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_consentdate" disabled="false" />
                       </cell>
                       <cell id="{3D43BFC3-E3CE-4A2C-B7C7-050814426A8F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Expiration Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_expirationdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_expirationdate" disabled="false" />
                       </cell>
@@ -129,13 +129,13 @@
                     <row>
                       <cell id="{9834EFF8-EC6A-43EE-9F0A-88982615DA73}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Revoked By" languagecode="1033" />
                         </labels>
                         <control id="appbase_revokedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_revokedby" disabled="false" />
                       </cell>
                       <cell id="{6AB0E846-D240-407E-9282-830863AD9771}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Revoked Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_revokeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_revokeddate" disabled="false" />
                       </cell>
@@ -151,7 +151,7 @@
                     <row>
                       <cell id="{F956F0C9-F9E9-4C8E-9E26-1FC65F4CB6F8}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Scope" languagecode="1033" />
                         </labels>
                         <control id="appbase_scope" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_scope" disabled="false" />
                       </cell>
@@ -181,7 +181,7 @@
                     <row>
                       <cell id="{7E6D6926-8504-446C-AC34-5787F43D8885}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Supporting Document" languagecode="1033" />
                         </labels>
                         <control id="appbase_supportingdocument" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_supportingdocument" disabled="false" />
                       </cell>
@@ -218,13 +218,13 @@
             </cell>
             <cell id="{cd8115e7-292f-4794-87bf-5d8e51d43dfc}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Person" languagecode="1033" />
               </labels>
               <control id="header_appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
             </cell>
             <cell id="{85159401-e801-427e-bbb9-fd703350490c}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="User" languagecode="1033" />
               </labels>
               <control id="header_appbase_user" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_user" disabled="false" />
             </cell>

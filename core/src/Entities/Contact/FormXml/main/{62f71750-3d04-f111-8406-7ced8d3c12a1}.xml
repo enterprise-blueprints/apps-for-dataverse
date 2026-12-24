@@ -275,6 +275,27 @@
                     </row>
                   </rows>
                 </section>
+                <section name="secLanguage" id="{0233F202-E883-42DF-8DDB-C39F275A7E2A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Language" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{32D2451E-F52C-4944-93A5-1BECAF2E0240}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Preferred Language" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_preferredlanguage" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_preferredlanguage" disabled="false" />
+                      </cell>
+                      <cell id="{A76DCB72-786B-4C12-A63E-B503BF17F3AB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Interpreter Needed" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_interpreterneeded" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_interpreterneeded" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                 <section name="PERSONAL_NOTES_SECTION" showlabel="true" showbar="false" locklevel="0" id="{9435d60e-c5ac-2462-a159-414573dc2e45}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Top" labelid="{aec60ae9-a992-4b86-97c0-6825e896d1e0}">
                   <labels>
                     <label description="PERSONAL NOTES" languagecode="1033" />

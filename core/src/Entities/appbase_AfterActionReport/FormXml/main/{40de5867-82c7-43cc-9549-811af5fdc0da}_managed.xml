@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{2B185BF9-B739-4CEC-AB0B-D5B477B34EC2}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{D61A9E25-EED1-4085-BB3C-F98A337147CA}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{AE1E307A-AD53-42CB-8977-E9A4380838CE}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Report Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_reportnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_reportnumber" disabled="false" />
                       </cell>
                       <cell id="{DFC9336B-E9E9-4B51-853D-6980025235A9}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="General Category" languagecode="1033" />
                         </labels>
                         <control id="appbase_generalcategory" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_generalcategory" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{B6F7D589-4113-4977-AAC2-01A496FCDAAC}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Reporting Organization Unit" languagecode="1033" />
                         </labels>
                         <control id="appbase_reportingorganizationunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_reportingorganizationunit" disabled="false" />
                       </cell>
                       <cell id="{B4A0F80E-91E8-4612-BA27-9E6068DD6A94}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Report Author" languagecode="1033" />
                         </labels>
                         <control id="appbase_reportauthor" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_reportauthor" disabled="false" />
                       </cell>
@@ -77,13 +77,13 @@
                     <row>
                       <cell id="{AED7DD84-A03E-4873-83F2-D946878F0FB1}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Overall Assessment" languagecode="1033" />
                         </labels>
                         <control id="appbase_overallassessment" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_overallassessment" disabled="false" />
                       </cell>
                       <cell id="{E9F65E91-F911-4022-ABDA-04C6A181BF2B}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Related Initiative" languagecode="1033" />
                         </labels>
                         <control id="appbase_relatedinitiative" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_relatedinitiative" disabled="false" />
                       </cell>
@@ -99,7 +99,7 @@
                     <row>
                       <cell id="{607B4ED0-AE03-43DB-8B9A-401C4B506698}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Executive Summary" languagecode="1033" />
                         </labels>
                         <control id="appbase_executivesummary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_executivesummary" disabled="false" />
                       </cell>
@@ -129,13 +129,13 @@
                     <row>
                       <cell id="{1EC0D63A-9812-4BAF-BD0C-282C7A3DD997}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Event Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_eventdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_eventdate" disabled="false" />
                       </cell>
                       <cell id="{0BAC8FB5-D66B-4F19-A260-9BF21217853F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Report Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_reportdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_reportdate" disabled="false" />
                       </cell>
@@ -151,7 +151,7 @@
                     <row>
                       <cell id="{5F69776A-5FA8-4BEF-9F3A-08F263F53DB4}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="What Went Well" languagecode="1033" />
                         </labels>
                         <control id="appbase_whatwentwell" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_whatwentwell" disabled="false" />
                       </cell>
@@ -170,7 +170,7 @@
                     <row>
                       <cell id="{89EC15D4-931B-4263-918F-D30F57CB26B3}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Areas for Improvement" languagecode="1033" />
                         </labels>
                         <control id="appbase_areasforimprovement" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_areasforimprovement" disabled="false" />
                       </cell>
@@ -189,7 +189,7 @@
                     <row>
                       <cell id="{2ABCE1EF-D252-49FC-99C7-BD0E0EC34B26}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Recommendations" languagecode="1033" />
                         </labels>
                         <control id="appbase_recommendations" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_recommendations" disabled="false" />
                       </cell>
@@ -219,7 +219,7 @@
                     <row>
                       <cell id="{9AB90596-74C4-449E-B967-FCB8FD70B09E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Supporting Document" languagecode="1033" />
                         </labels>
                         <control id="appbase_supportingdocument" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_supportingdocument" disabled="false" />
                       </cell>

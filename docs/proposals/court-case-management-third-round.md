@@ -2,7 +2,7 @@
 
 [Court case management crosswalk](../crosswalks/courts.md) · [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Second round](court-case-management-second-round.md)
 
-**Proposed December 23, 2026.** Waiting for the maintainer's review.
+**Proposed and built December 23, 2026.** The maintainer approved this proposal with assignment and appointment split off for a later round. What was built is in [Court Case Management's design notes](../../government/court-case-management/DESIGN.md) and the [Adjudication foundation's](../../foundation/adjudication/DESIGN.md).
 
 This proposal covers how people take part in a case, and what the court keeps from the public and from each other. It takes the part of the [crosswalk](../crosswalks/courts.md)'s third round about participation and confidentiality:
 

@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{7E91DBB5-D1A9-4BB4-99D1-8EB8DF67BCF8}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{ECE6EB68-5AF6-4947-A345-7AC6507D7636}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{A67D0F34-4C05-47C0-89F2-5ADCCA9C497C}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Amendment Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_amendmentnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_amendmentnumber" disabled="false" />
                       </cell>
                       <cell id="{DB3F42CC-33CC-4B35-BB44-2320E80E8C88}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Original Authority" languagecode="1033" />
                         </labels>
                         <control id="appbase_originalauthority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_originalauthority" disabled="false" />
                       </cell>
@@ -63,7 +63,7 @@
                     <row>
                       <cell id="{BA154E5F-052E-4BAB-B4B4-5A06EBD0F2F5}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Legal Authority Impact" languagecode="1033" />
                         </labels>
                         <control id="appbase_legalauthorityimpact" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_legalauthorityimpact" disabled="false" />
                       </cell>
@@ -76,13 +76,13 @@
                     <row>
                       <cell id="{193770D0-86A1-4D10-B08A-11C6FBFC7476}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Amendment Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_amendmentdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_amendmentdate" disabled="false" />
                       </cell>
                       <cell id="{201EB170-7231-4207-B17C-0B8C41083300}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Effective Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_effectivedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_effectivedate" disabled="false" />
                       </cell>
@@ -98,7 +98,7 @@
                     <row>
                       <cell id="{A0BC6671-87D8-48DF-A33A-7078F36D873B}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -117,7 +117,7 @@
                     <row>
                       <cell id="{8F12EC6F-1A93-44BB-837D-7D9B56F8B923}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Changes Summary" languagecode="1033" />
                         </labels>
                         <control id="appbase_changessummary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_changessummary" disabled="false" />
                       </cell>
@@ -147,7 +147,7 @@
                     <row>
                       <cell id="{6C4293E6-2F4A-4CFF-8565-5ABBB8CCDC58}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Document" languagecode="1033" />
                         </labels>
                         <control id="appbase_document" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_document" disabled="false" />
                       </cell>
@@ -184,7 +184,7 @@
             </cell>
             <cell id="{f1a61d19-1c7b-4039-93d2-ea6e98b11c2f}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Original Authority" languagecode="1033" />
               </labels>
               <control id="header_appbase_originalauthority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_originalauthority" disabled="false" />
             </cell>

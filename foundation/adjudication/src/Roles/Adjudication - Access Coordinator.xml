@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{393408d0-4fff-f111-a2ce-000d3a343d3e}" name="Adjudication - Access Coordinator" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Arranges interpreters and decides or arranges accommodation requests for every hearing in the business unit. Only this role sees accommodation requests it didn't take or wasn't given. Reads cases, parties, hearings, calendar sessions and appearances across the business unit. Held with Core - User.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_AdjudicationAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationInterpreterRequest" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationAppearance" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationCase" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationInterpreterRequest" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationParty" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdjudicationAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdjudicationInterpreterRequest" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationInterpreterRequest" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_AdjudicationAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvDeleteappbase_AdjudicationInterpreterRequest" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationAppearance" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationCase" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationCaseType" level="Global" />
+    <RolePrivilege name="prvReadappbase_AdjudicationHearing" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationInterpreterRequest" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationParty" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationSession" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_AdjudicationAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvShareappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvShareappbase_AdjudicationInterpreterRequest" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationInterpreterRequest" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

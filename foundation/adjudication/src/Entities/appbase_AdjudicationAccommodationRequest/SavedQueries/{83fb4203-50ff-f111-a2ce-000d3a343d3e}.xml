@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{83fb4203-50ff-f111-a2ce-000d3a343d3e}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_adjudicationaccommodationrequestid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_person" width="180" />
+          <cell name="appbase_hearing" width="200" />
+          <cell name="appbase_requesteddate" width="120" />
+          <cell name="appbase_accommodationstatus" width="130" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adjudicationaccommodationrequest">
+          <attribute name="appbase_adjudicationaccommodationrequestid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_adjudicationcase" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_hearing" />
+          <attribute name="appbase_requesteddate" />
+          <attribute name="appbase_accommodationstatus" />
+          <order attribute="appbase_requesteddate" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="appbase_accommodationstatus" operator="in">
+              <value>147130264</value>
+              <value>147130265</value>
+            </condition>
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.3</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Open Accommodation Requests" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Requests not yet arranged or withdrawn, oldest first." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

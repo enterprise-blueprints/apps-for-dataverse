@@ -17,6 +17,15 @@
 - Table: Condition, something an order requires a party to do, with its order, responsible party, type, provider, due and met dates, proof and status. It's on the Adjudication Case and Case Order forms, with a Conditions Past Due view, and the foundation's roles work on it as they do on deadlines.
 - Choices: Adjudication Condition Type and Adjudication Condition Status.
 - Party Role values Protected Party, Minor Child, Person Under Guardianship, Guardian, Conservator, Personal Representative and Interested Person; Order Type values Protection Order, Custody Order and Appointment Order; Deadline Type value Review. Court Case Management uses them for family and probate cases.
+- Participation and confidentiality. Tables: Appearance, Interpreter Request, Accommodation Request, Access Restriction and Internal Note, with forms and views. It requires Core 1.5.0.1, for Language.
+- Accommodation requests and internal notes don't share with the case team, but they're deleted with the case. Internal notes have their own access team, Internal Note Readers, which gives Read, so an author chooses who reads each note.
+- Choices: Adjudication Notice Role, Appearance Capacity, Appearance Status, Interpreter Qualification, Interpreter Status, Accommodation Type, Accommodation Decision, Accommodation Status, Restriction Level, Restriction Basis and Restriction Status. Case Access value Masked, between Public and Confidential.
+- Columns on Case Party: Notice Role and Address Confidential.
+- Flows: Adjudication - List Who's Expected at a New Hearing; Adjudication - Cancel Interpreter Requests When a Hearing Is Called Off; Adjudication - Apply an Access Restriction; and Adjudication - End Access Restrictions on Their Scheduled End Date.
+- Views: Checked In Today, Did Not Appear, Not Confirmed, Hearing in 7 Days, Open Accommodation Requests, Denials Without Reasons, Access Restrictions In Effect, Access Restrictions Ending in 30 Days and My Internal Notes.
+- Security role: Adjudication - Access Coordinator, the only role that sees accommodation requests across the business unit. The other foundation roles cover the new tables; Supervisor gets no accommodation requests, and every role reads only its own internal notes and the ones it's a reader of.
+- The Hearing form lists a hearing's appearances and interpreter requests, the Adjudication Case form its access restrictions and internal notes, the Calendar Session form its internal notes, and the Case Party form its notice role and confidential address.
+- Sample data: Johnson v. Chen's trial has a Mandarin interpreter for Chen's witness, four appearances, one by video, and Chen's request for a seat near the witness stand.
 
 ### Changed
 - Case Order no longer tracks compliance itself. Its Compliance Details, Compliance Due Date, Compliance Status and Responsible Party columns are gone, and the order's conditions take their place. The sample order to pay the judgment in Johnson v. Chen is now a Payment condition.

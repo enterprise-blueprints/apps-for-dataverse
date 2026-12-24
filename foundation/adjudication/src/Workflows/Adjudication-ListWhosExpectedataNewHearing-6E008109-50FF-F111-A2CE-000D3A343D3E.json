@@ -1,0 +1,160 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_hearing_is_created": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a hearing is created.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "appbase_adjudicationhearing",
+              "subscriptionRequest/scope": 4
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_the_case's_current_parties": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_adjudicationparties",
+              "$select": "appbase_name,_appbase_person_value,appbase_adjudicationpartyid",
+              "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and statecode eq 0 and appbase_enddate eq null and _appbase_person_value ne null",
+              "$expand": "appbase_Person($select=appbase_interpreterneeded,_appbase_preferredlanguage_value)"
+            }
+          }
+        },
+        "For_each_party": {
+          "type": "Foreach",
+          "runAfter": {
+            "List_the_case's_current_parties": [
+              "Succeeded"
+            ]
+          },
+          "foreach": "@outputs('List_the_case's_current_parties')?['body/value']",
+          "actions": {
+            "Add_an_expected_appearance": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationappearances",
+                  "item/appbase_name": "@items('For_each_party')?['appbase_name']",
+                  "item/appbase_appearancecapacity": 147130232,
+                  "item/appbase_appearancestatus": 147130237,
+                  "item/appbase_AdjudicationCase@odata.bind": "/appbase_adjudicationcases(@{triggerOutputs()?['body/_appbase_adjudicationcase_value']})",
+                  "item/appbase_Hearing@odata.bind": "/appbase_adjudicationhearings(@{triggerOutputs()?['body/appbase_adjudicationhearingid']})",
+                  "item/appbase_Person@odata.bind": "/contacts(@{items('For_each_party')?['_appbase_person_value']})",
+                  "item/appbase_CaseParty@odata.bind": "/appbase_adjudicationparties(@{items('For_each_party')?['appbase_adjudicationpartyid']})",
+                  "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                }
+              },
+              "description": "Owned by the hearing's owner, and shared with the case team."
+            },
+            "Does_the_party_need_an_interpreter": {
+              "type": "If",
+              "runAfter": {
+                "Add_an_expected_appearance": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@items('For_each_party')?['appbase_Person']?['appbase_interpreterneeded']",
+                      147130008
+                    ]
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@items('For_each_party')?['appbase_Person']?['_appbase_preferredlanguage_value']",
+                        "@null"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "actions": {
+                "Request_an_interpreter": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_adjudicationinterpreterrequests",
+                      "item/appbase_name": "@{concat(items('For_each_party')?['appbase_name'], ' - ', items('For_each_party')?['appbase_Person']?['_appbase_preferredlanguage_value@OData.Community.Display.V1.FormattedValue'])}",
+                      "item/appbase_requesteddate": "@{formatDateTime(utcNow(), 'yyyy-MM-dd')}",
+                      "item/appbase_interpreterstatus": 147130246,
+                      "item/appbase_AdjudicationCase@odata.bind": "/appbase_adjudicationcases(@{triggerOutputs()?['body/_appbase_adjudicationcase_value']})",
+                      "item/appbase_Hearing@odata.bind": "/appbase_adjudicationhearings(@{triggerOutputs()?['body/appbase_adjudicationhearingid']})",
+                      "item/appbase_Person@odata.bind": "/contacts(@{items('For_each_party')?['_appbase_person_value']})",
+                      "item/appbase_CaseParty@odata.bind": "/appbase_adjudicationparties(@{items('For_each_party')?['appbase_adjudicationpartyid']})",
+                      "item/appbase_Language@odata.bind": "/appbase_languages(@{items('For_each_party')?['appbase_Person']?['_appbase_preferredlanguage_value']})",
+                      "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationinterpreterqualification" localizedName="Adjudication Interpreter Qualification" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.3</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Interpreter Qualification" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130242" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Certified" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130243" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Registered" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130244" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Provisionally Qualified" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130245" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not Credentialed" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

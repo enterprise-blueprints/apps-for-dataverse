@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{67234615-4F60-44EC-B138-B5699E12B029}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{9F98BC0A-975C-408D-8D2F-D95772BBCE8A}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Full Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_fullname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_fullname" disabled="false" />
                       </cell>
                       <cell id="{3FEE595C-5FDE-4C5A-83BE-979C08266B84}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Country" languagecode="1033" />
                         </labels>
                         <control id="appbase_country" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_country" disabled="false" />
                       </cell>
@@ -71,7 +71,7 @@
                     <row>
                       <cell id="{6BE226AB-A74D-49E3-B99B-DB4F1D3B098E}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Judicial Districts" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_judicialdistrict_StateorProvince" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -103,7 +103,7 @@
                     <row>
                       <cell id="{DDCE71A7-8975-483A-BA13-F38886E6A16C}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Locations" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_location_StateorProvince" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -151,7 +151,7 @@
             </cell>
             <cell id="{f2ebc0e7-fa9e-4ec1-b713-38565e9ff560}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Country" languagecode="1033" />
               </labels>
               <control id="header_appbase_country" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_country" disabled="false" />
             </cell>

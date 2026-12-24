@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{85010f8e-6dab-4fa5-b47c-87d18f8755f3}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_adjudicationinterpreterrequests" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_adjudicationinterpreterrequest" id="appbase_adjudicationinterpreterrequestid">
+          <cell name="appbase_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adjudicationinterpreterrequest">
+          <attribute name="appbase_adjudicationinterpreterrequestid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_hearing" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_language" />
+          <attribute name="appbase_interpreter" />
+          <attribute name="appbase_interpreterstatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.3</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Interpreter Request Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

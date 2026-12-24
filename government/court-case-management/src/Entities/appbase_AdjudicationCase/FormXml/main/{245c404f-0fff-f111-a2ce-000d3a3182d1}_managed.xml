@@ -617,6 +617,110 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_access" id="{48F7B6F8-16B6-42C8-B8F7-C9866732FAF9}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Access" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secAccessRestrictions" id="{710B877D-05C4-4FE7-998C-546758C30A9F}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Access Restrictions" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3A558137-7A8A-49C7-88F7-45ABF9C5C3F6}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationaccessrestriction_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationaccessrestriction_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationaccessrestriction</TargetEntityType>
+                            <ViewId>{12adbe39-1307-43b9-b741-e383ae3796aa}</ViewId>
+                            <ViewIds>{12adbe39-1307-43b9-b741-e383ae3796aa}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secInterpreterRequests" id="{E61E67CD-AEBB-44F8-BC16-A5ECAE135DF4}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Interpreter Requests" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{71282C42-1202-429A-93EC-BC81F3E68394}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationinterpreterrequest_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationinterpreterrequest_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationinterpreterrequest</TargetEntityType>
+                            <ViewId>{85010f8e-6dab-4fa5-b47c-87d18f8755f3}</ViewId>
+                            <ViewIds>{85010f8e-6dab-4fa5-b47c-87d18f8755f3}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secInternalNotes" id="{E8947DA6-B9A5-4F7B-87BC-9C8356CFACE4}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Internal Notes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4A5FD4D1-AC59-4CA4-8F83-A2FF21834397}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationinternalnote_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationinternalnote_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationinternalnote</TargetEntityType>
+                            <ViewId>{592c61fd-d26b-4d5c-8c73-04f784525a04}</ViewId>
+                            <ViewIds>{592c61fd-d26b-4d5c-8c73-04f784525a04}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_record" id="{B2752300-8DAD-44A8-B6F9-3521BDDDA2EC}" IsUserDefined="0" locklevel="0" showlabel="true">
           <labels>
             <label description="Record" languagecode="1033" />

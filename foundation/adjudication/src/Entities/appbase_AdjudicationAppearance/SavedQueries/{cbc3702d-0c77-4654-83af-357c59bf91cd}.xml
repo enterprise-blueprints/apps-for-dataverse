@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{cbc3702d-0c77-4654-83af-357c59bf91cd}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_adjudicationappearances" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_adjudicationappearance" id="appbase_adjudicationappearanceid">
+          <cell name="appbase_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adjudicationappearance">
+          <attribute name="appbase_adjudicationappearanceid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_hearing" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_appearancecapacity" />
+          <attribute name="appbase_participationmode" />
+          <attribute name="appbase_checkedindatetime" />
+          <attribute name="appbase_appearancestatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.3</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Appearance Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{aa89843f-9619-4d63-acce-1d2b009c8cdd}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_adjudicationappearanceid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_hearing" width="200" />
+          <cell name="appbase_person" width="180" />
+          <cell name="appbase_appearancecapacity" width="130" />
+          <cell name="appbase_participationmode" width="130" />
+          <cell name="appbase_checkedindatetime" width="150" />
+          <cell name="appbase_appearancestatus" width="130" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adjudicationappearance">
+          <attribute name="appbase_adjudicationappearanceid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_hearing" />
+          <attribute name="appbase_person" />
+          <attribute name="appbase_appearancecapacity" />
+          <attribute name="appbase_participationmode" />
+          <attribute name="appbase_checkedindatetime" />
+          <attribute name="appbase_appearancestatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.3</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Appearances" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

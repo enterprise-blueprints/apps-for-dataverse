@@ -151,6 +151,20 @@
     </fields>
     <relationships />
   </entity>
+  <entity name="appbase_language" displayname="Language" etc="10952" primaryidfield="appbase_languageid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Language" name="appbase_languageid" type="guid" primaryKey="true" />
+      <field displayname="Language Code" name="appbase_languagecode" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="contact" displayname="Person" etc="2" primaryidfield="contactid" primarynamefield="fullname" disableplugins="false">
     <fields>
       <field displayname="(Deprecated) Process Stage" name="stageid" type="guid" />
@@ -281,10 +295,10 @@
       <field displayname="Entity Image Id" name="entityimageid" type="guid" />
       <field displayname="Exchange Rate" name="exchangerate" type="decimal" />
       <field displayname="External User Identifier" name="externaluseridentifier" type="string" />
+      <field displayname="FTP Site" name="ftpsiteurl" type="string" />
       <field displayname="Fax" name="fax" type="string" />
       <field displayname="First Name" name="firstname" type="string" />
       <field displayname="Follow Email Activity" name="followemail" type="bool" />
-      <field displayname="FTP Site" name="ftpsiteurl" type="string" />
       <field displayname="Full Name" name="fullname" type="string" />
       <field displayname="Gender" name="gendercode" type="optionsetvalue" />
       <field displayname="Government" name="governmentid" type="string" />
@@ -292,6 +306,7 @@
       <field displayname="Home Phone" name="telephone2" type="string" />
       <field displayname="Home Phone 2" name="home2" type="string" />
       <field displayname="Import Sequence Number" name="importsequencenumber" type="number" />
+      <field displayname="Interpreter Needed" name="appbase_interpreterneeded" type="optionsetvalue" customfield="true" />
       <field displayname="Is Minor" name="msdyn_isminor" type="bool" customfield="true" />
       <field displayname="Is Minor with Parental Consent" name="msdyn_isminorwithparentalconsent" type="bool" customfield="true" />
       <field displayname="Job Title" name="jobtitle" type="string" />
@@ -337,8 +352,9 @@
       <field displayname="Payment Terms" name="paymenttermscode" type="optionsetvalue" />
       <field displayname="Portal Terms Agreement Date" name="msdyn_portaltermsagreementdate" type="datetime" customfield="true" />
       <field displayname="Preferred Day" name="preferredappointmentdaycode" type="optionsetvalue" />
-      <field displayname="Preferred Language" name="mspp_userpreferredlcid" type="optionsetvalue" customfield="true" />
       <field displayname="Preferred LCID (Deprecated)" name="adx_preferredlcid" type="number" customfield="true" />
+      <field displayname="Preferred Language" name="mspp_userpreferredlcid" type="optionsetvalue" customfield="true" />
+      <field displayname="Preferred Language" name="appbase_preferredlanguage" type="entityreference" lookupType="appbase_language" customfield="true" />
       <field displayname="Preferred Method of Contact" name="preferredcontactmethodcode" type="optionsetvalue" />
       <field displayname="Preferred Time" name="preferredappointmenttimecode" type="optionsetvalue" />
       <field displayname="Preferred User" name="preferredsystemuserid" type="entityreference" lookupType="systemuser" />
@@ -353,11 +369,11 @@
       <field displayname="Record Created On" name="overriddencreatedon" type="datetime" />
       <field displayname="Relationship Type" name="customertypecode" type="optionsetvalue" />
       <field displayname="Role" name="accountrolecode" type="optionsetvalue" />
+      <field displayname="SLA" name="slaid" type="entityreference" lookupType="sla" />
       <field displayname="Salutation" name="salutation" type="string" />
       <field displayname="Security Stamp" name="adx_identity_securitystamp" type="string" customfield="true" />
       <field displayname="Send Marketing Materials" name="donotsendmm" type="bool" />
       <field displayname="Shipping Method" name="shippingmethodcode" type="optionsetvalue" />
-      <field displayname="SLA" name="slaid" type="entityreference" lookupType="sla" />
       <field displayname="Spouse/Partner Name" name="spousesname" type="string" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
@@ -368,8 +384,8 @@
       <field displayname="Time Zone" name="adx_timezone" type="number" customfield="true" />
       <field displayname="Time Zone Rule Version Number" name="timezoneruleversionnumber" type="number" />
       <field displayname="Two Factor Enabled" name="adx_identity_twofactorenabled" type="bool" customfield="true" />
-      <field displayname="User Name" name="adx_identity_username" type="string" customfield="true" />
       <field displayname="UTC Conversion Time Zone Code" name="utcconversiontimezonecode" type="number" />
+      <field displayname="User Name" name="adx_identity_username" type="string" customfield="true" />
       <field displayname="Website" name="websiteurl" type="string" />
       <field displayname="Yomi First Name" name="yomifirstname" type="string" />
       <field displayname="Yomi Full Name" name="yomifullname" type="string" />

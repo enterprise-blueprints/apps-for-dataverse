@@ -5,6 +5,7 @@
     python .scripts/dataverse/check_roles.py appeals          # in DOMAINS, with Appeals' sample data
     python .scripts/dataverse/check_roles.py courts           # in DOMAINS, with Court Case Management's sample data
     python .scripts/dataverse/check_roles.py family           # in DOMAINS, with its family and probate sample data
+    python .scripts/dataverse/check_roles.py access           # in DOMAINS, with the foundation's and Court Case Management's sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
 passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
@@ -506,8 +507,106 @@ def family():
     user.set_roles(["Basic User"])
 
 
+def access():
+    """The foundation's participation and confidentiality records: who sees accommodation requests and internal notes, which
+    don't share with the case team, and appearances, interpreter requests and access restrictions, which do. Uses Court Case
+    Management's custody case and Johnson v. Chen."""
+    user = TestUser("DOMAINS")
+    a = user.admin
+    F = "appbase_adjudication"
+    sets = {k: f"{F}{k}s" for k in ("appearance", "interpreterrequest", "accommodationrequest", "accessrestriction", "internalnote")}
+    temp = [(sets["internalnote"], f"{F}internalnoteid"), (sets["accommodationrequest"], f"{F}accommodationrequestid")]
+    template = lambda name: a.get(f"teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq '{name}'")["value"][0]["teamtemplateid"]
+    case_team, readers = template("Adjudication Case Team"), template("Internal Note Readers")
+    case_id = lambda number: a.get(f"{F}cases?$select={F}caseid&$filter=appbase_casenumber eq '{number}'")["value"][0][f"{F}caseid"]
+    custody = case_id("FL-2026-0588")
+    jvc = a.get(f"{F}cases?$select={F}caseid&$filter=appbase_name eq 'Johnson v. Chen'")["value"][0][f"{F}caseid"]
+    chen = a.get(f"{F}parties?$select={F}partyid,_appbase_person_value&$filter=_appbase_adjudicationcase_value eq {jvc} "
+                 "and appbase_name eq 'Linda Chen, Defendant'")["value"][0]
+    judge_note = a.get(f"{sets['internalnote']}?$select={F}internalnoteid&$filter=appbase_name eq 'For the custody review'")["value"][0][f"{F}internalnoteid"]
+    seat = a.get(f"{sets['accommodationrequest']}?$select={F}accommodationrequestid&$filter=startswith(appbase_name,'Seat near')")["value"][0][f"{F}accommodationrequestid"]
+    for case in (custody, jvc):
+        try:
+            user.record_team(f"{F}case", case, case_team, join=False)
+        except Exception:
+            pass  # wasn't on it
+    try:
+        user.record_team(f"{F}internalnote", judge_note, readers, join=False)
+    except Exception:
+        pass
+    user.share(f"{F}accommodationrequest", seat, grant=False)
+    cleanup(user, temp)
+    under = lambda k, case: len(a.all(f"{sets[k]}?$select=createdon&$filter=_appbase_adjudicationcase_value eq {case}"))
+    everywhere = lambda k: len(a.all(f"{sets[k]}?$select=createdon"))
+    seen = lambda k: user.count(sets[k])
+    note = lambda case: {"appbase_name": TEMP, "appbase_text": "Checked by the role test.", "appbase_AdjudicationCase@odata.bind": f"/{F}cases({case})"}
+    request = {"appbase_name": TEMP, "appbase_request": "Checked by the role test.", "appbase_requesteddate": "2026-12-23",
+               "appbase_AdjudicationCase@odata.bind": f"/{F}cases({jvc})", "appbase_Person@odata.bind": f"/contacts({chen['_appbase_person_value']})"}
+
+    print("\nBasic User only")
+    user.set_roles(["Basic User"])
+    for k in sets:
+        check(k + "s", eventually(lambda: seen(k), "denied"), "denied")
+
+    print("\nDocket Clerk and Court - Clerk on the custody case and Johnson v. Chen's teams")
+    user.set_roles(["Basic User", "Core - User", "Adjudication - Docket Clerk", "Court - Clerk"], list(sets.values()))
+    user.record_team(f"{F}case", custody, case_team)
+    user.record_team(f"{F}case", jvc, case_team)
+    check("access restrictions on the custody case", eventually(lambda: seen("accessrestriction"), under("accessrestriction", custody)),
+          under("accessrestriction", custody))
+    check("appearances at Johnson v. Chen's trial", eventually(lambda: seen("appearance"), under("appearance", jvc)), under("appearance", jvc))
+    check("interpreter requests in Johnson v. Chen", eventually(lambda: seen("interpreterrequest"), under("interpreterrequest", jvc)),
+          under("interpreterrequest", jvc))
+    check("accommodation requests someone else took", eventually(lambda: seen("accommodationrequest"), 0), 0)
+    check("the judge's internal note", eventually(lambda: seen("internalnote"), 0), 0)
+    check("take an accommodation request", eventually(lambda: user.call("POST", sets["accommodationrequest"], request)[0], 204), 204)
+    check("the request they took", eventually(lambda: seen("accommodationrequest"), 1), 1)
+    check("write an internal note", eventually(lambda: user.call("POST", sets["internalnote"], note(custody))[0], 204), 204)
+    check("their own note only", eventually(lambda: seen("internalnote"), 1), 1)
+    cleanup(user, temp)
+
+    print("\nAdjudicator and Court - Judge on the teams")
+    user.set_roles(["Basic User", "Core - User", "Adjudication - Adjudicator", "Court - Judge"], [sets["appearance"], sets["accessrestriction"]])
+    check("accommodation requests not shared with them", eventually(lambda: seen("accommodationrequest"), 0), 0)
+    user.share(f"{F}accommodationrequest", seat)
+    check("the request the coordinator shared", eventually(lambda: seen("accommodationrequest"), 1), 1)
+    check("decide the shared request", eventually(lambda: user.call("PATCH", f"{sets['accommodationrequest']}({seat})",
+                                                                    {"appbase_decisionreasons": "Granted as asked, before the case was called."})[0], 204), 204)
+    user.share(f"{F}accommodationrequest", seat, grant=False)
+    check("add an access restriction", eventually(lambda: user.call("POST", sets["accessrestriction"], {
+        "appbase_name": TEMP, "appbase_effectivedate": "2026-12-23", "appbase_AdjudicationCase@odata.bind": f"/{F}cases({custody})"})[0], 403), 403)
+    check("the note before they're a reader", eventually(lambda: seen("internalnote"), 0), 0)
+    user.record_team(f"{F}internalnote", judge_note, readers)  # fails unless the role reads internal notes
+    check("the note once they're a reader", eventually(lambda: seen("internalnote"), 1), 1)
+    check("edit a note they only read", eventually(lambda: user.call("PATCH", f"{sets['internalnote']}({judge_note})", {"appbase_name": "For the custody review"})[0], 403), 403)
+    user.record_team(f"{F}internalnote", judge_note, readers, join=False)
+    for case in (custody, jvc):
+        user.record_team(f"{F}case", case, case_team, join=False)
+
+    print("\nSupervisors, on no case team")
+    user.set_roles(["Basic User", "Core - User", "Adjudication - Supervisor", "Court - Supervisor"], [sets["appearance"], sets["accessrestriction"]])
+    for k in ("appearance", "interpreterrequest", "accessrestriction"):
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), everywhere(k)), everywhere(k))
+    check("accommodation requests", eventually(lambda: seen("accommodationrequest"), "denied"), "denied")
+    check("the judge's internal note", eventually(lambda: seen("internalnote"), 0), 0)
+
+    print("\nCore - User and Adjudication - Access Coordinator")
+    user.set_roles(["Basic User", "Core - User", "Adjudication - Access Coordinator"], [sets["accommodationrequest"], sets["interpreterrequest"]])
+    check("accommodation requests (business unit)", eventually(lambda: seen("accommodationrequest"), everywhere("accommodationrequest")),
+          everywhere("accommodationrequest"))
+    check("interpreter requests (business unit)", eventually(lambda: seen("interpreterrequest"), everywhere("interpreterrequest")),
+          everywhere("interpreterrequest"))
+    check("appearances (business unit)", eventually(lambda: seen("appearance"), everywhere("appearance")), everywhere("appearance"))
+    check("access restrictions", eventually(lambda: seen("accessrestriction"), "denied"), "denied")
+    check("the judge's internal note", eventually(lambda: seen("internalnote"), 0), 0)
+    check("take an accommodation request", eventually(lambda: user.call("POST", sets["accommodationrequest"], request)[0], 204), 204)
+
+    cleanup(user, temp)
+    user.set_roles(["Basic User"])
+
+
 if __name__ == "__main__":
-    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts, "family": family}
+    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts, "family": family, "access": access}
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         raise SystemExit(f"Usage: check_roles.py {'|'.join(suites)}")
     suites[sys.argv[1]]()

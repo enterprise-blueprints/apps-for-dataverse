@@ -2,9 +2,9 @@
 
 [Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#appeals) · [Module](../../government/appeals) · [Foundation](../../foundation/adjudication)
 
-**December 23, 2026** · Library domain `us.federal.appeals`, release 0.19.0-draft.1 · Module `appbase_appeals` 1.3.1.0, on the Adjudication foundation `appbase_adjudicationfoundation` 1.0.0.0
+**December 23, 2026** · Library domain `us.federal.appeals`, release 0.19.0-draft.1 · Module `appbase_appeals` 1.3.1.0, on the Adjudication foundation `appbase_adjudicationfoundation` 1.0.0.4
 
-This crosswalk compares the data model in the library's Board of Appeals domain with the Appeals module and the Adjudication foundation it builds on. The library describes 53 entities, 10 of them from its shared patterns, with 1 lifecycle and 50 requirements. The foundation has 14 tables and Appeals adds 6. The [generated comparison](#appendix-generated-comparison) at the end lists the facts field by field; the sections above it say what they mean. See [Crosswalks](../building.md#crosswalks).
+This crosswalk compares the data model in the library's Board of Appeals domain with the Appeals module and the Adjudication foundation it builds on. The library describes 53 entities, 10 of them from its shared patterns, with 1 lifecycle and 50 requirements. The foundation has 21 tables and Appeals adds 6. The [generated comparison](#appendix-generated-comparison) at the end lists the facts field by field; the sections above it say what they mean. See [Crosswalks](../building.md#crosswalks).
 
 The first round rebuilt the old Court Case module around the library, following the [first round proposal](../proposals/adjudication-first-round.md). The records every forum shares, such as the case, parties, filings, hearings, motions, orders, decisions and adjudicator assignments, are in the [Adjudication foundation](../../foundation/adjudication/DESIGN.md). [Appeals](../../government/appeals/DESIGN.md) adds what only appeals need: the decision under review, issues, findings, instructions, preliminary questions and review petitions. Court Case Management, for state and local trial courts, will build on the same foundation; see the [backlog](../backlog.md#domains).
 
@@ -21,6 +21,8 @@ In short, the library's central idea is now in place. A case is a set of issues,
 | Representation | Representation | Close | The party, the representative, the dates and the appointment document match, and the foundation adds the bar number and state, the date the admission was checked, lead representative and pro hac vice. An appointment covers the whole party; the library's can name the issues it covers. |
 | Filing | Filing | Close | The case, the filing party and the received time match, and a corrected filing points to the filing it replaces. A filing points to a Core document rather than a document version, until the second round. The foundation adds acceptance, the filing fee and its payment status, page count and whether the filing is public. |
 | Hearing | Hearing | Close | The schedule, purpose, evidence policy, transcript, location, channel, conference link and status match, and a rescheduled hearing points to the hearing it replaces. It has no time zone. Who attended comes with attendance records in the third round. |
+| Attendance | Appearance (foundation) | Close | The hearing, the participant, their capacity and whether they attended match. The foundation adds the case party, how they took part, when they checked in and whether they appeared from custody. Court Case Management's third round added it. |
+| Note | Internal Note (foundation) | Close | The case, hearing, author, text, time and reply match; the audience is the note's own access team, and a note can also be on a calendar session. Court Case Management's third round added it. |
 | Motion | Motion | Close | Every field matches, including a challenge to an adjudicator's assignment with its sworn statement date. |
 | Procedural order | Case Order | Partial | The motion it rules on, the effective dates and the signer match. An order doesn't record what it changes, such as a new deadline or a stayed issue. The foundation adds conditions, what an order requires each party to do. |
 | Decision | Decision | Close | The case, the version, the signer and the decision it replaces match, and its status runs from draft through review and signature to issued. It doesn't point to a record version or a template version yet. |
@@ -52,7 +54,7 @@ These are the library's entities with no table, by the round that would build th
 - **Exchange item** and **Resolution**: requests for information between parties, and settlements or withdrawals of particular issues (`req.exchange`, `req.settlement`).
 - **Issue history**: how issues were split or combined (`req.scope`).
 
-**Hearings, groups and publication (third round).** **Attendance** and **Participation event**; **Group proceeding**, **Group membership** and **Shared exhibit**; **Public release**, **Docket publication** and **Designation** (`req.transcript`, `req.checkin`, `req.group`, `req.membership`, `req.release`, `req.publish`, `req.precedent`).
+**Hearings, groups and publication (third round).** **Participation event**; **Group proceeding**, **Group membership** and **Shared exhibit**; **Public release**, **Docket publication** and **Designation** (`req.transcript`, `req.checkin`, `req.group`, `req.membership`, `req.release`, `req.publish`, `req.precedent`).
 
 **Not yet planned.**
 
@@ -60,7 +62,7 @@ These are the library's entities with no table, by the round that would build th
 - **Office handoff**: work passed to another office after a review petition (`req.petition`).
 - **Program reference**: the original decision and the party's standing, as looked up in the program's system (`req.program`). Appeals records the decision under review as text for now.
 
-**Shared patterns.** **Message**, **Fee** and **Fee entry**, **Note**, **Quality review**, **Contact**, **Retention**, **Records search**, **Suggestion** and **Task event** follow the library's shared patterns. Investigations needs most of them too, so they're candidates for Core or a Shared feature rather than for each module.
+**Shared patterns.** **Message**, **Fee** and **Fee entry**, **Quality review**, **Contact**, **Retention**, **Records search**, **Suggestion** and **Task event** follow the library's shared patterns. Investigations needs most of them too, so they're candidates for Core or a Shared feature rather than for each module.
 
 ## In the module, not in the library
 
@@ -91,7 +93,7 @@ The maintainer approved these with the [first round proposal](../proposals/adjud
 
 - **First round: the case and its decision.** *Built.* See the [first round proposal](../proposals/adjudication-first-round.md).
 - **Second round: the record.** Record versions, index entries, document versions and citations, record transfers, receipts, deadlines, exchange items, resolutions and issue history.
-- **Third round: hearings, groups and publication.** Attendance and participation events, group proceedings, public releases, the public docket and designations.
+- **Third round: hearings, groups and publication.** Participation events, group proceedings, public releases, the public docket and designations.
 
 ## Not compared yet
 
@@ -105,7 +107,7 @@ The maintainer approved these with the [first round proposal](../proposals/adjud
 
 Generated by `.scripts/crosswalk.py` from library domain `us.federal.appeals` release 0.19.0-draft.1 and module `appbase_appeals` 1.3.1.0. Don't edit this part: confirm or correct a match in [adjudication.json](adjudication.json) and run `python .scripts/crosswalk.py adjudication` again.
 
-The library describes 53 entities, 10 of them from its shared patterns, with 1 lifecycle and 50 requirements. The module has 6 tables. 22 entities have a matching table: 22 confirmed in the .json file and 0 suggested from names and columns.
+The library describes 53 entities, 10 of them from its shared patterns, with 1 lifecycle and 50 requirements. The module has 6 tables. 24 entities have a matching table: 24 confirmed in the .json file and 0 suggested from names and columns.
 
 A field is found by a pin in the .json file, by a lookup to the table that matches the entity it names, or by its name. "~" marks a name that is only similar.
 
@@ -114,7 +116,7 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 | Library entity | Module table | Match | Fields found | Library fields not found |
 | --- | --- | --- | --- | --- |
 | Appeal | Adjudication Case (Adjudication Foundation) | confirmed | docketNumber → Case Number; originalDecisionId → Decision Under Review; receivedAt → Received Date Time; stage → Case Status; typeId → Case Type | – |
-| Party | Case Party (Adjudication Foundation) | confirmed | appealId → Adjudication Case; role → Party Role ~; contactRef → Service Address; personId → Person; substitutesFor → Substitutes For Party; effectiveFrom → Start Date | – |
+| Party | Case Party (Adjudication Foundation) | confirmed | appealId → Adjudication Case; role → Party Role; contactRef → Service Address; personId → Person; substitutesFor → Substitutes For Party; effectiveFrom → Start Date | – |
 | Filing | Filing (Adjudication Foundation) | confirmed | appealId → Adjudication Case; partyId → Filed By Party; receivedAt → Received Date Time; documentVersionId → Document | – |
 | Decision | Decision (Adjudication Foundation) | confirmed | appealId → Adjudication Case; version → Version Number; authorizedAt → Signed Date Time; authorizedBy → Signed By; priorDecisionId → Replaces Decision | recordId, templateVersion |
 | Delivery | Delivery (Adjudication Foundation) | confirmed | decisionId → Decision; partyId → Case Party; sentAt → Sent Date Time; status → Delivery Status; recipientId → Recipient Person; attemptNumber → Attempt Number; confirmedAt → Confirmed Date Time | – |
@@ -122,6 +124,7 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 | Issue | Issue | confirmed | appealId → Adjudication Case; noticePassage → Source Passage; question → Question; status → Issue Status | – |
 | Source document | Document (Core) | confirmed | classification → Security Classification ~ | repository, sourceKey, custody, language, translationStatus |
 | Hearing | Hearing (Adjudication Foundation) | confirmed | appealId → Adjudication Case; scheduledAt → Scheduled Date Time; replacesId → Replaces Hearing; status → Hearing Status; transcriptVersionId → Transcript Document; purpose → Purpose; evidencePolicy → Evidence Policy; transcriptRequired → Transcript Required; location → Location; channel → Participation Mode; conferenceRef → Conference Link; outcome → (no column, confirmed) | timeZone |
+| Attendance | Appearance (Adjudication Foundation) | confirmed | hearingId → Hearing; participantId → Person; capacity → Appearance Capacity; attended → Appearance Status | – |
 | Decision issue | Finding | confirmed | decisionId → Decision; issueId → Issue; disposition → Finding Result; reasoning → Reasoning | membershipId |
 | Instruction | Instruction | confirmed | findingId → Finding; action → Required Action; ownerId → Responsible Party; reviewAt → Review Date | – |
 | Preliminary question | Preliminary Question | confirmed | appealId → Adjudication Case; kind → Question Type; requestedAt → Raised Date Time; responseRef → Response Filing; officialId → Ruled By; finding → Ruling | sourceEventId |
@@ -133,6 +136,7 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 | Challenged finding | Challenged Finding | confirmed | petitionId → Review Petition; findingId → Finding; result → Challenge Result; resultingFindingId → Resulting Finding; instructionId → Instruction | – |
 | Case type | Case Type (Adjudication Foundation) | confirmed | code → Code; title → Name; timeStandards → Target Days To Decision; permittedResults → Permitted Results; decisionSections → Required Decision Sections; effectiveFrom → Effective Date; feeSchedule → Filing Fee Amount | – |
 | Person | Person (Core) | confirmed | – | name, kind, identifiers, loginRef, contactHistory, standingRef, standingCheckedAt |
+| Note | Internal Note (Adjudication Foundation) | confirmed | appealId → Adjudication Case; hearingId → Hearing; subjectRef → (no column, confirmed); authorId → Owner; audience → (no column, confirmed); text → Text; createdAt → Created On; replyToId → Reply To Note | – |
 
 ### Shared records
 
@@ -158,7 +162,6 @@ No table: Message (Letters); Quality review (Quality review); Public release (Pu
 | Task event | taskId, eventType, effectiveAt, recordedAt, actorId, reason, ruleVersion | confirmed |
 | Document version | documentId, revision, digest, pageCount, textStatus | confirmed |
 | Citation | issueId, entryId, documentVersionId, sourcePage, passage | confirmed |
-| Attendance | hearingId, participantId, capacity, attended | confirmed |
 | Finding citation | findingId, citationId | confirmed |
 | Review comment | decisionId, authorId, text, blocking, resolvedAt | confirmed |
 | Group proceeding | commonQuestion, authorizedBy, openedAt, closedAt, sharedAnswer | confirmed |
@@ -172,7 +175,6 @@ No table: Message (Letters); Quality review (Quality review); Public release (Pu
 | Designation | releaseId, passage, status, effectiveAt, endsAt, authorityRef | confirmed |
 | Office handoff | petitionId, instructionId, sendingOffice, receivingOffice, sentAt, receivedAt, taskId | confirmed |
 | Program reference | appealId, system, recordKey, purpose, retrievedAt, retrievedVersion | confirmed |
-| Note | appealId, hearingId, subjectRef, authorId, audience, text, createdAt, replyToId | confirmed |
 | Fee entry | feeId, kind, amount, method, serviceRef, payer, refundTo, recordedAt | confirmed |
 
 ### Module columns with no library field
@@ -182,7 +184,7 @@ Columns of the matched tables that no library field found. Some are the module's
 | Module table | Columns |
 | --- | --- |
 | Adjudication Case (Adjudication Foundation) | Case Access, Case Relationship Type, Closed Date, Description, Disposition Date, Disposition Type, Docketed Date, Judicial District, Location, Organization Unit, Priority, Priority Reason, Related Case, Deciding Office, Deciding Organization, Decision Under Review Date, Program |
-| Case Party (Adjudication Foundation) | Account, End Date, Is Primary Party, Is Self Represented, Service Email, Service Method, Substitution Order |
+| Case Party (Adjudication Foundation) | Account, Address Confidential, End Date, Is Primary Party, Is Self Represented, Notice Role, Service Email, Service Method, Substitution Order |
 | Filing (Adjudication Foundation) | Acceptance Status, Description, Filed By Person, Filing Fee Amount, Filing Fee Amount (Base), Filing Number, Filing Type, Is Public, Page Count, Payment Status, Priority, Received Method, Rejection Reason, Replaces Filing, Responds To Motion |
 | Decision (Adjudication Foundation) | Decision Number, Decision Result, Decision Status, Decision Summary, Decision Type, Document, Hearing, Is Final Decision, Issued Date, Legal Authority, Prepared By, Returned Reason |
 | Delivery (Adjudication Foundation) | Adjudication Case, Case Order, Delivery Method, Details, Recipient Account, Tracking Reference |
@@ -191,6 +193,7 @@ Columns of the matched tables that no library field found. Some are the module's
 | Action Item (Core) | (Deprecated) Process Stage, (Deprecated) Traversed Path, Activity Additional Parameters, Activity Type, Actual Duration, Actual End, Actual Start, BCC, Category, CC, Customers, Date Delivery Last Attempted, Date Sent, Delay activity processing until, Delivery Priority, Description, Exchange Item ID, Exchange WebLink, From, Is Billed, Is Private, Is Regular Activity, Is Workflow Created, Last On Hold Time, Last SLA applied, Left Voice Mail, On Hold Time (Minutes), Optional Attendees, Organizer, Outsource Vendors, Parent Action Item, Priority, Process, Recurring Instance Type, Regarding, Required Attendees, Resources, Scheduled Duration, Sender's Mailbox, Series Id, SLA, Social Channel, Sort Date, Start Date, To, Virtual Regarding ID, Virtual Regarding Type |
 | Document (Core) | Author, Description, Document Number, External Author, File Name, File Size, File URL, General Category, Owning Organization Unit, Publication Date, Publication Status, Version |
 | Hearing (Adjudication Foundation) | Actual End Date Time, Actual Start Date Time, Calendar Session, Change Reason, Closed To Public, Court Reporter, Details, Duration Minutes, Hearing Type, Presiding Official |
+| Appearance (Adjudication Foundation) | Adjudication Case, Case Party, Checked In Date Time, In Custody, Participation Mode |
 | Finding | Finding Number, Supporting Filing, Supporting Pages |
 | Instruction | Completed Date, Due Date, Instruction Status |
 | Preliminary Question | Basis, Raised By, Ruling Date, Ruling Reason |
@@ -202,7 +205,8 @@ Columns of the matched tables that no library field found. Some are the module's
 | Review Petition | Adjudication Case, Details, Filing, Petitioner Party, Reviewing Organization |
 | Challenged Finding | Reason |
 | Case Type (Adjudication Foundation) | Case Category, Description, End Date, Filing Fee Amount (Base), Forum Type, Legal Authority, Organization Id, Organization Unit, Response Period Days |
-| Person (Core) | Custom Page State |
+| Person (Core) | Custom Page State, Interpreter Needed, Preferred Language |
+| Internal Note (Adjudication Foundation) | Calendar Session |
 
 ### Module tables with no library entity
 
@@ -210,7 +214,7 @@ None.
 
 ### Relationships
 
-Of the library's 30 relationships between two matched entities, the module has 26 as lookups, 0 as lookups the other way round, and lacks 4.
+Of the library's 33 relationships between two matched entities, the module has 29 as lookups, 0 as lookups the other way round, and lacks 4.
 
 | Library relationship | In the module |
 | --- | --- |

@@ -127,6 +127,27 @@
                     </row>
                   </rows>
                 </section>
+                <section name="secNotice" id="{B82356BA-5E55-4265-BCFD-B1FCC69C4789}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Notice" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{CD698B97-A826-4D45-8029-B6B6C87F9425}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Notice Role" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_noticerole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_noticerole" disabled="false" />
+                      </cell>
+                      <cell id="{22448AD7-D3EE-428E-A273-102821C29BA0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Address Confidential" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_addressconfidential" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_addressconfidential" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                 <section name="secSubstitution" id="{68244C2C-8AEC-4682-8A08-4942D4FD0622}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
                   <labels>
                     <label description="Substitution" languagecode="1033" />

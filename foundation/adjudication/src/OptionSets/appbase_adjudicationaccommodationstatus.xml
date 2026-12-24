@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationaccommodationstatus" localizedName="Adjudication Accommodation Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.3</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Accommodation Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130264" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Received" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130265" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Decided" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130266" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Arranged" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130267" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Withdrawn" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

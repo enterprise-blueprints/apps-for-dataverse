@@ -127,6 +127,27 @@
                     </row>
                   </rows>
                 </section>
+                <section name="secNotice" id="{4DB288B2-E1A5-483F-AFD0-B90CE09FDA8C}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Notice" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9114C181-C1B4-4C2A-8A05-86C368EE1630}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Notice Role" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_noticerole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_noticerole" disabled="false" />
+                      </cell>
+                      <cell id="{A0D107DE-5168-4EDF-8BC6-C4B94F79C84D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Address Confidential" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_addressconfidential" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_addressconfidential" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                 <section name="secAppointment" id="{28AEE9E5-9CA0-40FC-9452-6DAE90522FEF}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
                   <labels>
                     <label description="Appointment" languagecode="1033" />
@@ -144,6 +165,27 @@
                           <label description="Letters Issued Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_lettersissueddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_lettersissueddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secCustody" id="{1CA4EC20-69AA-4EDF-9529-F8C7773C3903}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Custody" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{77A1AE7D-CD43-4A34-96B6-67F2E1736ABA}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="In Custody" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_incustody" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_incustody" disabled="false" />
+                      </cell>
+                      <cell id="{B1A67CEB-DD98-443E-848B-8D0A074F25AD}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Custody Facility" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_custodyfacility" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_custodyfacility" disabled="false" />
                       </cell>
                     </row>
                   </rows>

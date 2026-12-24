@@ -4,6 +4,9 @@
   <IsAutoAssigned>0</IsAutoAssigned>
   <Description>Works on the cases whose team they're on: drafts and signs decisions and orders, rules on motions, holds hearings and signs their own conflict declarations.</Description>
   <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_AdjudicationAccessRestriction" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationAccommodationRequest" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationAppearance" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationAssignment" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationCase" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationCondition" level="Basic" />
@@ -14,10 +17,15 @@
     <RolePrivilege name="prvAppendappbase_AdjudicationDocketEntry" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationFiling" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationHearing" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationInterpreterRequest" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationMotion" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationOrder" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationParty" level="Basic" />
     <RolePrivilege name="prvAppendappbase_AdjudicationRepresentation" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationAccessRestriction" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationAccommodationRequest" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationAppearance" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationAssignment" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationCase" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationCaseType" level="Global" />
@@ -29,20 +37,28 @@
     <RolePrivilege name="prvAppendToappbase_AdjudicationDocketEntry" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationFiling" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationHearing" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationInterpreterRequest" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationMotion" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationOrder" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationParty" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationRepresentation" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_AdjudicationSession" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationAppearance" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationCondition" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationConflictDeclaration" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationDeadline" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationDecision" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationDocketEntry" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationHearing" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_AdjudicationInternalNote" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationMotion" level="Basic" />
     <RolePrivilege name="prvCreateappbase_AdjudicationOrder" level="Basic" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationAccessRestriction" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationAccommodationRequest" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationAppearance" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationAssignment" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationCase" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationCaseType" level="Global" />
@@ -54,6 +70,8 @@
     <RolePrivilege name="prvReadappbase_AdjudicationDocketEntry" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationFiling" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationHearing" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationInterpreterRequest" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationMotion" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationOrder" level="Basic" />
     <RolePrivilege name="prvReadappbase_AdjudicationParty" level="Basic" />
@@ -66,6 +84,9 @@
     <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
     <RolePrivilege name="prvReadSharePointData" level="Global" />
     <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_AdjudicationInternalNote" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationAccommodationRequest" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationAppearance" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationCase" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationCondition" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationConflictDeclaration" level="Basic" />
@@ -73,6 +94,7 @@
     <RolePrivilege name="prvWriteappbase_AdjudicationDecision" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationDocketEntry" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationHearing" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationInternalNote" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationMotion" level="Basic" />
     <RolePrivilege name="prvWriteappbase_AdjudicationOrder" level="Basic" />
     <RolePrivilege name="prvWriteSharePointData" level="Global" />

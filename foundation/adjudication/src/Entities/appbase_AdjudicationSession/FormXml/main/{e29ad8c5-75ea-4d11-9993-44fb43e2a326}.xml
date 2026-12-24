@@ -186,6 +186,37 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secInternalNotes" id="{FC93C2FA-B123-4A3E-A3A6-0C854BC493A0}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Internal Notes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8F4A3F93-5CFC-4B12-B6AC-A666258B2816}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Internal Notes" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationinternalnote_CalendarSession" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationinternalnote_CalendarSession</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationinternalnote</TargetEntityType>
+                            <ViewId>{592c61fd-d26b-4d5c-8c73-04f784525a04}</ViewId>
+                            <ViewIds>{592c61fd-d26b-4d5c-8c73-04f784525a04}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

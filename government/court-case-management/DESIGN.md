@@ -1,6 +1,6 @@
 # Court Case Management: design notes
 
-[Design conventions](../../docs/design-conventions.md) · [Crosswalk with the library](../../docs/crosswalks/courts.md) · [First round proposal](../../docs/proposals/court-case-management-first-round.md) · [Second round proposal](../../docs/proposals/court-case-management-second-round.md) · [Adjudication Foundation](../../foundation/adjudication/DESIGN.md) · [Library domain](https://enterprise-blueprints.github.io/#courts)
+[Design conventions](../../docs/design-conventions.md) · [Crosswalk with the library](../../docs/crosswalks/courts.md) · [First round proposal](../../docs/proposals/court-case-management-first-round.md) · [Second round proposal](../../docs/proposals/court-case-management-second-round.md) · [Third round proposal](../../docs/proposals/court-case-management-third-round.md) · [Adjudication Foundation](../../foundation/adjudication/DESIGN.md) · [Library domain](https://enterprise-blueprints.github.io/#courts)
 
 Notes for anyone implementing or extending this module. Court Case Management serves state and local trial courts. Its first round follows a civil case, such as a small claims or landlord-tenant case, from service on the other side through a default or a judgment to enforcing the judgment. Its second round adds family and probate cases: protection orders and their entry in the state registry, mediation with safety screening, and the reports and bonds the court requires of guardians, conservators and personal representatives.
 
@@ -40,6 +40,8 @@ A guardian, conservator or personal representative is a party with that role. Th
 | --- | --- | --- |
 | Appointment Order (`appbase_AppointmentOrder`) | Lookup to Case Order | The order that appointed them |
 | Letters Issued Date (`appbase_LettersIssuedDate`) | Date only | When the clerk issued letters, the document that proves their authority |
+| In Custody (`appbase_InCustody`) | Core's Yes or No | Whether the party is held in a jail, prison or detention center, and needs a transport order or a remote appearance |
+| Custody Facility (`appbase_CustodyFacility`) | Lookup to Account | Where the party is held |
 
 Because the module adds columns to them, Adjudication Case, Case Party and Decision stay in its solution as tables with only those columns, and Motion stays in it with only the Motions Under Submission view.
 
@@ -125,7 +127,7 @@ Parties, creditors, debtors and fiduciaries are the foundation's Case Party reco
 
 Service, default requests, dispositions, writs, protection orders, mediations, fiduciary reports and bonds look up the case, and judgment awards look up the judgment. Those relationships cascade Share, Unshare and Reparent, so the case's Adjudication Case Team sees them, as it sees the foundation's records.
 
-A mediator is usually on the custody case's team, but the protection order the flow flags is often in the protection order case. So Court - Mediator reads protection orders across the business unit. Dataverse adds a user to a case's team only when their roles hold every right the team gives, so the role also has User-depth Write on cases: a mediator can edit a case whose team they're on, but not its parties, filings or orders. Keeping a protected person's address and a mediation's screening confidential comes with the third round's access restrictions.
+A mediator is usually on the custody case's team, but the protection order the flow flags is often in the protection order case. So Court - Mediator reads protection orders across the business unit. Dataverse adds a user to a case's team only when their roles hold every right the team gives, so the role also has User-depth Write on cases: a mediator can edit a case whose team they're on, but not its parties, filings or orders. A protected person's address stays off the record: their party is marked Address Confidential, its service address is a substitute, and the address the court must keep goes in a confidential filing restricted by rule. The foundation's accommodation requests and internal notes don't share with the case team at all; see its design notes.
 
 ## Flows
 
@@ -168,11 +170,13 @@ Docket entries for service, defaults, judgments and writs are entered by hand fo
 | Court - Mediator | Works on the mediations they're assigned, and reads the case, its parties, filings and orders through the case team, and protection orders across the business unit. Can edit a case whose team it's on, which joining the team requires. Held with Core - User, without a foundation role. |
 | Court - Probate Examiner | Examines fiduciary reports and records bonds in every case in the business unit, and reads the cases, parties, filings, orders and deadlines they need. Held with Core - User. |
 
+The foundation's roles cover the third round's appearances, interpreter and accommodation requests, access restrictions and internal notes, and its Adjudication - Access Coordinator role books interpreters and arranges accommodations; the court roles don't change.
+
 Staff roles work at User depth and reach a case through its team. The proposal had two roles, with judges reading court records through the case team, but sharing only gives a user access their roles already allow at some depth, so judges need a court role of their own. The foundation's roles cover Deadline and Condition. The mediator and examiner roles carry their own reads of the foundation's tables, because neither holds a foundation role.
 
 ## The app
 
-The Court Case Management app shows the foundation's tables next to the module's own, along with Core's Action Items. It opens cases in the **Court Case** form, parties in the **Court Party** form and decisions in the **Court Judgment** form, which the module adds to the foundation's tables. The Court Case form adds the caseflow track and next event, and tabs for service, deadlines and defaults; for the family's protection orders, mediations and conditions; for the estate, fiduciary reports and bonds; and for the judgment's dispositions, awards and writs. The Court Party form adds a fiduciary's appointment and letters, with their reports, bonds and conditions. The site map has Family and Probate groups, and Conditions under Record. The Court Judgment form adds entry and enforcement dates, awards and dispositions.
+The Court Case Management app shows the foundation's tables next to the module's own, along with Core's Action Items. It opens cases in the **Court Case** form, parties in the **Court Party** form and decisions in the **Court Judgment** form, which the module adds to the foundation's tables. The Court Case form adds the caseflow track and next event, and tabs for service, deadlines and defaults; for the family's protection orders, mediations and conditions; for the estate, fiduciary reports and bonds; and for the judgment's dispositions, awards and writs. The Court Party form adds a fiduciary's appointment and letters, with their reports, bonds and conditions. The Court Case form's Access tab lists the case's access restrictions, interpreter requests and internal notes, and the Court Party form adds the party's notice role, confidential address and custody. The site map has Family, Probate and Access groups, with interpreter requests, accommodation requests and access restrictions under Access, Appearances under Calendar, and Conditions and Internal Notes under Record. The Court Judgment form adds entry and enforcement dates, awards and dispositions.
 
 ## Sample data
 
@@ -187,8 +191,17 @@ The family and probate cases follow the library's acceptance tests, with their o
 - **Guardianship of Harold Becker.** His daughter is appointed March 1, owes a first report by April 30 and files nothing, so the report and its deadline are overdue.
 - **Estate of Thomas Albright.** The inventory values the estate at $410,000 against a $250,000 bond. The examiner refers it to the judge, the judge orders the bond increased, and the new bond filed in September replaces the old one.
 
+The third round, from its [proposal](../../docs/proposals/court-case-management-third-round.md), adds participation and confidentiality to the same cases:
+
+- In the custody case, an order seals Lily Varga's school counseling records, filed as Exhibit C, so only the parties, their attorneys and the court may see them, and the judge has a note for the next hearing.
+- In the protection order case, Elena Varga's address is confidential, and her confidential information form is restricted by rule.
+- In the guardianship, Harold Becker's capacity declaration is confidential by rule.
+- In the estate, Grace Albright and her brother Daniel, an heir, have the Required notice role.
+
+The foundation's sample data adds Johnson v. Chen's trial: a certified Mandarin interpreter for Chen's witness, booked May 22 and confirmed May 27; Johnson appearing by video and checking in at 9:52; and Chen's request by phone that morning for a seat near the witness stand, granted before the case was called.
+
 ## Later rounds
 
-- **Third round, access and the record:** interpreter and accommodation requests, appearances, a party's notice role and custody status, access restrictions and sealing (including protected persons' addresses and mediation screenings), internal notes, standing recusals, case groups, and rosters for appointed counsel and mediators.
+- **Fourth round, assignment and appointment:** standing recusals and the rule that made an assignment, case groups with a lead case, and panels for appointed counsel, guardians ad litem and mediators, with each member's bar status and conflicts. Mediation screenings stay with the case team until then.
 - **Shared patterns:** fees and fee waivers first, then letters (which bring reminders to parties and fiduciaries), retention, AI suggestions and quality reviews, as Shared features or Core records that every domain can use.
 - **Flows:** docket entries written by flows when service is recorded or a judgment is entered.

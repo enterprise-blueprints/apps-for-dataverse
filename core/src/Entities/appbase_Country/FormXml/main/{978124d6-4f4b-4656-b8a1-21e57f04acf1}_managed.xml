@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{F433F560-EE38-459B-B3F4-28975EA35EA5}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{F2614BE4-84A5-46BF-8A99-4AD317155ECE}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,7 +49,7 @@
                     <row>
                       <cell id="{5DE4E57A-A918-4B37-A5FA-9351D3BD9921}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Abbreviation" languagecode="1033" />
                         </labels>
                         <control id="appbase_abbreviation" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_abbreviation" disabled="false" />
                       </cell>
@@ -102,7 +102,7 @@
                     <row>
                       <cell id="{3E4B5218-1677-4ABA-A8D2-ED36B84E1B20}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Locations" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_location_Country" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>

@@ -26,6 +26,7 @@
         <SubArea Id="subarea_bdeb9cbd" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationfiling" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_10e7f07b" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationdocketentry" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_6e363378" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationmotion" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_internalnotes" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationinternalnote" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_44d45445" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationparty" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_54f063d0" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationrepresentation" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
@@ -35,6 +36,15 @@
         </Titles>
         <SubArea Id="subarea_d306ebd5" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationsession" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_ef4f14f2" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationhearing" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_appearances" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationappearance" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+      </Group>
+      <Group Id="group_access" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
+        <Titles>
+          <Title LCID="1033" Title="Access" />
+        </Titles>
+        <SubArea Id="subarea_interpreterrequests" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationinterpreterrequest" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_accommodationrequests" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationaccommodationrequest" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_accessrestrictions" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationaccessrestriction" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
       <Group Id="group_5e2d6257" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
         <Titles>

@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{F470D4F8-B9C1-44EB-AEC6-456D4ADCD8D3}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{FC2BBFA8-DD53-4CBE-B47D-8B7AAEF248CB}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,7 +49,7 @@
                     <row>
                       <cell id="{C7D7D738-D97B-4F84-B5D4-DD07C9E73D10}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Grade Code" languagecode="1033" />
                         </labels>
                         <control id="appbase_gradecode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_gradecode" disabled="false" />
                       </cell>
@@ -102,7 +102,7 @@
                     <row>
                       <cell id="{0371C110-D447-43CD-BC0D-F290AEFF1D0B}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -132,13 +132,13 @@
                     <row>
                       <cell id="{B8AA4FFD-799B-41C5-A484-08AEECB56021}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Min Salary" languagecode="1033" />
                         </labels>
                         <control id="appbase_minsalary" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_minsalary" disabled="false" />
                       </cell>
                       <cell id="{1098A71A-7D53-4282-9C48-D31646D5A4E4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Max Salary" languagecode="1033" />
                         </labels>
                         <control id="appbase_maxsalary" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_maxsalary" disabled="false" />
                       </cell>
@@ -146,7 +146,7 @@
                     <row>
                       <cell id="{B9900055-81B9-4D78-BEC7-E017CB185DA6}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Midpoint Salary" languagecode="1033" />
                         </labels>
                         <control id="appbase_midpointsalary" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_midpointsalary" disabled="false" />
                       </cell>
@@ -167,13 +167,13 @@
                     <row>
                       <cell id="{DD4667E1-01A7-4B81-827B-F0E1D7CBBAC6}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Effective Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_effectivedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_effectivedate" disabled="false" />
                       </cell>
                       <cell id="{F500380B-D162-4095-BA7F-37D72B77FB07}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Expiration Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_expirationdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_expirationdate" disabled="false" />
                       </cell>

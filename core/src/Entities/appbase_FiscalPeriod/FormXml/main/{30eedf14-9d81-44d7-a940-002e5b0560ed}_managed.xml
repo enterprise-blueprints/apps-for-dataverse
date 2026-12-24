@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{CA866FB6-9CC7-414A-9BD7-FBC7263E3242}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{68BAD509-3932-429F-93BB-D387E77FDF17}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{665AC9D6-2C79-4422-B704-C9680900452D}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Period Code" languagecode="1033" />
                         </labels>
                         <control id="appbase_periodcode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_periodcode" disabled="false" />
                       </cell>
                       <cell id="{6D5FE649-1768-4115-B8D2-1787DFDFC00A}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Fiscal Year" languagecode="1033" />
                         </labels>
                         <control id="appbase_fiscalyear" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_fiscalyear" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{537D04DC-0EA4-417C-B0AC-6716E7EF1DB3}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Period Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_periodtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_periodtype" disabled="false" />
                       </cell>
                       <cell id="{C2F3B600-0235-4BE7-A5D8-E055B5C69CE2}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Period Status" languagecode="1033" />
                         </labels>
                         <control id="appbase_periodstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_periodstatus" disabled="false" />
                       </cell>
@@ -77,13 +77,13 @@
                     <row>
                       <cell id="{833D6976-F64F-455A-8E19-9BDFABAEC617}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Sequence Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_sequencenumber" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_sequencenumber" disabled="false" />
                       </cell>
                       <cell id="{F9103352-6DE7-4F6A-B61B-C921CD7996C3}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Parent Fiscal Period" languagecode="1033" />
                         </labels>
                         <control id="appbase_parentfiscalperiod" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_parentfiscalperiod" disabled="false" />
                       </cell>
@@ -131,7 +131,7 @@
                     <row>
                       <cell id="{C00C58E0-9F15-47E3-BCC2-3711797AD937}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -161,13 +161,13 @@
                     <row>
                       <cell id="{FB1170FA-5681-43A2-B5E7-68B196C17E71}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Start Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_startdate" disabled="false" />
                       </cell>
                       <cell id="{1CCC9C2D-64C0-42BB-8DCD-BE993EC2C26F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="End Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_enddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_enddate" disabled="false" />
                       </cell>
@@ -199,7 +199,7 @@
             </cell>
             <cell id="{7fd8a738-50fd-493c-a62b-3685f8ba365f}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Parent Fiscal Period" languagecode="1033" />
               </labels>
               <control id="header_appbase_parentfiscalperiod" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_parentfiscalperiod" disabled="false" />
             </cell>

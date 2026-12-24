@@ -22,7 +22,8 @@
       "fields": {
         "substitutesFor": "appbase_substitutesforparty",
         "effectiveFrom": "appbase_startdate",
-        "contactRef": "appbase_serviceaddress"
+        "contactRef": "appbase_serviceaddress",
+        "role": "appbase_partyrole"
       }
     },
     "Filing": {
@@ -240,7 +241,15 @@
       "tables": []
     },
     "Attendance": {
-      "tables": []
+      "tables": [
+        "appbase_adjudicationappearance"
+      ],
+      "fields": {
+        "hearingId": "appbase_hearing",
+        "participantId": "appbase_person",
+        "capacity": "appbase_appearancecapacity",
+        "attended": "appbase_appearancestatus"
+      }
     },
     "Finding citation": {
       "tables": []
@@ -292,7 +301,19 @@
       "tables": []
     },
     "Note": {
-      "tables": []
+      "tables": [
+        "appbase_adjudicationinternalnote"
+      ],
+      "fields": {
+        "appealId": "appbase_adjudicationcase",
+        "hearingId": "appbase_hearing",
+        "subjectRef": null,
+        "authorId": "ownerid",
+        "audience": null,
+        "text": "appbase_text",
+        "createdAt": "createdon",
+        "replyToId": "appbase_replytonote"
+      }
     },
     "Fee entry": {
       "tables": []

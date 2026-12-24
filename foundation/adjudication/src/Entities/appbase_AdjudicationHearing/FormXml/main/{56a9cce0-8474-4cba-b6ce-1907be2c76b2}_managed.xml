@@ -232,6 +232,68 @@
                     </row>
                   </rows>
                 </section>
+                <section name="secAppearances" id="{4788D05F-2523-40EC-99EB-96B429D9C001}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Appearances" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9520E9A6-B305-42E3-AAF7-DB7690B7B766}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationappearance_Hearing" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationappearance_Hearing</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationappearance</TargetEntityType>
+                            <ViewId>{cbc3702d-0c77-4654-83af-357c59bf91cd}</ViewId>
+                            <ViewIds>{cbc3702d-0c77-4654-83af-357c59bf91cd}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secInterpreterRequests" id="{C4F126FD-6F67-4848-B2B3-497B5BE7686A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Interpreter Requests" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1094427B-01D0-431C-BBFE-89E633D4E95C}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationinterpreterrequest_Hearing" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationinterpreterrequest_Hearing</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationinterpreterrequest</TargetEntityType>
+                            <ViewId>{85010f8e-6dab-4fa5-b47c-87d18f8755f3}</ViewId>
+                            <ViewIds>{85010f8e-6dab-4fa5-b47c-87d18f8755f3}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

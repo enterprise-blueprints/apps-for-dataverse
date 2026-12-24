@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{edef4833-50ff-f111-a2d0-000d3a343f56}" Name="Adjudication - End Access Restrictions on Their Scheduled End Date" Description="Once a day, sets each restriction in effect whose scheduled end date has come to Ended, with that date as its ended date. Adjudication - Apply an Access Restriction then opens the case or filing again if nothing else restricts it." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Adjudication-EndAccessRestrictionsonTheirScheduled-EDEF4833-50FF-F111-A2D0-000D3A343F56.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.3</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Adjudication - End Access Restrictions on Their Scheduled End Date" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Once a day, sets each restriction in effect whose scheduled end date has come to Ended, with that date as its ended date. Adjudication - Apply an Access Restriction then opens the case or filing again if nothing else restricts it." />
+  </Descriptions>
+</Workflow>

@@ -23,7 +23,7 @@
                     <row>
                       <cell id="{2E4D0ED2-A1D2-4F03-BD7C-AC75B4D1D7D9}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
@@ -36,7 +36,7 @@
                     <row>
                       <cell id="{994888FA-96EA-4BFD-950D-FC46D616F6CC}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -49,13 +49,13 @@
                     <row>
                       <cell id="{09AF6D55-A4DA-43DC-987A-AE45CAD9D2E7}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Document Number" languagecode="1033" />
                         </labels>
                         <control id="appbase_documentnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_documentnumber" disabled="false" />
                       </cell>
                       <cell id="{00ADAF53-9CCF-4E31-A318-85BC9A26DBEE}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="General Category" languagecode="1033" />
                         </labels>
                         <control id="appbase_generalcategory" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_generalcategory" disabled="false" />
                       </cell>
@@ -63,13 +63,13 @@
                     <row>
                       <cell id="{D549973A-0983-4D3B-AC58-B9C92F1A9767}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Publication Status" languagecode="1033" />
                         </labels>
                         <control id="appbase_publicationstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_publicationstatus" disabled="false" />
                       </cell>
                       <cell id="{E7F5E996-219A-4C58-9B8C-450CC48CDCC6}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Security Classification" languagecode="1033" />
                         </labels>
                         <control id="appbase_securityclassification" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_securityclassification" disabled="false" />
                       </cell>
@@ -77,13 +77,13 @@
                     <row>
                       <cell id="{BBCDE007-3958-45B4-B3E1-E63CB853060A}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Author" languagecode="1033" />
                         </labels>
                         <control id="appbase_author" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_author" disabled="false" />
                       </cell>
                       <cell id="{B05280A2-0B59-4AED-BB23-F5DDFB79F461}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="External Author" languagecode="1033" />
                         </labels>
                         <control id="appbase_externalauthor" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_externalauthor" disabled="false" />
                       </cell>
@@ -91,7 +91,7 @@
                     <row>
                       <cell id="{3738BE9E-B33C-4626-95C7-A2C71AEF260C}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owning Organization Unit" languagecode="1033" />
                         </labels>
                         <control id="appbase_owningorganizationunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_owningorganizationunit" disabled="false" />
                       </cell>
@@ -104,13 +104,13 @@
                     <row>
                       <cell id="{28E27A3E-9DF4-4A2B-ADB7-85902D6C15F4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Publication Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_publicationdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_publicationdate" disabled="false" />
                       </cell>
                       <cell id="{DB7BC638-0AC5-4B21-85E8-A0F04824E27B}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Version" languagecode="1033" />
                         </labels>
                         <control id="appbase_version" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_version" disabled="false" />
                       </cell>
@@ -126,7 +126,7 @@
                     <row>
                       <cell id="{423B4A51-4C79-4D83-8515-BC2783CAC334}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -156,13 +156,13 @@
                     <row>
                       <cell id="{FE0A83E2-239F-4433-B14D-AB34E7AE20B2}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="File Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_filename" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_filename" disabled="false" />
                       </cell>
                       <cell id="{107A224A-34BB-44DD-A059-39FDDEE54AAC}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="File Size" languagecode="1033" />
                         </labels>
                         <control id="appbase_filesize" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_filesize" disabled="false" />
                       </cell>
@@ -170,7 +170,7 @@
                     <row>
                       <cell id="{5D08CB6A-9869-4599-BC4A-E83187E7768C}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="File URL" languagecode="1033" />
                         </labels>
                         <control id="appbase_fileurl" classid="{71716B6C-711E-476C-8AB8-5D11542BFB47}" datafieldname="appbase_fileurl" disabled="false" />
                       </cell>
@@ -202,7 +202,7 @@
                     <row>
                       <cell id="{E4D75EDC-E4BA-47C2-9F93-1156B4127AB2}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="After Action Reports" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_afteractionreport_SupportingDocument" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -234,7 +234,7 @@
                     <row>
                       <cell id="{FAD546FA-F53E-40BA-B25E-565BC9D80FFE}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Agreements" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_agreement_Document" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -266,7 +266,7 @@
                     <row>
                       <cell id="{4EA1887F-C9E8-472F-AEA2-47823BEF78E1}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Analyses" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_analysis_SupportingDocument" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -298,7 +298,7 @@
                     <row>
                       <cell id="{306D7CAA-BF77-4F24-96E6-F0625EAE9612}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Compliance Frameworks" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_complianceframework_SupportingDocument" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -330,7 +330,7 @@
                     <row>
                       <cell id="{957F7B88-1182-4178-BA8C-CF3DA29C5B10}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Compliance Requirements" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_compliancerequirement_SupportingDocument" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -373,7 +373,7 @@
                     <row>
                       <cell id="{32D552A1-A901-4766-A1E0-2A426B29D8BA}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Credential Assignments" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_credentialassignment_SupportingDocument" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -405,7 +405,7 @@
                     <row>
                       <cell id="{FC857B23-AD58-40B4-BBD0-981E2249E1A4}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Formal Decisions" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_formaldecision_SupportingDocument" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -437,7 +437,7 @@
                     <row>
                       <cell id="{0BE3ED24-04DB-4DCC-9597-5591757F2F61}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Legal Amendments" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_legalamendment_Document" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -469,7 +469,7 @@
                     <row>
                       <cell id="{11E6C11D-AC82-45F4-9E7E-A50574DE7BFE}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Legal Authorities" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_legalauthority_Document_appbase_document" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
@@ -501,7 +501,7 @@
                     <row>
                       <cell id="{F3064962-5417-45A6-9F83-F87BB59167F7}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Privacy Consents" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_privacyconsent_SupportingDocument" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
