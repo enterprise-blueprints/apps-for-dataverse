@@ -15,7 +15,9 @@
         "dispositionKind": "appbase_dispositiontype",
         "disposedAt": "appbase_dispositiondate",
         "closedAt": "appbase_closeddate",
-        "caption": "appbase_name"
+        "caption": "appbase_name",
+        "decedentId": "appbase_decedent",
+        "diedAt": "appbase_dateofdeath"
       }
     },
     "Person": {
@@ -28,7 +30,8 @@
         "appbase_adjudicationparty"
       ],
       "fields": {
-        "eServiceConsent": "appbase_servicemethod"
+        "eServiceConsent": "appbase_servicemethod",
+        "role": "appbase_partyrole"
       }
     },
     "Representation": {
@@ -203,6 +206,70 @@
         "dueAt": "appbase_duedate",
         "metAt": "appbase_metdate",
         "extendedTo": "appbase_extendedtodate"
+      }
+    },
+    "Protection order": {
+      "tables": [
+        "appbase_courtprotectionorder"
+      ],
+      "fields": {
+        "orderId": "appbase_caseorder",
+        "protectedPartyId": "appbase_protectedparty",
+        "restrainedPartyId": "appbase_restrainedparty",
+        "kind": "appbase_orderstage",
+        "issuedAt": "appbase_issueddatetime",
+        "registryEnteredAt": "appbase_registryconfirmeddatetime",
+        "expiresAt": "appbase_expirationdate"
+      }
+    },
+    "Mediation": {
+      "tables": [
+        "appbase_courtmediation"
+      ],
+      "fields": {
+        "referredAt": "appbase_referreddate",
+        "screenedAt": "appbase_screeneddate",
+        "sessionAt": "appbase_sessiondatetime",
+        "result": "appbase_mediationresult"
+      }
+    },
+    "Condition": {
+      "tables": [
+        "appbase_adjudicationcondition"
+      ],
+      "fields": {
+        "orderId": "appbase_caseorder",
+        "partyId": "appbase_responsibleparty",
+        "kind": "appbase_conditiontype",
+        "dueAt": "appbase_duedate",
+        "metAt": "appbase_metdate",
+        "outcome": "appbase_conditionstatus"
+      }
+    },
+    "Fiduciary report": {
+      "tables": [
+        "appbase_courtfiduciaryreport"
+      ],
+      "fields": {
+        "partyId": "appbase_fiduciary",
+        "kind": "appbase_reporttype",
+        "dueAt": "appbase_duedate",
+        "filedAt": "appbase_fileddate",
+        "examinedAt": "appbase_examineddate",
+        "finding": "appbase_examinerfinding",
+        "approvedAt": "appbase_approveddate"
+      }
+    },
+    "Bond": {
+      "tables": [
+        "appbase_courtbond"
+      ],
+      "fields": {
+        "partyId": "appbase_fiduciary",
+        "surety": "appbase_surety",
+        "kind": "appbase_bondkind",
+        "filedAt": "appbase_fileddate",
+        "releasedAt": "appbase_releaseddate"
       }
     }
   }

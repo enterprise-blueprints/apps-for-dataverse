@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_courtreportstatus" localizedName="Court Report Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Court Report Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130082" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not Filed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130083" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Filed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130084" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Examined" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130085" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Approved" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130086" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Correction Ordered" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130087" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Waived" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

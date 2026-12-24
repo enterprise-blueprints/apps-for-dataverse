@@ -77,8 +77,10 @@ class TestUser:
             return len(r["value"])
         return "denied" if status == 403 else f"error {status}: {str(r)[:200]}"
 
-    def set_roles(self, names):
-        """Give the test user exactly these roles, by name, from the root business unit."""
+    def set_roles(self, names, readable=()):
+        """Give the test user exactly these roles, by name, from the root business unit. readable names entity sets the new
+        roles let the user read: it waits until none is denied any more, for up to two minutes, because Dataverse keeps
+        serving a user's old privileges for a while."""
         have = self.admin.get(f"systemusers({self.id})/systemuserroles_association?$select=roleid,name")["value"]
         for r in have:
             if r["name"] not in names:
@@ -88,6 +90,9 @@ class TestUser:
             self.admin.call("POST", f"systemusers({self.id})/systemuserroles_association/$ref",
                             {"@odata.id": f"{self.url}api/data/v9.2/roles({rid})"}, in_solution=False)
         time.sleep(15)  # privileges are cached for a few seconds, sometimes longer than 5
+        end = time.time() + 120
+        while readable and time.time() < end and any(self.count(s) == "denied" for s in readable):
+            time.sleep(10)
 
     def record_team(self, table, record_id, template_id, join=True):
         """Add the test user to a record's access team, or take them off it."""

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_courtprotectionorderstatus" localizedName="Court Protection Order Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Court Protection Order Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130051" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="In Effect" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130052" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Replaced" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130053" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Expired" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130054" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Dismissed" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

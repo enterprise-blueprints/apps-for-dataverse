@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{16cdcbeb-24ff-f111-a2ce-70a8a5b12bf8}" name="Court - Probate Examiner" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Examines fiduciary reports and bonds in every probate case in the business unit, and reads the cases, parties, filings, orders and deadlines they need. Held with Core - User.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_AdjudicationCase" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationDeadline" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationFiling" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationOrder" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationParty" level="Local" />
+    <RolePrivilege name="prvAppendappbase_CourtBond" level="Local" />
+    <RolePrivilege name="prvAppendappbase_CourtFiduciaryReport" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationCase" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationDeadline" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationFiling" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationOrder" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationParty" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_CourtBond" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_CourtFiduciaryReport" level="Local" />
+    <RolePrivilege name="prvCreateappbase_CourtBond" level="Local" />
+    <RolePrivilege name="prvCreateappbase_CourtFiduciaryReport" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_AdjudicationCase" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationDeadline" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationFiling" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationOrder" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdjudicationParty" level="Local" />
+    <RolePrivilege name="prvReadappbase_CourtBond" level="Local" />
+    <RolePrivilege name="prvReadappbase_CourtFiduciaryReport" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_CourtBond" level="Local" />
+    <RolePrivilege name="prvWriteappbase_CourtFiduciaryReport" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

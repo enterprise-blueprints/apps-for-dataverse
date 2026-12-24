@@ -14,6 +14,7 @@
     <AppModuleComponent type="1" schemaName="appbase_adjudicationassignment" />
     <AppModuleComponent type="1" schemaName="appbase_adjudicationcase" />
     <AppModuleComponent type="1" schemaName="appbase_adjudicationcasetype" />
+    <AppModuleComponent type="1" schemaName="appbase_adjudicationcondition" />
     <AppModuleComponent type="1" schemaName="appbase_adjudicationconflictdeclaration" />
     <AppModuleComponent type="1" schemaName="appbase_adjudicationdeadline" />
     <AppModuleComponent type="1" schemaName="appbase_adjudicationdecision" />
@@ -26,13 +27,19 @@
     <AppModuleComponent type="1" schemaName="appbase_adjudicationparty" />
     <AppModuleComponent type="1" schemaName="appbase_adjudicationrepresentation" />
     <AppModuleComponent type="1" schemaName="appbase_adjudicationsession" />
+    <AppModuleComponent type="1" schemaName="appbase_courtbond" />
     <AppModuleComponent type="1" schemaName="appbase_courtdefaultrequest" />
     <AppModuleComponent type="1" schemaName="appbase_courtdisposition" />
+    <AppModuleComponent type="1" schemaName="appbase_courtfiduciaryreport" />
     <AppModuleComponent type="1" schemaName="appbase_courtjudgmentaward" />
+    <AppModuleComponent type="1" schemaName="appbase_courtmediation" />
+    <AppModuleComponent type="1" schemaName="appbase_courtprotectionorder" />
     <AppModuleComponent type="1" schemaName="appbase_courtservice" />
     <AppModuleComponent type="1" schemaName="appbase_courtwrit" />
     <AppModuleComponent type="60" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
     <AppModuleComponent type="60" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
+    <AppModuleComponent type="60" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+    <AppModuleComponent type="60" id="{9ecba6f3-60e3-4847-9fa6-9af9871e9828}" />
     <AppModuleComponent type="60" id="{cede4559-a48a-4b3d-9b56-cd4e3e63cc64}" />
     <AppModuleComponent type="60" id="{59485853-8392-4392-8471-d6a41b370612}" />
     <AppModuleComponent type="62" schemaName="appbase_CourtCaseManagement" />
@@ -48,7 +55,7 @@
     <LocalizedName description="Court Case Management" languagecode="1033" />
   </LocalizedNames>
   <Descriptions>
-    <Description description="Run civil cases in a trial court: open the case, record service and deadlines, keep the record and the docket, enter defaults, hold hearings, enter judgment by claim and party, and enforce the awards." languagecode="1033" />
+    <Description description="Run civil, family and probate cases in a trial court: open the case, record service and deadlines, keep the record and the docket, enter defaults, hold hearings, enter judgment by claim and party, enforce the awards, send protection orders to the registry, refer families to mediation, and examine fiduciary reports and bonds." languagecode="1033" />
   </Descriptions>
   <appsettings>
     <appsetting settingdefinitionid.uniquename="AppChannel">

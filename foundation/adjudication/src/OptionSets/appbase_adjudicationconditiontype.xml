@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationconditiontype" localizedName="Adjudication Condition Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.2</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Condition Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130215" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Class Or Program" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130216" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Counseling Or Treatment" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130217" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Document To File" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130218" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Payment" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130219" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Firearm Relinquishment" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130220" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Supervised Visitation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130221" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Testing" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130222" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Community Service" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130223" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

@@ -1,0 +1,190 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_mediation_is_referred": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a mediation is added.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "appbase_courtmediation",
+              "subscriptionRequest/scope": 4
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_it_on_a_case_with_no_protection_order_yet": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_appbase_protectionorder_value']",
+                  "@null"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "List_the_case's_parties": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationparties",
+                  "$select": "_appbase_person_value",
+                  "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and statecode eq 0 and _appbase_person_value ne null"
+                }
+              }
+            },
+            "Their_people": {
+              "type": "Select",
+              "runAfter": {
+                "List_the_case's_parties": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "from": "@outputs('List_the_case's_parties')?['body/value']",
+                "select": "@concat('appbase_ProtectedParty/_appbase_person_value eq ', item()?['_appbase_person_value'], ' or appbase_RestrainedParty/_appbase_person_value eq ', item()?['_appbase_person_value'])"
+              }
+            },
+            "Does_the_case_have_people": {
+              "type": "If",
+              "runAfter": {
+                "Their_people": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "greater": [
+                      "@length(body('Their_people'))",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "List_protection_orders_in_effect_for_them": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_courtprotectionorders",
+                      "$select": "appbase_courtprotectionorderid",
+                      "$top": 1,
+                      "$orderby": "appbase_issueddatetime desc",
+                      "$filter": "statecode eq 0 and appbase_protectionorderstatus eq 147130051 and (@{join(body('Their_people'), ' or ')})"
+                    }
+                  }
+                },
+                "Is_there_one": {
+                  "type": "If",
+                  "runAfter": {
+                    "List_protection_orders_in_effect_for_them": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "greater": [
+                          "@length(outputs('List_protection_orders_in_effect_for_them')?['body/value'])",
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Flag_the_mediation": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {},
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "parameters": {
+                          "entityName": "appbase_courtmediations",
+                          "recordId": "@triggerOutputs()?['body/appbase_courtmediationid']",
+                          "item/appbase_ProtectionOrder@odata.bind": "/appbase_courtprotectionorders(@{first(outputs('List_protection_orders_in_effect_for_them')?['body/value'])?['appbase_courtprotectionorderid']})"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

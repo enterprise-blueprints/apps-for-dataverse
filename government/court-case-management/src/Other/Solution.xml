@@ -85,30 +85,57 @@
       <RootComponent type="1" schemaName="appbase_adjudicationcase" behavior="1" />
       <RootComponent type="1" schemaName="appbase_adjudicationdecision" behavior="1" />
       <RootComponent type="1" schemaName="appbase_adjudicationmotion" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_adjudicationparty" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_courtbond" behavior="0" />
       <RootComponent type="1" schemaName="appbase_courtdefaultrequest" behavior="0" />
       <RootComponent type="1" schemaName="appbase_courtdisposition" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_courtfiduciaryreport" behavior="0" />
       <RootComponent type="1" schemaName="appbase_courtjudgmentaward" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_courtmediation" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_courtprotectionorder" behavior="0" />
       <RootComponent type="1" schemaName="appbase_courtservice" behavior="0" />
       <RootComponent type="1" schemaName="appbase_courtwrit" behavior="0" />
+      <RootComponent type="20" id="{01cf78d2-24ff-f111-a2ce-6045bd094974}" behavior="0" />
       <RootComponent type="20" id="{085c404f-0fff-f111-a2ce-000d3a3182d1}" behavior="0" />
+      <RootComponent type="20" id="{16cdcbeb-24ff-f111-a2ce-70a8a5b12bf8}" behavior="0" />
       <RootComponent type="20" id="{20dd4749-0fff-f111-a2ce-000d3a3182d1}" behavior="0" />
       <RootComponent type="20" id="{886b9e51-0fff-f111-a2ce-70a8a5b12bf8}" behavior="0" />
       <RootComponent type="29" id="{072de18e-0fff-f111-a2ce-70a8a5b12bf8}" behavior="0" />
       <RootComponent type="29" id="{0c543312-10ff-f111-a2ce-70a8a5b12bf8}" behavior="0" />
       <RootComponent type="29" id="{4e21cb8d-0fff-f111-a2ce-6045bd094974}" behavior="0" />
+      <RootComponent type="29" id="{659c1539-25ff-f111-a2ce-70a8a5b12bf8}" behavior="0" />
+      <RootComponent type="29" id="{7e9c1539-25ff-f111-a2ce-70a8a5b12bf8}" behavior="0" />
       <RootComponent type="29" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" behavior="0" />
+      <RootComponent type="29" id="{9c9c1539-25ff-f111-a2ce-70a8a5b12bf8}" behavior="0" />
+      <RootComponent type="29" id="{dfe91c33-25ff-f111-a2ce-70a8a5b12bf8}" behavior="0" />
+      <RootComponent type="29" id="{fff92238-25ff-f111-a2ce-6045bd094974}" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_courtbondicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_courtdefaultrequesticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_courtdispositionicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_courtfiduciaryreporticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_courtjudgmentawardicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_courtmediationicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_courtprotectionordericon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_courtserviceicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_courtwriticon" behavior="0" />
       <RootComponent type="62" schemaName="appbase_CourtCaseManagement" behavior="0" />
       <RootComponent type="80" schemaName="appbase_CourtCaseManagement" behavior="0" />
       <RootComponent type="9" schemaName="appbase_courtawardstatus" behavior="0" />
       <RootComponent type="9" schemaName="appbase_courtawardtype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtbondkind" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtbondstatus" behavior="0" />
       <RootComponent type="9" schemaName="appbase_courtcasetrack" behavior="0" />
       <RootComponent type="9" schemaName="appbase_courtdefaultruling" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtexaminerfinding" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtmediationresult" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtmediationstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtmediationtype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_courtmilitarystatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtorderstage" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtprotectionorderstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtprotectiontype" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtreportstatus" behavior="0" />
+      <RootComponent type="9" schemaName="appbase_courtreporttype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_courtservicemethod" behavior="0" />
       <RootComponent type="9" schemaName="appbase_courtservicestatus" behavior="0" />
       <RootComponent type="9" schemaName="appbase_courtwritstatus" behavior="0" />
@@ -124,643 +151,811 @@
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationassignment" displayName="Adjudicator Assignment" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationassignment" displayName="Adjudicator Assignment" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationassignment" displayName="Adjudicator Assignment" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationassignment" displayName="Adjudicator Assignment" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationassignment" displayName="Adjudicator Assignment" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationassignment" displayName="Adjudicator Assignment" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="1" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationcasetype" displayName="Case Type" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationcasetype" displayName="Case Type" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationcasetype" displayName="Case Type" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationcasetype" displayName="Case Type" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationconflictdeclaration" displayName="Conflict Declaration" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationcondition" displayName="Condition" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adjudicationcondition" displayName="Condition" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adjudicationcondition" displayName="Condition" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationconflictdeclaration" displayName="Conflict Declaration" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationcondition" displayName="Condition" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationconflictdeclaration" displayName="Conflict Declaration" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adjudicationconflictdeclaration" displayName="Conflict Declaration" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Hearing Changes" id="{072de18e-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Set the Response Deadline When Papers Are Served" id="{4e21cb8d-0fff-f111-a2ce-6045bd094974}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="29" displayName="Court - Keep a Fiduciary Report's Deadline Current" id="{659c1539-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Deadline Changes" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdeadline" displayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdecision" displayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdecision" displayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="1" schemaName="appbase_adjudicationdecision" displayName="Decision" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdelivery" displayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdelivery" displayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdelivery" displayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdelivery" displayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdelivery" displayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdelivery" displayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdelivery" displayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdelivery" displayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdocketentry" displayName="Docket Entry" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdocketentry" displayName="Docket Entry" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdocketentry" displayName="Docket Entry" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdocketentry" displayName="Docket Entry" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationdocketentry" displayName="Docket Entry" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationdocketentry" displayName="Docket Entry" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationfiling" displayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationfiling" displayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Set the Case's Disposition When Its Last Claim Is Disposed Of" id="{0c543312-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationfiling" displayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationfiling" displayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationfiling" displayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationfiling" displayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationfiling" displayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationfiling" displayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Hearing Changes" id="{072de18e-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Deadline Changes" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationhearing" displayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationmotion" displayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationorder" displayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationorder" displayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationorder" displayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationorder" displayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationorder" displayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationorder" displayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationorder" displayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationorder" displayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationparty" displayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationparty" displayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="1" schemaName="appbase_adjudicationparty" displayName="Case Party" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adjudicationrepresentation" displayName="Representation" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationparty" displayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationrepresentation" displayName="Representation" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationparty" displayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationrepresentation" displayName="Representation" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationrepresentation" displayName="Representation" solution="appbase_adjudicationfoundation (1.0.0.2)" />
-        <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationrepresentation" displayName="Representation" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationsession" displayName="Calendar Session" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationrepresentation" displayName="Representation" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="1" schemaName="appbase_adjudicationsession" displayName="Calendar Session" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationsession" displayName="Calendar Session" solution="appbase_adjudicationfoundation (1.0.0.2)" />
-        <Dependent type="62" schemaName="appbase_CourtCaseManagement" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="appbase_adjudicationsession" displayName="Calendar Session" solution="appbase_adjudicationfoundation (1.0.0.2)" />
-        <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationassignment_AdjudicationCase" displayName="appbase_adjudicationassignment_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationassignment_AdjudicationCase" displayName="appbase_adjudicationassignment_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationcase_CaseType" displayName="appbase_adjudicationcase_CaseType" parentSchemaName="appbase_adjudicationcasetype" parentDisplayName="Case Type" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationcase_CaseType" displayName="appbase_adjudicationcase_CaseType" parentSchemaName="appbase_adjudicationcasetype" parentDisplayName="Case Type" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationcase_JudicialDistrict" displayName="appbase_adjudicationcase_JudicialDistrict" parentSchemaName="appbase_judicialdistrict" parentDisplayName="Judicial District" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationcase_JudicialDistrict" displayName="appbase_adjudicationcase_JudicialDistrict" parentSchemaName="appbase_judicialdistrict" parentDisplayName="Judicial District" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationcase_Location" displayName="appbase_adjudicationcase_Location" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationcase_Location" displayName="appbase_adjudicationcase_Location" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationcase_OrganizationUnit" displayName="appbase_adjudicationcase_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationcase_OrganizationUnit" displayName="appbase_adjudicationcase_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationcase_RelatedCase" displayName="appbase_adjudicationcase_RelatedCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationcase_RelatedCase" displayName="appbase_adjudicationcase_RelatedCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdeadline_AdjudicationCase" displayName="appbase_adjudicationdeadline_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationcondition_AdjudicationCase" displayName="appbase_adjudicationcondition_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdecision_AdjudicationCase" displayName="appbase_adjudicationdecision_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationcondition_ResponsibleParty" displayName="appbase_adjudicationcondition_ResponsibleParty" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adjudicationdeadline_AdjudicationCase" displayName="appbase_adjudicationdeadline_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adjudicationdecision_AdjudicationCase" displayName="appbase_adjudicationdecision_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdecision_AdjudicationCase" displayName="appbase_adjudicationdecision_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdecision_AdjudicationCase" displayName="appbase_adjudicationdecision_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdecision_Document" displayName="appbase_adjudicationdecision_Document" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdecision_Document" displayName="appbase_adjudicationdecision_Document" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdecision_Hearing" displayName="appbase_adjudicationdecision_Hearing" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdecision_Hearing" displayName="appbase_adjudicationdecision_Hearing" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdecision_LegalAuthority" displayName="appbase_adjudicationdecision_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdecision_LegalAuthority" displayName="appbase_adjudicationdecision_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdecision_PreparedBy" displayName="appbase_adjudicationdecision_PreparedBy" parentSchemaName="systemuser" parentDisplayName="User" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdecision_PreparedBy" displayName="appbase_adjudicationdecision_PreparedBy" parentSchemaName="systemuser" parentDisplayName="User" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdecision_ReplacesDecision" displayName="appbase_adjudicationdecision_ReplacesDecision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdecision_ReplacesDecision" displayName="appbase_adjudicationdecision_ReplacesDecision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdecision_SignedBy" displayName="appbase_adjudicationdecision_SignedBy" parentSchemaName="systemuser" parentDisplayName="User" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdecision_SignedBy" displayName="appbase_adjudicationdecision_SignedBy" parentSchemaName="systemuser" parentDisplayName="User" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdelivery_AdjudicationCase" displayName="appbase_adjudicationdelivery_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdelivery_AdjudicationCase" displayName="appbase_adjudicationdelivery_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdelivery_Decision" displayName="appbase_adjudicationdelivery_Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdelivery_Decision" displayName="appbase_adjudicationdelivery_Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationdocketentry_AdjudicationCase" displayName="appbase_adjudicationdocketentry_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationdocketentry_AdjudicationCase" displayName="appbase_adjudicationdocketentry_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationfiling_AdjudicationCase" displayName="appbase_adjudicationfiling_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationfiling_AdjudicationCase" displayName="appbase_adjudicationfiling_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationhearing_AdjudicationCase" displayName="appbase_adjudicationhearing_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationhearing_AdjudicationCase" displayName="appbase_adjudicationhearing_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationmotion_AdjudicationCase" displayName="appbase_adjudicationmotion_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationmotion_AdjudicationCase" displayName="appbase_adjudicationmotion_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationorder_AdjudicationCase" displayName="appbase_adjudicationorder_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationorder_AdjudicationCase" displayName="appbase_adjudicationorder_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationorder_Decision" displayName="appbase_adjudicationorder_Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationorder_Decision" displayName="appbase_adjudicationorder_Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationparty_AdjudicationCase" displayName="appbase_adjudicationparty_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationparty_Account" displayName="appbase_adjudicationparty_Account" parentSchemaName="account" parentDisplayName="Account" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adjudicationparty_AdjudicationCase" displayName="appbase_adjudicationparty_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adjudicationparty_AdjudicationCase" displayName="appbase_adjudicationparty_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="appbase_adjudicationrepresentation_AdjudicationCase" displayName="appbase_adjudicationrepresentation_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="10" schemaName="appbase_adjudicationparty_Person" displayName="appbase_adjudicationparty_Person" parentSchemaName="contact" parentDisplayName="Person" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adjudicationparty_SubstitutesForParty" displayName="appbase_adjudicationparty_SubstitutesForParty" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adjudicationparty_SubstitutionOrder" displayName="appbase_adjudicationparty_SubstitutionOrder" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adjudicationrepresentation_AdjudicationCase" displayName="appbase_adjudicationrepresentation_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_account" displayName="Account" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Deadline Changes" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Hearing Changes" id="{072de18e-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_adjudicationcaseid" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_adjudicationcaseid" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Open Cases With No Next Event" displayName="Open Cases With No Next Event" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2b633044-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_adjudicationcaseid" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_adjudicationcaseid" displayName="Adjudication Case" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_adjudicationmotionid" displayName="Motion" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_adjudicationmotionid" displayName="Motion" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_assignedto" displayName="Assigned To" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_assignedto" displayName="Assigned To" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_caseaccess" displayName="Case Access" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_caseaccess" displayName="Case Access" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casenumber" displayName="Case Number" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casenumber" displayName="Case Number" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Open Cases With No Next Event" displayName="Open Cases With No Next Event" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2b633044-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casenumber" displayName="Case Number" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casenumber" displayName="Case Number" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casenumber" displayName="Case Number" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casenumber" displayName="Case Number" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_caserelationshiptype" displayName="Case Relationship Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_caserelationshiptype" displayName="Case Relationship Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casestatus" displayName="Case Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casestatus" displayName="Case Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Open Cases With No Next Event" displayName="Open Cases With No Next Event" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2b633044-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casestatus" displayName="Case Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casestatus" displayName="Case Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casestatus" displayName="Case Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casestatus" displayName="Case Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casetype" displayName="Case Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casetype" displayName="Case Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Open Cases With No Next Event" displayName="Open Cases With No Next Event" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2b633044-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casetype" displayName="Case Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casetype" displayName="Case Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_casetype" displayName="Case Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_casetype" displayName="Case Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_closeddate" displayName="Closed Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_closeddate" displayName="Closed Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_deadlinestatus" displayName="Deadline Status" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_deadlinestatus" displayName="Deadline Status" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_deadlinestatus" displayName="Deadline Status" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_deadlinestatus" displayName="Deadline Status" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Deadline Changes" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_deadlinetype" displayName="Deadline Type" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_deadlinetype" displayName="Deadline Type" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_decisionnumber" displayName="Decision Number" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_decisionnumber" displayName="Decision Number" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_decisionresult" displayName="Decision Result" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_decisionresult" displayName="Decision Result" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_decisionstatus" displayName="Decision Status" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_decisionstatus" displayName="Decision Status" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_decisionsummary" displayName="Decision Summary" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_decisionsummary" displayName="Decision Summary" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_decisiontype" displayName="Decision Type" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_decisiontype" displayName="Decision Type" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_description" displayName="Description" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_description" displayName="Description" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_dispositiondate" displayName="Disposition Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_dispositiondate" displayName="Disposition Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Open Cases With No Next Event" displayName="Open Cases With No Next Event" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2b633044-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_dispositiondate" displayName="Disposition Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_dispositiondate" displayName="Disposition Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_dispositiondate" displayName="Disposition Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_dispositiondate" displayName="Disposition Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_dispositiontype" displayName="Disposition Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_dispositiontype" displayName="Disposition Type" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_docketeddate" displayName="Docketed Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_docketeddate" displayName="Docketed Date" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_document" displayName="Document" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_document" displayName="Document" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_duedate" displayName="Due Date" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_duedate" displayName="Due Date" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_duedate" displayName="Due Date" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_duedate" displayName="Due Date" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Deadline Changes" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_extendedtodate" displayName="Extended To Date" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_enddate" displayName="End Date" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_extendedtodate" displayName="Extended To Date" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Deadline Changes" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_hearing" displayName="Hearing" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_hearing" displayName="Hearing" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_hearingstatus" displayName="Hearing Status" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_hearingstatus" displayName="Hearing Status" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Hearing Changes" id="{072de18e-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_isfinaldecision" displayName="Is Final Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_isfinaldecision" displayName="Is Final Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_issueddate" displayName="Issued Date" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_isprimaryparty" displayName="Is Primary Party" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_isselfrepresented" displayName="Is Self Represented" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_issueddate" displayName="Issued Date" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_judicialdistrict" displayName="Judicial District" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_judicialdistrict" displayName="Judicial District" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_legalauthority" displayName="Legal Authority" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_legalauthority" displayName="Legal Authority" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_location" displayName="Location" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_location" displayName="Location" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_motionstatus" displayName="Motion Status" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_motionstatus" displayName="Motion Status" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_motiontype" displayName="Motion Type" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_motiontype" displayName="Motion Type" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtbond_AdjudicationCase" displayName="appbase_courtbond_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdefaultrequest_AdjudicationCase" displayName="appbase_courtdefaultrequest_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdisposition_AdjudicationCase" displayName="appbase_courtdisposition_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtfiduciaryreport_AdjudicationCase" displayName="appbase_courtfiduciaryreport_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtjudgmentaward_AdjudicationCase" displayName="appbase_courtjudgmentaward_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtmediation_AdjudicationCase" displayName="appbase_courtmediation_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtprotectionorder_AdjudicationCase" displayName="appbase_courtprotectionorder_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtservice_AdjudicationCase" displayName="appbase_courtservice_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtwrit_AdjudicationCase" displayName="appbase_courtwrit_AdjudicationCase" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Open Cases With No Next Event" displayName="Open Cases With No Next Event" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2b633044-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtfiduciaryreport_Deadline" displayName="appbase_courtfiduciaryreport_Deadline" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtservice_ResponseDeadline" displayName="appbase_courtservice_ResponseDeadline" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdisposition_Judgment" displayName="appbase_courtdisposition_Judgment" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtjudgmentaward_Judgment" displayName="appbase_courtjudgmentaward_Judgment" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtbond_Filing" displayName="appbase_courtbond_Filing" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdefaultrequest_RequestFiling" displayName="appbase_courtdefaultrequest_RequestFiling" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdisposition_Claim" displayName="appbase_courtdisposition_Claim" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtfiduciaryreport_Filing" displayName="appbase_courtfiduciaryreport_Filing" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtmediation_AgreementFiling" displayName="appbase_courtmediation_AgreementFiling" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtservice_ProofFiling" displayName="appbase_courtservice_ProofFiling" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtwrit_ExemptionHearing" displayName="appbase_courtwrit_ExemptionHearing" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_adjudicationparty_AppointmentOrder" displayName="appbase_adjudicationparty_AppointmentOrder" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtbond_OrderingOrder" displayName="appbase_courtbond_OrderingOrder" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdisposition_CaseOrder" displayName="appbase_courtdisposition_CaseOrder" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtfiduciaryreport_ApprovalOrder" displayName="appbase_courtfiduciaryreport_ApprovalOrder" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtmediation_AgreementOrder" displayName="appbase_courtmediation_AgreementOrder" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtmediation_ReferralOrder" displayName="appbase_courtmediation_ReferralOrder" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtprotectionorder_CaseOrder" displayName="appbase_courtprotectionorder_CaseOrder" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtbond_Fiduciary" displayName="appbase_courtbond_Fiduciary" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdefaultrequest_DefaultingParty" displayName="appbase_courtdefaultrequest_DefaultingParty" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdefaultrequest_RequestingParty" displayName="appbase_courtdefaultrequest_RequestingParty" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdisposition_InFavorOf" displayName="appbase_courtdisposition_InFavorOf" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtdisposition_Party" displayName="appbase_courtdisposition_Party" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtfiduciaryreport_Fiduciary" displayName="appbase_courtfiduciaryreport_Fiduciary" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtjudgmentaward_Creditor" displayName="appbase_courtjudgmentaward_Creditor" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtjudgmentaward_Debtor" displayName="appbase_courtjudgmentaward_Debtor" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtprotectionorder_ProtectedParty" displayName="appbase_courtprotectionorder_ProtectedParty" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="10" schemaName="appbase_courtprotectionorder_RestrainedParty" displayName="appbase_courtprotectionorder_RestrainedParty" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="10" schemaName="appbase_courtservice_PartyServed" displayName="appbase_courtservice_PartyServed" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_organizationunit" displayName="Organization Unit" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_organizationunit" displayName="Organization Unit" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_preparedby" displayName="Prepared By" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_partyrole" displayName="Party Role" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_person" displayName="Person" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_preparedby" displayName="Prepared By" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_priority" displayName="Priority" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_priority" displayName="Priority" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_priorityreason" displayName="Priority Reason" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_priorityreason" displayName="Priority Reason" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_receiveddatetime" displayName="Received Date Time" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_receiveddatetime" displayName="Received Date Time" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_relatedcase" displayName="Related Case" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_relatedcase" displayName="Related Case" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_replacesdecision" displayName="Replaces Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_replacesdecision" displayName="Replaces Decision" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_returnedreason" displayName="Returned Reason" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_returnedreason" displayName="Returned Reason" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_scheduleddatetime" displayName="Scheduled Date Time" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_scheduleddatetime" displayName="Scheduled Date Time" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Hearing Changes" id="{072de18e-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_signedby" displayName="Signed By" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_serviceaddress" displayName="Service Address" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_serviceemail" displayName="Service Email" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_servicemethod" displayName="Service Method" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_signedby" displayName="Signed By" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_signeddatetime" displayName="Signed Date Time" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_signeddatetime" displayName="Signed Date Time" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_submitteddatetime" displayName="Submitted Date Time" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_startdate" displayName="Start Date" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_submitteddatetime" displayName="Submitted Date Time" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_versionnumber" displayName="Version Number" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="appbase_substitutesforparty" displayName="Substitutes For Party" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_substitutionorder" displayName="Substitution Order" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_versionnumber" displayName="Version Number" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
@@ -780,96 +975,116 @@
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="ownerid" displayName="Owner" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="Active" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Open Cases With No Next Event" displayName="Open Cases With No Next Event" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2b633044-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Served Cases Past The Response Deadline" displayName="Served Cases Past The Response Deadline" parentSchemaName="appbase_adjudicationcase" parentDisplayName="Adjudication Case" id="{2df93b4a-10ff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Deadline Changes" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Hearing Changes" id="{072de18e-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="26" schemaName="Motions Under Submission" displayName="Motions Under Submission" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" id="{36778445-10ff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Adjudicator Assignment Associated View" displayName="Adjudicator Assignment Associated View" parentSchemaName="appbase_adjudicationassignment" parentDisplayName="Adjudicator Assignment" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{8d2026af-aecd-4c30-ab87-2fabbf16bdad}" />
+        <Required type="26" schemaName="Adjudicator Assignment Associated View" displayName="Adjudicator Assignment Associated View" parentSchemaName="appbase_adjudicationassignment" parentDisplayName="Adjudicator Assignment" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{8d2026af-aecd-4c30-ab87-2fabbf16bdad}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Case Order Associated View" displayName="Case Order Associated View" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{dac50291-c471-4918-8dd8-2fe7a631f86b}" />
+        <Required type="26" schemaName="Case Order Associated View" displayName="Case Order Associated View" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{dac50291-c471-4918-8dd8-2fe7a631f86b}" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Case Order Associated View" displayName="Case Order Associated View" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{dac50291-c471-4918-8dd8-2fe7a631f86b}" />
+        <Required type="26" schemaName="Case Order Associated View" displayName="Case Order Associated View" parentSchemaName="appbase_adjudicationorder" parentDisplayName="Case Order" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{dac50291-c471-4918-8dd8-2fe7a631f86b}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Case Party Associated View" displayName="Case Party Associated View" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{44c4d160-c638-418c-aff9-67eac581ab9b}" />
+        <Required type="26" schemaName="Case Party Associated View" displayName="Case Party Associated View" parentSchemaName="appbase_adjudicationparty" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{44c4d160-c638-418c-aff9-67eac581ab9b}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Deadline Associated View" displayName="Deadline Associated View" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{b327d52f-8cb3-409c-bce2-504cb10cb6b5}" />
+        <Required type="26" schemaName="Condition Associated View" displayName="Condition Associated View" parentSchemaName="appbase_adjudicationcondition" parentDisplayName="Condition" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{41233771-71ac-431b-bed3-88981d014d3e}" />
+        <Dependent type="60" displayName="Court Party" parentDisplayName="Case Party" id="{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Condition Associated View" displayName="Condition Associated View" parentSchemaName="appbase_adjudicationcondition" parentDisplayName="Condition" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{41233771-71ac-431b-bed3-88981d014d3e}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Decision Associated View" displayName="Decision Associated View" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{52799c62-6b15-4966-9ce7-8906e93eff7f}" />
+        <Required type="26" schemaName="Deadline Associated View" displayName="Deadline Associated View" parentSchemaName="appbase_adjudicationdeadline" parentDisplayName="Deadline" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{b327d52f-8cb3-409c-bce2-504cb10cb6b5}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Delivery Associated View" displayName="Delivery Associated View" parentSchemaName="appbase_adjudicationdelivery" parentDisplayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{d6b04ea9-6bf6-472e-bdcc-0dfcf4744073}" />
+        <Required type="26" schemaName="Decision Associated View" displayName="Decision Associated View" parentSchemaName="appbase_adjudicationdecision" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{52799c62-6b15-4966-9ce7-8906e93eff7f}" />
+        <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Delivery Associated View" displayName="Delivery Associated View" parentSchemaName="appbase_adjudicationdelivery" parentDisplayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{d6b04ea9-6bf6-472e-bdcc-0dfcf4744073}" />
         <Dependent type="60" displayName="Court Judgment" parentDisplayName="Decision" id="{1cc6e763-0fff-f111-a2ce-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Delivery Associated View" displayName="Delivery Associated View" parentSchemaName="appbase_adjudicationdelivery" parentDisplayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{d6b04ea9-6bf6-472e-bdcc-0dfcf4744073}" />
+        <Required type="26" schemaName="Delivery Associated View" displayName="Delivery Associated View" parentSchemaName="appbase_adjudicationdelivery" parentDisplayName="Delivery" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{d6b04ea9-6bf6-472e-bdcc-0dfcf4744073}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Docket Entry Associated View" displayName="Docket Entry Associated View" parentSchemaName="appbase_adjudicationdocketentry" parentDisplayName="Docket Entry" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{0e6b0a69-aaac-4aa2-b99a-dbd10fa58fa7}" />
+        <Required type="26" schemaName="Docket Entry Associated View" displayName="Docket Entry Associated View" parentSchemaName="appbase_adjudicationdocketentry" parentDisplayName="Docket Entry" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{0e6b0a69-aaac-4aa2-b99a-dbd10fa58fa7}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Filing Associated View" displayName="Filing Associated View" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{7edad6bf-574a-4c51-99a7-e626b5e2909f}" />
+        <Required type="26" schemaName="Filing Associated View" displayName="Filing Associated View" parentSchemaName="appbase_adjudicationfiling" parentDisplayName="Filing" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{7edad6bf-574a-4c51-99a7-e626b5e2909f}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Hearing Associated View" displayName="Hearing Associated View" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{f40e06a3-7e3d-4631-a93a-79d2db5a11ad}" />
+        <Required type="26" schemaName="Hearing Associated View" displayName="Hearing Associated View" parentSchemaName="appbase_adjudicationhearing" parentDisplayName="Hearing" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{f40e06a3-7e3d-4631-a93a-79d2db5a11ad}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Motion Associated View" displayName="Motion Associated View" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{a046cf75-ec4b-4829-9483-62997eb6f9f2}" />
+        <Required type="26" schemaName="Motion Associated View" displayName="Motion Associated View" parentSchemaName="appbase_adjudicationmotion" parentDisplayName="Motion" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{a046cf75-ec4b-4829-9483-62997eb6f9f2}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Representation Associated View" displayName="Representation Associated View" parentSchemaName="appbase_adjudicationrepresentation" parentDisplayName="Representation" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{3507e60d-7291-4b44-8d6c-a370688cfbae}" />
+        <Required type="26" schemaName="Representation Associated View" displayName="Representation Associated View" parentSchemaName="appbase_adjudicationrepresentation" parentDisplayName="Representation" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{3507e60d-7291-4b44-8d6c-a370688cfbae}" />
         <Dependent type="60" displayName="Court Case" parentDisplayName="Adjudication Case" id="{245c404f-0fff-f111-a2ce-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="60" displayName="Quick Create" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{59485853-8392-4392-8471-d6a41b370612}" />
+        <Required type="60" displayName="Quick Create" parentDisplayName="Decision" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{59485853-8392-4392-8471-d6a41b370612}" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="60" displayName="Quick Create" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.2)" id="{cede4559-a48a-4b3d-9b56-cd4e3e63cc64}" />
+        <Required type="60" displayName="Quick Create" parentDisplayName="Case Party" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{9ecba6f3-60e3-4847-9fa6-9af9871e9828}" />
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="61" schemaName="appbase_adjudicationcaseicon" displayName="appbase_adjudicationcaseicon" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="60" displayName="Quick Create" parentDisplayName="Adjudication Case" solution="appbase_adjudicationfoundation (1.0.0.3)" id="{cede4559-a48a-4b3d-9b56-cd4e3e63cc64}" />
+        <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_adjudicationcaseicon" displayName="appbase_adjudicationcaseicon" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="1" schemaName="appbase_adjudicationcase" displayName="Adjudication Case" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="61" schemaName="appbase_adjudicationdecisionicon" displayName="appbase_adjudicationdecisionicon" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="61" schemaName="appbase_adjudicationdecisionicon" displayName="appbase_adjudicationdecisionicon" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="1" schemaName="appbase_adjudicationdecision" displayName="Decision" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_adjudicationpartyicon" displayName="appbase_adjudicationpartyicon" solution="appbase_adjudicationfoundation (1.0.0.3)" />
+        <Dependent type="1" schemaName="appbase_adjudicationparty" displayName="Case Party" />
       </MissingDependency>
       <MissingDependency>
         <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
@@ -878,11 +1093,11 @@
         <Dependent type="80" schemaName="appbase_CourtCaseManagement" displayName="Court Case Management" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_adjudicationdispositiontype" displayName="Adjudication Disposition Type" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="9" schemaName="appbase_adjudicationdispositiontype" displayName="Adjudication Disposition Type" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="2" schemaName="appbase_dispositiontype" displayName="Disposition Type" parentSchemaName="appbase_courtdisposition" parentDisplayName="Disposition" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_adjudicationresult" displayName="Adjudication Result" solution="appbase_adjudicationfoundation (1.0.0.2)" />
+        <Required type="9" schemaName="appbase_adjudicationresult" displayName="Adjudication Result" solution="appbase_adjudicationfoundation (1.0.0.3)" />
         <Dependent type="2" schemaName="appbase_exemptionruling" displayName="Exemption Ruling" parentSchemaName="appbase_courtwrit" parentDisplayName="Writ" />
       </MissingDependency>
       <MissingDependency>
@@ -892,6 +1107,22 @@
       <MissingDependency>
         <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
         <Dependent type="2" schemaName="appbase_withprejudice" displayName="With Prejudice" parentSchemaName="appbase_courtdisposition" parentDisplayName="Disposition" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_safetyconcern" displayName="Safety Concern" parentSchemaName="appbase_courtmediation" parentDisplayName="Mediation" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_separatesessions" displayName="Separate Sessions" parentSchemaName="appbase_courtmediation" parentDisplayName="Mediation" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_separatesessionsrequested" displayName="Separate Sessions Requested" parentSchemaName="appbase_courtmediation" parentDisplayName="Mediation" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.0)" />
+        <Dependent type="2" schemaName="appbase_firearmsprohibited" displayName="Firearms Prohibited" parentSchemaName="appbase_courtprotectionorder" parentDisplayName="Protection Order" />
       </MissingDependency>
       <MissingDependency>
         <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.0)" id.connectionreferencelogicalname="appbase_Dataverse" />
@@ -907,7 +1138,27 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.0)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Court - Keep a Fiduciary Report's Deadline Current" id="{659c1539-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.0)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Court - Mark a Bond Replaced When a New One Is Filed" id="{7e9c1539-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.0)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Court - Update the Next Event Date When a Deadline Changes" id="{956b6990-0fff-f111-a2ce-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.0)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Court - Copy the Service Date to a Protection Order" id="{9c9c1539-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.0)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Court - Flag a Mediation When the Parties Have a Protection Order" id="{dfe91c33-25ff-f111-a2ce-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.0)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Court - Mark a Protection Order Replaced When a New One Is Issued" id="{fff92238-25ff-f111-a2ce-6045bd094974}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">

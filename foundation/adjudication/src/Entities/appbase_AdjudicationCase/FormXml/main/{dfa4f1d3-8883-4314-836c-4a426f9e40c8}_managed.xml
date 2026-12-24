@@ -398,6 +398,37 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secConditions" id="{424ABF4C-9312-4720-AFA3-C5D2D5880408}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Conditions" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{C109F481-8BEB-4440-8826-22E1E3691AC9}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationcondition_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationcondition_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationcondition</TargetEntityType>
+                            <ViewId>{41233771-71ac-431b-bed3-88981d014d3e}</ViewId>
+                            <ViewIds>{41233771-71ac-431b-bed3-88981d014d3e}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

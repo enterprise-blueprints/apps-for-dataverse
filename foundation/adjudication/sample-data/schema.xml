@@ -49,6 +49,33 @@
     </fields>
     <relationships />
   </entity>
+  <entity name="appbase_adjudicationcondition" displayname="Condition" etc="10598" primaryidfield="appbase_adjudicationconditionid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Adjudication Case" name="appbase_adjudicationcase" type="entityreference" lookupType="appbase_adjudicationcase" customfield="true" />
+      <field displayname="Case Order" name="appbase_caseorder" type="entityreference" lookupType="appbase_adjudicationorder" customfield="true" />
+      <field displayname="Condition" name="appbase_adjudicationconditionid" type="guid" primaryKey="true" />
+      <field displayname="Condition Status" name="appbase_conditionstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Condition Type" name="appbase_conditiontype" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Due Date" name="appbase_duedate" type="datetime" customfield="true" />
+      <field displayname="Met Date" name="appbase_metdate" type="datetime" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Outcome Notes" name="appbase_outcomenotes" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Proof Filing" name="appbase_prooffiling" type="entityreference" lookupType="appbase_adjudicationfiling" customfield="true" />
+      <field displayname="Provider" name="appbase_provider" type="entityreference" lookupType="account" customfield="true" />
+      <field displayname="Requirement" name="appbase_requirement" type="string" customfield="true" />
+      <field displayname="Responsible Party" name="appbase_responsibleparty" type="entityreference" lookupType="appbase_adjudicationparty" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="appbase_adjudicationdecision" displayname="Decision" etc="10603" primaryidfield="appbase_adjudicationdecisionid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Adjudication Case" name="appbase_adjudicationcase" type="entityreference" lookupType="appbase_adjudicationcase" customfield="true" />
@@ -182,7 +209,6 @@
     <fields>
       <field displayname="Adjudication Case" name="appbase_adjudicationcase" type="entityreference" lookupType="appbase_adjudicationcase" customfield="true" />
       <field displayname="Case Order" name="appbase_adjudicationorderid" type="guid" primaryKey="true" />
-      <field displayname="Compliance Due Date" name="appbase_complianceduedate" type="datetime" customfield="true" />
       <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
       <field displayname="Created On" name="createdon" type="datetime" />
       <field displayname="Decision" name="appbase_decision" type="entityreference" lookupType="appbase_adjudicationdecision" customfield="true" />
@@ -197,7 +223,6 @@
       <field displayname="Owner" name="ownerid" type="owner" />
       <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
       <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
-      <field displayname="Responsible Party" name="appbase_responsibleparty" type="entityreference" lookupType="appbase_adjudicationparty" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
     </fields>

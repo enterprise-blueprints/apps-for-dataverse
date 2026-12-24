@@ -1,0 +1,324 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{22c37e1f-25ff-f111-a2ce-70a8a5b12bf8}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{0A404569-5BB9-4F1E-B383-97045F3992DF}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secParty" id="{7F1C7034-3A3E-47C8-B1F9-A7A5A86DA808}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Party" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{CF8E81CF-BA5A-48BD-805E-3AC7EDC07F1C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{B0B6E2E3-F82D-4ACA-A24D-C1240A652D5E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1482D86F-8E4C-4768-A743-BC55CD351187}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
+                      </cell>
+                      <cell id="{9E77A6F2-2767-4F2B-B962-9753F2CAA0E2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Account" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_account" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_account" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8101AEB2-FA3F-4337-B401-F84FE2BD5BDC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Party Role" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_partyrole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_partyrole" disabled="false" />
+                      </cell>
+                      <cell id="{420BACF9-3B16-49A6-B958-EA96E8942833}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Is Primary Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_isprimaryparty" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_isprimaryparty" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2AEB1792-4FDC-4D74-89B0-5A128C4A2134}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Is Self Represented" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_isselfrepresented" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_isselfrepresented" disabled="false" />
+                      </cell>
+                      <cell id="{90B3A928-2A85-4BF0-9714-AF4207949B91}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{49A910F8-932A-4446-89F3-F2C0DFEFB879}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_startdate" disabled="false" />
+                      </cell>
+                      <cell id="{D9188002-A664-480E-BBD2-1739181B4500}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="End Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_enddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_enddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secService" id="{BA62A3BE-5531-4BB5-A640-D534DF090C0B}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Service" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{03D52AF6-1C1B-492D-A24C-B782BE7D7FEB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Service Method" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_servicemethod" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_servicemethod" disabled="false" />
+                      </cell>
+                      <cell id="{42B60F51-8FAD-4832-96F4-C5738B9757A6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Service Email" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_serviceemail" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_serviceemail" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secServiceAddress" id="{17D37896-8BF4-4C37-B362-37C26D0D0D0F}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Service Address" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{B0EA7584-D95C-41D0-A46F-6D860914F399}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Service Address" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_serviceaddress" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_serviceaddress" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secAppointment" id="{28AEE9E5-9CA0-40FC-9452-6DAE90522FEF}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Appointment" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{92CA391C-3511-4B6B-8556-2A6215DC70C3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Appointment Order" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_appointmentorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_appointmentorder" disabled="false" />
+                      </cell>
+                      <cell id="{EBB49B4B-CB1F-4186-91A8-328001CA18A3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Letters Issued Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_lettersissueddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_lettersissueddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secSubstitution" id="{77C0063E-6ADB-4A8D-9B60-A9EC6F6774DA}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Substitution" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{B191CB79-C2CA-4C8A-A40E-25EDAA8351D5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Substitutes For Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_substitutesforparty" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_substitutesforparty" disabled="false" />
+                      </cell>
+                      <cell id="{6D9C5952-2670-41B6-9A9E-E430A1F52EEB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Substitution Order" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_substitutionorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_substitutionorder" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secReports" id="{C8503C5A-CC80-4EF2-A571-C21021A982EB}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Fiduciary Reports" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{43EC4AB9-CD5D-4B70-9047-19738CC77FDE}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Fiduciary Reports" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_courtfiduciaryreport_Fiduciary" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_courtfiduciaryreport_Fiduciary</RelationshipName>
+                            <TargetEntityType>appbase_courtfiduciaryreport</TargetEntityType>
+                            <ViewId>{9c3188b6-7e42-4646-9eff-9efe91e4ce1c}</ViewId>
+                            <ViewIds>{9c3188b6-7e42-4646-9eff-9efe91e4ce1c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secBonds" id="{0B531D0F-0A04-4550-B433-24108539E099}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Bonds" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{06C263B3-2DF2-4852-BDD1-346E2F88FB6F}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Bonds" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_courtbond_Fiduciary" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_courtbond_Fiduciary</RelationshipName>
+                            <TargetEntityType>appbase_courtbond</TargetEntityType>
+                            <ViewId>{afea0efd-4268-4dbf-8ad8-51e086e5fb5b}</ViewId>
+                            <ViewIds>{afea0efd-4268-4dbf-8ad8-51e086e5fb5b}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secConditions" id="{733A7891-AB95-45D6-8544-471DF2C049D0}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Conditions" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{78556547-497D-40AA-9549-DB36FB605313}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Conditions" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationcondition_ResponsibleParty" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationcondition_ResponsibleParty</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationcondition</TargetEntityType>
+                            <ViewId>{41233771-71ac-431b-bed3-88981d014d3e}</ViewId>
+                            <ViewIds>{41233771-71ac-431b-bed3-88981d014d3e}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{544B1F14-6546-4FA4-83F9-7B3348EEB831}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{E9A5A917-5C65-485A-B0A1-1F36D29CD871}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Party Role" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_partyrole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_partyrole" disabled="false" />
+            </cell>
+            <cell id="{BDB8901D-2938-486B-AD5C-29F4B6A090E6}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Person" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
+            </cell>
+            <cell id="{2DA8EE53-BEDB-4DB1-A396-2268E43D3E8B}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{003EB84B-173A-48AE-8892-949C98856907}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{DD7705E6-BF1B-4E98-89FF-40830F8C7301}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{DD7705E6-BF1B-4E98-89FF-40830F8C7301}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{DD7705E6-BF1B-4E98-89FF-40830F8C7301}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Court Party" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A party to a trial court case, with a fiduciary's appointment and letters." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

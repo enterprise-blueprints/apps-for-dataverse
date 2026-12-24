@@ -12,3 +12,10 @@
 - Security roles: Court - Clerk, Court - Judge and Court - Supervisor.
 - The Court Case Management app, with a Court Case form for the case and a Court Judgment form for decisions.
 - Sample data: service, the judgment's award and a writ on the foundation's Johnson v. Chen, and a default case, Sharma v. Wilson.
+- Family and probate cases. Columns on the foundation's Adjudication Case: Decedent, Date Of Death and Estate Value. Columns on the foundation's Case Party: Appointment Order and Letters Issued Date.
+- Tables: Protection Order, Mediation, Fiduciary Report and Bond, with forms, views and eleven choices.
+- Flows: Court - Flag a Mediation When the Parties Have a Protection Order; Court - Keep a Fiduciary Report's Deadline Current; Court - Mark a Bond Replaced When a New One Is Filed; Court - Mark a Protection Order Replaced When a New One Is Issued; and Court - Copy the Service Date to a Protection Order.
+- Views: Protection Orders Not Confirmed By The Registry, Protection Orders Expiring In 30 Days, Mediations Flagged For Safety, Fiduciary Reports Due In 15 Days, Overdue Fiduciary Reports, Reports Waiting For The Examiner, and Bonds Ordered But Not Filed.
+- Security roles: Court - Mediator and Court - Probate Examiner. Court - Clerk, Court - Judge and Court - Supervisor cover the new tables.
+- The app's Court Party form, Family and Probate tabs on the Court Case form, and Family and Probate groups in the site map, with the foundation's Conditions under Record.
+- Sample data: a protection order case and the custody case that follows it, a guardianship and an estate, with family and probate case types.

@@ -4,22 +4,34 @@
   <IsAutoAssigned>0</IsAutoAssigned>
   <Description>Reads service and writs, rules on default requests, and records dispositions and the awards a judgment makes. Held with Adjudication - Adjudicator. Works on the cases whose team they're on.</Description>
   <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_CourtBond" level="Basic" />
     <RolePrivilege name="prvAppendappbase_CourtDefaultRequest" level="Basic" />
     <RolePrivilege name="prvAppendappbase_CourtDisposition" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_CourtFiduciaryReport" level="Basic" />
     <RolePrivilege name="prvAppendappbase_CourtJudgmentAward" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_CourtMediation" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_CourtProtectionOrder" level="Basic" />
     <RolePrivilege name="prvAppendappbase_CourtService" level="Basic" />
     <RolePrivilege name="prvAppendappbase_CourtWrit" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_CourtBond" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_CourtDefaultRequest" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_CourtDisposition" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_CourtFiduciaryReport" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_CourtJudgmentAward" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_CourtMediation" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_CourtProtectionOrder" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_CourtService" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_CourtWrit" level="Basic" />
     <RolePrivilege name="prvCreateappbase_CourtDisposition" level="Basic" />
     <RolePrivilege name="prvCreateappbase_CourtJudgmentAward" level="Basic" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_CourtBond" level="Basic" />
     <RolePrivilege name="prvReadappbase_CourtDefaultRequest" level="Basic" />
     <RolePrivilege name="prvReadappbase_CourtDisposition" level="Basic" />
+    <RolePrivilege name="prvReadappbase_CourtFiduciaryReport" level="Basic" />
     <RolePrivilege name="prvReadappbase_CourtJudgmentAward" level="Basic" />
+    <RolePrivilege name="prvReadappbase_CourtMediation" level="Basic" />
+    <RolePrivilege name="prvReadappbase_CourtProtectionOrder" level="Basic" />
     <RolePrivilege name="prvReadappbase_CourtService" level="Basic" />
     <RolePrivilege name="prvReadappbase_CourtWrit" level="Basic" />
     <RolePrivilege name="prvReadPluginAssembly" level="Global" />
@@ -31,6 +43,7 @@
     <RolePrivilege name="prvReadSharePointDocument" level="Global" />
     <RolePrivilege name="prvWriteappbase_CourtDefaultRequest" level="Basic" />
     <RolePrivilege name="prvWriteappbase_CourtDisposition" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_CourtFiduciaryReport" level="Basic" />
     <RolePrivilege name="prvWriteappbase_CourtJudgmentAward" level="Basic" />
     <RolePrivilege name="prvWriteSharePointData" level="Global" />
   </RolePrivileges>

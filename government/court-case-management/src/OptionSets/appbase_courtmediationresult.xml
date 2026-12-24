@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_courtmediationresult" localizedName="Court Mediation Result" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Court Mediation Result" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130062" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Full Agreement" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130063" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Partial Agreement" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130064" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="No Agreement" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130065" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not Held" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130066" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Ended For Safety" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

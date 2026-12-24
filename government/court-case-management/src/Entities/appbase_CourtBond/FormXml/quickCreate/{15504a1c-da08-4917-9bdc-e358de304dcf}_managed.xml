@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{15504a1c-da08-4917-9bdc-e358de304dcf}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="88A3B442-2AAB-4AC8-B98E-49783EF9265D" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="3EFD848B-F54F-4185-85AD-897826251FF1" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Bond" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{BCD400C8-133E-4060-8886-5CED7B8A8874}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{98157622-9B11-4A32-9F5F-013298B933A3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adjudication Case" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adjudicationcase" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adjudicationcase" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3AEE0459-94B4-4184-9EBA-43FF2311F60E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Fiduciary" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_fiduciary" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_fiduciary" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{95179F82-5AF0-4CBD-AE8E-173E88E51351}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Bond Kind" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_bondkind" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_bondkind" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C8E0CE60-F1D5-408A-8D6E-31492E4FAA1E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Required Amount" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requiredamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_requiredamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0DAF7947-CBB1-44B2-8652-829D1515D17E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Ordering Order" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_orderingorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_orderingorder" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

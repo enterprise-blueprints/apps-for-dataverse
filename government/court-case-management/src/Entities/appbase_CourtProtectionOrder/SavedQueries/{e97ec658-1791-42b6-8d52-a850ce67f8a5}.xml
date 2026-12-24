@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{e97ec658-1791-42b6-8d52-a850ce67f8a5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_courtprotectionorderid">
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_protectedparty" width="200" />
+          <cell name="appbase_restrainedparty" width="200" />
+          <cell name="appbase_orderstage" width="130" />
+          <cell name="appbase_issueddatetime" width="130" />
+          <cell name="appbase_expirationdate" width="130" />
+          <cell name="appbase_protectionorderstatus" width="130" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_courtprotectionorder">
+          <attribute name="appbase_courtprotectionorderid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_adjudicationcase" />
+          <attribute name="appbase_protectedparty" />
+          <attribute name="appbase_restrainedparty" />
+          <attribute name="appbase_orderstage" />
+          <attribute name="appbase_issueddatetime" />
+          <attribute name="appbase_expirationdate" />
+          <attribute name="appbase_protectionorderstatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Protection Orders" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

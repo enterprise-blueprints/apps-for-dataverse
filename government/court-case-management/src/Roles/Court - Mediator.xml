@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{01cf78d2-24ff-f111-a2ce-6045bd094974}" name="Court - Mediator" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Works on the mediations they're assigned, and reads the case, its parties, filings and orders through the case team. Reads protection orders across the business unit, because the one a mediation flags is often in another case. Can edit a case it's on the team of, because a user joins a case team only with every right the team gives. Held with Core - User, without a foundation role.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_AdjudicationCase" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationFiling" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationOrder" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_AdjudicationParty" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_CourtMediation" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_CourtProtectionOrder" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationCase" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationFiling" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationOrder" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdjudicationParty" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_CourtMediation" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_CourtProtectionOrder" level="Basic" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_AdjudicationCase" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationFiling" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationOrder" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdjudicationParty" level="Basic" />
+    <RolePrivilege name="prvReadappbase_CourtMediation" level="Basic" />
+    <RolePrivilege name="prvReadappbase_CourtProtectionOrder" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_AdjudicationCase" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_CourtMediation" level="Basic" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

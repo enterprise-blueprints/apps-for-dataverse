@@ -10,6 +10,11 @@
   <EntityRelationship Name="appbase_adjudicationcase_RelatedCase" />
   <EntityRelationship Name="appbase_adjudicationcasetype_LegalAuthority" />
   <EntityRelationship Name="appbase_adjudicationcasetype_OrganizationUnit" />
+  <EntityRelationship Name="appbase_adjudicationcondition_AdjudicationCase" />
+  <EntityRelationship Name="appbase_adjudicationcondition_CaseOrder" />
+  <EntityRelationship Name="appbase_adjudicationcondition_ProofFiling" />
+  <EntityRelationship Name="appbase_adjudicationcondition_Provider" />
+  <EntityRelationship Name="appbase_adjudicationcondition_ResponsibleParty" />
   <EntityRelationship Name="appbase_adjudicationconflictdeclaration_AdjudicatorAssignment" />
   <EntityRelationship Name="appbase_adjudicationconflictdeclaration_DeclaredBy" />
   <EntityRelationship Name="appbase_adjudicationdeadline_AdjudicationCase" />
@@ -61,7 +66,6 @@
   <EntityRelationship Name="appbase_adjudicationorder_Decision" />
   <EntityRelationship Name="appbase_adjudicationorder_Document" />
   <EntityRelationship Name="appbase_adjudicationorder_Motion" />
-  <EntityRelationship Name="appbase_adjudicationorder_ResponsibleParty" />
   <EntityRelationship Name="appbase_adjudicationorder_SignedBy" />
   <EntityRelationship Name="appbase_adjudicationparty_Account" />
   <EntityRelationship Name="appbase_adjudicationparty_AdjudicationCase" />
@@ -81,6 +85,7 @@
   <EntityRelationship Name="appbase_adjudicationsession_PresidingOfficial" />
   <EntityRelationship Name="business_unit_appbase_adjudicationassignment" />
   <EntityRelationship Name="business_unit_appbase_adjudicationcase" />
+  <EntityRelationship Name="business_unit_appbase_adjudicationcondition" />
   <EntityRelationship Name="business_unit_appbase_adjudicationconflictdeclaration" />
   <EntityRelationship Name="business_unit_appbase_adjudicationdeadline" />
   <EntityRelationship Name="business_unit_appbase_adjudicationdecision" />
@@ -99,6 +104,8 @@
   <EntityRelationship Name="lk_appbase_adjudicationcase_modifiedby" />
   <EntityRelationship Name="lk_appbase_adjudicationcasetype_createdby" />
   <EntityRelationship Name="lk_appbase_adjudicationcasetype_modifiedby" />
+  <EntityRelationship Name="lk_appbase_adjudicationcondition_createdby" />
+  <EntityRelationship Name="lk_appbase_adjudicationcondition_modifiedby" />
   <EntityRelationship Name="lk_appbase_adjudicationconflictdeclaration_createdby" />
   <EntityRelationship Name="lk_appbase_adjudicationconflictdeclaration_modifiedby" />
   <EntityRelationship Name="lk_appbase_adjudicationdeadline_createdby" />
@@ -126,6 +133,7 @@
   <EntityRelationship Name="organization_appbase_adjudicationcasetype" />
   <EntityRelationship Name="owner_appbase_adjudicationassignment" />
   <EntityRelationship Name="owner_appbase_adjudicationcase" />
+  <EntityRelationship Name="owner_appbase_adjudicationcondition" />
   <EntityRelationship Name="owner_appbase_adjudicationconflictdeclaration" />
   <EntityRelationship Name="owner_appbase_adjudicationdeadline" />
   <EntityRelationship Name="owner_appbase_adjudicationdecision" />
@@ -140,6 +148,7 @@
   <EntityRelationship Name="owner_appbase_adjudicationsession" />
   <EntityRelationship Name="team_appbase_adjudicationassignment" />
   <EntityRelationship Name="team_appbase_adjudicationcase" />
+  <EntityRelationship Name="team_appbase_adjudicationcondition" />
   <EntityRelationship Name="team_appbase_adjudicationconflictdeclaration" />
   <EntityRelationship Name="team_appbase_adjudicationdeadline" />
   <EntityRelationship Name="team_appbase_adjudicationdecision" />
@@ -156,6 +165,7 @@
   <EntityRelationship Name="TransactionCurrency_appbase_AdjudicationFiling" />
   <EntityRelationship Name="user_appbase_adjudicationassignment" />
   <EntityRelationship Name="user_appbase_adjudicationcase" />
+  <EntityRelationship Name="user_appbase_adjudicationcondition" />
   <EntityRelationship Name="user_appbase_adjudicationconflictdeclaration" />
   <EntityRelationship Name="user_appbase_adjudicationdeadline" />
   <EntityRelationship Name="user_appbase_adjudicationdecision" />

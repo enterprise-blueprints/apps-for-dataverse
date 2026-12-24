@@ -118,53 +118,35 @@
                     </row>
                   </rows>
                 </section>
-                <section name="secCompliance" id="{E09E31EC-EE99-44D3-B6F2-14F6F31ABF19}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                <section name="secConditions" id="{4518F9B8-2502-4319-A302-C14796F1E01B}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
                   <labels>
-                    <label description="Compliance" languagecode="1033" />
+                    <label description="Conditions" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{D5096BE0-0098-4683-9450-D08BC838924F}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{D643214B-6354-4E30-9D55-16EF63617153}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="Responsible Party" languagecode="1033" />
+                          <label description="Conditions" languagecode="1033" />
                         </labels>
-                        <control id="appbase_responsibleparty" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_responsibleparty" disabled="false" />
-                      </cell>
-                      <cell id="{37CE1BD5-C3BB-4022-9426-5B23F25AE9E4}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Compliance Due Date" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_complianceduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_complianceduedate" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{A043BE71-6E57-412C-82B2-95E801C6936F}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Compliance Status" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_compliancestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_compliancestatus" disabled="false" />
-                      </cell>
-                      <cell id="{51CF40DD-3FA5-4869-9005-B70A20F73E78}">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
+                        <control id="subgrid_appbase_adjudicationcondition_CaseOrder" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationcondition_CaseOrder</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationcondition</TargetEntityType>
+                            <ViewId>{41233771-71ac-431b-bed3-88981d014d3e}</ViewId>
+                            <ViewIds>{41233771-71ac-431b-bed3-88981d014d3e}</ViewIds>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
-                  </rows>
-                </section>
-                <section name="secComplianceDetails" id="{83B80174-14B7-421A-888C-E1F025F5F7A2}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
-                  <labels>
-                    <label description="Compliance Details" languagecode="1033" />
-                  </labels>
-                  <rows>
-                    <row>
-                      <cell id="{1186A12C-285D-4203-A64A-AD413E2D4BDB}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Compliance Details" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_compliancedetails" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_compliancedetails" disabled="false" />
-                      </cell>
-                    </row>
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
                 <section name="secDescription" id="{940701B6-50A6-489A-8076-7B3C2B3B2BBB}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">

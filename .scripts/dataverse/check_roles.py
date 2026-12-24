@@ -4,6 +4,7 @@
     python .scripts/dataverse/check_roles.py investigations   # in DOMAINS, with Investigations' sample data
     python .scripts/dataverse/check_roles.py appeals          # in DOMAINS, with Appeals' sample data
     python .scripts/dataverse/check_roles.py courts           # in DOMAINS, with Court Case Management's sample data
+    python .scripts/dataverse/check_roles.py family           # in DOMAINS, with its family and probate sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
 passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
@@ -39,6 +40,22 @@ def wait_for(get, want, seconds=180):
         if got == want or time.time() > end:
             return got
         time.sleep(10)
+
+
+def eventually(get, want):
+    """get(), retried for up to 90 seconds until it returns want. For a while after a role changes, Dataverse can serve the
+    user's old privileges, in either direction: a call can be denied by a role that allows it, or allowed by one that
+    doesn't. A denial ("denied" or 403) only counts when three calls in a row give it, so one stale denial can't pass a role
+    that allows too much. Records a retried create leaves behind are TEMP records, which cleanup() removes."""
+    if want not in ("denied", 403):
+        return wait_for(get, want, 90)
+    end, streak = time.time() + 90, 0
+    while True:
+        got = get()
+        streak = streak + 1 if got == want else 0
+        if streak == 3 or time.time() > end:
+            return got
+        time.sleep(2 if got == want else 10)
 
 
 def created(status_and_body, key):
@@ -250,47 +267,47 @@ def appeals():
     print("\nBasic User only")
     user.set_roles(["Basic User"])
     for k in ("case", "issue"):
-        check(k, seen(k), "denied")
+        check(k, eventually(lambda: seen(k), "denied"), "denied")
 
     print("\nDocket Clerk, on no case team")
     user.set_roles(["Basic User", "Adjudication - Docket Clerk"])
-    check("cases", seen("case"), 0)
-    check("case types (organization)", seen("case type"), total["case type"])
-    check("calendar sessions (business unit)", seen("session"), total["session"])
-    check("conflict declarations", seen("declaration"), "denied")
-    check("issues", seen("issue"), "denied")
-    check("create a case", user.call("POST", f"{F}cases", {"appbase_name": TEMP})[0], 204)
-    check("create a case type", user.call("POST", f"{F}casetypes", {"appbase_name": TEMP})[0], 403)
+    check("cases", eventually(lambda: seen("case"), 0), 0)
+    check("case types (organization)", eventually(lambda: seen("case type"), total["case type"]), total["case type"])
+    check("calendar sessions (business unit)", eventually(lambda: seen("session"), total["session"]), total["session"])
+    check("conflict declarations", eventually(lambda: seen("declaration"), "denied"), "denied")
+    check("issues", eventually(lambda: seen("issue"), "denied"), "denied")
+    check("create a case", eventually(lambda: user.call("POST", f"{F}cases", {"appbase_name": TEMP})[0], 204), 204)
+    check("create a case type", eventually(lambda: user.call("POST", f"{F}casetypes", {"appbase_name": TEMP})[0], 403), 403)
 
     print("\nDocket Clerk on the sample appeal's Case Team")
     user.record_team(f"{F}case", case, template)
-    check("cases, with its own", seen("case"), 2)
+    check("cases, with its own", eventually(lambda: seen("case"), 2), 2)
     for k in ("party", "filing", "docket entry", "decision"):
         check(f"{k[:-1] + 'ies' if k.endswith('y') else k + 's'} on the case", seen_on_case(k), under[k])
-    check("update the case", user.call("PATCH", f"{F}cases({case})", {"appbase_priorityreason": None})[0], 204)
-    check("update the decision", user.call("PATCH", f"{F}decisions({decision})", {"appbase_returnedreason": None})[0], 403)
-    check("delete the case", user.call("DELETE", f"{F}cases({case})")[0], 403)
+    check("update the case", eventually(lambda: user.call("PATCH", f"{F}cases({case})", {"appbase_priorityreason": None})[0], 204), 204)
+    check("update the decision", eventually(lambda: user.call("PATCH", f"{F}decisions({decision})", {"appbase_returnedreason": None})[0], 403), 403)
+    check("delete the case", eventually(lambda: user.call("DELETE", f"{F}cases({case})")[0], 403), 403)
     cleanup(user, temp[:1])  # the clerk's own case, so later counts are only the sample appeal
 
     print("\nDocket Clerk and Appeals - Case Analyst on the team")
     user.set_roles(["Basic User", "Adjudication - Docket Clerk", "Appeals - Case Analyst"])
     for k in ("issue", "question"):
-        check(f"{k}s on the case", seen(k), under[k])
-    check("findings under the case's decision", seen("finding"), under["finding"])
-    check("instructions under its findings", seen("instruction"), total["instruction"])
-    check("add an issue", user.call("POST", "appbase_appealissues", on_case)[0], 204)
+        check(f"{k}s on the case", eventually(lambda: seen(k), under[k]), under[k])
+    check("findings under the case's decision", eventually(lambda: seen("finding"), under["finding"]), under["finding"])
+    check("instructions under its findings", eventually(lambda: seen("instruction"), total["instruction"]), total["instruction"])
+    check("add an issue", eventually(lambda: user.call("POST", "appbase_appealissues", on_case)[0], 204), 204)
     check("add a finding", user.call("POST", "appbase_appealfindings",
                                      {"appbase_name": TEMP, "appbase_Decision@odata.bind": f"/{F}decisions({decision})"})[0], 403)
 
     print("\nAdjudicator and Appeals - Docket Attorney on the team")
     user.set_roles(["Basic User", "Adjudication - Adjudicator", "Appeals - Docket Attorney"])
-    check("cases", seen("case"), 1)
-    check("update the decision", user.call("PATCH", f"{F}decisions({decision})", {"appbase_returnedreason": None})[0], 204)
+    check("cases", eventually(lambda: seen("case"), 1), 1)
+    check("update the decision", eventually(lambda: user.call("PATCH", f"{F}decisions({decision})", {"appbase_returnedreason": None})[0], 204), 204)
     check("add a finding", user.call("POST", "appbase_appealfindings",
                                      {"appbase_name": TEMP, "appbase_Decision@odata.bind": f"/{F}decisions({decision})"})[0], 204)
-    check("create a case", user.call("POST", f"{F}cases", {"appbase_name": TEMP})[0], 403)
+    check("create a case", eventually(lambda: user.call("POST", f"{F}cases", {"appbase_name": TEMP})[0], 403), 403)
     user.record_team(f"{F}case", case, template, join=False)
-    check("cases after leaving the team", seen("case"), 0)
+    check("cases after leaving the team", eventually(lambda: seen("case"), 0), 0)
 
     print("\nAdjudicator assigned to the sample appeal, through the assignment flow")
     flow = a.get("workflows?$select=statecode&$filter=name eq 'Adjudication - Add Eligible Adjudicators to the Case Team' and type eq 1")["value"]
@@ -308,7 +325,7 @@ def appeals():
     print("\nSupervisors")
     user.set_roles(["Basic User", "Adjudication - Supervisor", "Appeals - Supervisor"])
     for k in ("case", "decision", "declaration", "issue", "finding", "instruction"):
-        check(f"{k}s (business unit)", seen(k), len(a.all(f"{sets[k]}?$select=createdon")))
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), len(a.all(f"{sets[k]}?$select=createdon"))), len(a.all(f"{sets[k]}?$select=createdon")))
     s, tid = created(user.call("POST", f"{F}casetypes?$select={F}casetypeid", {"appbase_name": TEMP}, rep), f"{F}casetypeid")
     check("create a case type", s, 201)
 
@@ -348,47 +365,149 @@ def courts():
     print("\nBasic User only")
     user.set_roles(["Basic User"])
     for k in ("deadline", "service", "writ"):
-        check(f"{k}s", seen(k), "denied")
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
 
     print("\nDocket Clerk and Court - Clerk, on no case team")
     user.set_roles(["Basic User", "Adjudication - Docket Clerk", "Court - Clerk"])
     for k in ("deadline", "service", "default request", "disposition", "award", "writ"):
-        check(f"{k}s", seen(k), 0)
+        check(f"{k}s", eventually(lambda: seen(k), 0), 0)
 
     print("\nDocket Clerk and Court - Clerk on the sample case's Case Team")
     user.record_team(f"{F}case", case, template)
     for k in ("deadline", "service", "disposition", "writ"):
-        check(f"{k}s on the case", seen(k), under[k])
-    check("awards under the case's judgment", seen("award"), under["award"])
-    check("add a deadline", user.call("POST", f"{F}deadlines", deadline)[0], 204)
-    check("add a service", user.call("POST", "appbase_courtservices", service)[0], 204)
-    check("add a disposition", user.call("POST", "appbase_courtdispositions", disposition)[0], 204)
+        check(f"{k}s on the case", eventually(lambda: seen(k), under[k]), under[k])
+    check("awards under the case's judgment", eventually(lambda: seen("award"), under["award"]), under["award"])
+    check("add a deadline", eventually(lambda: user.call("POST", f"{F}deadlines", deadline)[0], 204), 204)
+    check("add a service", eventually(lambda: user.call("POST", "appbase_courtservices", service)[0], 204), 204)
+    check("add a disposition", eventually(lambda: user.call("POST", "appbase_courtdispositions", disposition)[0], 204), 204)
     writ = a.get(f"appbase_courtwrits?$select=appbase_courtwritid&$filter=_appbase_adjudicationcase_value eq {case}")["value"][0]["appbase_courtwritid"]
-    check("update the writ", user.call("PATCH", f"appbase_courtwrits({writ})", {"appbase_exemptionclaimeddate": None})[0], 204)
-    check("delete the writ", user.call("DELETE", f"appbase_courtwrits({writ})")[0], 403)
+    check("update the writ", eventually(lambda: user.call("PATCH", f"appbase_courtwrits({writ})", {"appbase_exemptionclaimeddate": None})[0], 204), 204)
+    check("delete the writ", eventually(lambda: user.call("DELETE", f"appbase_courtwrits({writ})")[0], 403), 403)
 
     print("\nAdjudicator and Court - Judge on the team")
     user.set_roles(["Basic User", "Adjudication - Adjudicator", "Court - Judge"])
     for k in ("service", "writ"):
         check(f"{k}s on the case", seen(k), under[k] + (1 if k == "service" else 0))  # with the clerk's own service
-    check("add a service", user.call("POST", "appbase_courtservices", service)[0], 403)
-    check("add a disposition", user.call("POST", "appbase_courtdispositions", disposition)[0], 204)
-    check("add a judgment award", user.call("POST", "appbase_courtjudgmentawards", award)[0], 204)
-    check("update the writ", user.call("PATCH", f"appbase_courtwrits({writ})", {"appbase_exemptionclaimeddate": None})[0], 403)
+    check("add a service", eventually(lambda: user.call("POST", "appbase_courtservices", service)[0], 403), 403)
+    check("add a disposition", eventually(lambda: user.call("POST", "appbase_courtdispositions", disposition)[0], 204), 204)
+    check("add a judgment award", eventually(lambda: user.call("POST", "appbase_courtjudgmentawards", award)[0], 204), 204)
+    check("update the writ", eventually(lambda: user.call("PATCH", f"appbase_courtwrits({writ})", {"appbase_exemptionclaimeddate": None})[0], 403), 403)
     user.record_team(f"{F}case", case, template, join=False)
     check("services after leaving the team", seen("service"), 1)  # only the one the clerk role created, which the user owns
 
     print("\nSupervisors")
     user.set_roles(["Basic User", "Adjudication - Supervisor", "Court - Supervisor"])
     for k in ("deadline", "service", "default request", "disposition", "award", "writ"):
-        check(f"{k}s (business unit)", seen(k), len(a.all(f"{sets[k]}?$select=createdon")))
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), len(a.all(f"{sets[k]}?$select=createdon"))), len(a.all(f"{sets[k]}?$select=createdon")))
 
     cleanup(user, temp)
     user.set_roles(["Basic User"])
 
 
+def family():
+    """The foundation's Condition privileges and Court Case Management's family and probate roles, on the sample custody case
+    In re the Marriage of Varga and the Estate of Thomas Albright."""
+    user = TestUser("DOMAINS")
+    a = user.admin
+    F = "appbase_adjudication"
+    sets = {"condition": f"{F}conditions", "protection order": "appbase_courtprotectionorders", "mediation": "appbase_courtmediations",
+            "report": "appbase_courtfiduciaryreports", "bond": "appbase_courtbonds", "case": f"{F}cases", "party": f"{F}parties"}
+    temp = [(f"{F}conditions", f"{F}conditionid"), ("appbase_courtmediations", "appbase_courtmediationid"),
+            ("appbase_courtbonds", "appbase_courtbondid")]
+    template = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'Adjudication Case Team'")["value"][0]["teamtemplateid"]
+    case_id = lambda number: a.get(f"{F}cases?$select={F}caseid&$filter=appbase_casenumber eq '{number}'")["value"][0][f"{F}caseid"]
+    custody, estate = case_id("FL-2026-0588"), case_id("PE-2026-0307")
+    first = lambda entity_set, key, case, extra="": a.get(f"{entity_set}?$select={key}&$filter=_appbase_adjudicationcase_value eq {case}{extra}")["value"][0][key]
+    order = first(f"{F}orders", f"{F}orderid", custody)
+    mark = first(f"{F}parties", f"{F}partyid", custody, " and appbase_name eq 'Mark Varga, Respondent'")
+    grace = first(f"{F}parties", f"{F}partyid", estate, " and appbase_name eq 'Grace Albright, Personal Representative'")
+    mediation = first("appbase_courtmediations", "appbase_courtmediationid", custody)
+    report = first("appbase_courtfiduciaryreports", "appbase_courtfiduciaryreportid", estate, " and appbase_fileddate ne null")
+    bond = first("appbase_courtbonds", "appbase_courtbondid", estate)
+    for case in (custody, estate):
+        try:
+            user.record_team(f"{F}case", case, template, join=False)
+        except Exception:
+            pass  # wasn't on it
+    cleanup(user, temp)
+    under = lambda k, case: len(a.all(f"{sets[k]}?$select=createdon&$filter=_appbase_adjudicationcase_value eq {case}"))
+    everywhere = lambda k: len(a.all(f"{sets[k]}?$select=createdon"))
+    seen = lambda k: user.count(sets[k])
+    condition = {"appbase_name": TEMP, "appbase_AdjudicationCase@odata.bind": f"/{F}cases({custody})",
+                 "appbase_CaseOrder@odata.bind": f"/{F}orders({order})", "appbase_ResponsibleParty@odata.bind": f"/{F}parties({mark})"}
+    new_mediation = {"appbase_name": TEMP, "appbase_AdjudicationCase@odata.bind": f"/{F}cases({custody})", "appbase_referreddate": "2026-12-01"}
+    new_bond = {"appbase_name": TEMP, "appbase_AdjudicationCase@odata.bind": f"/{F}cases({estate})",
+                "appbase_Fiduciary@odata.bind": f"/{F}parties({grace})"}
+    note = {"appbase_examinernotes": "Checked by the role test."}
+
+    print("\nBasic User only")
+    user.set_roles(["Basic User"])
+    for k in ("condition", "protection order", "mediation", "report", "bond"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+
+    print("\nDocket Clerk and Court - Clerk, on no case team")
+    user.set_roles(["Basic User", "Adjudication - Docket Clerk", "Court - Clerk"], [sets[k] for k in ("condition", "mediation", "report", "bond")])
+    for k in ("condition", "protection order", "mediation", "report", "bond"):
+        check(f"{k}s", eventually(lambda: seen(k), 0), 0)
+
+    print("\nDocket Clerk and Court - Clerk on the custody and estate cases' teams")
+    user.record_team(f"{F}case", custody, template)
+    user.record_team(f"{F}case", estate, template)
+    check("conditions on the custody case", eventually(lambda: seen("condition"), under("condition", custody)), under("condition", custody))
+    check("mediations on the custody case", eventually(lambda: seen("mediation"), under("mediation", custody)), under("mediation", custody))
+    check("reports on the estate", eventually(lambda: seen("report"), under("report", estate)), under("report", estate))
+    check("bonds on the estate", eventually(lambda: seen("bond"), under("bond", estate)), under("bond", estate))
+    check("add a condition", eventually(lambda: user.call("POST", f"{F}conditions", condition)[0], 204), 204)
+    check("refer to mediation", eventually(lambda: user.call("POST", "appbase_courtmediations", new_mediation)[0], 204), 204)
+    check("add a bond", eventually(lambda: user.call("POST", "appbase_courtbonds", new_bond)[0], 204), 204)
+    check("delete a bond", eventually(lambda: user.call("DELETE", f"appbase_courtbonds({bond})")[0], 403), 403)
+
+    print("\nAdjudicator and Court - Judge on the teams")
+    user.set_roles(["Basic User", "Adjudication - Adjudicator", "Court - Judge"], [sets["condition"], sets["report"]])
+    check("reports on the estate", eventually(lambda: seen("report"), under("report", estate)), under("report", estate))
+    check("note on a report", eventually(lambda: user.call("PATCH", f"appbase_courtfiduciaryreports({report})", note)[0], 204), 204)
+    check("add a bond", eventually(lambda: user.call("POST", "appbase_courtbonds", new_bond)[0], 403), 403)
+    check("update a bond", eventually(lambda: user.call("PATCH", f"appbase_courtbonds({bond})", {"appbase_bondnumber": "NSC-88214"})[0], 403), 403)
+    check("add a condition", eventually(lambda: user.call("POST", f"{F}conditions", condition)[0], 204), 204)
+    check("refer to mediation", eventually(lambda: user.call("POST", "appbase_courtmediations", new_mediation)[0], 403), 403)
+
+    print("\nCore - User and Court - Mediator on the custody case's team only")
+    user.record_team(f"{F}case", custody, template, join=False)
+    user.record_team(f"{F}case", estate, template, join=False)
+    user.set_roles(["Basic User", "Core - User", "Court - Mediator"], [sets["mediation"], sets["protection order"]])
+    user.record_team(f"{F}case", custody, template)  # fails unless the role holds every right the case team gives
+    check("mediations on the custody case", seen("mediation"), under("mediation", custody))  # with the clerk's referral
+    check("the custody case", eventually(lambda: seen("case"), 1), 1)
+    check("parties on the custody case", eventually(lambda: seen("party"), under("party", custody)), under("party", custody))
+    check("protection orders (business unit)", eventually(lambda: seen("protection order"), everywhere("protection order")), everywhere("protection order"))
+    check("reports", eventually(lambda: seen("report"), "denied"), "denied")
+    check("update the mediation", eventually(lambda: user.call("PATCH", f"appbase_courtmediations({mediation})", {"appbase_screeneddate": "2026-07-08"})[0], 204), 204)
+    check("refer to mediation", eventually(lambda: user.call("POST", "appbase_courtmediations", new_mediation)[0], 403), 403)
+    check("update a party", eventually(lambda: user.call("PATCH", f"{F}parties({mark})", {"appbase_name": "Mark Varga, Respondent"})[0], 403), 403)
+    user.record_team(f"{F}case", custody, template, join=False)
+
+    print("\nCore - User and Court - Probate Examiner, on no case team")
+    user.set_roles(["Basic User", "Core - User", "Court - Probate Examiner"], [sets["report"], sets["bond"]])
+    check("reports (business unit)", eventually(lambda: seen("report"), everywhere("report")), everywhere("report"))
+    check("bonds (business unit)", eventually(lambda: seen("bond"), everywhere("bond")), everywhere("bond"))
+    check("cases (business unit)", eventually(lambda: seen("case"), everywhere("case")), everywhere("case"))
+    check("note on a report", eventually(lambda: user.call("PATCH", f"appbase_courtfiduciaryreports({report})", note)[0], 204), 204)
+    check("add a bond", eventually(lambda: user.call("POST", "appbase_courtbonds", new_bond)[0], 204), 204)
+    check("mediations", eventually(lambda: seen("mediation"), "denied"), "denied")
+
+    print("\nSupervisors")
+    user.set_roles(["Basic User", "Adjudication - Supervisor", "Court - Supervisor"], [sets[k] for k in ("condition", "mediation", "report", "bond")])
+    for k in ("condition", "protection order", "mediation", "report", "bond"):
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), everywhere(k)), everywhere(k))
+
+    a.patch(f"appbase_courtfiduciaryreports({report})", {"appbase_examinernotes":
+            "The inventory values the estate at $410,000, but the bond is $250,000. The bond no longer covers the estate."})
+    cleanup(user, temp)
+    user.set_roles(["Basic User"])
+
+
 if __name__ == "__main__":
-    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts}
+    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts, "family": family}
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         raise SystemExit(f"Usage: check_roles.py {'|'.join(suites)}")
     suites[sys.argv[1]]()

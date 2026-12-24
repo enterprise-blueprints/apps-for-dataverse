@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{659c1539-25ff-f111-a2ce-70a8a5b12bf8}" Name="Court - Keep a Fiduciary Report's Deadline Current" Description="When a fiduciary report is added, creates a Report deadline for the fiduciary, due on the report's due date, and links it to the report. When the report's due date or filed date changes, it moves the deadline and marks it met when the report is filed, or open again when the filed date is cleared. The case's next event date follows the deadline." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Court-KeepaFiduciaryReportsDeadlineCurrent-659C1539-25FF-F111-A2CE-70A8A5B12BF8.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Court - Keep a Fiduciary Report's Deadline Current" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a fiduciary report is added, creates a Report deadline for the fiduciary, due on the report's due date, and links it to the report. When the report's due date or filed date changes, it moves the deadline and marks it met when the report is filed, or open again when the filed date is cleared. The case's next event date follows the deadline." />
+  </Descriptions>
+</Workflow>

@@ -25,6 +25,20 @@
         <SubArea Id="subarea_1306830f" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_courtservice" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_2a955398" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_courtdefaultrequest" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
+      <Group Id="group_5b1e7a20" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
+        <Titles>
+          <Title LCID="1033" Title="Family" />
+        </Titles>
+        <SubArea Id="subarea_7c2a9e11" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_courtprotectionorder" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_3e8d4f52" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_courtmediation" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+      </Group>
+      <Group Id="group_9a4c6d31" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
+        <Titles>
+          <Title LCID="1033" Title="Probate" />
+        </Titles>
+        <SubArea Id="subarea_b51f2e63" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_courtfiduciaryreport" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_d2e7a874" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_courtbond" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+      </Group>
       <Group Id="group_2a0fa0be" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
         <Titles>
           <Title LCID="1033" Title="Record" />
@@ -32,6 +46,7 @@
         <SubArea Id="subarea_c5840186" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationfiling" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_3d9627a8" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationdocketentry" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_815c502d" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationmotion" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_e6c03b95" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationcondition" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_a788bba5" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationparty" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_ef0ee712" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="appbase_adjudicationrepresentation" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>

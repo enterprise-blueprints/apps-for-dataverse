@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adjudicationconditionstatus" localizedName="Adjudication Condition Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.2</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adjudication Condition Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130224" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Open" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130225" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Met" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130226" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Excused" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130227" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not Met" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

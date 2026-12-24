@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{e9a436ad-9e28-4aae-819e-cd212d297b84}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_courtprotectionorders" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_courtprotectionorder" id="appbase_courtprotectionorderid">
+          <cell name="appbase_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_courtprotectionorder">
+          <attribute name="appbase_courtprotectionorderid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_adjudicationcase" />
+          <attribute name="appbase_protectedparty" />
+          <attribute name="appbase_restrainedparty" />
+          <attribute name="appbase_orderstage" />
+          <attribute name="appbase_issueddatetime" />
+          <attribute name="appbase_expirationdate" />
+          <attribute name="appbase_protectionorderstatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Protection Order Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

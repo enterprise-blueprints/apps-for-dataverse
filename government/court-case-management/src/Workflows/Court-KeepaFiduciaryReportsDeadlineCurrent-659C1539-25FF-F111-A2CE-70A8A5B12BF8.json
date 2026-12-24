@@ -1,0 +1,138 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_report_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a report is added, or its due date or filed date changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_courtfiduciaryreport",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_duedate,appbase_fileddate"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Does_it_have_a_deadline": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_appbase_deadline_value']",
+                  "@null"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Create_the_report's_deadline": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationdeadlines",
+                  "item/appbase_name": "@{concat(triggerOutputs()?['body/appbase_reporttype@OData.Community.Display.V1.FormattedValue'], ' due: ', triggerOutputs()?['body/_appbase_fiduciary_value@OData.Community.Display.V1.FormattedValue'])}",
+                  "item/appbase_deadlinetype": 147130194,
+                  "item/appbase_rule": "Fiduciary report",
+                  "item/appbase_duedate": "@triggerOutputs()?['body/appbase_duedate']",
+                  "item/appbase_metdate": "@triggerOutputs()?['body/appbase_fileddate']",
+                  "item/appbase_deadlinestatus": "@if(equals(triggerOutputs()?['body/appbase_fileddate'], null), 147130199, 147130200)",
+                  "item/appbase_AdjudicationCase@odata.bind": "/appbase_adjudicationcases(@{triggerOutputs()?['body/_appbase_adjudicationcase_value']})",
+                  "item/appbase_ResponsibleParty@odata.bind": "/appbase_adjudicationparties(@{triggerOutputs()?['body/_appbase_fiduciary_value']})",
+                  "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                }
+              },
+              "description": "Owned by the report's owner, so the same people can see it."
+            },
+            "Link_the_deadline_to_the_report": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Create_the_report's_deadline": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_courtfiduciaryreports",
+                  "recordId": "@triggerOutputs()?['body/appbase_courtfiduciaryreportid']",
+                  "item/appbase_Deadline@odata.bind": "/appbase_adjudicationdeadlines(@{body('Create_the_report's_deadline')?['appbase_adjudicationdeadlineid']})"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Update_the_report's_deadline": {
+                "type": "OpenApiConnection",
+                "runAfter": {},
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord"
+                  },
+                  "authentication": "@parameters('$authentication')",
+                  "parameters": {
+                    "entityName": "appbase_adjudicationdeadlines",
+                    "recordId": "@triggerOutputs()?['body/_appbase_deadline_value']",
+                    "item/appbase_duedate": "@triggerOutputs()?['body/appbase_duedate']",
+                    "item/appbase_metdate": "@triggerOutputs()?['body/appbase_fileddate']",
+                    "item/appbase_deadlinestatus": "@if(equals(triggerOutputs()?['body/appbase_fileddate'], null), 147130199, 147130200)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

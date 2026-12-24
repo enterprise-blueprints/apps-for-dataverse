@@ -1,14 +1,14 @@
 # Crosswalk: Court case management
 
-[Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#courts) · [Court Case Management](../../government/court-case-management/DESIGN.md) · [Foundation](../../foundation/adjudication/DESIGN.md) · [First round proposal](../proposals/court-case-management-first-round.md)
+[Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#courts) · [Court Case Management](../../government/court-case-management/DESIGN.md) · [Foundation](../../foundation/adjudication/DESIGN.md) · [First round proposal](../proposals/court-case-management-first-round.md) · [Second round proposal](../proposals/court-case-management-second-round.md)
 
-**December 23, 2026** · Library domain `us.state.courts`, release 0.19.0-draft.1 · Court Case Management `appbase_courtcasemanagement` 1.0.0.0, on the Adjudication foundation `appbase_adjudicationfoundation` 1.0.0.2
+**December 23, 2026** · Library domain `us.state.courts`, release 0.19.0-draft.1 · Court Case Management `appbase_courtcasemanagement` 1.0.0.0, on the Adjudication foundation `appbase_adjudicationfoundation` 1.0.0.3
 
 This crosswalk compares the data model in the library's Court case management domain with the Court Case Management module for state trial courts and the Adjudication foundation it builds on. The [generated comparison](#appendix-generated-comparison) at the end lists the facts field by field; the sections above it say what they mean. See [Crosswalks](../building.md#crosswalks).
 
 The library domain is the library's first state domain. It was written in December 2026 from NCSC's time standards, CourTools and case management standards, federal law that binds state courts and California's rules, and then tested against 617 items from D.C. Superior Court's and California's case management procurements (the library's `docs/rfi-analysis-courts.md`). The test added dispositions by claim and party, judgment awards, case groups, notes, conditions, bonds, recusals and appearances, which is why the library now has 37 records.
 
-The first round is built. Before it, 13 of the library's 37 records matched a foundation table. The first round, from the [proposal](../proposals/court-case-management-first-round.md), added the civil case from service to judgment and enforcement: Deadline in the foundation, and Service, Default Request, Disposition, Judgment Award and Writ in the module. Now 19 records match a table, and 22 of the 24 relationships between them are lookups. Family and probate come in the second round, and access and the record in the third.
+The first round is built. Before it, 13 of the library's 37 records matched a foundation table. The first round, from the [proposal](../proposals/court-case-management-first-round.md), added the civil case from service to judgment and enforcement: Deadline in the foundation, and Service, Default Request, Disposition, Judgment Award and Writ in the module. The second round, from its [proposal](../proposals/court-case-management-second-round.md), added family and probate cases: Condition in the foundation, and Protection Order, Mediation, Fiduciary Report and Bond in the module. Now 24 records match a table, and 27 of the 29 relationships between them are lookups. Access and the record come in the third round.
 
 ## Records that match
 
@@ -16,9 +16,9 @@ The first round is built. Before it, 13 of the library's 37 records matched a fo
 
 | Library entity | Table | Fit | Differences |
 | --- | --- | --- | --- |
-| Case | Adjudication Case, with the module's columns | Close | The number, type, received time, location, related case, access, caption (the case's name), disposition type and date, and closed date match, and the module adds the caseflow track and the amount demanded. Case Status now has Served, At Issue and Reopened. The probate estate's details (decedent, date of death, value) come in the second round, and a case group in the third. |
+| Case | Adjudication Case, with the module's columns | Close | The number, type, received time, location, related case, access, caption (the case's name), disposition type and date, and closed date match, and the module adds the caseflow track and the amount demanded. Case Status now has Served, At Issue and Reopened. The module adds the probate estate's decedent, date of death and value. A case group comes in the third round. |
 | Person | Contact | Close | Parties, attorneys, servers and fiduciaries are contacts, under this project's [convention](../design-conventions.md#people-are-contacts), and organizations are accounts. A contact's aliases, description and language are standard or easy columns; its address history is Dataverse's own address records. |
-| Party | Case Party | Close | The case, person, role, self-representation, service address and service method match, and the foundation adds start and end dates and substitution, which hold the library's end date. The library adds a notice role (required or optional recipient) and custody status. Party Role lacks family and probate roles, such as protected party, decedent, ward and fiduciary. |
+| Party | Case Party | Close | The case, person, role, self-representation, service address and service method match, and the foundation adds start and end dates and substitution, which hold the library's end date. Party Role has family and probate roles: Protected Party, Minor Child, Person Under Guardianship, Guardian, Conservator, Personal Representative and Interested Person. The module adds a fiduciary's appointment order and letters. The library's notice role (required or optional recipient) and custody status come in the third round. |
 | Representation | Representation | Close | Every field matches, including the bar number. An appointed attorney's order and panel come with appointed counsel in the third round. |
 | Filing | Filing | Close | The case, filer, type, receipt time, acceptance status, return reason and the filing it replaces match, and a filing now has a priority and can point to the motion it responds to. Acceptance Status already has Accepted with Modifications, which holds the library's corrections. Judge routing and a deemed filing date aren't there. |
 | Document | Core's Document | Partial | The tables link to Core's document. Accepting, returning and endorsing each document of a filing, and its page count and confidentiality, aren't there. |
@@ -27,7 +27,7 @@ The first round is built. Before it, 13 of the library's 37 records matched a fo
 | Calendar session | Calendar Session | Close | The room, presiding judge, start, end, capacity and conference link match, and the foundation adds a session type, court reporter and bailiff. The case types a session hears are a choice the module can add. |
 | Hearing | Hearing | Close | The session, type, scheduled time, participation mode, status and change reason match, and a rescheduled hearing points to the one it replaces, which holds the library's continued-to link. A hearing's recording goes in its transcript document. |
 | Motion | Motion | Close | The case, filer, type, filed, submitted and ruling dates, status, assigned judge and filing match. The module's Motions Under Submission view lists the motions waiting for a ruling. |
-| Order | Case Order | Close | The type, signer, issue date, motion and document match, and the foundation adds compliance tracking, which is a simple form of the library's conditions. A sanction's amount and payer aren't there. |
+| Order | Case Order | Close | The type, signer, issue date, motion and document match. Order Type now has Protection Order, Custody Order and Appointment Order, and what an order requires is in its conditions. A sanction's amount and payer aren't there. |
 | Judgment | Decision, with the module's columns | Close | A judgment is a decision of type Judgment or Default Decision, with its result, signer and the decision it replaces. The module adds the entry date, notice of entry, stay of enforcement, expiration and renewal. The amount and satisfaction are on each Judgment Award. |
 | Service | Service | Close | Every field matches. Each attempt is its own record with a status, and a served attempt points to the filed proof and the response deadline. |
 | Deadline | Deadline (foundation) | Close | Every field matches, with the docket entry it runs from, the party that must act and the order that extended it. A flow creates the response deadline when a service is served. |
@@ -35,12 +35,15 @@ The first round is built. Before it, 13 of the library's 37 records matched a fo
 | Disposition | Disposition | Close | Every field matches: the claim, the party, how it ended, the order or judgment and the disposition it replaces. A flow sets the case's disposition when its last claim is disposed of. |
 | Judgment award | Judgment Award | Close | Every field matches, and the module adds costs, an award status and the case. |
 | Writ | Writ | Close | Every field matches except that a writ points to the judgment award it enforces rather than to the judgment, so a writ can't ask for more than one award is owed. The judgment is one step away. |
+| Protection order | Protection Order | Close | Every field matches; the library's kind is the order stage (emergency, temporary or final), and the module adds the kind of abuse. The module adds the registry's number, the second person who checked the entry, when it was sent and cleared, the terms, other protected persons and the order it replaces. |
+| Mediation | Mediation | Close | Every field matches. The module adds whether a protected party asked for separate sessions, the referral order, the agreement and its order, and the protection order a flow flags. A mediator is a contact; the roster and rotation come in the third round. |
+| Condition | Condition (foundation) | Close | Every field matches; the library's outcome is the status (Open, Met, Excused, Not Met), and the foundation adds the requirement's text, the proof filing and notes. It replaced Case Order's compliance columns. |
+| Fiduciary report | Fiduciary Report | Close | Every field matches. The module adds the period, the estate value and opening and closing balances the examiner compares, the deadline a flow keeps, the filing, the examiner and notes, and the approval order. |
+| Bond | Bond | Close | Every field matches except changedAt: an increase, decrease or new surety is a new bond that replaces the last, so the history keeps each amount. The module adds the required amount, bond number, ordering order and filing. |
 
 ## In the library, not in the module
 
 These are the library's entities with no table yet, by the round that would build them.
-
-**Family and probate (second round).** **Protection order**, **Mediation**, **Condition**, **Fiduciary report** and **Bond** (`req.protection`, `req.mediation`, `req.conditions`, `req.fiduciary`, `req.bond`).
 
 **Access and the record (third round).** **Interpreter request**, **Accommodation request**, **Appearance**, **Access restriction**, **Note**, **Recusal**, **Case group**, **Address** and appointed counsel (`req.interpreter`, `req.accommodation`, `req.remote`, `req.seal`, `req.notes`, `req.assign`, `req.related`, `req.appoint`).
 
@@ -53,7 +56,9 @@ These are the library's entities with no table yet, by the round that would buil
 - **Delivery.** Each attempt to send a decision or order, and its result. The library's letters pattern covers notices without attempts.
 - **Conflict declaration.** A judge's signed declaration of any conflict in a case. The library's courts domain doesn't adopt the conflicts pattern; it handles recusal through assignments and standing recusals.
 - **Next Event Date** on the case, kept current by two flows, which the caseflow views use. The library computes the next event in `req.inactive` rather than storing it.
-- **Order compliance, session staff and hearing details** such as the court reporter, bailiff, evidence policy and actual start and end times.
+- **Session staff and hearing details** such as the court reporter, bailiff, evidence policy and actual start and end times.
+- **Protection order registry details**: the registry's number, the second person's check and when a replaced or dismissed order was cleared. The library's rule asks for them, but its entity has only the entry time.
+- **A bond's required amount and a report's balances**, which the examiner compares with the estate's value and the last accounting.
 
 ## What the first round decided
 
@@ -63,6 +68,14 @@ These are the library's entities with no table yet, by the round that would buil
 4. **A judgment stays a Decision.** The module adds the columns a judgment needs and keeps awards in their own table.
 5. **Dispositions are in the court module**, because a board decides issues through findings instead.
 6. **Three roles, not two.** Judges hold Court - Judge, because sharing a case doesn't reach records their roles have no privileges on.
+
+## What the second round decided
+
+1. **Condition is in the foundation** and replaces Case Order's compliance columns, because boards set conditions too.
+2. **A protection order is its own table** that points to its signed Case Order, one for each temporary order, final order, renewal and change, with the registry entry on it.
+3. **Fiduciaries are case parties** with new roles. The decedent is a column on the case.
+4. **The mediator roster waits for the third round**, with appointed counsel's panels.
+5. **Two new roles**: Court - Mediator, who also reads protection orders across the business unit because the one a mediation flags is often in another case, and Court - Probate Examiner.
 
 ## Not compared yet
 
@@ -76,7 +89,7 @@ These are the library's entities with no table yet, by the round that would buil
 
 Generated by `.scripts/crosswalk.py` from library domain `us.state.courts` release 0.19.0-draft.1 and module `appbase_courtcasemanagement` 1.0.0.0. Don't edit this part: confirm or correct a match in [courts.json](courts.json) and run `python .scripts/crosswalk.py courts` again.
 
-The library describes 37 entities, 5 of them from its shared patterns, with 2 lifecycles and 42 requirements. The module has 5 tables. 19 entities have a matching table: 19 confirmed in the .json file and 0 suggested from names and columns.
+The library describes 37 entities, 5 of them from its shared patterns, with 2 lifecycles and 42 requirements. The module has 9 tables. 24 entities have a matching table: 24 confirmed in the .json file and 0 suggested from names and columns.
 
 A field is found by a pin in the .json file, by a lookup to the table that matches the entity it names, or by its name. "~" marks a name that is only similar.
 
@@ -84,9 +97,9 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 
 | Library entity | Module table | Match | Fields found | Library fields not found |
 | --- | --- | --- | --- | --- |
-| Case | Adjudication Case (Adjudication Foundation) | confirmed | caseNumber → Case Number; caseType → Case Type; filedAt → Received Date Time; status → Case Status; track → Track; courtLocation → Location; relatedCaseId → Related Case; confidential → Case Access; caption → Name; amountDemanded → Amount Demanded; dispositionKind → Disposition Type; disposedAt → Disposition Date; closedAt → Closed Date | division, groupId, closeReason, decedentId, diedAt, estateValue |
+| Case | Adjudication Case (Adjudication Foundation) | confirmed | caseNumber → Case Number; caseType → Case Type; filedAt → Received Date Time; status → Case Status; track → Track; courtLocation → Location; relatedCaseId → Related Case; confidential → Case Access; caption → Name; amountDemanded → Amount Demanded; dispositionKind → Disposition Type; disposedAt → Disposition Date; closedAt → Closed Date; decedentId → Decedent; diedAt → Date Of Death; estateValue → Estate Value | division, groupId, closeReason |
 | Person | Person (Core) | confirmed | – | name, birthDate, identifiers, language, kind, aliases, description |
-| Party | Case Party (Adjudication Foundation) | confirmed | caseId → Adjudication Case; personId → Person; role → Party Role ~; selfRepresented → Is Self Represented; serviceAddress → Service Address; eServiceConsent → Service Method | needsInterpreter, noticeRole, custodyStatus, endedAt, endReason |
+| Party | Case Party (Adjudication Foundation) | confirmed | caseId → Adjudication Case; personId → Person; role → Party Role; selfRepresented → Is Self Represented; serviceAddress → Service Address; eServiceConsent → Service Method | needsInterpreter, noticeRole, custodyStatus, endedAt, endReason |
 | Representation | Representation (Adjudication Foundation) | confirmed | partyId → Case Party; attorneyName → Representative Person; barNumber → Bar Number; startsAt → Start Date; endsAt → End Date | appointedBy, panel |
 | Filing | Filing (Adjudication Foundation) | confirmed | caseId → Adjudication Case; partyId → Filed By Party; documentType → Filing Type; submittedAt → Received Date Time; status → Acceptance Status; returnReason → Rejection Reason; replacesId → Replaces Filing; priority → Priority; motionId → Responds To Motion | reviewedBy, acceptedAt, routedTo, deemedFiledAt, deemedReason |
 | Document | Document (Core) | confirmed | version → Version; status → (no column, confirmed) | filingId, title, pages, confidential, returnReason, endorsedAt |
@@ -98,11 +111,16 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 | Hearing | Hearing (Adjudication Foundation) | confirmed | caseId → Adjudication Case; sessionId → Calendar Session; kind → Hearing Type; scheduledAt → Scheduled Date Time; remote → Participation Mode; outcome → Hearing Status; continuanceReason → Change Reason | continuedTo, recordingRef |
 | Motion | Motion (Adjudication Foundation) | confirmed | caseId → Adjudication Case; partyId → Filed By Party; kind → Motion Type; filedAt → Filed Date Time; submittedAt → Submitted Date Time; ruledAt → Ruling Date; ruling → Motion Status; judicialOfficer → Assigned To; filingId → Filing | hearingId, priority |
 | Default request | Default Request | confirmed | caseId → Adjudication Case; partyId → Defaulting Party; requestedAt → Requested Date; serviceId → Service; militaryStatus → Military Status; militaryCheckedAt → Military Status Checked Date; affidavitAt → Military Affidavit Date; ruling → Default Ruling | – |
+| Mediation | Mediation | confirmed | caseId → Adjudication Case; referredAt → Referred Date; screenedAt → Screened Date; safetyConcern → Safety Concern; separateSessions → Separate Sessions; sessionAt → Session Date Time; result → Mediation Result; mediator → Mediator | – |
 | Order | Case Order (Adjudication Foundation) | confirmed | caseId → Adjudication Case; kind → Order Type; signedBy → Signed By; signedAt → Issued Date; motionId → Motion; documentId → Document | enteredAt, amount, payerPartyId |
 | Disposition | Disposition | confirmed | caseId → Adjudication Case; filingId → Claim; partyId → Party; kind → Disposition Type; disposedAt → Disposed Date; orderId → Case Order; judgmentId → Judgment; replacesId → Replaces Disposition | – |
 | Judgment | Decision (Adjudication Foundation) | confirmed | caseId → Adjudication Case; kind → Decision Type; amount → (no column, confirmed); enteredAt → Entered Date; noticeSentAt → Notice Of Entry Date; satisfiedAt → (no column, confirmed); expiresAt → Expiration Date; amendsId → Replaces Decision; stayedUntil → Enforcement Stayed Until; renewedAt → Renewed Date | – |
 | Judgment award | Judgment Award | confirmed | judgmentId → Judgment; creditorPartyId → Creditor; debtorPartyId → Debtor; kind → Award Type; amount → Amount; terms → Terms; installmentAmount → Installment Amount; installmentFrequency → Installment Frequency; satisfiedAt → Satisfied Date; vacatedAt → Vacated Date | – |
+| Protection order | Protection Order | confirmed | caseId → Adjudication Case; orderId → Case Order; protectedPartyId → Protected Party; restrainedPartyId → Restrained Party; kind → Order Stage; issuedAt → Issued Date Time; expiresAt → Expiration Date; servedAt → Served Date; registryEnteredAt → Registry Confirmed Date Time; firearmsProhibited → Firearms Prohibited | – |
+| Condition | Condition (Adjudication Foundation) | confirmed | caseId → Adjudication Case; orderId → Case Order; partyId → Responsible Party; kind → Condition Type; provider → Provider; dueAt → Due Date; metAt → Met Date; outcome → Condition Status | – |
 | Writ | Writ | confirmed | kind → Writ Type; issuedAt → Issued Date; amount → Amount; levyingOfficer → Levying Officer; returnedAt → Returned Date; collected → Amount Collected; exemptionClaimedAt → Exemption Claimed Date; exemptionRuling → Exemption Ruling | judgmentId |
+| Fiduciary report | Fiduciary Report | confirmed | caseId → Adjudication Case; partyId → Fiduciary; kind → Report Type; dueAt → Due Date; filedAt → Filed Date; examinedAt → Examined Date; finding → Examiner Finding; approvedAt → Approved Date | – |
+| Bond | Bond | confirmed | caseId → Adjudication Case; partyId → Fiduciary; surety → Surety; amount → Amount; kind → Bond Kind; filedAt → Filed Date; releasedAt → Released Date | changedAt |
 
 ### Shared records
 
@@ -123,11 +141,6 @@ No table: Message (Letters); Fee (Fees and waivers); Retention (Records retentio
 | Appearance | hearingId, partyId, checkedInAt, appeared, mode |  |
 | Interpreter request | partyId, hearingId, language, interpreter, bookedAt, provided |  |
 | Accommodation request | partyId, hearingId, request, decision, decidedAt, decidedBy |  |
-| Mediation | caseId, referredAt, screenedAt, safetyConcern, separateSessions, sessionAt, result, mediator |  |
-| Protection order | caseId, orderId, protectedPartyId, restrainedPartyId, kind, issuedAt, expiresAt, servedAt, registryEnteredAt, firearmsProhibited |  |
-| Condition | caseId, orderId, partyId, kind, provider, dueAt, metAt, outcome |  |
-| Fiduciary report | caseId, partyId, kind, dueAt, filedAt, examinedAt, finding, approvedAt |  |
-| Bond | caseId, partyId, surety, amount, kind, filedAt, changedAt, releasedAt |  |
 | Access restriction | caseId, documentId, level, basis, orderId, effectiveAt, endsAt, endsWhen |  |
 
 ### Module columns with no library field
@@ -136,9 +149,9 @@ Columns of the matched tables that no library field found. Some are the module's
 
 | Module table | Columns |
 | --- | --- |
-| Adjudication Case (Adjudication Foundation) | Case Relationship Type, Description, Docketed Date, Judicial District, Organization Unit, Priority, Priority Reason, Amount Demanded (Base), Next Event Date, Track Assigned Date |
+| Adjudication Case (Adjudication Foundation) | Case Relationship Type, Description, Docketed Date, Judicial District, Organization Unit, Priority, Priority Reason, Amount Demanded (Base), Estate Value (Base), Next Event Date, Track Assigned Date |
 | Person (Core) | Custom Page State |
-| Case Party (Adjudication Foundation) | Account, End Date, Is Primary Party, Service Email, Start Date, Substitutes For Party, Substitution Order |
+| Case Party (Adjudication Foundation) | Account, End Date, Is Primary Party, Service Email, Start Date, Substitutes For Party, Substitution Order, Appointment Order, Letters Issued Date |
 | Representation (Adjudication Foundation) | Adjudication Case, Admission Checked Date, Appointment Document, Bar State, Is Lead Representative, Pro Hac Vice, Representation Type, Representative Account |
 | Filing (Adjudication Foundation) | Description, Document, Filed By Person, Filing Fee Amount, Filing Fee Amount (Base), Filing Number, Is Public, Page Count, Payment Status, Received Method |
 | Document (Core) | Author, Description, Document Number, External Author, File Name, File Size, File URL, General Category, Owning Organization Unit, Publication Date, Publication Status, Security Classification |
@@ -150,11 +163,16 @@ Columns of the matched tables that no library field found. Some are the module's
 | Hearing (Adjudication Foundation) | Actual End Date Time, Actual Start Date Time, Closed To Public, Conference Link, Court Reporter, Details, Duration Minutes, Evidence Policy, Location, Presiding Official, Purpose, Replaces Hearing, Transcript Document, Transcript Required |
 | Motion (Adjudication Foundation) | Challenged Assignment, Details, Requested Relief, Response Due Date, Ruled By, Sworn Statement Date |
 | Default Request | Request Filing, Requesting Party, Return Reason, Ruled By, Ruling Date |
-| Case Order (Adjudication Foundation) | Compliance Details, Compliance Due Date, Compliance Status, Decision, Description, Effective Date, Expiration Date, Order Number, Order Status, Responsible Party |
+| Mediation | Agreement Filing, Agreement Order, Completed Date, Mediation Status, Mediation Type, Protection Order, Referral Order, Separate Sessions Requested |
+| Case Order (Adjudication Foundation) | Decision, Description, Effective Date, Expiration Date, Order Number, Order Status |
 | Disposition | In Favor Of, With Prejudice |
 | Decision (Adjudication Foundation) | Decision Number, Decision Result, Decision Status, Decision Summary, Document, Hearing, Is Final Decision, Issued Date, Legal Authority, Prepared By, Returned Reason, Signed By, Signed Date Time, Version Number |
 | Judgment Award | Adjudication Case, Amount (Base), Award Status, Costs, Costs (Base), Installment Amount (Base) |
+| Protection Order | Entry Checked By, Other Protected Persons, Protection Order Status, Protection Type, Registry Cleared Date Time, Registry Number, Registry Sent Date Time, Replaces Protection Order, Service, Terms |
+| Condition (Adjudication Foundation) | Outcome Notes, Proof Filing, Requirement |
 | Writ | Adjudication Case, Amount (Base), Amount Collected (Base), Exemption Hearing, Judgment Award, Requested Date, Writ Status |
+| Fiduciary Report | Approval Order, Closing Balance, Closing Balance (Base), Deadline, Estate Value, Estate Value (Base), Examined By, Examiner Notes, Filing, Opening Balance, Opening Balance (Base), Period End Date, Period Start Date, Report Status |
+| Bond | Amount (Base), Bond Number, Bond Status, Filing, Ordering Order, Replaces Bond, Required Amount, Required Amount (Base) |
 
 ### Module tables with no library entity
 
@@ -162,7 +180,7 @@ None.
 
 ### Relationships
 
-Of the library's 24 relationships between two matched entities, the module has 22 as lookups, 1 as lookups the other way round, and lacks 1.
+Of the library's 29 relationships between two matched entities, the module has 27 as lookups, 1 as lookups the other way round, and lacks 1.
 
 | Library relationship | In the module |
 | --- | --- |

@@ -406,6 +406,217 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_family" id="{62519262-0A46-42BB-8123-244E00423B53}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Family" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secProtectionOrders" id="{E678D51D-066A-4712-8A2F-3A46D7C8ACE9}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Protection Orders" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{51F23285-0A28-4C44-B6FD-DEAB2DEAA327}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_courtprotectionorder_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_courtprotectionorder_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_courtprotectionorder</TargetEntityType>
+                            <ViewId>{e9a436ad-9e28-4aae-819e-cd212d297b84}</ViewId>
+                            <ViewIds>{e9a436ad-9e28-4aae-819e-cd212d297b84}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secMediations" id="{DA12D701-F45B-43FC-A95B-64052CBB53B5}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Mediations" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{059EE9CD-D0EC-4181-A337-670AB2C61268}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_courtmediation_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_courtmediation_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_courtmediation</TargetEntityType>
+                            <ViewId>{b1a5c45e-b3f7-413c-8863-e33e00bbe81b}</ViewId>
+                            <ViewIds>{b1a5c45e-b3f7-413c-8863-e33e00bbe81b}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secConditions" id="{19F99F2A-F313-4684-902B-6A19AD7A6136}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Conditions" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{47722446-3D22-47E0-A228-AF8CF12C048F}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_adjudicationcondition_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_adjudicationcondition_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_adjudicationcondition</TargetEntityType>
+                            <ViewId>{41233771-71ac-431b-bed3-88981d014d3e}</ViewId>
+                            <ViewIds>{41233771-71ac-431b-bed3-88981d014d3e}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_probate" id="{63FB0668-CCFC-4D3C-80F8-1A98A819AB5C}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Probate" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secEstate" id="{AB7D2817-5356-4C2C-8F82-EF28487BFD19}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Estate" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{FEB649FD-8E1F-4A54-BFE1-9919EE7D3B28}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decedent" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_decedent" disabled="false" />
+                      </cell>
+                      <cell id="{2494E3A3-9471-49AA-9850-D40CCD3E13CB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_dateofdeath" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_dateofdeath" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B1314EE8-6F08-45E6-807E-BF5666AA3F10}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_estatevalue" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_estatevalue" disabled="false" />
+                      </cell>
+                      <cell id="{69201F02-059E-4808-A650-C894AD8A5ABC}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secReports" id="{C40ADBFF-9B8E-4BDE-A42A-1272E281442E}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Fiduciary Reports" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3BAE8633-8F3E-4728-B981-CBA1562CDFD6}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_courtfiduciaryreport_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_courtfiduciaryreport_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_courtfiduciaryreport</TargetEntityType>
+                            <ViewId>{9c3188b6-7e42-4646-9eff-9efe91e4ce1c}</ViewId>
+                            <ViewIds>{9c3188b6-7e42-4646-9eff-9efe91e4ce1c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secBonds" id="{BD844933-D428-4C1E-B3D9-61ABB253852D}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Bonds" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{59F8ED90-423C-4AE3-B216-D13853DFFEB6}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_courtbond_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_courtbond_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_courtbond</TargetEntityType>
+                            <ViewId>{afea0efd-4268-4dbf-8ad8-51e086e5fb5b}</ViewId>
+                            <ViewIds>{afea0efd-4268-4dbf-8ad8-51e086e5fb5b}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_record" id="{B2752300-8DAD-44A8-B6F9-3521BDDDA2EC}" IsUserDefined="0" locklevel="0" showlabel="true">
           <labels>
             <label description="Record" languagecode="1033" />

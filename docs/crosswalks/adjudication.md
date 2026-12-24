@@ -22,7 +22,7 @@ In short, the library's central idea is now in place. A case is a set of issues,
 | Filing | Filing | Close | The case, the filing party and the received time match, and a corrected filing points to the filing it replaces. A filing points to a Core document rather than a document version, until the second round. The foundation adds acceptance, the filing fee and its payment status, page count and whether the filing is public. |
 | Hearing | Hearing | Close | The schedule, purpose, evidence policy, transcript, location, channel, conference link and status match, and a rescheduled hearing points to the hearing it replaces. It has no time zone. Who attended comes with attendance records in the third round. |
 | Motion | Motion | Close | Every field matches, including a challenge to an adjudicator's assignment with its sworn statement date. |
-| Procedural order | Case Order | Partial | The motion it rules on, the effective dates and the signer match. An order doesn't record what it changes, such as a new deadline or a stayed issue. The foundation adds compliance tracking. |
+| Procedural order | Case Order | Partial | The motion it rules on, the effective dates and the signer match. An order doesn't record what it changes, such as a new deadline or a stayed issue. The foundation adds conditions, what an order requires each party to do. |
 | Decision | Decision | Close | The case, the version, the signer and the decision it replaces match, and its status runs from draft through review and signature to issued. It doesn't point to a record version or a template version yet. |
 | Decision issue | Finding | Close | The decision, the issue, the result and the reasoning match. Until citations come in the second round, a finding points to its supporting filing and pages. It has no group membership, which comes with group proceedings. |
 | Issue | Issue | Close | The case, the question, the passage it comes from and the status match. Splitting and combining issues waits for issue history; until then a replaced issue is marked Replaced. |
@@ -68,7 +68,7 @@ These are candidates to offer the library, mostly for courts and hearing offices
 
 - **Calendar sessions.** Calendar Session is a block on a calendar, with a location and room, a presiding official, a court reporter and a bailiff, that hearings are scheduled into. The library schedules each hearing on its own.
 - **The docket.** Docket Entry is the case's official register of actions: each filing, hearing, order and decision as a numbered, dated entry, marked public or not. The library has the parts, such as logged filings and a public docket, but no single docket record.
-- **Order compliance.** An order records whether the party it binds has complied, and by when.
+- **Conditions.** An order's conditions record what each party it binds must do, by when, and whether they did.
 - **Representation details.** The bar number and state, the date the admission was checked, lead representative and pro hac vice.
 - **Filing acceptance and fees.** Whether a filing was accepted, why not, and its fee and payment status.
 - **Case access and related cases.** One Case Access choice (Public, Confidential, Sealed), and a link to a related case with the kind of relationship.
@@ -196,7 +196,7 @@ Columns of the matched tables that no library field found. Some are the module's
 | Preliminary Question | Basis, Raised By, Ruling Date, Ruling Reason |
 | Deadline (Adjudication Foundation) | Deadline Status, Deadline Type, Extended To Date, Extension Order, Met Date, Responsible Party, Rule |
 | Motion (Adjudication Foundation) | Details, Filing, Response Due Date, Ruled By, Ruling Date, Submitted Date Time |
-| Case Order (Adjudication Foundation) | Adjudication Case, Compliance Details, Compliance Due Date, Compliance Status, Decision, Description, Document, Issued Date, Order Number, Order Status, Order Type, Responsible Party |
+| Case Order (Adjudication Foundation) | Adjudication Case, Decision, Description, Document, Issued Date, Order Number, Order Status, Order Type |
 | Adjudicator Assignment (Adjudication Foundation) | Assigned By, Assignment Role, End Reason |
 | Conflict Declaration (Adjudication Foundation) | Declared By, Has Conflict, Recused |
 | Review Petition | Adjudication Case, Details, Filing, Petitioner Party, Reviewing Organization |

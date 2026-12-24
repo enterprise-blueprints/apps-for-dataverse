@@ -2,7 +2,7 @@
 
 [Court case management crosswalk](../crosswalks/courts.md) · [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [First round](court-case-management-first-round.md)
 
-**Proposed December 23, 2026.** Waiting for the maintainer's review.
+**Proposed and built December 23, 2026.** The maintainer approved this proposal as written. What was built is in [Court Case Management's design notes](../../government/court-case-management/DESIGN.md). It differs in two ways, both in Court - Mediator. The role reads protection orders across the business unit, not only through the case team, because the order a mediation flags is usually in the separate protection order case. And it can edit a case whose team it's on, because Dataverse adds a user to a case's team only when their roles hold every right the team gives, Write included.
 
 This proposal adds family and probate cases to [Court Case Management](../../government/court-case-management/DESIGN.md). It covers the five library records the [crosswalk](../crosswalks/courts.md) left for the second round: protection orders, mediation, conditions, fiduciary reports and bonds (`req.protection`, `req.mediation`, `req.conditions`, `req.fiduciary`, `req.bond`), and the library's processes Mediate the dispute, Decide and enter judgment (sending a protection order to the registry) and Supervise an estate or guardianship.
 
