@@ -36,7 +36,7 @@ def generate_webresource_files(
         entity_display_name: Entity display name (e.g., "Asset Acquisition")
         webresource_name: WebResource name (e.g., "appbase_courtcaseicon")
         svg_content: Raw SVG content
-        module_path: Path to module root (e.g., government/court-case-management)
+        module_path: Path to module root (e.g., adjudication/court-case-management)
         
     Returns:
         Tuple of (data_xml_path, content_file_path)
@@ -108,7 +108,7 @@ def update_solution_xml(module_path: Path, webresource_name: str) -> bool:
     Update Solution.xml to register the WebResource as a RootComponent.
     
     Args:
-        module_path: Path to module root (e.g., government/court-case-management)
+        module_path: Path to module root (e.g., adjudication/court-case-management)
         webresource_name: WebResource name (e.g., "appbase_courtcaseicon")
         
     Returns:
@@ -171,7 +171,7 @@ def ensure_webresources_in_customizations(module_path: Path) -> bool:
     This is required for the solution packager to include WebResource files.
     
     Args:
-        module_path: Path to module root (e.g., government/court-case-management)
+        module_path: Path to module root (e.g., adjudication/court-case-management)
         
     Returns:
         True if element exists or was added successfully
@@ -421,7 +421,7 @@ Examples:
   python create_icon_webresources.py --module operations/asset-management
   
   # Process only Court Case Management module:
-  python create_icon_webresources.py --module government/court-case-management
+  python create_icon_webresources.py --module adjudication/court-case-management
 '''
     )
     parser.add_argument(

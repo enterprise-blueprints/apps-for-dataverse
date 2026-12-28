@@ -207,7 +207,7 @@ async def get_module_entities(module_name: str) -> List[Entity]:
     
     Supports both:
     - entity_inventory paths (e.g., "test", "administrative/executive-coordination") 
-    - global module paths (e.g., ".temp\\FSG", "government\\court-case-management")
+    - global module paths (e.g., ".temp\\FSG", "adjudication\\court-case-management")
     """
     entities = load_entities()
     selections = load_selections()

@@ -1,12 +1,12 @@
 # Crosswalk: Board of Appeals
 
-[Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#appeals) · [Module](../../government/appeals) · [Foundation](../../foundation/adjudication)
+[Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#appeals) · [Module](../../adjudication/appeals) · [Foundation](../../foundation/adjudication)
 
 **December 23, 2026** · Library domain `us.federal.appeals`, release 0.19.0-draft.1 · Module `appbase_appeals` 1.3.1.0, on the Adjudication foundation `appbase_adjudicationfoundation` 1.0.0.4
 
 This crosswalk compares the data model in the library's Board of Appeals domain with the Appeals module and the Adjudication foundation it builds on. The library describes 53 entities, 10 of them from its shared patterns, with 1 lifecycle and 50 requirements. The foundation has 21 tables and Appeals adds 6. The [generated comparison](#appendix-generated-comparison) at the end lists the facts field by field; the sections above it say what they mean. See [Crosswalks](../building.md#crosswalks).
 
-The first round rebuilt the old Court Case module around the library, following the [first round proposal](../proposals/adjudication-first-round.md). The records every forum shares, such as the case, parties, filings, hearings, motions, orders, decisions and adjudicator assignments, are in the [Adjudication foundation](../../foundation/adjudication/DESIGN.md). [Appeals](../../government/appeals/DESIGN.md) adds what only appeals need: the decision under review, issues, findings, instructions, preliminary questions and review petitions. Court Case Management, for state and local trial courts, will build on the same foundation; see the [backlog](../backlog.md#domains).
+The first round rebuilt the old Court Case module around the library, following the [first round proposal](../proposals/adjudication-first-round.md). The records every forum shares, such as the case, parties, filings, hearings, motions, orders, decisions and adjudicator assignments, are in the [Adjudication foundation](../../foundation/adjudication/DESIGN.md). [Appeals](../../adjudication/appeals/DESIGN.md) adds what only appeals need: the decision under review, issues, findings, instructions, preliminary questions and review petitions. Court Case Management, for state and local trial courts, will build on the same foundation; see the [backlog](../backlog.md#domains).
 
 In short, the library's central idea is now in place. A case is a set of issues, a decision has a finding for each issue, and a finding can require instructions, which become Core action items, and can be challenged in a review petition. What's still missing is the versioned record behind the findings (record versions, page citations, transfers), most of what a deadline records, and the library's hearing, group and publication records. Those are the second and third rounds.
 

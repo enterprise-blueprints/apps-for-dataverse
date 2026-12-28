@@ -2,7 +2,7 @@
 sample-data/schema.xml copy of its schema.
 
     from sample_data import SampleData, field
-    sd = SampleData("compliance-security/investigations/sample-data")
+    sd = SampleData("oversight/investigations/sample-data")
     sd.drop_fields(["appbase_screeningstatus"])
     sd.remap("appbase_casestatus", {147130000: 147130002})
     rid = sd.stable_id("judicial-action/1")

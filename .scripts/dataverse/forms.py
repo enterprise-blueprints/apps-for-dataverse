@@ -1,7 +1,7 @@
 """Write a module's form and view XML in its src folder, after `pac solution sync` has created the files.
 
     import forms as f
-    src = "compliance-security/investigations/src"
+    src = "oversight/investigations/src"
     N, O = f.field("appbase_name", "Name"), f.field("ownerid", "Owner", "lookup")
     f.main_form(src, "appbase_InvestigationJudicialAction", [
         f.tab("tab_general", "General", [

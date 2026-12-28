@@ -466,9 +466,9 @@ def get_available_modules(workspace_root: Path) -> List[Dict[str, str]]:
     
     # Common category folders
     categories = [
-        'workforce', 'operations', 'compliance-security',
-        'external-engagement', 'administrative', 'financial',
-        'government', 'shared'
+        'workforce', 'operations', 'oversight',
+        'public-services', 'administrative', 'financial',
+        'adjudication', 'shared'
     ]
     
     for category in categories:

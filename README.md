@@ -12,16 +12,18 @@ Solutions are organized into domain-based categories:
 
 ### Solution Categories
 
-- **administrative/** - Executive coordination, member organizations
-- **compliance-security/** - Investigations, personnel security
-- **external-engagement/** - Event management, external interactions, programs and services
 - **core/** - Core: people, organization units, locations and the reference data every module uses
-- **features/** - Shared features: data integration, process automation, knowledge management, shift scheduling
-- **foundation/** - Foundation solutions: records several domain modules in one business area share
-- **financial/** - Financial management and accounting
-- **government/** - Civic engagement, court case management, legislative operations, gov-core
-- **operations/** - Asset management, facilities, IT service management, operational excellence, project tracking, request tracker
-- **workforce/** - HR administration, benefits, recruiting, training, time tracking, gamification
+- **features/** - Shared features: process automation, knowledge management, shift scheduling
+- **foundation/** - Foundation solutions: records several domain modules in one business area share, such as the Adjudication foundation
+- **adjudication/** - Appeals and Court Case Management, on the Adjudication foundation
+- **oversight/** - Investigations and personnel security
+- **public-services/** - Contact Center, and Programs and Services until Public Benefits replaces it
+- **workforce/** - Hiring, Learning, HR administration, benefits, dispute resolution, time and expenses, gamification
+- **financial/** - Financial management
+- **administrative/** - Executive coordination, event management, member organizations
+- **operations/** - Asset management, IT service management, operational excellence, project tracking, request tracker
+
+The business areas follow the topics of the [Enterprise Blueprints library](https://enterprise-blueprints.github.io/). Modules in `administrative/` and `operations/` don't match a library domain yet.
 
 ### Supporting Tools
 

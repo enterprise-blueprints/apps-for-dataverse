@@ -344,7 +344,7 @@ Court Case Work Item goes. Work on a case becomes Core Action Items regarding th
 
 ## Appeals
 
-Solution `appbase_appeals`, "App Base - Appeals", in `government/appeals`, renamed from Adjudication. It's built in APP BASE - DOMAINS and depends on Core and the Adjudication foundation. Its tables start with `appbase_Appeal`.
+Solution `appbase_appeals`, "App Base - Appeals", in `adjudication/appeals`, renamed from Adjudication. It's built in APP BASE - DOMAINS and depends on Core and the Adjudication foundation. Its tables start with `appbase_Appeal`.
 
 ### Columns Appeals adds to Adjudication Case
 
@@ -505,7 +505,7 @@ The current module's fourteen court choices, such as `appbase_courtcasestage` an
 
 ## Build order
 
-1. Rename the module to Appeals (`government/appeals`, `appbase_appeals`), and remove its Court Case tables, choices and sample data in APP BASE - DOMAINS.
+1. Rename the module to Appeals (`adjudication/appeals`, `appbase_appeals`), and remove its Court Case tables, choices and sample data in APP BASE - DOMAINS.
 2. Build the Adjudication foundation in APP BASE - FOUNDATION: choices, tables, relationships, forms, views, the access team flow and roles. Install it as managed in APP BASE - DOMAINS.
 3. Build Appeals in APP BASE - DOMAINS: the columns it adds to the case, its tables, the instruction flow, roles, the app and sample data.
 4. Write each solution's `DESIGN.md` from this proposal, rerun the crosswalk, and update the changelogs and backlog.

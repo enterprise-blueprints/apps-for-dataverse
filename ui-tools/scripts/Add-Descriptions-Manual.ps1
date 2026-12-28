@@ -40,18 +40,18 @@ $descriptions = @{
 }
 
 $modules = @(
-    @{Path="external-engagement/programs-and-services"; Name="Programs and Services"; Emoji="🎁"; Key="programs-and-services"},
-    @{Path="compliance-security/personnel-security"; Name="Personnel Security"; Emoji="🔐"; Key="personnel-security"},
+    @{Path="public-services/programs-and-services"; Name="Programs and Services"; Emoji="🎁"; Key="programs-and-services"},
+    @{Path="oversight/personnel-security"; Name="Personnel Security"; Emoji="🔐"; Key="personnel-security"},
     @{Path="shared/shift-scheduling"; Name="Shift Scheduling"; Emoji="🔧"; Key="shift-scheduling"},
     @{Path="administrative/executive-coordination"; Name="Executive Coordination"; Emoji="🎯"; Key="executive-coordination"},
     @{Path="operations/project-tracking"; Name="Project Tracking"; Emoji="📋"; Key="project-tracking"},
     @{Path="administrative/member-organizations"; Name="Member Organizations"; Emoji="👥"; Key="member-organizations"},
-    @{Path="external-engagement/contact-center"; Name="Contact Center"; Emoji="💬"; Key="contact-center"},
+    @{Path="public-services/contact-center"; Name="Contact Center"; Emoji="💬"; Key="contact-center"},
     @{Path="financial/financial-management"; Name="Financial Management"; Emoji="💰"; Key="financial-management"},
     @{Path="workforce/learning"; Name="Learning"; Emoji="🎓"; Key="learning"},
     @{Path="workforce/time-travel-expenses"; Name="Time, Travel, and Expenses"; Emoji="⏱️"; Key="time-travel-expenses"},
     @{Path="operations/operational-excellence"; Name="Operational Excellence"; Emoji="🎯"; Key="operational-excellence"},
-    @{Path="compliance-security/investigations"; Name="Investigations"; Emoji="🔍"; Key="investigations"},
+    @{Path="oversight/investigations"; Name="Investigations"; Emoji="🔍"; Key="investigations"},
     @{Path="operations/it-service-management"; Name="IT Service Management"; Emoji="💻"; Key="it-service-management"},
     @{Path="workforce/hiring"; Name="Hiring"; Emoji="🎯"; Key="hiring"},
     @{Path="workforce/hr-benefits"; Name="HR Benefits"; Emoji="💼"; Key="hr-benefits"},

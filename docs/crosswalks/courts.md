@@ -1,6 +1,6 @@
 # Crosswalk: Court case management
 
-[Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#courts) · [Court Case Management](../../government/court-case-management/DESIGN.md) · [Foundation](../../foundation/adjudication/DESIGN.md) · [First round proposal](../proposals/court-case-management-first-round.md) · [Second round proposal](../proposals/court-case-management-second-round.md) · [Third round proposal](../proposals/court-case-management-third-round.md)
+[Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#courts) · [Court Case Management](../../adjudication/court-case-management/DESIGN.md) · [Foundation](../../foundation/adjudication/DESIGN.md) · [First round proposal](../proposals/court-case-management-first-round.md) · [Second round proposal](../proposals/court-case-management-second-round.md) · [Third round proposal](../proposals/court-case-management-third-round.md)
 
 **December 23, 2026** · Library domain `us.state.courts`, release 0.19.0-draft.1 · Court Case Management `appbase_courtcasemanagement` 1.0.0.0, on the Adjudication foundation `appbase_adjudicationfoundation` 1.0.0.4
 
@@ -70,7 +70,7 @@ These are the library's entities with no table yet, by the round that would buil
 
 ## What the first round decided
 
-1. **Court Case Management is a domain module on the Adjudication foundation**: `government/court-case-management`, solution `appbase_courtcasemanagement`, with tables starting `appbase_Court`.
+1. **Court Case Management is a domain module on the Adjudication foundation**: `adjudication/court-case-management`, solution `appbase_courtcasemanagement`, with tables starting `appbase_Court`.
 2. **Trial court states are in the foundation's Case Status**: Served, At Issue and Reopened. Appeals doesn't use them.
 3. **Deadline is in the foundation**, since Appeals needs it too.
 4. **A judgment stays a Decision.** The module adds the columns a judgment needs and keeps awards in their own table.

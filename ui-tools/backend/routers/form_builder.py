@@ -64,8 +64,8 @@ async def list_modules_for_formbuilder():
         
         # Scan common module categories
         module_categories = [
-            "administrative", "compliance-security", "external-engagement",
-            "financial", "government", "operations", "workforce", "shared", "test"
+            "administrative", "oversight", "public-services",
+            "financial", "adjudication", "operations", "workforce", "shared", "test"
         ]
         
         for category in module_categories:

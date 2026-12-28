@@ -1,7 +1,7 @@
 """Compare a library domain's data model with a module's tables.
 
 Usage (from the repository root):
-    python .scripts/crosswalk.py <name> --domain appeals --module government/adjudication
+    python .scripts/crosswalk.py <name> --domain appeals --module adjudication/appeals
     python .scripts/crosswalk.py <name>            rerun, once docs/crosswalks/<name>.json exists
     python .scripts/crosswalk.py <name> --check    exit 1 if the generated part is out of date
     python .scripts/crosswalk.py --all --check     check every crosswalk
@@ -26,7 +26,7 @@ The .json file:
 
     {
       "domain": "us.federal.appeals",
-      "module": "government/adjudication",
+      "module": "adjudication/appeals",
       "entities": {
         "Appeal": {"tables": ["appbase_courtcase"], "fields": {"docketNumber": "appbase_casenumber"}},
         "Fee": {"tables": []}
@@ -681,7 +681,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name", nargs="?", help="the crosswalk's file name in docs/crosswalks, such as adjudication")
     parser.add_argument("--domain", help="the library domain, such as appeals or us.federal.appeals (first run only)")
-    parser.add_argument("--module", help="the module's folder, such as government/adjudication (first run only)")
+    parser.add_argument("--module", help="the module's folder, such as adjudication/appeals (first run only)")
     parser.add_argument("--library", help="the library's data folder")
     parser.add_argument("--check", action="store_true", help="change nothing; exit 1 if the generated part is out of date")
     parser.add_argument("--all", action="store_true", help="every crosswalk that has a .json file")

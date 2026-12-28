@@ -40,13 +40,13 @@ LIBRARY = "https://enterprise-blueprints.github.io/"
 AREAS = {
     "features": "Shared features",
     "foundation": "Foundation",
-    "administrative": "Administrative",
-    "compliance-security": "Compliance and security",
-    "external-engagement": "External engagement",
-    "financial": "Financial",
-    "government": "Government",
-    "operations": "Operations",
+    "adjudication": "Adjudication",
+    "oversight": "Oversight and integrity",
+    "public-services": "Public services",
     "workforce": "Workforce",
+    "financial": "Financial",
+    "administrative": "Administrative",
+    "operations": "Operations",
 }
 
 # The docs the site shows, in menu order: path under docs/, then a one-line summary.

@@ -83,7 +83,7 @@ function tiles(items, here) {
 
 // ---------- Home ----------
 
-const AREA_ORDER = ['core', 'features', 'foundation', 'administrative', 'compliance-security', 'external-engagement', 'financial', 'government', 'operations', 'workforce']
+const AREA_ORDER = ['core', 'features', 'foundation', 'adjudication', 'oversight', 'public-services', 'workforce', 'financial', 'administrative', 'operations']
 function moduleCard(m) {
   const latest = m.releases[0]
   return `<a href="#${m.key}" class="card area-${esc(m.area)}"><div class="line">${badge(m.icon, 32)}<span class="kicker">${esc(m.areaTitle)}</span></div>

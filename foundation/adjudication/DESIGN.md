@@ -4,8 +4,8 @@
 
 Notes for anyone implementing or extending this solution. The Adjudication foundation holds the records every adjudication forum shares: agency appeals boards, administrative law judge (ALJ) hearing offices, trial courts and appellate courts. It's a [foundation solution](../../docs/design-conventions.md#foundation-solutions), so it depends only on Core, and domain modules build on it:
 
-- [Appeals](../../government/appeals/DESIGN.md) adds what only appeals need, such as the decision under review, issues, findings and review petitions.
-- [Court Case Management](../../government/court-case-management/DESIGN.md) adds what state and local trial courts need for civil, family and probate cases, such as service, defaults, dispositions by claim, judgment awards, writs, protection orders, mediation, fiduciary reports and bonds. Criminal Case Processing, Court Financials and Jury Management come after it.
+- [Appeals](../../adjudication/appeals/DESIGN.md) adds what only appeals need, such as the decision under review, issues, findings and review petitions.
+- [Court Case Management](../../adjudication/court-case-management/DESIGN.md) adds what state and local trial courts need for civil, family and probate cases, such as service, defaults, dispositions by claim, judgment awards, writs, protection orders, mediation, fiduciary reports and bonds. Criminal Case Processing, Court Financials and Jury Management come after it.
 
 The foundation ships tables, forms, views, flows and security roles, but no app. Each domain module's app shows the foundation's tables next to its own.
 

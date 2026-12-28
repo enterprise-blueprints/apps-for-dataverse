@@ -190,7 +190,7 @@ Examples:
   python process_icon_approvals.py --module operations/asset-management
   
   # Process only Court Case Management module:
-  python process_icon_approvals.py --module government/court-case-management
+  python process_icon_approvals.py --module adjudication/court-case-management
 '''
     )
     parser.add_argument(

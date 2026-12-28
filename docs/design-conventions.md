@@ -19,13 +19,48 @@ Modules sit in four layers, and a module may depend only on the layers below it:
 
 **No domain module depends on another domain module.** That covers solution dependencies, lookups, forms, views and sample data. A lookup that would point sideways or upward is dropped.
 
-Each layer has a folder and a development environment of its own: `core/` in APP BASE - CORE, `features/` in APP BASE - FEATURES, `foundation/` in APP BASE - FOUNDATION, and the domain modules, grouped by business area, in APP BASE - DOMAINS. Each layer's solutions are unmanaged in its environment, and everything below them is installed managed. See [Building and changing modules](building.md#before-you-start).
+Each layer has a folder and a development environment of its own: `core/` in APP BASE - CORE, `features/` in APP BASE - FEATURES, `foundation/` in APP BASE - FOUNDATION, and the domain modules, grouped by business area, in APP BASE - DOMAINS. The business areas follow the library's topics: `adjudication/`, `oversight/`, `public-services/`, `workforce/` and `financial/`. Modules that match no library domain yet are in `administrative/` and `operations/`. Each layer's solutions are unmanaged in its environment, and everything below them is installed managed. See [Building and changing modules](building.md#before-you-start).
 
 ### Foundation solutions
 
 When several domain modules in one business area need the same record, it goes in that area's foundation solution, in `foundation/<area>`. For example, the case records belong in the Adjudication foundation, because Appeals and Court Case Management both work with cases. Position belongs in the Workforce foundation, because Hiring, Positions and Personnel all work with positions, and Contract belongs in the Financial foundation, because Acquisition awards contracts and Contract Administration manages them. An installation includes only the foundation solutions its domain modules need.
 
+Each business area has at most one foundation, named for the area. The [domain alignment](proposals/domain-alignment.md#2-foundations-one-per-business-area-that-needs-one) settled what each one holds:
+
+| Foundation | Area | Holds |
+| --- | --- | --- |
+| Adjudication (built) | `adjudication/` | The case and everything a forum shares: parties, filings, the docket, calendar, hearings, motions, orders and decisions. |
+| Workforce | `workforce/` | Position and the personnel action, which seven HR domains lead into. |
+| Oversight | `oversight/` | Recommendation, recovery, records request, the semiannual report and time charged to a case, which Investigations and Audits share. |
+| Financial | `financial/` | Contract, funding source, financial classification and commitment. |
+
+A domain module in another area may depend on a foundation when it needs that area's records, as Budget does on the Workforce foundation for positions.
+
 A foundation solution can point to Shared features, but each one it depends on becomes required for every domain module above it. Keep those dependencies few and deliberate. A domain module can add a column to a foundation table when it needs one.
+
+### Handoffs between domains
+
+The library records where one domain's process leads into another's, such as Hiring's selection leading into Personnel's personnel action. Since domain modules never depend on each other, a handoff follows two rules:
+
+1. **The receiving module watches a shared record, and the sending module never writes the receiver's tables.** Hiring creates a personnel action in the Workforce foundation. Personnel works the action, and Learning assigns new-hire training when the action is an appointment. Neither needs to know the other is installed. Where no shared record fits, as when Investigations refers a matter to Misconduct, the handoff is a referral by flow or message that carries the other side's reference number.
+2. **A shared record points at a domain's case through a lookup the domain module adds.** A records search lives in a Shared feature, and Investigations adds an Investigation lookup to it. The same goes for Core tables, as modules already do with Contact.
+
+### Shared patterns
+
+The library's shared patterns are records nearly every domain uses. Each has one home below the domains, so no domain module carries its own copy:
+
+| Pattern | Home |
+| --- | --- |
+| Staff tasks | Core's Action Item |
+| Letters | Dataverse's Letter and Email activities, with Core's Content Template |
+| Conflicts of interest, quality review | Core |
+| AI assistance (the suggestion) | AI Assistance, a Shared feature |
+| Records retention, records searches and holds, public release | Records Management, a Shared feature |
+| Public contact | Public Contact, a Shared feature, moved down from Contact Center |
+| Fees and waivers, debts owed to the agency | Fees and Debts, a Shared feature |
+| Caseload | Views and dashboards in each module |
+
+These are built when their first domain needs them. Until then, the Adjudication foundation's and Investigations' own conflict declarations stay, and merge into Core's when it's built.
 
 ### Choices
 
