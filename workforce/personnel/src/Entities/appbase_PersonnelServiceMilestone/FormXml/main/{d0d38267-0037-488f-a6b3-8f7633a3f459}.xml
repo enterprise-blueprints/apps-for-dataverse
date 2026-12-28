@@ -1,0 +1,182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{d0d38267-0037-488f-a6b3-8f7633a3f459}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{788E7E23-B5E4-4046-BDA4-83C714415EAC}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secMilestone" id="{0EA122E8-3CFB-4673-A77C-C63358CF3728}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Milestone" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5CF262FE-B87D-45A6-AFA2-E4DE480CCCF3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{43CCB22D-3F89-451E-900F-CE9437CFD3B2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{97AD96B0-AA2C-46F1-9F5C-DB413952134F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Milestone Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_milestonetype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_milestonetype" disabled="false" />
+                      </cell>
+                      <cell id="{7D32F675-B33F-4352-AA77-4F4FBD3958CF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Milestone Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_milestonestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_milestonestatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B8935C8F-9391-4E45-A60C-CAA1BA22BFEE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Milestone Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_milestonedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_milestonedate" disabled="false" />
+                      </cell>
+                      <cell id="{79E36B41-6DEA-44F0-99DF-52A409900B31}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Years Of Service" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_yearsofservice" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_yearsofservice" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1C69D0B4-E5E7-44FC-B55A-3B4F94E10C70}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Notification Sent" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_notificationsent" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_notificationsent" disabled="false" />
+                      </cell>
+                      <cell id="{A3DC807F-E004-4897-B485-0718581E0950}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Notification Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_notificationdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_notificationdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{18D51795-AAE4-4B9F-B588-6949B55ECC12}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recognition Provided" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recognitionprovided" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_recognitionprovided" disabled="false" />
+                      </cell>
+                      <cell id="{A5D35D16-5868-4C37-A8E7-794E64B045E8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recorded By" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recordedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recordedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9D996C12-E53F-43EC-AEB8-A82959D0FBD2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recorded Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recordeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_recordeddate" disabled="false" />
+                      </cell>
+                      <cell id="{A5B9FEF2-0E8B-44E1-8145-D6A529D6DA00}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secDescription" id="{7BF86B9B-FFFF-4033-99ED-F49CE856A07B}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Description" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{027C8F2E-8C41-4F20-87B5-238912B82B60}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{4BE63979-DF3B-4FF6-97EF-413874696A58}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{5787C8D4-EBCD-4206-8078-2C54EDB54F31}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Milestone Type" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_milestonetype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_milestonetype" disabled="false" />
+            </cell>
+            <cell id="{E53E0B8A-DDC8-4A65-B5DF-0F5F15022253}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Milestone Date" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_milestonedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_milestonedate" disabled="false" />
+            </cell>
+            <cell id="{84D91DB8-FD8E-4FB8-BA7B-A749AD3E8047}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{F42595D9-362E-4133-B7A1-C2DE49048FCE}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{A253F54E-8CED-456D-8D77-88B8B8B2E0DB}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{A253F54E-8CED-456D-8D77-88B8B8B2E0DB}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{A253F54E-8CED-456D-8D77-88B8B8B2E0DB}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

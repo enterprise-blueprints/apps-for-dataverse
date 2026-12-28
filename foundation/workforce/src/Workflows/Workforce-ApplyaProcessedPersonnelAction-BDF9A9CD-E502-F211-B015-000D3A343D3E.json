@@ -1,0 +1,354 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_an_action's_status_changes": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a personnel action's status changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "appbase_personnelaction",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_actionstatus"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Was_it_processed": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_actionstatus']",
+                  147130020
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Get_the_action's_type": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_personnelactiontypes",
+                  "recordId": "@triggerOutputs()?['body/_appbase_actiontype_value']",
+                  "$select": "appbase_assignmenteffect"
+                }
+              }
+            },
+            "Does_it_end_an_assignment": {
+              "type": "If",
+              "runAfter": {
+                "Get_the_action's_type": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                      147130035
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                      147130036
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "List_the_employee's_current_assignments": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_positionassignments",
+                      "$select": "appbase_positionassignmentid,_appbase_position_value",
+                      "$filter": "_appbase_employee_value eq @{triggerOutputs()?['body/_appbase_employee_value']} and appbase_assignmentstatus eq 147130014 and appbase_primary eq 147130008"
+                    }
+                  }
+                },
+                "For_each_current_assignment": {
+                  "type": "Foreach",
+                  "runAfter": {
+                    "List_the_employee's_current_assignments": [
+                      "Succeeded"
+                    ]
+                  },
+                  "foreach": "@outputs('List_the_employee's_current_assignments')?['body/value']",
+                  "actions": {
+                    "End_the_assignment": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {},
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "parameters": {
+                          "entityName": "appbase_positionassignments",
+                          "recordId": "@items('For_each_current_assignment')?['appbase_positionassignmentid']",
+                          "item/appbase_assignmentstatus": 147130015,
+                          "item/appbase_enddate": "@triggerOutputs()?['body/appbase_effectivedate']",
+                          "item/appbase_EndedByAction@odata.bind": "/appbase_personnelactions(@{triggerOutputs()?['body/appbase_personnelactionid']})"
+                        }
+                      }
+                    },
+                    "Mark_its_position_vacant": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {
+                        "End_the_assignment": [
+                          "Succeeded"
+                        ]
+                      },
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "parameters": {
+                          "entityName": "appbase_positions",
+                          "recordId": "@items('For_each_current_assignment')?['_appbase_position_value']",
+                          "item/appbase_positionstatus": 147130002
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "Does_it_start_an_assignment": {
+              "type": "If",
+              "runAfter": {
+                "Does_it_end_an_assignment": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "or": [
+                      {
+                        "equals": [
+                          "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                          147130034
+                        ]
+                      },
+                      {
+                        "equals": [
+                          "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                          147130036
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@triggerOutputs()?['body/_appbase_toposition_value']",
+                        "@null"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "actions": {
+                "Start_the_new_assignment": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_positionassignments",
+                      "item/appbase_name": "@{concat(triggerOutputs()?['body/_appbase_employee_value@OData.Community.Display.V1.FormattedValue'], ' - ', triggerOutputs()?['body/_appbase_toposition_value@OData.Community.Display.V1.FormattedValue'])}",
+                      "item/appbase_assignmenttype": 147130007,
+                      "item/appbase_assignmentstatus": 147130014,
+                      "item/appbase_startdate": "@triggerOutputs()?['body/appbase_effectivedate']",
+                      "item/appbase_primary": 147130008,
+                      "item/appbase_fulltimeequivalent": "@triggerOutputs()?['body/appbase_tofte']",
+                      "item/appbase_Position@odata.bind": "/appbase_positions(@{triggerOutputs()?['body/_appbase_toposition_value']})",
+                      "item/appbase_Employee@odata.bind": "/contacts(@{triggerOutputs()?['body/_appbase_employee_value']})",
+                      "item/appbase_StartedByAction@odata.bind": "/appbase_personnelactions(@{triggerOutputs()?['body/appbase_personnelactionid']})",
+                      "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                    }
+                  },
+                  "description": "Owned by the action's owner."
+                },
+                "Mark_the_position_filled": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {
+                    "Start_the_new_assignment": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_positions",
+                      "recordId": "@triggerOutputs()?['body/_appbase_toposition_value']",
+                      "item/appbase_positionstatus": 147130003
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "Does_it_change_an_assignment": {
+              "type": "If",
+              "runAfter": {
+                "Does_it_start_an_assignment": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "or": [
+                      {
+                        "equals": [
+                          "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                          147130037
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@triggerOutputs()?['body/appbase_tofte']",
+                        "@null"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "actions": {
+                "List_the_assignment_to_change": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "ListRecords"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_positionassignments",
+                      "$select": "appbase_positionassignmentid",
+                      "$filter": "_appbase_employee_value eq @{triggerOutputs()?['body/_appbase_employee_value']} and appbase_assignmentstatus eq 147130014 and appbase_primary eq 147130008"
+                    }
+                  }
+                },
+                "For_each_assignment_to_change": {
+                  "type": "Foreach",
+                  "runAfter": {
+                    "List_the_assignment_to_change": [
+                      "Succeeded"
+                    ]
+                  },
+                  "foreach": "@outputs('List_the_assignment_to_change')?['body/value']",
+                  "actions": {
+                    "Change_the_FTE": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {},
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "parameters": {
+                          "entityName": "appbase_positionassignments",
+                          "recordId": "@items('For_each_assignment_to_change')?['appbase_positionassignmentid']",
+                          "item/appbase_fulltimeequivalent": "@triggerOutputs()?['body/appbase_tofte']"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

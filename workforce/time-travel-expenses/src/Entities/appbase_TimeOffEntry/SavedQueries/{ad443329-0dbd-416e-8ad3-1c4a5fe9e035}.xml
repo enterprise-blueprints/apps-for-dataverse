@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{ad443329-0dbd-416e-8ad3-1c4a5fe9e035}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_timeoffentryid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_person" width="180" />
+          <cell name="appbase_leavetype" width="140" />
+          <cell name="appbase_entrydate" width="110" />
+          <cell name="appbase_hours" width="80" />
+          <cell name="appbase_approvalstatus" width="130" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_timeoffentry">
+          <attribute name="appbase_timeoffentryid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_person" />
+          <attribute name="appbase_leavetype" />
+          <attribute name="appbase_entrydate" />
+          <attribute name="appbase_hours" />
+          <attribute name="appbase_approvalstatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.2.1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Time Off Entries" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

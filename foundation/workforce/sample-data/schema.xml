@@ -1,0 +1,125 @@
+<entities >
+  <entity name="appbase_jobclassification" displayname="Job Classification" etc="11145" primaryidfield="appbase_jobclassificationid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Classification Code" name="appbase_classificationcode" type="string" customfield="true" />
+      <field displayname="Classification Level" name="appbase_classificationlevel" type="number" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Default Pay Grade" name="appbase_defaultpaygrade" type="entityreference" lookupType="appbase_paygrade" customfield="true" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="FLSA Status" name="appbase_flsastatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Job Classification" name="appbase_jobclassificationid" type="guid" primaryKey="true" />
+      <field displayname="Job Series" name="appbase_jobseries" type="entityreference" lookupType="appbase_jobseries" customfield="true" />
+      <field displayname="Management" name="appbase_management" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Standard Occupational Code" name="appbase_standardoccupationalcode" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Supervisory" name="appbase_supervisory" type="optionsetvalue" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_personnelaction" displayname="Personnel Action" etc="10594" primaryidfield="appbase_personnelactionid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Action Status" name="appbase_actionstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Action Type" name="appbase_actiontype" type="entityreference" lookupType="appbase_personnelactiontype" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Effective Date" name="appbase_effectivedate" type="datetime" customfield="true" />
+      <field displayname="Employee" name="appbase_employee" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="From Position" name="appbase_fromposition" type="entityreference" lookupType="appbase_position" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Personnel Action" name="appbase_personnelactionid" type="guid" primaryKey="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="To Position" name="appbase_toposition" type="entityreference" lookupType="appbase_position" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_personnelactiontype" displayname="Personnel Action Type" etc="11146" primaryidfield="appbase_personnelactiontypeid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Action Category" name="appbase_actioncategory" type="optionsetvalue" customfield="true" />
+      <field displayname="Assignment Effect" name="appbase_assignmenteffect" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Nature Of Action Code" name="appbase_natureofactioncode" type="string" customfield="true" />
+      <field displayname="Personnel Action Type" name="appbase_personnelactiontypeid" type="guid" primaryKey="true" />
+      <field displayname="Requires Approval" name="appbase_requiresapproval" type="optionsetvalue" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_position" displayname="Position" etc="11147" primaryidfield="appbase_positionid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="Employment Type" name="appbase_employmenttype" type="optionsetvalue" customfield="true" />
+      <field displayname="Established Date" name="appbase_establisheddate" type="datetime" customfield="true" />
+      <field displayname="Full Time Equivalent" name="appbase_fulltimeequivalent" type="decimal" customfield="true" />
+      <field displayname="Funding Code" name="appbase_fundingcode" type="string" customfield="true" />
+      <field displayname="Grade Rank" name="appbase_graderank" type="entityreference" lookupType="appbase_graderank" customfield="true" />
+      <field displayname="Job Classification" name="appbase_jobclassification" type="entityreference" lookupType="appbase_jobclassification" customfield="true" />
+      <field displayname="Job Series" name="appbase_jobseries" type="entityreference" lookupType="appbase_jobseries" customfield="true" />
+      <field displayname="Location" name="appbase_location" type="entityreference" lookupType="appbase_location" customfield="true" />
+      <field displayname="Management" name="appbase_management" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Organization Unit" name="appbase_organizationunit" type="entityreference" lookupType="appbase_organizationunit" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Pay Grade" name="appbase_paygrade" type="entityreference" lookupType="appbase_paygrade" customfield="true" />
+      <field displayname="Personnel Type" name="appbase_personneltype" type="entityreference" lookupType="appbase_personneltype" customfield="true" />
+      <field displayname="Position" name="appbase_positionid" type="guid" primaryKey="true" />
+      <field displayname="Position Designation" name="appbase_positiondesignation" type="optionsetvalue" customfield="true" />
+      <field displayname="Position Number" name="appbase_positionnumber" type="string" customfield="true" />
+      <field displayname="Position Status" name="appbase_positionstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Reports To Position" name="appbase_reportstoposition" type="entityreference" lookupType="appbase_position" customfield="true" />
+      <field displayname="Required Clearance Level" name="appbase_requiredclearancelevel" type="entityreference" lookupType="appbase_clearancelevel" customfield="true" />
+      <field displayname="Requires Clearance" name="appbase_requiresclearance" type="optionsetvalue" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Supervisory" name="appbase_supervisory" type="optionsetvalue" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_positionassignment" displayname="Position Assignment" etc="11148" primaryidfield="appbase_positionassignmentid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Assignment Status" name="appbase_assignmentstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Assignment Type" name="appbase_assignmenttype" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Employee" name="appbase_employee" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="End Date" name="appbase_enddate" type="datetime" customfield="true" />
+      <field displayname="Full Time Equivalent" name="appbase_fulltimeequivalent" type="decimal" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Position" name="appbase_position" type="entityreference" lookupType="appbase_position" customfield="true" />
+      <field displayname="Position Assignment" name="appbase_positionassignmentid" type="guid" primaryKey="true" />
+      <field displayname="Primary" name="appbase_primary" type="optionsetvalue" customfield="true" />
+      <field displayname="Start Date" name="appbase_startdate" type="datetime" customfield="true" />
+      <field displayname="Started By Action" name="appbase_startedbyaction" type="entityreference" lookupType="appbase_personnelaction" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+</entities>

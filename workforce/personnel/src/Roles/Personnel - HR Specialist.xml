@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{ba87def1-e802-f211-b015-000d3a3182d1}" name="Personnel - HR Specialist" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Manages accommodation requests, telework agreements, leave donations and service milestones across the business unit. Pair it with Workforce - HR Specialist.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_PersonnelAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvAppendappbase_PersonnelLeaveDonation" level="Local" />
+    <RolePrivilege name="prvAppendappbase_PersonnelServiceMilestone" level="Local" />
+    <RolePrivilege name="prvAppendappbase_PersonnelTeleworkAgreement" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelLeaveDonation" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelServiceMilestone" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelTeleworkAgreement" level="Local" />
+    <RolePrivilege name="prvAssignappbase_PersonnelAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvAssignappbase_PersonnelLeaveDonation" level="Local" />
+    <RolePrivilege name="prvAssignappbase_PersonnelServiceMilestone" level="Local" />
+    <RolePrivilege name="prvAssignappbase_PersonnelTeleworkAgreement" level="Local" />
+    <RolePrivilege name="prvCreateappbase_PersonnelAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvCreateappbase_PersonnelLeaveDonation" level="Local" />
+    <RolePrivilege name="prvCreateappbase_PersonnelServiceMilestone" level="Local" />
+    <RolePrivilege name="prvCreateappbase_PersonnelTeleworkAgreement" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_PersonnelAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_PersonnelLeaveDonation" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_PersonnelServiceMilestone" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_PersonnelTeleworkAgreement" level="Local" />
+    <RolePrivilege name="prvReadappbase_PersonnelAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvReadappbase_PersonnelLeaveDonation" level="Local" />
+    <RolePrivilege name="prvReadappbase_PersonnelServiceMilestone" level="Local" />
+    <RolePrivilege name="prvReadappbase_PersonnelTeleworkAgreement" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_PersonnelAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvShareappbase_PersonnelLeaveDonation" level="Local" />
+    <RolePrivilege name="prvShareappbase_PersonnelServiceMilestone" level="Local" />
+    <RolePrivilege name="prvShareappbase_PersonnelTeleworkAgreement" level="Local" />
+    <RolePrivilege name="prvWriteappbase_PersonnelAccommodationRequest" level="Local" />
+    <RolePrivilege name="prvWriteappbase_PersonnelLeaveDonation" level="Local" />
+    <RolePrivilege name="prvWriteappbase_PersonnelServiceMilestone" level="Local" />
+    <RolePrivilege name="prvWriteappbase_PersonnelTeleworkAgreement" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

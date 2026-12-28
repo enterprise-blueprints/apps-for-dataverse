@@ -2,7 +2,7 @@
 
 [Domain alignment](domain-alignment.md) · [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-**Proposed December 28, 2026.** Waiting for the maintainer's review.
+**Proposed and approved December 28, 2026, and built the same day.** As built, Leave Type is in the foundation too, since Personnel's leave donations and Time, Travel & Expenses' time off share it, and the ported tables' Approved By and Recorded By columns point to users. HR Administration's My HR Mobile canvas app was removed with it.
 
 The [domain alignment](domain-alignment.md) put the records that the library's nine human resources domains share in a Workforce foundation: the position, and the personnel action that seven of those domains lead into. This proposal says what the foundation holds, column by column, and how HR Administration splits into the two domain modules the library has for its work, Positions and Personnel.
 

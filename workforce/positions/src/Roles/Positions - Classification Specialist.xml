@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{a3c7165c-e702-f211-b015-70a8a5b12bf8}" name="Positions - Classification Specialist" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Writes, classifies and certifies position descriptions across the business unit. Pair it with Workforce - HR Specialist.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_PositionDescription" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_Position" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_PositionDescription" level="Local" />
+    <RolePrivilege name="prvAssignappbase_PositionDescription" level="Local" />
+    <RolePrivilege name="prvCreateappbase_PositionDescription" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_PositionDescription" level="Local" />
+    <RolePrivilege name="prvReadappbase_Position" level="Local" />
+    <RolePrivilege name="prvReadappbase_PositionDescription" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_PositionDescription" level="Local" />
+    <RolePrivilege name="prvWriteappbase_PositionDescription" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

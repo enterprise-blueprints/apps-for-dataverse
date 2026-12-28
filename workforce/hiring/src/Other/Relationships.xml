@@ -43,6 +43,7 @@
   <EntityRelationship Name="appbase_hrrequisition_JobSeries" />
   <EntityRelationship Name="appbase_hrrequisition_LegalAuthority" />
   <EntityRelationship Name="appbase_hrrequisition_PayGrade" />
+  <EntityRelationship Name="appbase_hrrequisition_Position" />
   <EntityRelationship Name="appbase_hrrequisition_Recruiter" />
   <EntityRelationship Name="appbase_hrrequisition_RequiredSecurityClearance" />
   <EntityRelationship Name="appbase_hrrequisition_WorkforceRequest" />
@@ -64,10 +65,12 @@
   <EntityRelationship Name="appbase_hrworkforcerequest_ApprovedBy" />
   <EntityRelationship Name="appbase_hrworkforcerequest_JobSeries" />
   <EntityRelationship Name="appbase_hrworkforcerequest_PayGrade" />
+  <EntityRelationship Name="appbase_hrworkforcerequest_Position" />
   <EntityRelationship Name="appbase_hrworkforcerequest_RelatedRequisition" />
   <EntityRelationship Name="appbase_hrworkforcerequest_ReplacesPerson" />
   <EntityRelationship Name="appbase_hrworkforcerequest_RequestedBy" />
   <EntityRelationship Name="appbase_hrworkforcerequest_RequestingOrganizationUnit" />
+  <EntityRelationship Name="appbase_personnelaction_SelectionDecision" />
   <EntityRelationship Name="business_unit_appbase_hrapplication" />
   <EntityRelationship Name="business_unit_appbase_hrapplicationevaluation" />
   <EntityRelationship Name="business_unit_appbase_hrapplicationskillassessment" />

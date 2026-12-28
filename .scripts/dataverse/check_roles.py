@@ -6,6 +6,7 @@
     python .scripts/dataverse/check_roles.py courts           # in DOMAINS, with Court Case Management's sample data
     python .scripts/dataverse/check_roles.py family           # in DOMAINS, with its family and probate sample data
     python .scripts/dataverse/check_roles.py access           # in DOMAINS, with the foundation's and Court Case Management's sample data
+    python .scripts/dataverse/check_roles.py workforce        # in DOMAINS, with the Workforce foundation's, Positions' and Personnel's sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
 passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
@@ -605,8 +606,91 @@ def access():
     user.set_roles(["Basic User"])
 
 
+def workforce():
+    """The Workforce foundation's roles, with Positions' and Personnel's, on their sample data."""
+    user = TestUser("DOMAINS")
+    a = user.admin
+    sets = {"position": "appbase_positions", "assignment": "appbase_positionassignments", "action": "appbase_personnelactions",
+            "action type": "appbase_personnelactiontypes", "job classification": "appbase_jobclassifications",
+            "position description": "appbase_positiondescriptions", "accommodation request": "appbase_personnelaccommodationrequests",
+            "telework agreement": "appbase_personnelteleworkagreements", "leave donation": "appbase_personnelleavedonations",
+            "service milestone": "appbase_personnelservicemilestones"}
+    temp = [("appbase_personnelactions", "appbase_personnelactionid"), ("appbase_positiondescriptions", "appbase_positiondescriptionid"),
+            ("appbase_personnelleavedonations", "appbase_personnelleavedonationid"), ("appbase_positions", "appbase_positionid"),
+            ("appbase_personnelactiontypes", "appbase_personnelactiontypeid"), ("appbase_jobclassifications", "appbase_jobclassificationid")]
+    def exact_cleanup():  # not cleanup(): its prefix match is case-insensitive, and "Temporary Promotion" starts with "Temp"
+        for entity_set, key in temp:
+            for r in a.get(f"{entity_set}?$select={key}&$filter=appbase_name eq '{TEMP}'")["value"]:
+                a.delete(f"{entity_set}({r[key]})")
+                print(f"  deleted {entity_set}({r[key]})")
+
+    exact_cleanup()
+    total = {k: len(a.all(f"{v}?$select=createdon")) for k, v in sets.items()}
+    seen = lambda k: user.count(sets[k])
+    choice = lambda name, label: next(o["Value"] for o in a.get(f"GlobalOptionSetDefinitions(Name='{name}')")["Options"]
+                                      if o["Label"]["UserLocalizedLabel"]["Label"] == label)
+    employee = a.get("appbase_positionassignments?$select=_appbase_employee_value&$top=1")["value"][0]["_appbase_employee_value"]
+    action_type = a.get("appbase_personnelactiontypes?$select=appbase_personnelactiontypeid&$filter=appbase_name eq 'Merit Promotion'")["value"][0]["appbase_personnelactiontypeid"]
+    unit = a.get("appbase_organizationunits?$select=appbase_organizationunitid&$filter=appbase_name eq 'Human Resources Department'")["value"][0]["appbase_organizationunitid"]
+    position = a.get("appbase_positions?$select=appbase_positionid&$filter=appbase_positionnumber eq 'POS-0016'")["value"][0]["appbase_positionid"]
+    action = {"appbase_name": TEMP, "appbase_Employee@odata.bind": f"/contacts({employee})", "appbase_effectivedate": "2027-01-11",
+              "appbase_ActionType@odata.bind": f"/appbase_personnelactiontypes({action_type})",
+              "appbase_actionstatus": choice("appbase_personnelactionstatus", "Requested")}
+    new_position = {"appbase_name": TEMP, "appbase_positionnumber": "TEMP-0001", "appbase_positionstatus": choice("appbase_positionstatus", "Proposed"),
+                    "appbase_OrganizationUnit@odata.bind": f"/appbase_organizationunits({unit})"}
+    new_type = {"appbase_name": TEMP, "appbase_actioncategory": choice("appbase_personnelactioncategory", "Award"),
+                "appbase_assignmenteffect": choice("appbase_personnelassignmenteffect", "None")}
+    description = {"appbase_name": TEMP, "appbase_Position@odata.bind": f"/appbase_positions({position})",
+                   "appbase_descriptionstatus": choice("appbase_positiondescriptionstatus", "Draft")}
+    donation = {"appbase_name": TEMP, "appbase_Donor@odata.bind": f"/contacts({employee})", "appbase_Recipient@odata.bind": f"/contacts({employee})"}
+
+    print("\nBasic User only")
+    user.set_roles(["Basic User"])
+    for k in ("position", "action", "position description", "accommodation request"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+
+    print("\nWorkforce - Supervisor")
+    user.set_roles(["Basic User", "Core - User", "Workforce - Supervisor"], readable=[sets["position"]])
+    for k in ("position", "assignment", "action type", "job classification"):
+        check(f"{k}s (business unit or organization)", eventually(lambda: seen(k), total[k]), total[k])
+    check("personnel actions (only their own)", eventually(lambda: seen("action"), 0), 0)
+    check("request a personnel action", eventually(lambda: user.call("POST", sets["action"], action)[0], 204), 204)
+    check("their own action", eventually(lambda: seen("action"), 1), 1)
+    mine = a.get(f"appbase_personnelactions?$select=appbase_personnelactionid&$filter=appbase_name eq '{TEMP}'")["value"][0]["appbase_personnelactionid"]
+    check("change their action", eventually(lambda: user.call("PATCH", f"appbase_personnelactions({mine})", {"appbase_justification": "Promotion to team lead."})[0], 204), 204)
+    check("delete their action", eventually(lambda: user.call("DELETE", f"appbase_personnelactions({mine})")[0], 403), 403)
+    check("add a position", eventually(lambda: user.call("POST", sets["position"], new_position)[0], 403), 403)
+    check("position descriptions", eventually(lambda: seen("position description"), "denied"), "denied")
+
+    print("\nWorkforce - HR Specialist")
+    user.set_roles(["Basic User", "Core - User", "Workforce - HR Specialist"], readable=[sets["action"]])
+    for k in ("position", "assignment", "action", "action type", "job classification"):
+        check(f"{k}s", eventually(lambda: seen(k), total[k] + (1 if k == "action" else 0)), total[k] + (1 if k == "action" else 0))
+    check("add a position", eventually(lambda: user.call("POST", sets["position"], new_position)[0], 204), 204)
+    check("add an action type", eventually(lambda: user.call("POST", sets["action type"], new_type)[0], 204), 204)
+    check("delete the action", eventually(lambda: user.call("DELETE", f"appbase_personnelactions({mine})")[0], 204), 204)
+    check("accommodation requests", eventually(lambda: seen("accommodation request"), "denied"), "denied")
+
+    print("\nPositions - Classification Specialist")
+    user.set_roles(["Basic User", "Core - User", "Positions - Classification Specialist"], readable=[sets["position description"]])
+    check("position descriptions", eventually(lambda: seen("position description"), total["position description"]), total["position description"])
+    check("draft a position description", eventually(lambda: user.call("POST", sets["position description"], description)[0], 204), 204)
+    check("positions, to attach descriptions to (with the specialist's new one)", eventually(lambda: seen("position"), total["position"] + 1), total["position"] + 1)
+    check("add a position without the foundation role", eventually(lambda: user.call("POST", sets["position"], new_position)[0], 403), 403)
+
+    print("\nPersonnel - HR Specialist")
+    user.set_roles(["Basic User", "Core - User", "Personnel - HR Specialist"], readable=[sets["leave donation"]])
+    for k in ("accommodation request", "telework agreement", "leave donation", "service milestone"):
+        check(f"{k}s", eventually(lambda: seen(k), total[k]), total[k])
+    check("record a leave donation", eventually(lambda: user.call("POST", sets["leave donation"], donation)[0], 204), 204)
+    check("personnel actions without the foundation role", eventually(lambda: seen("action"), "denied"), "denied")
+
+    exact_cleanup()
+    user.set_roles(["Basic User"])
+
+
 if __name__ == "__main__":
-    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts, "family": family, "access": access}
+    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts, "family": family, "access": access, "workforce": workforce}
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         raise SystemExit(f"Usage: check_roles.py {'|'.join(suites)}")
     suites[sys.argv[1]]()

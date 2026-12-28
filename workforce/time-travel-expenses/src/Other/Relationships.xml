@@ -40,6 +40,14 @@
   <EntityRelationship Name="appbase_timeentry_TimeCode" />
   <EntityRelationship Name="appbase_timeentry_TimePeriod" />
   <EntityRelationship Name="appbase_timeentry_User" />
+  <EntityRelationship Name="appbase_timeoffentry_Person" />
+  <EntityRelationship Name="appbase_timeoffentry_TimeOffRequest" />
+  <EntityRelationship Name="appbase_timeoffrequest_ApprovedBy" />
+  <EntityRelationship Name="appbase_timeoffrequest_Person" />
+  <EntityRelationship Name="appbase_timeoffrequest_SupportingDocument" />
+  <EntityRelationship Name="appbase_timeovertimeentry_ApprovedBy" />
+  <EntityRelationship Name="appbase_timeovertimeentry_OrganizationUnit" />
+  <EntityRelationship Name="appbase_timeovertimeentry_Person" />
   <EntityRelationship Name="appbase_timeperiod_LockedBy" />
   <EntityRelationship Name="appbase_travelpurpose_DefaultApprover" />
   <EntityRelationship Name="appbase_travelrequest_ApprovedBy" />
@@ -73,6 +81,9 @@
   <EntityRelationship Name="business_unit_appbase_timecode" />
   <EntityRelationship Name="business_unit_appbase_timecommitment" />
   <EntityRelationship Name="business_unit_appbase_timeentry" />
+  <EntityRelationship Name="business_unit_appbase_timeoffentry" />
+  <EntityRelationship Name="business_unit_appbase_timeoffrequest" />
+  <EntityRelationship Name="business_unit_appbase_timeovertimeentry" />
   <EntityRelationship Name="business_unit_appbase_timeperiod" />
   <EntityRelationship Name="business_unit_appbase_travelpurpose" />
   <EntityRelationship Name="business_unit_appbase_travelrequest" />
@@ -89,6 +100,12 @@
   <EntityRelationship Name="lk_appbase_timecommitment_modifiedby" />
   <EntityRelationship Name="lk_appbase_timeentry_createdby" />
   <EntityRelationship Name="lk_appbase_timeentry_modifiedby" />
+  <EntityRelationship Name="lk_appbase_timeoffentry_createdby" />
+  <EntityRelationship Name="lk_appbase_timeoffentry_modifiedby" />
+  <EntityRelationship Name="lk_appbase_timeoffrequest_createdby" />
+  <EntityRelationship Name="lk_appbase_timeoffrequest_modifiedby" />
+  <EntityRelationship Name="lk_appbase_timeovertimeentry_createdby" />
+  <EntityRelationship Name="lk_appbase_timeovertimeentry_modifiedby" />
   <EntityRelationship Name="lk_appbase_timeperiod_createdby" />
   <EntityRelationship Name="lk_appbase_timeperiod_modifiedby" />
   <EntityRelationship Name="lk_appbase_travelpurpose_createdby" />
@@ -103,6 +120,9 @@
   <EntityRelationship Name="owner_appbase_timecode" />
   <EntityRelationship Name="owner_appbase_timecommitment" />
   <EntityRelationship Name="owner_appbase_timeentry" />
+  <EntityRelationship Name="owner_appbase_timeoffentry" />
+  <EntityRelationship Name="owner_appbase_timeoffrequest" />
+  <EntityRelationship Name="owner_appbase_timeovertimeentry" />
   <EntityRelationship Name="owner_appbase_timeperiod" />
   <EntityRelationship Name="owner_appbase_travelpurpose" />
   <EntityRelationship Name="owner_appbase_travelrequest" />
@@ -113,6 +133,9 @@
   <EntityRelationship Name="team_appbase_timecode" />
   <EntityRelationship Name="team_appbase_timecommitment" />
   <EntityRelationship Name="team_appbase_timeentry" />
+  <EntityRelationship Name="team_appbase_timeoffentry" />
+  <EntityRelationship Name="team_appbase_timeoffrequest" />
+  <EntityRelationship Name="team_appbase_timeovertimeentry" />
   <EntityRelationship Name="team_appbase_timeperiod" />
   <EntityRelationship Name="team_appbase_travelpurpose" />
   <EntityRelationship Name="team_appbase_travelrequest" />
@@ -121,6 +144,7 @@
   <EntityRelationship Name="TransactionCurrency_appbase_ExpenseItem" />
   <EntityRelationship Name="TransactionCurrency_appbase_ExpenseReport" />
   <EntityRelationship Name="TransactionCurrency_appbase_TimeEntry" />
+  <EntityRelationship Name="TransactionCurrency_appbase_TimeOvertimeEntry" />
   <EntityRelationship Name="TransactionCurrency_appbase_TravelRequest" />
   <EntityRelationship Name="TransactionCurrency_appbase_TravelSegment" />
   <EntityRelationship Name="user_appbase_expensecategory" />
@@ -129,6 +153,9 @@
   <EntityRelationship Name="user_appbase_timecode" />
   <EntityRelationship Name="user_appbase_timecommitment" />
   <EntityRelationship Name="user_appbase_timeentry" />
+  <EntityRelationship Name="user_appbase_timeoffentry" />
+  <EntityRelationship Name="user_appbase_timeoffrequest" />
+  <EntityRelationship Name="user_appbase_timeovertimeentry" />
   <EntityRelationship Name="user_appbase_timeperiod" />
   <EntityRelationship Name="user_appbase_travelpurpose" />
   <EntityRelationship Name="user_appbase_travelrequest" />

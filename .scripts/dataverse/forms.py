@@ -25,6 +25,7 @@ CONTROL = {
     "memo": "{E0DECE4B-6FC8-4A8F-A065-082708572369}",  # rich text columns get the rich text editor on their own
     "money": "{533B9E00-756B-4312-95A0-DC888637AC78}",
     "number": "{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}",  # whole number
+    "decimal": "{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}",
     "multichoice": "{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}",
     "subgrid": "{E7A81278-8635-4D9E-8D4D-59480B391C5B}",
 }
@@ -39,7 +40,7 @@ def esc(s):
 
 
 def field(name, label, kind="text"):
-    """A form field: logical name, label and control kind (text, lookup, choice, date, memo, money or multichoice)."""
+    """A form field: logical name, label and control kind (text, lookup, choice, date, memo, money, number, decimal or multichoice)."""
     return (name, label, kind)
 
 

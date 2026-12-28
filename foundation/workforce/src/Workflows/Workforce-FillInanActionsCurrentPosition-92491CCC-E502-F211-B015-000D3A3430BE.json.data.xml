@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{92491ccc-e502-f211-b015-000d3a3430be}" Name="Workforce - Fill In an Action's Current Position" Description="When a personnel action is created without a From Position, copies the employee's primary active assignment into the From columns: its position, and the position's organization unit, pay grade, location, FTE and employment type. When the action has no legal authority, it copies the action type's default legal authority." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Workforce-FillInanActionsCurrentPosition-92491CCC-E502-F211-B015-000D3A3430BE.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Workforce - Fill In an Action's Current Position" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a personnel action is created without a From Position, copies the employee's primary active assignment into the From columns: its position, and the position's organization unit, pay grade, location, FTE and employment type. When the action has no legal authority, it copies the action type's default legal authority." />
+  </Descriptions>
+</Workflow>

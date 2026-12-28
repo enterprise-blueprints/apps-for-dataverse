@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{9ce1d88b-e502-f211-b017-000d3a343f56}" name="Workforce - Supervisor" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Reads positions and assignments across the business unit, and requests personnel actions, seeing and changing the ones they own.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_PersonnelAction" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelAction" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_Position" level="Local" />
+    <RolePrivilege name="prvCreateappbase_PersonnelAction" level="Basic" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_JobClassification" level="Global" />
+    <RolePrivilege name="prvReadappbase_PersonnelAction" level="Basic" />
+    <RolePrivilege name="prvReadappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvReadappbase_Position" level="Local" />
+    <RolePrivilege name="prvReadappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_PersonnelAction" level="Basic" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

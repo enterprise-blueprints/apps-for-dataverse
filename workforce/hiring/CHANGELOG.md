@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+- It requires the Workforce foundation 1.0.0.0.
+- Columns: Position on Workforce Request and Requisition, and Selection Decision on the foundation's Personnel Action.
+- Flow: Hiring - Request the Appointment. When a candidate accepts an offer, it requests an appointment personnel action for the candidate's contact, to the requisition's position. It's saved off.
+- Sample data: Patricia Adams' accepted offer for the HR Benefits Specialist requisition, now linked to her contact and to position POS-0016, and her processed appointment and assignment.
+
 ### Changed
 - **Breaking:** renamed from HR Recruiting to Hiring to match its Enterprise Blueprints domain. The solution's unique name changed from `appbase_hrrecruiting` to `appbase_hiring`, its display name to "App Base - Hiring", and its folder from `workforce/hr-recruiting` to `workforce/hiring`. Dataverse treats a new unique name as a different solution, so an existing HR Recruiting installation can't upgrade in place. Table, column and app names are unchanged.
 

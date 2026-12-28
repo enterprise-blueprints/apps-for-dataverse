@@ -23,13 +23,13 @@
                     <row>
                       <cell id="{0F9CD219-EF9C-4435-9D84-C49605F71392}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
                       <cell id="{9CFA4F41-3768-41EC-911E-A094E5104FB9}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Purpose Code" languagecode="1033" />
                         </labels>
                         <control id="appbase_purposecode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_purposecode" disabled="false" />
                       </cell>
@@ -37,13 +37,13 @@
                     <row>
                       <cell id="{E7300F8E-A4D4-4277-9920-D366A6815049}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
                       <cell id="{DA0569AF-3848-4E5A-AD4B-E100F9C653EA}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Purpose Category" languagecode="1033" />
                         </labels>
                         <control id="appbase_purposecategory" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_purposecategory" disabled="false" />
                       </cell>
@@ -59,7 +59,7 @@
                     <row>
                       <cell id="{CC69D62C-19D0-4142-9E77-CDC3C38ED7ED}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -78,13 +78,13 @@
                     <row>
                       <cell id="{DBE598BA-DC11-4F07-BAA3-B74D0B0AA4EE}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Requires Advance Approval" languagecode="1033" />
                         </labels>
                         <control id="appbase_requiresadvanceapproval" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_requiresadvanceapproval" disabled="false" />
                       </cell>
                       <cell id="{204F168E-53AD-43F3-A090-B46B3722408F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Requires Justification" languagecode="1033" />
                         </labels>
                         <control id="appbase_requiresjustification" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_requiresjustification" disabled="false" />
                       </cell>
@@ -92,7 +92,7 @@
                     <row>
                       <cell id="{0036B7A4-5708-431F-8042-DB1F3FCE88FD}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Default Approver" languagecode="1033" />
                         </labels>
                         <control id="appbase_defaultapprover" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_defaultapprover" disabled="false" />
                       </cell>
@@ -124,7 +124,7 @@
                     <row>
                       <cell id="{19968837-1E3D-44E6-865F-9556AEA39DAD}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Travel Requests" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_travelrequest_TravelPurpose" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>

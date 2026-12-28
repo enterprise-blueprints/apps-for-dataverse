@@ -97,7 +97,19 @@
                     <label description="Position Details" languagecode="1033" />
                   </labels>
                   <rows>
-                    <row />
+                    <row>
+                      <cell id="{2C39633D-073E-49A1-AAB4-2778688273CD}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Position" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_position" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_position" disabled="false" />
+                      </cell>
+                      <cell id="{D5BE92A5-D037-465A-9F87-923640B0B8CB}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
                     <row>
                       <cell id="{FDA2A49E-12F1-4E36-B824-E92596DB154C}" locklevel="0" colspan="1" rowspan="1">
                         <labels>

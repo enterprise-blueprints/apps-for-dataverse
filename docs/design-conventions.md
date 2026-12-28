@@ -30,7 +30,7 @@ Each business area has at most one foundation, named for the area. The [domain a
 | Foundation | Area | Holds |
 | --- | --- | --- |
 | Adjudication (built) | `adjudication/` | The case and everything a forum shares: parties, filings, the docket, calendar, hearings, motions, orders and decisions. |
-| Workforce | `workforce/` | Position and the personnel action, which seven HR domains lead into. |
+| Workforce (built) | `workforce/` | Position and the personnel action, which seven HR domains lead into. |
 | Oversight | `oversight/` | Recommendation, recovery, records request, the semiannual report and time charged to a case, which Investigations and Audits share. |
 | Financial | `financial/` | Contract, funding source, financial classification and commitment. |
 

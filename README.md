@@ -14,11 +14,11 @@ Solutions are organized into domain-based categories:
 
 - **core/** - Core: people, organization units, locations and the reference data every module uses
 - **features/** - Shared features: process automation, knowledge management, shift scheduling
-- **foundation/** - Foundation solutions: records several domain modules in one business area share, such as the Adjudication foundation
+- **foundation/** - Foundation solutions: records several domain modules in one business area share, such as the Adjudication and Workforce foundations
 - **adjudication/** - Appeals and Court Case Management, on the Adjudication foundation
 - **oversight/** - Investigations and personnel security
 - **public-services/** - Contact Center, and Programs and Services until Public Benefits replaces it
-- **workforce/** - Hiring, Learning, HR administration, benefits, dispute resolution, time and expenses, gamification
+- **workforce/** - Hiring, Positions and Personnel, on the Workforce foundation; Learning, benefits, dispute resolution, time and expenses, gamification
 - **financial/** - Financial management
 - **administrative/** - Executive coordination, event management, member organizations
 - **operations/** - Asset management, IT service management, operational excellence, project tracking, request tracker

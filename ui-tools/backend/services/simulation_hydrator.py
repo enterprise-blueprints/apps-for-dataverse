@@ -527,7 +527,7 @@ class SimulationHydrator:
         prefix_map = {
             'dispute-resolution': 'DSP',
             'court-case-management': 'CC',
-            'hr-administration': 'HR',
+            'personnel': 'PA',
             'asset-management': 'AST',
         }
         

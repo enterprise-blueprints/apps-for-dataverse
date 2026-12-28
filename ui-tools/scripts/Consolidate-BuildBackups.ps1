@@ -30,7 +30,8 @@ $modules = @(
     "workforce\hr-benefits",
     "operations\asset-management",
     "workforce\gamification",
-    "workforce\hr-administration",
+    "workforce\positions",
+    "workforce\personnel",
     "operations\request-tracker"
 )
 

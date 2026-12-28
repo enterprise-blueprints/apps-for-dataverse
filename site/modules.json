@@ -16,6 +16,10 @@
       "icon": "appbase_adjudicationcase",
       "crosswalk": "adjudication"
     },
+    "workforce": {
+      "summary": "The records the human resources modules share: positions and who holds them, job classifications, and the personnel actions that appoint, promote, reassign and separate employees, which Hiring and the other HR modules request and the foundation applies to positions and assignments once they're processed.",
+      "icon": "appbase_position"
+    },
     "appeals": {
       "summary": "Case management for agency appeals boards and hearing offices, on the Adjudication foundation. It records the decision under appeal, splits the appeal into issues, decides each issue with its own finding, follows up on the instructions a decision gives, and handles preliminary questions and petitions for further review.",
       "icon": "appbase_appealissue",
@@ -27,6 +31,16 @@
       "icon": "appbase_courtwrit",
       "library": "courts",
       "crosswalk": "courts"
+    },
+    "positions": {
+      "summary": "Position management, on the Workforce foundation. It keeps each position's description of duties, from the manager's draft through classification to the official version, alongside the foundation's positions, assignments and job classifications.",
+      "icon": "appbase_positiondescription",
+      "library": "positions"
+    },
+    "personnel": {
+      "summary": "Personnel administration, on the Workforce foundation. HR specialists prepare, approve and process personnel actions, and manage accommodation requests, telework agreements, leave donations and service milestones.",
+      "icon": "appbase_personnelaccommodationrequest",
+      "library": "personnel"
     },
     "asset-management": {
       "summary": "Tracks an agency's physical assets from acquisition through assignment, custody, service and inspection, to audits and final disposal.",

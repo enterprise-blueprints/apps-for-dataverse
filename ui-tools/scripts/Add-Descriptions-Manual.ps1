@@ -36,7 +36,8 @@ $descriptions = @{
     
     "gamification" = "The **Gamification** module provides a structured way to encourage, track, and recognize desired behaviors across programs, teams, and initiatives. It allows organizations to define Games (time-bound or ongoing initiatives), configure Activities that represent measurable actions, and establish Achievements that participants can earn based on participation or performance. Participants (individuals or teams) generate Activity records through their actions, and when criteria are met, Achievement records are granted and tracked. This module can be used to reinforce training completion, safety compliance, case resolution timeliness, volunteer engagement, productivity milestones, wellness initiatives, community participation, or internal innovation efforts—making it a flexible behavioral reinforcement layer that can operate alongside workforce, compliance, training, service delivery, or operational modules across public or commercial environments."
     
-    "hr-administration" = "The **HR Administration module** manages the core employment structure, transactions, and workforce recordkeeping for an organization. It supports position and classification management (positions, job classifications, grades, and ranks), effective-dated employment actions (promotions, reassignments, pay changes, milestones), employee requests (time off, telework, overtime, workplace accommodations, declarations), and related compliance tracking through governing authorities and structured approvals. Typical use cases include maintaining authorized staffing structures, processing personnel actions, tracking leave and overtime activity, managing accommodation workflows, administering grade/rank frameworks in government or structured environments, and maintaining accurate historical employment records. The module serves as the operational system of record for the employee lifecycle while remaining distinct from recruiting, benefits, and performance management."
+    "positions" = "The **Positions module** manages the agency's positions on the Workforce foundation: establishing and classifying each position and keeping its description of duties, from the manager's draft through classification to the official version."
+    "personnel" = "The **Personnel module** is where the HR office processes personnel actions, on the Workforce foundation, and manages accommodation requests, telework agreements, leave donations and service milestones."
 }
 
 $modules = @(
@@ -56,7 +57,8 @@ $modules = @(
     @{Path="workforce/hiring"; Name="Hiring"; Emoji="🎯"; Key="hiring"},
     @{Path="workforce/hr-benefits"; Name="HR Benefits"; Emoji="💼"; Key="hr-benefits"},
     @{Path="workforce/gamification"; Name="Gamification"; Emoji="🎮"; Key="gamification"},
-    @{Path="workforce/hr-administration"; Name="HR Administration"; Emoji="👥"; Key="hr-administration"}
+    @{Path="workforce/positions"; Name="Positions"; Emoji="🗂️"; Key="positions"},
+    @{Path="workforce/personnel"; Name="Personnel"; Emoji="🪪"; Key="personnel"}
 )
 
 foreach ($module in $modules) {

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+- Tables: Time Off Request, Time Off Entry and Overtime Entry, with forms and views. They replace HR Administration's tables of the same names. Time off requests no longer point to an HR Request, and Approved By now points to a user.
+- Choice: Overtime Type. Time off uses the Workforce foundation's Leave Type, so the module now requires the Workforce foundation 1.0.0.0.
+- Sample data: HR Administration's 9 time off requests, 59 time off entries and 12 overtime entries.
+
 ## [1.2.1.0] - 2026-05-06
 
 ### Added

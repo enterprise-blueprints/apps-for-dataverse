@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>appbase_Personnel</UniqueName>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="appbase_actionitem" />
+    <AppModuleComponent type="1" schemaName="appbase_personnelaccommodationrequest" />
+    <AppModuleComponent type="1" schemaName="appbase_personnelaction" />
+    <AppModuleComponent type="1" schemaName="appbase_personnelactiontype" />
+    <AppModuleComponent type="1" schemaName="appbase_personnelleavedonation" />
+    <AppModuleComponent type="1" schemaName="appbase_personnelservicemilestone" />
+    <AppModuleComponent type="1" schemaName="appbase_personnelteleworkagreement" />
+    <AppModuleComponent type="1" schemaName="appbase_positionassignment" />
+    <AppModuleComponent type="62" schemaName="appbase_Personnel" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{ba87def1-e802-f211-b015-000d3a3182d1}" />
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+    <Role id="{f593e98c-e502-f211-b015-000d3a343d3e}" />
+    <Role id="{9ce1d88b-e502-f211-b017-000d3a343f56}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Personnel" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Process personnel actions from request to filing, and manage accommodation requests, telework agreements, leave donations and service milestones." languagecode="1033" />
+  </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

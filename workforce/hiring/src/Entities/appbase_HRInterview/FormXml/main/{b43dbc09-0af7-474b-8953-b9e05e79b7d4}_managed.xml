@@ -23,13 +23,13 @@
                     <row>
                       <cell id="{9375B484-73C9-4A02-863C-987727480279}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
                       <cell id="{D9339034-7FD7-4479-B316-EB30FAB9BB23}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -37,13 +37,13 @@
                     <row>
                       <cell id="{95E56422-A0E0-4492-985A-8BEB51D08196}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="HR Application" languagecode="1033" />
                         </labels>
                         <control id="appbase_hrapplication" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_hrapplication" disabled="false" />
                       </cell>
                       <cell id="{0F8D2D98-A5CF-4C92-A9AC-26DBDE4E9AF0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="HR Requisition" languagecode="1033" />
                         </labels>
                         <control id="appbase_hrrequisition" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_hrrequisition" disabled="false" />
                       </cell>
@@ -51,13 +51,13 @@
                     <row>
                       <cell id="{9A0C3EE3-7BE2-4A22-A7CF-E69877FEFD0A}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Interview Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_interviewtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_interviewtype" disabled="false" />
                       </cell>
                       <cell id="{425450F9-8E5B-4601-AADC-88FED185713C}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Stage" languagecode="1033" />
                         </labels>
                         <control id="appbase_stage" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_stage" disabled="false" />
                       </cell>
@@ -65,7 +65,7 @@
                     <row>
                       <cell id="{7AE1E62D-2C5D-4B98-8356-6EDBDEC707A4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Application Stage" languagecode="1033" />
                         </labels>
                         <control id="appbase_applicationstage" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_applicationstage" disabled="false" />
                       </cell>
@@ -86,13 +86,13 @@
                     <row>
                       <cell id="{B9A5194A-B8AE-4A26-B79C-53BA0BE3556E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Scheduled Date Time" languagecode="1033" />
                         </labels>
                         <control id="appbase_scheduleddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_scheduleddatetime" disabled="false" />
                       </cell>
                       <cell id="{43A6B99C-A971-43F2-9765-791576B0043E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Conducted Date Time" languagecode="1033" />
                         </labels>
                         <control id="appbase_conducteddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_conducteddatetime" disabled="false" />
                       </cell>
@@ -100,13 +100,13 @@
                     <row>
                       <cell id="{96BF59B9-FBDD-45B4-95A5-479D24C930E8}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Duration (Minutes)" languagecode="1033" />
                         </labels>
                         <control id="appbase_durationminutes" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_durationminutes" disabled="false" />
                       </cell>
                       <cell id="{0B4D93D4-3C20-4F77-98D5-C38DAE76D5C9}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Attendance Status" languagecode="1033" />
                         </labels>
                         <control id="appbase_attendancestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_attendancestatus" disabled="false" />
                       </cell>
@@ -114,13 +114,13 @@
                     <row>
                       <cell id="{A6BB6601-7A93-4152-B095-713DC9AF9A6F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Primary Interviewer" languagecode="1033" />
                         </labels>
                         <control id="appbase_primaryinterviewer" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_primaryinterviewer" disabled="false" />
                       </cell>
                       <cell id="{83BB1A47-5B39-4E6F-ACAD-AF9D22D0692B}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Interview Panel" languagecode="1033" />
                         </labels>
                         <control id="appbase_interviewpanel" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_interviewpanel" disabled="false" />
                       </cell>
@@ -128,13 +128,13 @@
                     <row>
                       <cell id="{8A2DC398-1609-4017-AE4C-85D8BD236DD5}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Interview Location" languagecode="1033" />
                         </labels>
                         <control id="appbase_interviewlocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_interviewlocation" disabled="false" />
                       </cell>
                       <cell id="{C847AF74-287B-404B-BAB1-A773370B786F}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Virtual Meeting URL" languagecode="1033" />
                         </labels>
                         <control id="appbase_virtualmeetingurl" classid="{71716B6C-711E-476C-8AB8-5D11542BFB47}" datafieldname="appbase_virtualmeetingurl" disabled="false" />
                       </cell>
@@ -161,7 +161,7 @@
                     <row>
                       <cell id="{7DD695B3-4266-4581-B2DA-D11D4952477B}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Interview Notes" languagecode="1033" />
                         </labels>
                         <control id="appbase_interviewnotes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_interviewnotes" disabled="false" />
                       </cell>
@@ -172,7 +172,7 @@
                     <row>
                       <cell id="{2FD2A525-81EF-4E20-A5DF-C9B250441AFF}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Strengths Observed" languagecode="1033" />
                         </labels>
                         <control id="appbase_strengthsobserved" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_strengthsobserved" disabled="false" />
                       </cell>
@@ -183,7 +183,7 @@
                     <row>
                       <cell id="{003064FB-82E8-44FE-A2FF-FB82F96D0252}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Concerns Raised" languagecode="1033" />
                         </labels>
                         <control id="appbase_concernsraised" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_concernsraised" disabled="false" />
                       </cell>
@@ -202,13 +202,13 @@
                     <row>
                       <cell id="{51431663-3259-426C-A42E-BD939C12CBD5}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Overall Impression" languagecode="1033" />
                         </labels>
                         <control id="appbase_overallimpression" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_overallimpression" disabled="false" />
                       </cell>
                       <cell id="{D6022673-7834-4C0A-9E3D-D0B71F55964A}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Recommend for Hire" languagecode="1033" />
                         </labels>
                         <control id="appbase_recommendforhire" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_recommendforhire" disabled="false" />
                       </cell>
@@ -235,7 +235,7 @@
                     <row>
                       <cell id="{68394BBD-BF24-4A87-8E07-17CAFDF32508}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Follow Up Required" languagecode="1033" />
                         </labels>
                         <control id="appbase_followuprequired" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_followuprequired" disabled="false" />
                       </cell>
@@ -248,7 +248,7 @@
                     <row>
                       <cell id="{F44EB197-2445-42D8-A204-E92BB803BA80}" locklevel="0" colspan="2" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Follow Up Notes" languagecode="1033" />
                         </labels>
                         <control id="appbase_followupnotes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_followupnotes" disabled="false" />
                       </cell>

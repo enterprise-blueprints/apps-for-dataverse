@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{7651011e-b33b-4d57-b3cf-b80840c7fec4}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="82F6809A-5BB3-4E7A-AD42-2D9D8B537FB9" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="62707F80-DAA1-4520-86C8-C8E33C6C6DD1" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Leave Donation" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{10E4B107-DC77-4D83-9999-3632FED43A28}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A5831C03-E0C4-4BB3-A6C8-7737B15FF299}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Donor" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_donor" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_donor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{CD039A57-BAB6-4042-9042-635BF1B0007E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Recipient" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recipient" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recipient" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B0E3D6A8-2C3C-49A6-9003-5E68BA3A89A4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Leave Type Donated" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_leavetypedonated" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_leavetypedonated" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0E7D47A3-4128-4541-A56F-6C063C9FE0C5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Hours Donated" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_hoursdonated" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="appbase_hoursdonated" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

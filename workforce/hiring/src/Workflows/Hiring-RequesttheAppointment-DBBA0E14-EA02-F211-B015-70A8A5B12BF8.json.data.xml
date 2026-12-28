@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{dbba0e14-ea02-f211-b015-70a8a5b12bf8}" Name="Hiring - Request the Appointment" Description="When a candidate accepts an offer, requests an appointment personnel action for the candidate's contact, from Hiring. It's to the requisition's position, with the offer's organization unit, pay grade, location, salary and employment type, effective on the start date, and it points to the selection decision. It uses the first Appointment action type by name; the HR specialist changes the type, sets the legal authority and prepares the action. The Workforce foundation applies the action to the position once it's processed." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Hiring-RequesttheAppointment-DBBA0E14-EA02-F211-B015-70A8A5B12BF8.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.2.1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Hiring - Request the Appointment" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a candidate accepts an offer, requests an appointment personnel action for the candidate's contact, from Hiring. It's to the requisition's position, with the offer's organization unit, pay grade, location, salary and employment type, effective on the start date, and it points to the selection decision. It uses the first Appointment action type by name; the HR specialist changes the type, sets the legal authority and prepares the action. The Workforce foundation applies the action to the position once it's processed." />
+  </Descriptions>
+</Workflow>

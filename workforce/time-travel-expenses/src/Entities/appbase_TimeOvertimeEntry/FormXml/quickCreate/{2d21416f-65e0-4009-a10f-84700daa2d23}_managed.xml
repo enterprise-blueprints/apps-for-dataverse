@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{2d21416f-65e0-4009-a10f-84700daa2d23}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="BE0E9F20-2022-4135-B120-ADDF200F8EF2" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="5998498E-4692-410A-8D0A-3D6A9B0F6C4C" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Overtime Entry" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{F759D087-855F-40D9-BF30-A65591DA1445}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{FBF492FC-83A5-4D47-946A-CDD7FFBE06D1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3CD04074-1BD4-466E-A33D-C2A74EAFD33C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Overtime Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_overtimetype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_overtimetype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{F2DAF2C9-1188-4581-8945-E4258C194E39}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Work Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_workdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_workdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{AA5387F0-BDDF-4568-9CE4-98CB3E49190D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Hours Worked" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_hoursworked" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="appbase_hoursworked" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

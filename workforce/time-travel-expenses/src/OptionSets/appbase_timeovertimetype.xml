@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_timeovertimetype" localizedName="Overtime Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.2.1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Overtime Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130014" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Regular Overtime" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130015" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Holiday Overtime" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130016" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Emergency Overtime" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130017" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Compensatory Time Earned" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130018" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Compensatory Time Used" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130019" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Premium Pay" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

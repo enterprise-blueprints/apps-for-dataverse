@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## Unreleased
 
 ### Added
+- Sample data: Patricia Adams, the HR Benefits Specialist Hiring's sample appoints.
 - Sample data: Riverside Regional Library and the Department of Education, the Grant Appeals Board, the Office of Grants Management and a county court's Small Claims Division as organization units, and the Library Services Grant Program, which the Adjudication foundation's and Appeals' sample cases use
 - Table: Language, a language people speak or sign, with its ISO 639-3 code. Organization-owned reference data in the Core app, read by everyone with Core - User and kept by Core - Reference Data Manager.
 - Columns on Contact: Preferred Language and Interpreter Needed, on the contact form's new Language section. The Adjudication foundation books interpreters from them.

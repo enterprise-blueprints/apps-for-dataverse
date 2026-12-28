@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{bdf9a9cd-e502-f211-b015-000d3a343d3e}" Name="Workforce - Apply a Processed Personnel Action" Description="When a personnel action becomes Processed, applies its type's assignment effect on the effective date. Ends Assignment ends the employee's primary active assignment, ended by this action, and marks its position Vacant. Starts Assignment creates a primary, permanent assignment to the To Position, started by this action, and marks that position Filled. Moves Assignment does both. Changes Assignment sets the primary assignment's FTE to the action's To FTE. Corrections and cancellations are left to the specialist." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Workforce-ApplyaProcessedPersonnelAction-BDF9A9CD-E502-F211-B015-000D3A343D3E.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Workforce - Apply a Processed Personnel Action" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a personnel action becomes Processed, applies its type's assignment effect on the effective date. Ends Assignment ends the employee's primary active assignment, ended by this action, and marks its position Vacant. Starts Assignment creates a primary, permanent assignment to the To Position, started by this action, and marks that position Filled. Moves Assignment does both. Changes Assignment sets the primary assignment's FTE to the action's To FTE. Corrections and cancellations are left to the specialist." />
+  </Descriptions>
+</Workflow>

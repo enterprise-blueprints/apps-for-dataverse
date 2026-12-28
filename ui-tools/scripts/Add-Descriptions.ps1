@@ -21,7 +21,8 @@ $modules = @(
     @{Path="workforce\hr-benefits"; Name="HR Benefits"; Emoji="💼"},
     @{Path="operations\asset-management"; Name="Asset Management"; Emoji="🏗️"},
     @{Path="workforce\gamification"; Name="Gamification"; Emoji="🎮"},
-    @{Path="workforce\hr-administration"; Name="HR Administration"; Emoji="👥"}
+    @{Path="workforce\positions"; Name="Positions"; Emoji="🗂️"},
+    @{Path="workforce\personnel"; Name="Personnel"; Emoji="🪪"}
 )
 
 $rootPath = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)

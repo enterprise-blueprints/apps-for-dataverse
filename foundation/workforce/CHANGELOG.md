@@ -1,0 +1,12 @@
+# Workforce Foundation Changelog
+
+## Unreleased
+
+### Added
+- The Workforce foundation, the records the human resources domain modules share: positions and who holds them, personnel actions and their types, and job classifications. It requires Core 1.5.0.1. Positions, Personnel and Hiring build on it, and Time, Travel & Expenses uses its Leave Type.
+- Tables: Position, Position Assignment, Personnel Action, Personnel Action Type and Job Classification, with forms and views. They replace HR Administration's Position, Position Assignment, Employment Action, Action Type and Job Classification.
+- An alternate key on Position Number.
+- Choices: Position Status, Assignment Type, Assignment Status, Personnel Action Status, Action Category, Assignment Effect, Action Source and Leave Type.
+- Flows: Workforce - Fill In an Action's Current Position and Workforce - Apply a Processed Personnel Action. Both are saved off.
+- Security roles: Workforce - HR Specialist and Workforce - Supervisor.
+- Sample data: HR Administration's positions, assignments, personnel actions, action types and job classifications, moved to the new tables, with nature of action codes and assignment effects on the action types.

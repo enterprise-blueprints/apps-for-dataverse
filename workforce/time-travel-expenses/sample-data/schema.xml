@@ -339,6 +339,85 @@
     </fields>
     <relationships />
   </entity>
+  <entity name="appbase_timeoffentry" displayname="Time Off Entry" etc="11155" primaryidfield="appbase_timeoffentryid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approval Status" name="appbase_approvalstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Entry Date" name="appbase_entrydate" type="datetime" customfield="true" />
+      <field displayname="Hours" name="appbase_hours" type="decimal" customfield="true" />
+      <field displayname="Leave Type" name="appbase_leavetype" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Notes" name="appbase_notes" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Time Off Entry" name="appbase_timeoffentryid" type="guid" primaryKey="true" />
+      <field displayname="Time Off Request" name="appbase_timeoffrequest" type="entityreference" lookupType="appbase_timeoffrequest" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_timeoffrequest" displayname="Time Off Request" etc="11154" primaryidfield="appbase_timeoffrequestid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approval Date" name="appbase_approvaldate" type="datetime" customfield="true" />
+      <field displayname="Approval Status" name="appbase_approvalstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Denial Reason" name="appbase_denialreason" type="string" customfield="true" />
+      <field displayname="End Date" name="appbase_enddate" type="datetime" customfield="true" />
+      <field displayname="Leave Type" name="appbase_leavetype" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Reason" name="appbase_reason" type="string" customfield="true" />
+      <field displayname="Request Date" name="appbase_requestdate" type="datetime" customfield="true" />
+      <field displayname="Start Date" name="appbase_startdate" type="datetime" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Time Off Request" name="appbase_timeoffrequestid" type="guid" primaryKey="true" />
+      <field displayname="Total Hours Approved" name="appbase_totalhoursapproved" type="decimal" customfield="true" />
+      <field displayname="Total Hours Requested" name="appbase_totalhoursrequested" type="decimal" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_timeovertimeentry" displayname="Overtime Entry" etc="11156" primaryidfield="appbase_timeovertimeentryid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approval Date" name="appbase_approvaldate" type="datetime" customfield="true" />
+      <field displayname="Approval Status" name="appbase_approvalstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Hours Worked" name="appbase_hoursworked" type="decimal" customfield="true" />
+      <field displayname="Justification" name="appbase_justification" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Notes" name="appbase_notes" type="string" customfield="true" />
+      <field displayname="Organization Unit" name="appbase_organizationunit" type="entityreference" lookupType="appbase_organizationunit" customfield="true" />
+      <field displayname="Overtime Entry" name="appbase_timeovertimeentryid" type="guid" primaryKey="true" />
+      <field displayname="Overtime Rate" name="appbase_overtimerate" type="decimal" customfield="true" />
+      <field displayname="Overtime Type" name="appbase_overtimetype" type="optionsetvalue" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Pay Period" name="appbase_payperiod" type="string" customfield="true" />
+      <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Project Code" name="appbase_projectcode" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Total Pay" name="appbase_totalpay" type="money" customfield="true" />
+      <field displayname="Work Date" name="appbase_workdate" type="datetime" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="appbase_timeperiod" displayname="Time Period" etc="10966" primaryidfield="appbase_timeperiodid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />

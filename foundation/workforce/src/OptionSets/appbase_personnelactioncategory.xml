@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_personnelactioncategory" localizedName="Action Category" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Action Category" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130022" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Appointment" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130023" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Promotion" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130024" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Reassignment" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130025" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Transfer" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130026" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Pay Adjustment" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130027" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Status Change" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130028" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Separation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130029" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Return to Duty" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130030" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Position Change" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130031" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Award" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130032" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Correction" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130033" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Cancellation" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

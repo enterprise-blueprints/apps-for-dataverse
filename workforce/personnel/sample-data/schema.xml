@@ -1,0 +1,100 @@
+<entities >
+  <entity name="appbase_personnelaccommodationrequest" displayname="Accommodation Request" etc="11150" primaryidfield="appbase_personnelaccommodationrequestid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Accommodation Request" name="appbase_personnelaccommodationrequestid" type="guid" primaryKey="true" />
+      <field displayname="Accommodation Type" name="appbase_accommodationtype" type="optionsetvalue" customfield="true" />
+      <field displayname="Approval Status" name="appbase_approvalstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Approved Accommodation" name="appbase_approvedaccommodation" type="string" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Implementation Cost" name="appbase_implementationcost" type="money" customfield="true" />
+      <field displayname="Implementation Date" name="appbase_implementationdate" type="datetime" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Need Description" name="appbase_needdescription" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_personnelleavedonation" displayname="Leave Donation" etc="11152" primaryidfield="appbase_personnelleavedonationid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approval Date" name="appbase_approvaldate" type="datetime" customfield="true" />
+      <field displayname="Approval Status" name="appbase_approvalstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Donation Date" name="appbase_donationdate" type="datetime" customfield="true" />
+      <field displayname="Donor" name="appbase_donor" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Hours Donated" name="appbase_hoursdonated" type="decimal" customfield="true" />
+      <field displayname="Hours Received" name="appbase_hoursreceived" type="decimal" customfield="true" />
+      <field displayname="Justification" name="appbase_justification" type="string" customfield="true" />
+      <field displayname="Leave Donation" name="appbase_personnelleavedonationid" type="guid" primaryKey="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Processed Date" name="appbase_processeddate" type="datetime" customfield="true" />
+      <field displayname="Recipient" name="appbase_recipient" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_personnelservicemilestone" displayname="Service Milestone" etc="11153" primaryidfield="appbase_personnelservicemilestoneid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="Milestone Date" name="appbase_milestonedate" type="datetime" customfield="true" />
+      <field displayname="Milestone Type" name="appbase_milestonetype" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Service Milestone" name="appbase_personnelservicemilestoneid" type="guid" primaryKey="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_personnelteleworkagreement" displayname="Telework Agreement" etc="11151" primaryidfield="appbase_personnelteleworkagreementid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approval Status" name="appbase_approvalstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Business Justification" name="appbase_businessjustification" type="string" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="End Date" name="appbase_enddate" type="datetime" customfield="true" />
+      <field displayname="Equipment Needs" name="appbase_equipmentneeds" type="string" customfield="true" />
+      <field displayname="Frequency" name="appbase_frequency" type="optionsetvalue" customfield="true" />
+      <field displayname="Internet Speed Available" name="appbase_internetspeedavailable" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Notes" name="appbase_notes" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Request Date" name="appbase_requestdate" type="datetime" customfield="true" />
+      <field displayname="Schedule Description" name="appbase_scheduledescription" type="string" customfield="true" />
+      <field displayname="Start Date" name="appbase_startdate" type="datetime" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Supervisor" name="appbase_supervisor" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Telework Address" name="appbase_teleworkaddress" type="string" customfield="true" />
+      <field displayname="Telework Agreement" name="appbase_personnelteleworkagreementid" type="guid" primaryKey="true" />
+      <field displayname="Telework Type" name="appbase_teleworktype" type="optionsetvalue" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+</entities>

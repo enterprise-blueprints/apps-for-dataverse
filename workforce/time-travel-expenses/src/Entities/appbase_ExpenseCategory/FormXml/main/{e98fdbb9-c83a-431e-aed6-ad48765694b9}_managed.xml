@@ -23,13 +23,13 @@
                     <row>
                       <cell id="{F2810A18-FC61-442A-8369-6B1D6C88B803}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
                       <cell id="{AC13F466-71C9-4BA4-90AE-CA65F3494E72}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Category Code" languagecode="1033" />
                         </labels>
                         <control id="appbase_categorycode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_categorycode" disabled="false" />
                       </cell>
@@ -37,13 +37,13 @@
                     <row>
                       <cell id="{0FA13E00-7DCD-438E-8668-CEE617B5AC52}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
                       <cell id="{92966D78-24D9-4780-A49F-D096E5AAAD22}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Expense Category Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_expensecategorytype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_expensecategorytype" disabled="false" />
                       </cell>
@@ -51,7 +51,7 @@
                     <row>
                       <cell id="{65663D01-25E3-44CE-AEDF-7EFBA3D65325}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Parent Category" languagecode="1033" />
                         </labels>
                         <control id="appbase_parentcategory" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_parentcategory" disabled="false" />
                       </cell>
@@ -72,7 +72,7 @@
                     <row>
                       <cell id="{E73C3A74-A69B-4F62-B84E-63712C2E4A98}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
@@ -102,13 +102,13 @@
                     <row>
                       <cell id="{B10B5FF0-0191-4804-84DC-8DF8DB56FDD6}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Is Reimbursable" languagecode="1033" />
                         </labels>
                         <control id="appbase_isreimbursable" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_isreimbursable" disabled="false" />
                       </cell>
                       <cell id="{61F95DB2-BE13-4294-896E-AD544CD51B68}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Is Mileage Based" languagecode="1033" />
                         </labels>
                         <control id="appbase_ismileagebased" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_ismileagebased" disabled="false" />
                       </cell>
@@ -116,13 +116,13 @@
                     <row>
                       <cell id="{244A6D54-6190-4DCD-A10A-C8C1DA7F8DC5}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Requires Approval" languagecode="1033" />
                         </labels>
                         <control id="appbase_requiresapproval" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_requiresapproval" disabled="false" />
                       </cell>
                       <cell id="{1E4614EA-0A2F-4426-BF93-11FFCF4C5282}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Requires Receipt" languagecode="1033" />
                         </labels>
                         <control id="appbase_requiresreceipt" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_requiresreceipt" disabled="false" />
                       </cell>
@@ -130,7 +130,7 @@
                     <row>
                       <cell id="{04D32627-87DC-451D-8E72-D1285598D6B0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Requires Justification" languagecode="1033" />
                         </labels>
                         <control id="appbase_requiresjustification" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_requiresjustification" disabled="false" />
                       </cell>
@@ -151,13 +151,13 @@
                     <row>
                       <cell id="{851F37B9-A901-4031-AD6B-AF5CD5132E25}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Maximum Amount Per Day" languagecode="1033" />
                         </labels>
                         <control id="appbase_maximumamountperday" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_maximumamountperday" disabled="false" />
                       </cell>
                       <cell id="{84783544-779B-4D5C-9476-9C92AEECFECE}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Maximum Amount Per Trip" languagecode="1033" />
                         </labels>
                         <control id="appbase_maximumamountpertrip" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_maximumamountpertrip" disabled="false" />
                       </cell>
@@ -165,13 +165,13 @@
                     <row>
                       <cell id="{238AA7CB-427D-484B-A483-E80E017905ED}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Receipt Threshold Amount" languagecode="1033" />
                         </labels>
                         <control id="appbase_receiptthresholdamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_receiptthresholdamount" disabled="false" />
                       </cell>
                       <cell id="{FEC4F38F-07FB-4390-93C3-C63633AD3B11}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Mileage Rate" languagecode="1033" />
                         </labels>
                         <control id="appbase_mileagerate" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="appbase_mileagerate" disabled="false" />
                       </cell>
@@ -198,7 +198,7 @@
                     <row>
                       <cell id="{A13D1DC9-3709-4BB3-BE70-380BF66AE461}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="GL Account" languagecode="1033" />
                         </labels>
                         <control id="appbase_glaccount" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_glaccount" disabled="false" />
                       </cell>
@@ -219,7 +219,7 @@
                     <row>
                       <cell id="{D43FC2DB-74EF-468A-8727-C8445F98A30A}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Default Approver" languagecode="1033" />
                         </labels>
                         <control id="appbase_defaultapprover" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_defaultapprover" disabled="false" />
                       </cell>
@@ -283,7 +283,7 @@
                     <row>
                       <cell id="{AB663CBC-F1C7-460A-8698-851355F675FB}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Expense Items" languagecode="1033" />
                         </labels>
                         <control id="subgrid_appbase_expenseitem_ExpenseCategory" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>

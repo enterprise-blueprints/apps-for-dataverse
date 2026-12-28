@@ -131,6 +131,13 @@ def whole(schema_name, display, required=False, duration=False):
             "RequiredLevel": required_level(required)}
 
 
+def decimal(schema_name, display, required=False, precision=2, max_value=1000000):
+    """A decimal number of zero or more, such as a full-time equivalent."""
+    return {"@odata.type": "Microsoft.Dynamics.CRM.DecimalAttributeMetadata", "SchemaName": schema_name,
+            "DisplayName": label(display), "Precision": precision, "MinValue": 0, "MaxValue": max_value,
+            "RequiredLevel": required_level(required)}
+
+
 def yesno(dv, schema_name, display, required=False):
     """Yes or no uses Core's appbase_yesno, not a true/false column."""
     return choice(dv, schema_name, display, "appbase_yesno", required)

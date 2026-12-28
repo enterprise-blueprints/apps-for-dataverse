@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{f593e98c-e502-f211-b015-000d3a343d3e}" name="Workforce - HR Specialist" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Manages positions, assignments and personnel actions across the business unit, and the organization's action types and job classifications.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_JobClassification" level="Global" />
+    <RolePrivilege name="prvAppendappbase_PersonnelAction" level="Local" />
+    <RolePrivilege name="prvAppendappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvAppendappbase_Position" level="Local" />
+    <RolePrivilege name="prvAppendappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_JobClassification" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelAction" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_Position" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvAssignappbase_PersonnelAction" level="Local" />
+    <RolePrivilege name="prvAssignappbase_Position" level="Local" />
+    <RolePrivilege name="prvAssignappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvCreateappbase_JobClassification" level="Global" />
+    <RolePrivilege name="prvCreateappbase_PersonnelAction" level="Local" />
+    <RolePrivilege name="prvCreateappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvCreateappbase_Position" level="Local" />
+    <RolePrivilege name="prvCreateappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_JobClassification" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_PersonnelAction" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_Position" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvReadappbase_JobClassification" level="Global" />
+    <RolePrivilege name="prvReadappbase_PersonnelAction" level="Local" />
+    <RolePrivilege name="prvReadappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvReadappbase_Position" level="Local" />
+    <RolePrivilege name="prvReadappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_PersonnelAction" level="Local" />
+    <RolePrivilege name="prvShareappbase_Position" level="Local" />
+    <RolePrivilege name="prvShareappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvWriteappbase_JobClassification" level="Global" />
+    <RolePrivilege name="prvWriteappbase_PersonnelAction" level="Local" />
+    <RolePrivilege name="prvWriteappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvWriteappbase_Position" level="Local" />
+    <RolePrivilege name="prvWriteappbase_PositionAssignment" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

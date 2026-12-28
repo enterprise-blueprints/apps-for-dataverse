@@ -1,0 +1,30 @@
+<entities >
+  <entity name="appbase_positiondescription" displayname="Position Description" etc="11149" primaryidfield="appbase_positiondescriptionid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approval Date" name="appbase_approvaldate" type="datetime" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description Status" name="appbase_descriptionstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Effective Date" name="appbase_effectivedate" type="datetime" customfield="true" />
+      <field displayname="Key Responsibilities" name="appbase_keyresponsibilities" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Physical Requirements" name="appbase_physicalrequirements" type="string" customfield="true" />
+      <field displayname="Position" name="appbase_position" type="entityreference" lookupType="appbase_position" customfield="true" />
+      <field displayname="Position Description" name="appbase_positiondescriptionid" type="guid" primaryKey="true" />
+      <field displayname="Preferred Qualifications" name="appbase_preferredqualifications" type="string" customfield="true" />
+      <field displayname="Primary Duties" name="appbase_primaryduties" type="string" customfield="true" />
+      <field displayname="Purpose" name="appbase_purpose" type="string" customfield="true" />
+      <field displayname="Required Qualifications" name="appbase_requiredqualifications" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Version Number" name="appbase_versionnumber" type="string" customfield="true" />
+      <field displayname="Working Conditions" name="appbase_workingconditions" type="string" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+</entities>
