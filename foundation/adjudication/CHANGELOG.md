@@ -28,4 +28,5 @@
 - Sample data: Johnson v. Chen's trial has a Mandarin interpreter for Chen's witness, four appearances, one by video, and Chen's request for a seat near the witness stand.
 
 ### Changed
+- The 33 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](../../.scripts/dataverse/convert_dates.py) does.
 - Case Order no longer tracks compliance itself. Its Compliance Details, Compliance Due Date, Compliance Status and Responsible Party columns are gone, and the order's conditions take their place. The sample order to pay the judgment in Johnson v. Chen is now a Payment condition.
