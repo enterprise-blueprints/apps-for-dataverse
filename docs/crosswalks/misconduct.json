@@ -1,0 +1,82 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.misconduct",
+  "module": "workforce/misconduct",
+  "entities": {
+    "Misconduct report": {
+      "tables": [
+        "appbase_misconductreport"
+      ]
+    },
+    "Access grant": {
+      "tables": [
+        "appbase_misconductaccessgrant"
+      ]
+    },
+    "Person in a report": {
+      "tables": [
+        "appbase_misconductparty"
+      ],
+      "fields": {
+        "reportId": "appbase_misconductreport",
+        "role": "appbase_partyrole",
+        "name": "appbase_person",
+        "office": "appbase_organizationunit",
+        "supervisorId": "appbase_supervisorperson",
+        "bargainingUnit": "appbase_bargainingunitemployee"
+      }
+    },
+    "Interim measure": {
+      "tables": [
+        "appbase_misconductinterimmeasure"
+      ],
+      "fields": {
+        "affects": "appbase_affectedparty",
+        "consented": "appbase_consentgiven",
+        "reviewedAt": "appbase_nextreviewdate",
+        "endedAt": "appbase_enddate"
+      }
+    },
+    "Inquiry": {
+      "tables": [
+        "appbase_misconductinquiry"
+      ]
+    },
+    "Statement": {
+      "tables": [
+        "appbase_misconductstatement"
+      ],
+      "fields": {
+        "partyId": "appbase_misconductparty"
+      }
+    },
+    "Corrective action decision": {
+      "tables": [
+        "appbase_misconductcorrectiveaction"
+      ],
+      "fields": {
+        "action": "appbase_correctiveactiontype"
+      }
+    },
+    "Disciplinary action": {
+      "tables": [
+        "appbase_disciplinaryaction"
+      ]
+    },
+    "Material relied on": {
+      "tables": [
+        "appbase_disciplinarymaterial"
+      ]
+    },
+    "Reply": {
+      "tables": [
+        "appbase_disciplinaryreply"
+      ]
+    },
+    "Appeal or grievance": {
+      "tables": [
+        "appbase_disciplinaryappeal"
+      ]
+    }
+  }
+}
