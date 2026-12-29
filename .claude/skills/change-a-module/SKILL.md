@@ -19,15 +19,21 @@ Read these before starting, and follow them:
    - New tables, columns and choices go to the maintainer for review before they're built.
    - Prefer a Core choice when its values fit.
    - Say which changes are breaking.
+   - For a whole module, foundation or Shared feature, write a proposal in `docs/proposals/`, laid out like the ones there, and link it from the backlog. Start from the library's `data/*.json`: compare the record's fields across every domain that uses it, and read its requirements and controls, not only its list of fields. Look for changes the library should make too, and list them.
+   - When a flow stamps the moment something happened, make the column a DateTime. A flow's "today" is the UTC date, so a date-only column can be a day off. Due dates worked out from another date stay date-only.
 2. **Find the environment** where the solution is unmanaged: CORE for Core, FEATURES for Shared features, FOUNDATION for foundation solutions, DOMAINS for domain modules. URLs are in `.config/environments.json`. Use `pac` with `--environment <url>`.
 3. **Change the schema** with a short script in the session's scratch folder that imports `.scripts/dataverse/dv.py` and `schema.py`, with `Dataverse("<ENV>", solution="<unique name>")`. After adding lookups, run `schema.remove_shells()`.
    - When the module has security roles (`src/Roles`), give each new table's privileges to the roles that need it with `schema.set_privileges()`. A new table under a case with an access team needs `schema.cascade_sharing()` on its relationship to the case. See "Security roles and access" in `docs/building.md`. After changing roles or cascades, run `python .scripts/dataverse/check_roles.py <module>` and add checks for anything new.
 4. **Publish and sync** from the module folder, never from inside `src`:
    `pac solution publish` then `pac solution sync --solution-folder . --packagetype Both --async`.
 5. **Write forms, views and navigation** with `forms.py`. Add new tables to `AppModule.xml` and the site map, and to their `_managed` copies.
+   - A table that only appears in a list on another record's form goes in `AppModule.xml` too, or New opens the full form instead of the quick create form.
+   - Set each table's columns with `set_view_columns()`, for both the active view (0) and the associated view (2), which is the one lists on forms use.
+   - Make each table searchable by its number and its people with `set_find_columns()`. A new table searches only its name.
+
    For a cloud flow, follow "Cloud flows" in `docs/building.md`: flows use Core's connection references, a new connector's reference goes in Core, and the maintainer picks a connection and turns the flow on after import.
 6. **Build and import:** run `dotnet build`, `pac solution import --path bin/Debug/<project>.zip --async`, then `pac solution publish`.
-7. **Sync again and read the whole diff.** Check `src/Other/Solution.xml` for shell tables (`behavior="1"`) and for dependencies on solutions outside the layers below this one.
+7. **Sync again and read the whole diff.** Stage your own changes first, so the diff shows only the sync's. Put back flows it saved as turned on and any of Microsoft's own views it dropped. Check `src/Other/Solution.xml` for shell tables (`behavior="1"`) and for dependencies on solutions outside the layers below this one.
 8. **For removals, follow the order in `docs/building.md`.**
    - For a column: take it off forms and views, import, then delete.
    - For a choice value: add the new values, remap the records, then delete the old values.

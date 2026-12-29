@@ -41,7 +41,7 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 The main goal is to align the modules and the library with each other. Improvements to one module's app wait for later rounds, in the backlog's [open items](backlog.md#open-items). The maintainer picks. This is the suggested order:
 
-1. Propose Records Management and AI Assistance, step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work), then carry on down that order.
+1. Review the [Records Management and AI Assistance proposal](proposals/records-management-and-ai-assistance.md), step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work). Build what's approved, then carry on down that order.
 2. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.
 3. Offer the library the changes listed in the [backlog](backlog.md#library-changes), the [domain alignment](proposals/domain-alignment.md#7-library-changes) and the [EEO and Misconduct proposal](proposals/eeo-and-misconduct.md#library-changes).
 4. Crosswalk the modules that have a domain but no crosswalk yet: Hiring, Positions, Personnel, Learning and Contact Center.
