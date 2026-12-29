@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Dataverse notes](../dataverse-notes.md) · [Date-only columns](date-only-columns.md)
 
-**Proposed December 29, 2026. Nothing is built.**
+**Proposed December 29, 2026, and on hold.** The maintainer wants to think about it more, so nothing is built. Two of the ten flows can be corrected without the setting; the [backlog](../backlog.md#open-items) says how.
 
 A flow runs on UTC, not on the agency's clock. When a flow needs today's date, or the date papers were served, it takes the UTC date, and in the evening in the United States that's already tomorrow. This proposal adds one setting to Core that holds the agency's time zone, and changes ten flows to use it.
 
