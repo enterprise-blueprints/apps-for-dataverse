@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c345d098-3723-4335-a50a-a943575cfd95}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="9CB19DF1-1F0E-4FED-B4E3-E81F0BEB6BDE" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="045D08BA-ADEC-419A-A93D-4CF08245A9DD" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Misconduct Report" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1B858886-BEAB-4867-AF31-A0D12BC29E73}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{432A0EF5-EF77-4DAF-B788-DD191269F014}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Report Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reportnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_reportnumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3FE59E78-BF93-4792-A759-F1C80D6C708B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Report Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reportstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_reportstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{309D25A8-7594-4FF4-99D8-A38BC0208CB9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{EF76FFA0-C173-4276-AF57-C6D721967343}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Misconduct Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_misconducttype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_misconducttype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0A49AC8F-CB88-456A-A578-0D57676382E1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Report Source" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reportsource" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_reportsource" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{15EBBADD-231C-4ACA-9725-73BB15589D4A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Handling" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_handling" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_handling" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9031278E-1782-4263-8A8D-B43982098143}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Organization Unit" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_organizationunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_organizationunit" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

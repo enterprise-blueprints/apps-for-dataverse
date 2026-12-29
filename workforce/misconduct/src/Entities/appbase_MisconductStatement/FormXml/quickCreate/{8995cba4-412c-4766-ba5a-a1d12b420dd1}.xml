@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8995cba4-412c-4766-ba5a-a1d12b420dd1}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="9601F4D3-5D6D-4864-8885-22BABC3BEDE9" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="04C7AE65-553C-4194-939F-A389B6A9DA32" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Misconduct Statement" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6D2AAFFD-2328-4B1E-86C7-C37EA5FFA302}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E085CD93-597B-4490-8EB8-EE4DF74A8A93}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Misconduct Inquiry" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_misconductinquiry" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_misconductinquiry" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4EF720B7-08E3-4EC0-8A5F-D3D2929FD1E3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Misconduct Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_misconductparty" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_misconductparty" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C70E83F1-F27A-4326-AB3B-96C2076F9F0B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Interview DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_interviewdatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_interviewdatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{68B0327C-BA7C-40AB-876F-713B56B1F1C5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Interview Mode" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_interviewmode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_interviewmode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{62CEBA8E-2F25-4BDA-8F3B-BB3BCAB594E4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Signed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_signeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_signeddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

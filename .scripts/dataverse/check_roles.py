@@ -7,6 +7,8 @@
     python .scripts/dataverse/check_roles.py family           # in DOMAINS, with its family and probate sample data
     python .scripts/dataverse/check_roles.py access           # in DOMAINS, with the foundation's and Court Case Management's sample data
     python .scripts/dataverse/check_roles.py workforce        # in DOMAINS, with the Workforce foundation's, Positions' and Personnel's sample data
+    python .scripts/dataverse/check_roles.py misconduct       # in DOMAINS, with Misconduct's sample data
+    python .scripts/dataverse/check_roles.py eeo              # in DOMAINS, with EEO's sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
 passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
@@ -696,8 +698,211 @@ def workforce():
     user.set_roles(["Basic User"])
 
 
+def one(a, entity_set, name):
+    """The ID of the record with this name, as the administrator sees it."""
+    key = next(k for k in a.get(f"{entity_set}?$top=1")["value"][0] if k.startswith("appbase_") and k.endswith("id"))
+    return a.get(f"{entity_set}?$select={key}&$filter=appbase_name eq '{name}'")["value"][0][key]
+
+
+def option(a, choice, label):
+    return next(o["Value"] for o in a.get(f"GlobalOptionSetDefinitions(Name='{choice}')")["Options"] if o["Label"]["UserLocalizedLabel"]["Label"] == label)
+
+
+def misconduct():
+    """Misconduct's roles, on its sample data: who sees a report, and that disciplinary actions stay with employee relations."""
+    user = TestUser("DOMAINS")
+    a = user.admin
+    M, D = "appbase_misconduct", "appbase_disciplinary"
+    sets = {"report": M + "reports", "party": M + "parties", "allegation": M + "allegations", "access grant": M + "accessgrants", "interim measure": M + "interimmeasures",
+            "inquiry": M + "inquiries", "statement": M + "statements", "corrective action": M + "correctiveactions",
+            "disciplinary action": D + "actions", "charge": D + "charges", "reply": D + "replies", "appeal": D + "appeals"}
+    temp = [(M + "statements", M + "statementid"), (M + "inquiries", M + "inquiryid"), (M + "interimmeasures", M + "interimmeasureid"),
+            (M + "correctiveactions", M + "correctiveactionid"), (D + "charges", D + "chargeid"), (D + "actions", D + "actionid"), (M + "reports", M + "reportid")]
+    cleanup(user, temp)
+    total = {k: len(a.all(f"{v}?$select=createdon")) for k, v in sets.items()}
+    seen = lambda k: user.count(sets[k])
+    template = lambda name: a.get(f"teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq '{name}'")["value"][0]["teamtemplateid"]
+    report_team, action_team = template("Misconduct Report Team"), template("Disciplinary Action Team")
+    report = one(a, sets["report"], "Time Records Falsified Over Two Pay Periods")
+    action = one(a, sets["disciplinary action"], "Five-day suspension - Kenneth Cox")
+    party = one(a, sets["party"], "Kenneth Cox - Accused Employee")
+    inquiry_id = one(a, sets["inquiry"], "Management inquiry - MR-2026-007")
+    employee = a.get(f"{sets['disciplinary action']}({action})?$select=_appbase_employee_value")["_appbase_employee_value"]
+    on = lambda k, parent, rid: len(a.all(f"{sets[k]}?$select=createdon&$filter=_{parent}_value eq {rid}"))
+    of_report = lambda k: on(k, M + "report", report)
+    status = lambda method, path, body=None: user.call(method, path, body)[0]
+    REPORT = f"/{M}reports({report})"
+    new_report = {"appbase_name": TEMP, "appbase_reportnumber": "TEMP-1", "appbase_receiveddate": "2026-12-28", "appbase_reportstatus": option(a, M + "reportstatus", "Received")}
+    under = {"appbase_name": TEMP, "appbase_MisconductReport@odata.bind": REPORT}
+    new_action = {"appbase_name": TEMP, "appbase_actionstatus": option(a, D + "actionstatus", "Proposed"), "appbase_Employee@odata.bind": f"/contacts({employee})"}
+    for table, rid, t in ((M + "report", report, report_team), (D + "action", action, action_team)):
+        try:
+            user.record_team(table, rid, t, join=False)
+        except Exception:
+            pass  # wasn't on it
+
+    print("\nBasic User only")
+    user.set_roles(["Basic User"])
+    for k in ("report", "disciplinary action"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+
+    print("\nMisconduct - Fact-Finder")
+    user.set_roles(["Basic User", "Core - User", "Misconduct - Fact-Finder"], [sets["report"], sets["statement"]])
+    check("reports, on no team", eventually(lambda: seen("report"), 0), 0)
+    check("statements, on no team", eventually(lambda: seen("statement"), 0), 0)
+    user.record_team(M + "report", report, report_team)
+    check("the report they were given", eventually(lambda: seen("report"), 1), 1)
+    for k in ("party", "allegation", "inquiry"):
+        check(f"its {k} records", eventually(lambda: seen(k), of_report(k)), of_report(k))
+    check("its statements, two levels down", eventually(lambda: seen("statement"), 1), 1)
+    check("change the report", eventually(lambda: status("PATCH", REPORT[1:], {"appbase_name": "Time Records Falsified Over Two Pay Periods"}), 403), 403)
+    check("start their own inquiry", eventually(lambda: status("POST", sets["inquiry"], under), 204), 204)
+    mine = one(a, sets["inquiry"], TEMP)
+    statement = {"appbase_name": TEMP, "appbase_MisconductInquiry@odata.bind": f"/{M}inquiries({mine})", "appbase_MisconductParty@odata.bind": f"/{M}parties({party})"}
+    check("take a statement", eventually(lambda: status("POST", sets["statement"], statement), 204), 204)
+    check("change someone else's inquiry", eventually(lambda: status("PATCH", f"{M}inquiries({inquiry_id})", {"appbase_name": "Management inquiry - MR-2026-007"}), 403), 403)
+    for k in ("corrective action", "access grant", "disciplinary action", "charge"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+    user.record_team(M + "report", report, report_team, join=False)
+    check("reports, once access ends", eventually(lambda: seen("report"), 0), 0)
+    cleanup(user, temp)
+
+    print("\nMisconduct - Manager")
+    user.set_roles(["Basic User", "Core - User", "Misconduct - Manager"], [sets["report"], sets["corrective action"], sets["disciplinary action"]])
+    check("reports, on no team", eventually(lambda: seen("report"), 0), 0)
+    check("disciplinary actions, on no team", eventually(lambda: seen("disciplinary action"), 0), 0)
+    check("create a report", eventually(lambda: status("POST", sets["report"], new_report), 204), 204)
+    check("their own report", eventually(lambda: seen("report"), 1), 1)
+    user.record_team(M + "report", report, report_team)
+    check("their own and the report they were given", eventually(lambda: seen("report"), 2), 2)
+    check("add an interim measure", eventually(lambda: status("POST", sets["interim measure"], under), 204), 204)
+    check("record a corrective action decision", eventually(lambda: status("POST", sets["corrective action"], under), 204), 204)
+    check("statements", eventually(lambda: seen("statement"), "denied"), "denied")
+    check("access grants", eventually(lambda: seen("access grant"), "denied"), "denied")
+    check("disciplinary actions, from the report's team", eventually(lambda: seen("disciplinary action"), 0), 0)
+    user.record_team(D + "action", action, action_team)
+    check("the disciplinary action they were given", eventually(lambda: seen("disciplinary action"), 1), 1)
+    for k in ("charge", "reply", "appeal"):
+        check(f"its {k} records", eventually(lambda: seen(k), on(k, D + "action", action)), on(k, D + "action", action))
+    check("change the disciplinary action", eventually(lambda: status("PATCH", f"{D}actions({action})", {"appbase_actionnumber": "DA-2026-001"}), 403), 403)
+    user.record_team(M + "report", report, report_team, join=False)
+    user.record_team(D + "action", action, action_team, join=False)
+    cleanup(user, temp)
+
+    print("\nMisconduct - Anti-Harassment Coordinator")
+    user.set_roles(["Basic User", "Core - User", "Misconduct - Anti-Harassment Coordinator"], [sets["report"], sets["access grant"]])
+    for k in ("report", "party", "allegation", "access grant", "interim measure", "inquiry", "statement", "corrective action"):
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
+    check("create a report", eventually(lambda: status("POST", sets["report"], new_report), 204), 204)
+    for k in ("disciplinary action", "charge", "reply", "appeal"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+    cleanup(user, temp)
+
+    print("\nMisconduct - Employee Relations Specialist")
+    user.set_roles(["Basic User", "Core - User", "Misconduct - Employee Relations Specialist"], [sets["disciplinary action"], sets["report"]])
+    for k in ("disciplinary action", "charge", "reply", "appeal"):
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
+    check("reports, without a grant", eventually(lambda: seen("report"), 0), 0)
+    check("propose an action", eventually(lambda: status("POST", sets["disciplinary action"], new_action), 204), 204)
+    check("delete it", eventually(lambda: status("DELETE", f"{D}actions({one(a, sets['disciplinary action'], TEMP)})"), 204), 204)
+    user.record_team(M + "report", report, report_team)
+    check("the report they were given", eventually(lambda: seen("report"), 1), 1)
+    check("its corrective action decision", eventually(lambda: seen("corrective action"), of_report("corrective action")), of_report("corrective action"))
+    user.record_team(M + "report", report, report_team, join=False)
+
+    cleanup(user, temp)
+    user.set_roles(["Basic User"])
+
+
+def eeo():
+    """EEO's roles, on its sample data: who sees a complaint, and that dispute resolution and settlements stay out of its file."""
+    user = TestUser("DOMAINS")
+    a = user.admin
+    E = "appbase_eeo"
+    sets = {"request": E + "requests", "complaint": E + "complaints", "claim": E + "claims", "proposed dismissal": E + "proposeddismissals", "ADR session": E + "adrsessions",
+            "settlement": E + "settlements", "investigation": E + "investigations", "sworn statement": E + "swornstatements", "decision": E + "finaldecisions",
+            "relief item": E + "reliefs", "appeal": E + "appeals"}
+    temp = [(E + "swornstatements", E + "swornstatementid"), (E + "investigations", E + "investigationid"), (E + "finaldecisions", E + "finaldecisionid"),
+            (E + "adrsessions", E + "adrsessionid"), (E + "claims", E + "claimid"), (E + "requests", E + "requestid")]
+    cleanup(user, temp)
+    total = {k: len(a.all(f"{v}?$select=createdon")) for k, v in sets.items()}
+    seen = lambda k: user.count(sets[k])
+    team = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'EEO Complaint Team'")["value"][0]["teamtemplateid"]
+    complaint = one(a, sets["complaint"], "Okafor - Age")
+    investigation = one(a, sets["investigation"], "Liability investigation - EEO-2026-001")
+    person = a.get(f"{sets['complaint']}({complaint})?$select=_appbase_complainantperson_value")["_appbase_complainantperson_value"]
+    of = lambda k: len(a.all(f"{sets[k]}?$select=createdon&$filter=_{E}complaint_value eq {complaint}"))
+    statements = len(a.all(f"{sets['sworn statement']}?$select=createdon&$filter=_{E}investigation_value eq {investigation}"))
+    status = lambda method, path, body=None: user.call(method, path, body)[0]
+    under = {"appbase_name": TEMP, "appbase_EEOComplaint@odata.bind": f"/{E}complaints({complaint})"}
+    request = {"appbase_name": TEMP, "appbase_RequesterPerson@odata.bind": f"/contacts({person})", "appbase_receiveddate": "2027-04-12",
+               "appbase_applicablerules": option(a, E + "applicablerules", "Revised Part 1614")}
+    rename = {"appbase_name": "Okafor - Age"}
+    try:
+        user.record_team(E + "complaint", complaint, team, join=False)
+    except Exception:
+        pass  # wasn't on it
+
+    print("\nBasic User only")
+    user.set_roles(["Basic User"])
+    for k in ("request", "complaint"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+
+    print("\nEEO - Specialist")
+    user.set_roles(["Basic User", "Core - User", "EEO - Specialist"], [sets["request"], sets["complaint"]])
+    for k in ("request", "complaint", "settlement"):
+        check(f"{k}s, on no team", eventually(lambda: seen(k), 0), 0)
+    check("take a request", eventually(lambda: status("POST", sets["request"], request), 204), 204)
+    check("offer dispute resolution", eventually(lambda: status("POST", sets["ADR session"], {
+        "appbase_name": TEMP, "appbase_RequestForResolution@odata.bind": f"/{E}requests({one(a, sets['request'], TEMP)})"}), 204), 204)
+    user.record_team(E + "complaint", complaint, team)
+    check("the complaint they were given", eventually(lambda: seen("complaint"), 1), 1)
+    for k in ("claim", "proposed dismissal", "investigation", "decision", "relief item"):
+        check(f"its {k}s", eventually(lambda: seen(k), of(k)), of(k))
+    check("its request, which doesn't come with the team", eventually(lambda: seen("request"), 1), 1)  # only the one they took
+    check("delete their request", eventually(lambda: status("DELETE", f"{E}requests({one(a, sets['request'], TEMP)})"), 403), 403)
+    cleanup(user, temp)
+
+    print("\nEEO - Investigator, on the team")
+    user.set_roles(["Basic User", "Core - User", "EEO - Investigator"], [sets["complaint"], sets["sworn statement"]])
+    check("the complaint", eventually(lambda: seen("complaint"), 1), 1)
+    check("its claims", eventually(lambda: seen("claim"), of("claim")), of("claim"))
+    check("its sworn statements, two levels down", eventually(lambda: seen("sworn statement"), statements), statements)
+    check("start an investigation", eventually(lambda: status("POST", sets["investigation"], under), 204), 204)
+    check("take a sworn statement", eventually(lambda: status("POST", sets["sworn statement"], {
+        "appbase_name": TEMP, "appbase_EEOInvestigation@odata.bind": f"/{E}investigations({one(a, sets['investigation'], TEMP)})",
+        "appbase_WitnessPerson@odata.bind": f"/contacts({person})"}), 204), 204)
+    check("change the complaint", eventually(lambda: status("PATCH", f"{E}complaints({complaint})", rename), 403), 403)
+    for k in ("request", "ADR session", "settlement", "decision", "relief item"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+    cleanup(user, temp)
+
+    print("\nEEO - Decision Writer, on the team")
+    user.set_roles(["Basic User", "Core - User", "EEO - Decision Writer"], [sets["complaint"], sets["decision"]])
+    check("the complaint", eventually(lambda: seen("complaint"), 1), 1)
+    for k in ("claim", "investigation", "decision"):
+        check(f"its {k}s", eventually(lambda: seen(k), of(k)), of(k))
+    check("write a decision", eventually(lambda: status("POST", sets["decision"], under), 204), 204)
+    check("start an investigation", eventually(lambda: status("POST", sets["investigation"], under), 403), 403)
+    for k in ("ADR session", "settlement", "request"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+    user.record_team(E + "complaint", complaint, team, join=False)
+    cleanup(user, temp)
+
+    print("\nEEO - Director, on no team")
+    user.set_roles(["Basic User", "Core - User", "EEO - Director"], [sets["request"], sets["appeal"]])
+    for k in sets:
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
+    check("add a claim", eventually(lambda: status("POST", sets["claim"], under), 204), 204)
+    check("delete it", eventually(lambda: status("DELETE", f"{E}claims({one(a, sets['claim'], TEMP)})"), 204), 204)
+
+    cleanup(user, temp)
+    user.set_roles(["Basic User"])
+
+
 if __name__ == "__main__":
-    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts, "family": family, "access": access, "workforce": workforce}
+    suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts, "family": family, "access": access, "workforce": workforce,
+              "misconduct": misconduct, "eeo": eeo}
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         raise SystemExit(f"Usage: check_roles.py {'|'.join(suites)}")
     suites[sys.argv[1]]()

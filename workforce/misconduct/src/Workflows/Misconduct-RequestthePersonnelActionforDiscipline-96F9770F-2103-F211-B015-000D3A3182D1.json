@@ -1,0 +1,155 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_disciplinary_action_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a disciplinary action is added, or its status, personnel action type or effective date changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_disciplinaryaction",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_actionstatus,appbase_personnelactiontype,appbase_effectivedate"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_it_decided_and_ready": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_actionstatus']",
+                  147130054
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/_appbase_personnelactiontype_value']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/appbase_effectivedate']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "List_the_action's_personnel_actions": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_personnelactions",
+                  "$select": "appbase_personnelactionid",
+                  "$top": 1,
+                  "$filter": "_appbase_disciplinaryaction_value eq @{triggerOutputs()?['body/appbase_disciplinaryactionid']}"
+                }
+              }
+            },
+            "Has_none_been_requested": {
+              "type": "If",
+              "runAfter": {
+                "List_the_action's_personnel_actions": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@length(outputs('List_the_action''s_personnel_actions')?['body/value'])",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Request_the_personnel_action": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_personnelactions",
+                      "item/appbase_name": "@{concat(triggerOutputs()?['body/_appbase_personnelactiontype_value@OData.Community.Display.V1.FormattedValue'], ' - ', triggerOutputs()?['body/_appbase_employee_value@OData.Community.Display.V1.FormattedValue'])}",
+                      "item/appbase_Employee@odata.bind": "/contacts(@{triggerOutputs()?['body/_appbase_employee_value']})",
+                      "item/appbase_ActionType@odata.bind": "/appbase_personnelactiontypes(@{triggerOutputs()?['body/_appbase_personnelactiontype_value']})",
+                      "item/appbase_actionsource": 147130045,
+                      "item/appbase_actionstatus": 147130016,
+                      "item/appbase_effectivedate": "@{triggerOutputs()?['body/appbase_effectivedate']}",
+                      "item/appbase_requestedon": "@{formatDateTime(utcNow(), 'yyyy-MM-dd')}",
+                      "item/appbase_LegalAuthority@odata.bind": "@{if(empty(triggerOutputs()?['body/_appbase_legalauthority_value']), null, concat('/appbase_legalauthorities(', triggerOutputs()?['body/_appbase_legalauthority_value'], ')'))}",
+                      "item/appbase_DisciplinaryAction@odata.bind": "/appbase_disciplinaryactions(@{triggerOutputs()?['body/appbase_disciplinaryactionid']})",
+                      "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                    }
+                  },
+                  "description": "Owned by the disciplinary action's owner."
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

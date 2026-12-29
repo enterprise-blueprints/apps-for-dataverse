@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{28f10c5b-5232-4917-bffa-1bd67727bf8b}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="262B15E3-1932-4DEE-9595-D9856EAB1ADC" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="A2EE8859-4F6A-4CB2-A6A0-0EADBD393ED0" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Misconduct Allegation" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{CB5C64BC-6A20-4FF8-9070-444572DB6D43}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{DCFD7BD4-CE6B-430C-A383-65227EDD8B49}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Misconduct Report" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_misconductreport" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_misconductreport" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6FA7C338-B46A-468F-B864-92122C2B8126}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Accused Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_accusedparty" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_accusedparty" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3ECBCDB6-9812-4A04-AEDB-23E7EE35DA02}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Misconduct Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_misconducttype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_misconducttype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{29A24380-313B-4805-B798-73CCF0BC2FBD}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Alleged Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_allegeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_allegeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A85A0DFF-7089-4E74-872D-C98280EC1AD2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Finding Result" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_findingresult" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_findingresult" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

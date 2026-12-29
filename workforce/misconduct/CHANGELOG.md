@@ -1,0 +1,14 @@
+# Misconduct Changelog
+
+## Unreleased
+
+### Added
+- The Misconduct module, on the Workforce foundation. With EEO, it replaces Dispute Resolution. It requires Core 1.5.0.2 and the Workforce foundation 1.0.0.0.
+- Tables: Misconduct Report, Misconduct Party, Misconduct Allegation, Misconduct Access Grant, Interim Measure, Misconduct Inquiry, Misconduct Statement, Corrective Action Decision, Disciplinary Action, Disciplinary Charge, Material Relied On, Disciplinary Reply, Discipline Appeal, with forms and views.
+- Choices: Misconduct Report Status, Misconduct Report Source, Misconduct Type, Misconduct Handling, Misconduct Party Role, Interim Measure Type, Misconduct Inquiry Type, Misconduct Inquiry Status, Corrective Action Type, Disciplinary Action Status, Disciplinary Penalty, Disciplinary Charge Result, Discipline Appeal Forum, Discipline Appeal Result.
+- Lookups: Misconduct Report on Core's Document and Conflict Declaration, and Disciplinary Action on the Workforce foundation's Personnel Action.
+- Access teams on misconduct reports and disciplinary actions, which share the records under them.
+- Flows, saved off: Misconduct - Set a Report's Deadlines, Misconduct - Ask the Manager for a Decision, Misconduct - Give Access to a Report and Misconduct - Request the Personnel Action for Discipline.
+- Sample data: six of Dispute Resolution's harassment, retaliation, nepotism and privacy disputes, re-created as reports, and a new case that runs from a report through a suspension to its personnel action.
+- The Misconduct app.
+- Security roles: Misconduct - Anti-Harassment Coordinator, Misconduct - Fact-Finder, Misconduct - Manager, Misconduct - Employee Relations Specialist.

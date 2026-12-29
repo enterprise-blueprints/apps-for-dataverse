@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_misconducthandling" localizedName="Misconduct Handling" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Misconduct Handling" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130021" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Management Inquiry" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130022" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Formal Investigation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130023" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Referred To Inspector General" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130024" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Referred To Police" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130025" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Mediation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130026" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Conflict Resolution Program" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130027" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="No Further Action" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

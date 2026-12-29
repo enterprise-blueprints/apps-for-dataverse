@@ -1,0 +1,137 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_an_inquiry_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when an inquiry is added, or the date it went to the manager changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_misconductinquiry",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_senttomanagerdate"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Has_it_gone_to_the_manager": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/appbase_senttomanagerdate']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "List_the_inquiry's_decisions": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_misconductcorrectiveactions",
+                  "$select": "appbase_misconductcorrectiveactionid",
+                  "$top": 1,
+                  "$filter": "_appbase_misconductinquiry_value eq @{triggerOutputs()?['body/appbase_misconductinquiryid']} and statecode eq 0"
+                }
+              }
+            },
+            "Is_there_no_decision_yet": {
+              "type": "If",
+              "runAfter": {
+                "List_the_inquiry's_decisions": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@length(outputs('List_the_inquiry''s_decisions')?['body/value'])",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Create_the_decision": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_misconductcorrectiveactions",
+                      "item/appbase_name": "@{concat('Decision on ', triggerOutputs()?['body/appbase_name'])}",
+                      "item/appbase_duedate": "@{formatDateTime(addDays(addDays(triggerOutputs()?['body/appbase_senttomanagerdate'], 60), if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_senttomanagerdate'], 60)), 6), 2, if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_senttomanagerdate'], 60)), 0), 1, 0))), 'yyyy-MM-dd')}",
+                      "item/appbase_MisconductReport@odata.bind": "/appbase_misconductreports(@{triggerOutputs()?['body/_appbase_misconductreport_value']})",
+                      "item/appbase_MisconductInquiry@odata.bind": "/appbase_misconductinquiries(@{triggerOutputs()?['body/appbase_misconductinquiryid']})",
+                      "item/appbase_DecidedByPerson@odata.bind": "@{if(empty(triggerOutputs()?['body/_appbase_decidingmanagerperson_value']), null, concat('/contacts(', triggerOutputs()?['body/_appbase_decidingmanagerperson_value'], ')'))}",
+                      "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                    }
+                  },
+                  "description": "Owned by the inquiry's owner, who assigns it to the manager when they use the app."
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

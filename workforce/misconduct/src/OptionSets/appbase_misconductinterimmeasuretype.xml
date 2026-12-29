@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_misconductinterimmeasuretype" localizedName="Interim Measure Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Interim Measure Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130032" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Schedule Change" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130033" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Workspace Separation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130034" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Reporting Line Change" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130035" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Telework" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130036" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="No Contact Instruction" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130037" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Different Duties" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130038" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

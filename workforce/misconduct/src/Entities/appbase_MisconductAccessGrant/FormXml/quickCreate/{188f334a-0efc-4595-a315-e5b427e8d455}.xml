@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{188f334a-0efc-4595-a315-e5b427e8d455}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="3C74543D-2C41-4967-BDBD-CEED30F25142" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="E46D9D77-6763-42C3-90ED-1A8B55B070F2" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Misconduct Access Grant" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{B585EA8E-2617-4298-B1FF-7FC64AC00828}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5D987ADC-9448-4FC1-B2EE-1C415C666042}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Misconduct Report" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_misconductreport" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_misconductreport" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E0C81F93-E220-4179-A714-274EBC9D7DC5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Granted To" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_grantedto" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_grantedto" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6A968E50-7F95-4DD4-BA8E-D6FDEFB33614}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Access Reason" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_accessreason" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_accessreason" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5760BE31-52DD-4D70-8787-8BCC69F5DEA0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Granted Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_granteddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_granteddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{462AD913-BAC6-4A97-82E3-F3889A058BBF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Ended Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_endeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_endeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0A18D7E5-4D51-4969-9F27-6B4461E18E70}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Granted By" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_grantedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_grantedby" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

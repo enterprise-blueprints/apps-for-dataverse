@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{8dbb9e74-2003-f211-b015-6045bd094974}" name="Misconduct - Anti-Harassment Coordinator" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Works every misconduct report and the records under it across the business unit, and gives and ends access. Sees no disciplinary actions.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_MisconductAccessGrant" level="Local" />
+    <RolePrivilege name="prvAppendappbase_MisconductAllegation" level="Local" />
+    <RolePrivilege name="prvAppendappbase_MisconductCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvAppendappbase_MisconductInquiry" level="Local" />
+    <RolePrivilege name="prvAppendappbase_MisconductInterimMeasure" level="Local" />
+    <RolePrivilege name="prvAppendappbase_MisconductParty" level="Local" />
+    <RolePrivilege name="prvAppendappbase_MisconductReport" level="Local" />
+    <RolePrivilege name="prvAppendappbase_MisconductStatement" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_MisconductAccessGrant" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_MisconductAllegation" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_MisconductCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_MisconductInquiry" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_MisconductInterimMeasure" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_MisconductParty" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_MisconductReport" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_MisconductStatement" level="Local" />
+    <RolePrivilege name="prvAssignappbase_MisconductAccessGrant" level="Local" />
+    <RolePrivilege name="prvAssignappbase_MisconductAllegation" level="Local" />
+    <RolePrivilege name="prvAssignappbase_MisconductCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvAssignappbase_MisconductInquiry" level="Local" />
+    <RolePrivilege name="prvAssignappbase_MisconductInterimMeasure" level="Local" />
+    <RolePrivilege name="prvAssignappbase_MisconductParty" level="Local" />
+    <RolePrivilege name="prvAssignappbase_MisconductReport" level="Local" />
+    <RolePrivilege name="prvAssignappbase_MisconductStatement" level="Local" />
+    <RolePrivilege name="prvCreateappbase_MisconductAccessGrant" level="Local" />
+    <RolePrivilege name="prvCreateappbase_MisconductAllegation" level="Local" />
+    <RolePrivilege name="prvCreateappbase_MisconductCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvCreateappbase_MisconductInquiry" level="Local" />
+    <RolePrivilege name="prvCreateappbase_MisconductInterimMeasure" level="Local" />
+    <RolePrivilege name="prvCreateappbase_MisconductParty" level="Local" />
+    <RolePrivilege name="prvCreateappbase_MisconductReport" level="Local" />
+    <RolePrivilege name="prvCreateappbase_MisconductStatement" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_MisconductAccessGrant" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_MisconductAllegation" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_MisconductCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_MisconductInquiry" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_MisconductInterimMeasure" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_MisconductParty" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_MisconductReport" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_MisconductStatement" level="Local" />
+    <RolePrivilege name="prvReadappbase_MisconductAccessGrant" level="Local" />
+    <RolePrivilege name="prvReadappbase_MisconductAllegation" level="Local" />
+    <RolePrivilege name="prvReadappbase_MisconductCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvReadappbase_MisconductInquiry" level="Local" />
+    <RolePrivilege name="prvReadappbase_MisconductInterimMeasure" level="Local" />
+    <RolePrivilege name="prvReadappbase_MisconductParty" level="Local" />
+    <RolePrivilege name="prvReadappbase_MisconductReport" level="Local" />
+    <RolePrivilege name="prvReadappbase_MisconductStatement" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_MisconductAccessGrant" level="Local" />
+    <RolePrivilege name="prvShareappbase_MisconductAllegation" level="Local" />
+    <RolePrivilege name="prvShareappbase_MisconductCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvShareappbase_MisconductInquiry" level="Local" />
+    <RolePrivilege name="prvShareappbase_MisconductInterimMeasure" level="Local" />
+    <RolePrivilege name="prvShareappbase_MisconductParty" level="Local" />
+    <RolePrivilege name="prvShareappbase_MisconductReport" level="Local" />
+    <RolePrivilege name="prvShareappbase_MisconductStatement" level="Local" />
+    <RolePrivilege name="prvWriteappbase_MisconductAccessGrant" level="Local" />
+    <RolePrivilege name="prvWriteappbase_MisconductAllegation" level="Local" />
+    <RolePrivilege name="prvWriteappbase_MisconductCorrectiveAction" level="Local" />
+    <RolePrivilege name="prvWriteappbase_MisconductInquiry" level="Local" />
+    <RolePrivilege name="prvWriteappbase_MisconductInterimMeasure" level="Local" />
+    <RolePrivilege name="prvWriteappbase_MisconductParty" level="Local" />
+    <RolePrivilege name="prvWriteappbase_MisconductReport" level="Local" />
+    <RolePrivilege name="prvWriteappbase_MisconductStatement" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

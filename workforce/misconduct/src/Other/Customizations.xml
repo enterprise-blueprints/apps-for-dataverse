@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.171" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26112.00171">
+  <Entities />
+  <Roles />
+  <Workflows />
+  <FieldSecurityProfiles />
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <WebResources />
+  <CustomControls />
+  <AppModuleSiteMaps />
+  <teamtemplates>
+    <teamtemplate teamtemplateid="5e0a2a6d-2003-f211-b015-000d3a3182d1">
+      <entitylogicalname>appbase_misconductreport</entitylogicalname>
+      <defaultaccessrightsmask>17</defaultaccessrightsmask>
+      <description>People given access to a misconduct report and the records under it.</description>
+      <iscustomizable>1</iscustomizable>
+      <issystem>0</issystem>
+      <teamtemplatename>Misconduct Report Team</teamtemplatename>
+    </teamtemplate>
+    <teamtemplate teamtemplateid="8f84cb70-2003-f211-b015-70a8a5b12bf8">
+      <entitylogicalname>appbase_disciplinaryaction</entitylogicalname>
+      <defaultaccessrightsmask>17</defaultaccessrightsmask>
+      <description>The proposing and deciding officials, and others who may see the action's file.</description>
+      <iscustomizable>1</iscustomizable>
+      <issystem>0</issystem>
+      <teamtemplatename>Disciplinary Action Team</teamtemplatename>
+    </teamtemplate>
+  </teamtemplates>
+  <AppModules />
+  <EntityDataProviders />
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>

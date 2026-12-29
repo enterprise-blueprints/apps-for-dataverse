@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{c93be10c-2103-f211-b015-6045bd094974}" Name="Misconduct - Give Access to a Report" Description="Adds the user on an access grant to the report's access team, and takes them off when their last open grant on the report ends. To move access to another report or person, end the grant and add a new one." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Misconduct-GiveAccesstoaReport-C93BE10C-2103-F211-B015-6045BD094974.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Misconduct - Give Access to a Report" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Adds the user on an access grant to the report's access team, and takes them off when their last open grant on the report ends. To move access to another report or person, end the grant and add a new one." />
+  </Descriptions>
+</Workflow>

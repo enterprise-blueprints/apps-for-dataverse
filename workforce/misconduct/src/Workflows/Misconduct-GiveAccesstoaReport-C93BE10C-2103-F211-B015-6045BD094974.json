@@ -1,0 +1,146 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_an_access_grant_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when an access grant is added, or its person, report, ended date or status changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_misconductaccessgrant",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_endeddate,appbase_grantedto,appbase_misconductreport,statecode"
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_the_person's_open_grants_on_the_report": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_misconductaccessgrants",
+              "$select": "appbase_misconductaccessgrantid",
+              "$top": 1,
+              "$filter": "_appbase_misconductreport_value eq @{triggerOutputs()?['body/_appbase_misconductreport_value']} and _appbase_grantedto_value eq @{triggerOutputs()?['body/_appbase_grantedto_value']} and statecode eq 0 and appbase_endeddate eq null"
+            }
+          },
+          "description": "A person can have more than one grant on a report, so check them all."
+        },
+        "Do_they_still_have_access": {
+          "type": "If",
+          "runAfter": {
+            "List_the_person's_open_grants_on_the_report": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(outputs('List_the_person''s_open_grants_on_the_report')?['body/value'])",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Add_them_to_the_report's_team": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "PerformBoundAction"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "systemusers",
+                  "actionName": "Microsoft.Dynamics.CRM.AddUserToRecordTeam",
+                  "recordId": "@{triggerOutputs()?['body/_appbase_grantedto_value']}",
+                  "item/Record": {
+                    "@@odata.type": "Microsoft.Dynamics.CRM.appbase_misconductreport",
+                    "appbase_misconductreportid": "@{triggerOutputs()?['body/_appbase_misconductreport_value']}"
+                  },
+                  "item/TeamTemplate": {
+                    "@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate",
+                    "teamtemplateid": "5e0a2a6d-2003-f211-b015-000d3a3182d1"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Take_them_off_the_report's_team": {
+                "type": "OpenApiConnection",
+                "runAfter": {},
+                "inputs": {
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "PerformBoundAction"
+                  },
+                  "authentication": "@parameters('$authentication')",
+                  "parameters": {
+                    "entityName": "systemusers",
+                    "actionName": "Microsoft.Dynamics.CRM.RemoveUserFromRecordTeam",
+                    "recordId": "@{triggerOutputs()?['body/_appbase_grantedto_value']}",
+                    "item/Record": {
+                      "@@odata.type": "Microsoft.Dynamics.CRM.appbase_misconductreport",
+                      "appbase_misconductreportid": "@{triggerOutputs()?['body/_appbase_misconductreport_value']}"
+                    },
+                    "item/TeamTemplate": {
+                      "@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate",
+                      "teamtemplateid": "5e0a2a6d-2003-f211-b015-000d3a3182d1"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

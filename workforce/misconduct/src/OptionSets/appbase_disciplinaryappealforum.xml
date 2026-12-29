@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_disciplinaryappealforum" localizedName="Discipline Appeal Forum" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Discipline Appeal Forum" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130069" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Merit Systems Protection Board" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130070" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Negotiated Grievance" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130071" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Administrative Grievance" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130072" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="EEO Complaint" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130073" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Office Of Special Counsel" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130074" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="State Or Local Board" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{d71bd29c-2003-f211-b015-000d3a3182d1}" name="Misconduct - Manager" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Creates reports, works interim measures and corrective action decisions, and sees the reports and disciplinary actions they own or have been given access to.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_MisconductCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_MisconductInterimMeasure" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_MisconductReport" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_DisciplinaryAction" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_MisconductCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_MisconductInquiry" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_MisconductInterimMeasure" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_MisconductParty" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_MisconductReport" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_MisconductCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_MisconductInterimMeasure" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_MisconductReport" level="Basic" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_DisciplinaryAction" level="Basic" />
+    <RolePrivilege name="prvReadappbase_DisciplinaryAppeal" level="Basic" />
+    <RolePrivilege name="prvReadappbase_DisciplinaryCharge" level="Basic" />
+    <RolePrivilege name="prvReadappbase_DisciplinaryMaterial" level="Basic" />
+    <RolePrivilege name="prvReadappbase_DisciplinaryReply" level="Basic" />
+    <RolePrivilege name="prvReadappbase_MisconductAllegation" level="Basic" />
+    <RolePrivilege name="prvReadappbase_MisconductCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvReadappbase_MisconductInquiry" level="Basic" />
+    <RolePrivilege name="prvReadappbase_MisconductInterimMeasure" level="Basic" />
+    <RolePrivilege name="prvReadappbase_MisconductParty" level="Basic" />
+    <RolePrivilege name="prvReadappbase_MisconductReport" level="Basic" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_MisconductCorrectiveAction" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_MisconductInterimMeasure" level="Basic" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{795a43f6-2003-f211-b015-000d3a3182d1}" Name="Misconduct - Ask the Manager for a Decision" Description="When an inquiry's findings go to the deciding manager, creates the corrective action decision, due 60 days later or the Monday after when that's a weekend. It does nothing when the inquiry already has one." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Misconduct-AsktheManagerforaDecision-795A43F6-2003-F211-B015-000D3A3182D1.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Misconduct - Ask the Manager for a Decision" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When an inquiry's findings go to the deciding manager, creates the corrective action decision, due 60 days later or the Monday after when that's a weekend. It does nothing when the inquiry already has one." />
+  </Descriptions>
+</Workflow>

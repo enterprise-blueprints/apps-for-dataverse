@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{53d1e4a6-f4f3-4ecb-b72e-822a65138cd0}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_disciplinaryappeals" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_disciplinaryappeal" id="appbase_disciplinaryappealid">
+          <cell name="appbase_name" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_disciplinaryappeal">
+          <attribute name="appbase_disciplinaryappealid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_appealforum" />
+          <attribute name="appbase_forumreferencenumber" />
+          <attribute name="appbase_fileddate" />
+          <attribute name="appbase_appealresult" />
+          <attribute name="appbase_decideddate" />
+          <attribute name="appbase_disciplinaryaction" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Discipline Appeal Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

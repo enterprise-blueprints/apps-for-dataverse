@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{57feba6f-ad2c-497b-b4c0-fd0001aca929}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="51D0D2C8-5E77-431E-9D9A-E81E779D9448" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="0847F5FA-1946-409D-8D28-15A8CEF18370" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Interim Measure" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{386D1D3D-D29F-46DE-8E83-B16D5673ED52}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A32CACFD-FEF2-4947-A004-6432E4F5AEC7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Misconduct Report" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_misconductreport" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_misconductreport" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{685B3FE8-8D0E-4E64-83CF-AC0E1098A3E2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Measure Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_measuretype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_measuretype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{665175AD-F8DC-4A10-9AE7-38A8AB2D0534}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Affected Party" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_affectedparty" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_affectedparty" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{609D2FBB-6621-497B-A4BC-CA9BB0CB799E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_startdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B13C4919-B265-4977-AB33-D6EFC4CF0DBA}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Next Review Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_nextreviewdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_nextreviewdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BEB535EA-7F77-4F72-86FB-5D09ACFE07E8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="End Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_enddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_enddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

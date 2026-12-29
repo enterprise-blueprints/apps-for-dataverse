@@ -1,0 +1,327 @@
+<entities >
+  <entity name="appbase_conflictdeclaration" displayname="Conflict Declaration" etc="11157" primaryidfield="appbase_conflictdeclarationid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Conflict Declaration" name="appbase_conflictdeclarationid" type="guid" primaryKey="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Declared By Person" name="appbase_declaredbyperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Has Conflict" name="appbase_hasconflict" type="optionsetvalue" customfield="true" />
+      <field displayname="Misconduct Report" name="appbase_misconductreport" type="entityreference" lookupType="appbase_misconductreport" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Recused" name="appbase_recused" type="optionsetvalue" customfield="true" />
+      <field displayname="Signed DateTime" name="appbase_signeddatetime" type="datetime" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_disciplinaryaction" displayname="Disciplinary Action" etc="11166" primaryidfield="appbase_disciplinaryactionid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Action Number" name="appbase_actionnumber" type="string" customfield="true" />
+      <field displayname="Action Status" name="appbase_actionstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Appeal Rights" name="appbase_appealrights" type="string" customfield="true" />
+      <field displayname="Corrective Action Decision" name="appbase_correctiveactiondecision" type="entityreference" lookupType="appbase_misconductcorrectiveaction" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Decided Date" name="appbase_decideddate" type="datetime" customfield="true" />
+      <field displayname="Decided Penalty" name="appbase_decidedpenalty" type="optionsetvalue" customfield="true" />
+      <field displayname="Deciding Official Person" name="appbase_decidingofficialperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Decision Reason" name="appbase_decisionreason" type="string" customfield="true" />
+      <field displayname="Disciplinary Action" name="appbase_disciplinaryactionid" type="guid" primaryKey="true" />
+      <field displayname="Effective Date" name="appbase_effectivedate" type="datetime" customfield="true" />
+      <field displayname="Employee" name="appbase_employee" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Legal Authority" name="appbase_legalauthority" type="entityreference" lookupType="appbase_legalauthority" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Penalty Factors" name="appbase_penaltyfactors" type="string" customfield="true" />
+      <field displayname="Personnel Action Type" name="appbase_personnelactiontype" type="entityreference" lookupType="appbase_personnelactiontype" customfield="true" />
+      <field displayname="Position" name="appbase_position" type="entityreference" lookupType="appbase_position" customfield="true" />
+      <field displayname="Proposed Date" name="appbase_proposeddate" type="datetime" customfield="true" />
+      <field displayname="Proposed Penalty" name="appbase_proposedpenalty" type="optionsetvalue" customfield="true" />
+      <field displayname="Proposing Official Person" name="appbase_proposingofficialperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Reply Due Date" name="appbase_replyduedate" type="datetime" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Suspension Days" name="appbase_suspensiondays" type="number" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_disciplinaryappeal" displayname="Discipline Appeal" etc="11170" primaryidfield="appbase_disciplinaryappealid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Appeal Forum" name="appbase_appealforum" type="optionsetvalue" customfield="true" />
+      <field displayname="Appeal Result" name="appbase_appealresult" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Decided Date" name="appbase_decideddate" type="datetime" customfield="true" />
+      <field displayname="Disciplinary Action" name="appbase_disciplinaryaction" type="entityreference" lookupType="appbase_disciplinaryaction" customfield="true" />
+      <field displayname="Discipline Appeal" name="appbase_disciplinaryappealid" type="guid" primaryKey="true" />
+      <field displayname="Filed Date" name="appbase_fileddate" type="datetime" customfield="true" />
+      <field displayname="Forum Reference Number" name="appbase_forumreferencenumber" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Result Reason" name="appbase_resultreason" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_disciplinarycharge" displayname="Disciplinary Charge" etc="11167" primaryidfield="appbase_disciplinarychargeid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Charge Result" name="appbase_chargeresult" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Disciplinary Action" name="appbase_disciplinaryaction" type="entityreference" lookupType="appbase_disciplinaryaction" customfield="true" />
+      <field displayname="Disciplinary Charge" name="appbase_disciplinarychargeid" type="guid" primaryKey="true" />
+      <field displayname="Misconduct Allegation" name="appbase_misconductallegation" type="entityreference" lookupType="appbase_misconductallegation" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Specifications" name="appbase_specifications" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_disciplinaryreply" displayname="Disciplinary Reply" etc="11169" primaryidfield="appbase_disciplinaryreplyid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Designated Date" name="appbase_designateddate" type="datetime" customfield="true" />
+      <field displayname="Disciplinary Action" name="appbase_disciplinaryaction" type="entityreference" lookupType="appbase_disciplinaryaction" customfield="true" />
+      <field displayname="Disciplinary Reply" name="appbase_disciplinaryreplyid" type="guid" primaryKey="true" />
+      <field displayname="Heard By Person" name="appbase_heardbyperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Medical Documentation Received" name="appbase_medicaldocumentationreceived" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Oral Reply Summary" name="appbase_oralreplysummary" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Received Date" name="appbase_receiveddate" type="datetime" customfield="true" />
+      <field displayname="Representative Person" name="appbase_representativeperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_misconductallegation" displayname="Misconduct Allegation" etc="11160" primaryidfield="appbase_misconductallegationid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Accused Party" name="appbase_accusedparty" type="entityreference" lookupType="appbase_misconductparty" customfield="true" />
+      <field displayname="Alleged Date" name="appbase_allegeddate" type="datetime" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="Finding Rationale" name="appbase_findingrationale" type="string" customfield="true" />
+      <field displayname="Finding Result" name="appbase_findingresult" type="optionsetvalue" customfield="true" />
+      <field displayname="Misconduct Allegation" name="appbase_misconductallegationid" type="guid" primaryKey="true" />
+      <field displayname="Misconduct Report" name="appbase_misconductreport" type="entityreference" lookupType="appbase_misconductreport" customfield="true" />
+      <field displayname="Misconduct Type" name="appbase_misconducttype" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Policy Violated" name="appbase_policyviolated" type="entityreference" lookupType="appbase_legalauthority" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_misconductcorrectiveaction" displayname="Corrective Action Decision" etc="11165" primaryidfield="appbase_misconductcorrectiveactionid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Corrective Action Decision" name="appbase_misconductcorrectiveactionid" type="guid" primaryKey="true" />
+      <field displayname="Corrective Action Type" name="appbase_correctiveactiontype" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Decided By Person" name="appbase_decidedbyperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Decided Date" name="appbase_decideddate" type="datetime" customfield="true" />
+      <field displayname="Decision Reason" name="appbase_decisionreason" type="string" customfield="true" />
+      <field displayname="Due Date" name="appbase_duedate" type="datetime" customfield="true" />
+      <field displayname="Misconduct Inquiry" name="appbase_misconductinquiry" type="entityreference" lookupType="appbase_misconductinquiry" customfield="true" />
+      <field displayname="Misconduct Party" name="appbase_misconductparty" type="entityreference" lookupType="appbase_misconductparty" customfield="true" />
+      <field displayname="Misconduct Report" name="appbase_misconductreport" type="entityreference" lookupType="appbase_misconductreport" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Office Steps" name="appbase_officesteps" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_misconductinquiry" displayname="Misconduct Inquiry" etc="11163" primaryidfield="appbase_misconductinquiryid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Deciding Manager Person" name="appbase_decidingmanagerperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Due Date" name="appbase_duedate" type="datetime" customfield="true" />
+      <field displayname="Fact Finder Person" name="appbase_factfinderperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Findings Summary" name="appbase_findingssummary" type="string" customfield="true" />
+      <field displayname="Inquiry Status" name="appbase_inquirystatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Inquiry Type" name="appbase_inquirytype" type="optionsetvalue" customfield="true" />
+      <field displayname="Misconduct Inquiry" name="appbase_misconductinquiryid" type="guid" primaryKey="true" />
+      <field displayname="Misconduct Report" name="appbase_misconductreport" type="entityreference" lookupType="appbase_misconductreport" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Plan Check In Date" name="appbase_plancheckindate" type="datetime" customfield="true" />
+      <field displayname="Reported Date" name="appbase_reporteddate" type="datetime" customfield="true" />
+      <field displayname="Reviewed Date" name="appbase_revieweddate" type="datetime" customfield="true" />
+      <field displayname="Sent To Manager Date" name="appbase_senttomanagerdate" type="datetime" customfield="true" />
+      <field displayname="Start Date" name="appbase_startdate" type="datetime" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_misconductinterimmeasure" displayname="Interim Measure" etc="11162" primaryidfield="appbase_misconductinterimmeasureid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Affected Party" name="appbase_affectedparty" type="entityreference" lookupType="appbase_misconductparty" customfield="true" />
+      <field displayname="Consent Given" name="appbase_consentgiven" type="optionsetvalue" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="End Date" name="appbase_enddate" type="datetime" customfield="true" />
+      <field displayname="Interim Measure" name="appbase_misconductinterimmeasureid" type="guid" primaryKey="true" />
+      <field displayname="Measure Type" name="appbase_measuretype" type="optionsetvalue" customfield="true" />
+      <field displayname="Misconduct Report" name="appbase_misconductreport" type="entityreference" lookupType="appbase_misconductreport" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Next Review Date" name="appbase_nextreviewdate" type="datetime" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Start Date" name="appbase_startdate" type="datetime" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_misconductparty" displayname="Misconduct Party" etc="11159" primaryidfield="appbase_misconductpartyid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Misconduct Party" name="appbase_misconductpartyid" type="guid" primaryKey="true" />
+      <field displayname="Misconduct Report" name="appbase_misconductreport" type="entityreference" lookupType="appbase_misconductreport" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Organization Unit" name="appbase_organizationunit" type="entityreference" lookupType="appbase_organizationunit" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Party Role" name="appbase_partyrole" type="optionsetvalue" customfield="true" />
+      <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_misconductreport" displayname="Misconduct Report" etc="11158" primaryidfield="appbase_misconductreportid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Closed Date" name="appbase_closeddate" type="datetime" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="External Reference Number" name="appbase_externalreferencenumber" type="string" customfield="true" />
+      <field displayname="Forward Due Date" name="appbase_forwardduedate" type="datetime" customfield="true" />
+      <field displayname="Forwarded Date" name="appbase_forwardeddate" type="datetime" customfield="true" />
+      <field displayname="Handling" name="appbase_handling" type="optionsetvalue" customfield="true" />
+      <field displayname="Handling Reason" name="appbase_handlingreason" type="string" customfield="true" />
+      <field displayname="Misconduct Report" name="appbase_misconductreportid" type="guid" primaryKey="true" />
+      <field displayname="Misconduct Type" name="appbase_misconducttype" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Organization Unit" name="appbase_organizationunit" type="entityreference" lookupType="appbase_organizationunit" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Received Date" name="appbase_receiveddate" type="datetime" customfield="true" />
+      <field displayname="Report Number" name="appbase_reportnumber" type="string" customfield="true" />
+      <field displayname="Report Source" name="appbase_reportsource" type="optionsetvalue" customfield="true" />
+      <field displayname="Report Status" name="appbase_reportstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Response Date" name="appbase_responsedate" type="datetime" customfield="true" />
+      <field displayname="Response Due Date" name="appbase_responseduedate" type="datetime" customfield="true" />
+      <field displayname="Significant" name="appbase_significant" type="optionsetvalue" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_misconductstatement" displayname="Misconduct Statement" etc="11164" primaryidfield="appbase_misconductstatementid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Corrections" name="appbase_corrections" type="string" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Interview DateTime" name="appbase_interviewdatetime" type="datetime" customfield="true" />
+      <field displayname="Interview Mode" name="appbase_interviewmode" type="optionsetvalue" customfield="true" />
+      <field displayname="Misconduct Inquiry" name="appbase_misconductinquiry" type="entityreference" lookupType="appbase_misconductinquiry" customfield="true" />
+      <field displayname="Misconduct Party" name="appbase_misconductparty" type="entityreference" lookupType="appbase_misconductparty" customfield="true" />
+      <field displayname="Misconduct Statement" name="appbase_misconductstatementid" type="guid" primaryKey="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Representative Person" name="appbase_representativeperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Rights Given" name="appbase_rightsgiven" type="optionsetvalue" customfield="true" />
+      <field displayname="Signed Date" name="appbase_signeddate" type="datetime" customfield="true" />
+      <field displayname="Statement Text" name="appbase_statementtext" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_personnelaction" displayname="Personnel Action" etc="10594" primaryidfield="appbase_personnelactionid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Action Source" name="appbase_actionsource" type="optionsetvalue" customfield="true" />
+      <field displayname="Action Status" name="appbase_actionstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Action Type" name="appbase_actiontype" type="entityreference" lookupType="appbase_personnelactiontype" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Disciplinary Action" name="appbase_disciplinaryaction" type="entityreference" lookupType="appbase_disciplinaryaction" customfield="true" />
+      <field displayname="Effective Date" name="appbase_effectivedate" type="datetime" customfield="true" />
+      <field displayname="Employee" name="appbase_employee" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="From Position" name="appbase_fromposition" type="entityreference" lookupType="appbase_position" customfield="true" />
+      <field displayname="Justification" name="appbase_justification" type="string" customfield="true" />
+      <field displayname="Legal Authority" name="appbase_legalauthority" type="entityreference" lookupType="appbase_legalauthority" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Personnel Action" name="appbase_personnelactionid" type="guid" primaryKey="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+</entities>

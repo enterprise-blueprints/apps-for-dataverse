@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_misconductreportsource" localizedName="Misconduct Report Source" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Misconduct Report Source" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Supervisor" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130005" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other Manager" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130006" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Coordinator" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130007" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Hotline" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130008" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Online Form" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130009" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Inspector General" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130010" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="EEO Office" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

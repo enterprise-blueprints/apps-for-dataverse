@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{11da7174-7d9d-427a-ac75-021da6e0a6e3}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_misconductaccessgrantid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_grantedto" width="180" />
+          <cell name="appbase_granteddate" width="110" />
+          <cell name="appbase_endeddate" width="110" />
+          <cell name="appbase_grantedby" width="180" />
+          <cell name="appbase_misconductreport" width="180" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_misconductaccessgrant">
+          <attribute name="appbase_misconductaccessgrantid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_grantedto" />
+          <attribute name="appbase_granteddate" />
+          <attribute name="appbase_endeddate" />
+          <attribute name="appbase_grantedby" />
+          <attribute name="appbase_misconductreport" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Misconduct Access Grants" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

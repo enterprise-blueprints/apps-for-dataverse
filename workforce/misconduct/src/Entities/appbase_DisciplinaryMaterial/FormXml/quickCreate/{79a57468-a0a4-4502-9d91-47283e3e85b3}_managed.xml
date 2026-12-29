@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{79a57468-a0a4-4502-9d91-47283e3e85b3}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="E55A324B-D155-4A69-8190-8ACD954CCB20" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="E0C1DD42-BD08-4B37-A7A2-238908363F8C" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Material Relied On" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{EB94F5EF-CB18-4386-91B7-C60D2ACC8A40}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BC7F982A-A2C5-4EE0-BA95-7DB9384EF070}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disciplinary Action" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_disciplinaryaction" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_disciplinaryaction" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4A14345B-23B2-46E6-B257-C4E1E63FCBC0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Document" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_document" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_document" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{DA14C507-B994-4CD6-A562-73F417BE35E0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Added Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_addeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_addeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2284D0A8-AB56-4A96-B339-B7E4BCAB01BE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disclosed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_discloseddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_discloseddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

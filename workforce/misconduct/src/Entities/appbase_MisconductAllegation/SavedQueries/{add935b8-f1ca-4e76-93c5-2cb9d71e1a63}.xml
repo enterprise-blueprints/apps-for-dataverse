@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{add935b8-f1ca-4e76-93c5-2cb9d71e1a63}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_misconductallegationid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_accusedparty" width="180" />
+          <cell name="appbase_misconducttype" width="130" />
+          <cell name="appbase_allegeddate" width="110" />
+          <cell name="appbase_findingresult" width="130" />
+          <cell name="appbase_misconductreport" width="180" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_misconductallegation">
+          <attribute name="appbase_misconductallegationid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_accusedparty" />
+          <attribute name="appbase_misconducttype" />
+          <attribute name="appbase_allegeddate" />
+          <attribute name="appbase_findingresult" />
+          <attribute name="appbase_misconductreport" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Misconduct Allegations" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
