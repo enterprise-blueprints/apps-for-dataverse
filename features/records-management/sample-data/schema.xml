@@ -1,0 +1,189 @@
+<entities >
+  <entity name="appbase_document" displayname="Document" etc="10626" primaryidfield="appbase_documentid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Document" name="appbase_documentid" type="guid" primaryKey="true" />
+      <field displayname="Document Number" name="appbase_documentnumber" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Publication Date" name="appbase_publicationdate" type="datetime" customfield="true" />
+      <field displayname="Publication Status" name="appbase_publicationstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Version" name="appbase_version" type="string" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_heldrecord" displayname="Held Record" etc="10666" primaryidfield="appbase_heldrecordid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Held DateTime" name="appbase_helddatetime" type="datetime" customfield="true" />
+      <field displayname="Held Record" name="appbase_heldrecordid" type="guid" primaryKey="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Records Hold" name="appbase_recordshold" type="entityreference" lookupType="appbase_recordshold" customfield="true" />
+      <field displayname="Released DateTime" name="appbase_releaseddatetime" type="datetime" customfield="true" />
+      <field displayname="Retention Record" name="appbase_retentionrecord" type="entityreference" lookupType="appbase_retentionrecord" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_publicrelease" displayname="Public Release" etc="10668" primaryidfield="appbase_publicreleaseid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approved DateTime" name="appbase_approveddatetime" type="datetime" customfield="true" />
+      <field displayname="Correction Details" name="appbase_correctiondetails" type="string" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Document" name="appbase_document" type="entityreference" lookupType="appbase_document" customfield="true" />
+      <field displayname="Edition Number" name="appbase_editionnumber" type="number" customfield="true" />
+      <field displayname="Information Omitted" name="appbase_informationomitted" type="optionsetvalue" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Public Address" name="appbase_publicaddress" type="string" customfield="true" />
+      <field displayname="Public Release" name="appbase_publicreleaseid" type="guid" primaryKey="true" />
+      <field displayname="Public Release Status" name="appbase_publicreleasestatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Published DateTime" name="appbase_publisheddatetime" type="datetime" customfield="true" />
+      <field displayname="Replaces Release" name="appbase_replacesrelease" type="entityreference" lookupType="appbase_publicrelease" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Summary" name="appbase_summary" type="string" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_recordshold" displayname="Records Hold" etc="10665" primaryidfield="appbase_recordsholdid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Placed DateTime" name="appbase_placeddatetime" type="datetime" customfield="true" />
+      <field displayname="Records Hold" name="appbase_recordsholdid" type="guid" primaryKey="true" />
+      <field displayname="Records Hold Type" name="appbase_recordsholdtype" type="optionsetvalue" customfield="true" />
+      <field displayname="Reference Number" name="appbase_referencenumber" type="string" customfield="true" />
+      <field displayname="Release Reason" name="appbase_releasereason" type="string" customfield="true" />
+      <field displayname="Released DateTime" name="appbase_releaseddatetime" type="datetime" customfield="true" />
+      <field displayname="Requested By Account" name="appbase_requestedbyaccount" type="entityreference" lookupType="account" customfield="true" />
+      <field displayname="Requested By Person" name="appbase_requestedbyperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Scope" name="appbase_scope" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_recordsschedule" displayname="Records Schedule" etc="10662" primaryidfield="appbase_recordsscheduleid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approved Date" name="appbase_approveddate" type="datetime" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="Legal Authority" name="appbase_legalauthority" type="entityreference" lookupType="appbase_legalauthority" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Records Schedule" name="appbase_recordsscheduleid" type="guid" primaryKey="true" />
+      <field displayname="Schedule Number" name="appbase_schedulenumber" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_recordsscheduleitem" displayname="Records Schedule Item" etc="10663" primaryidfield="appbase_recordsscheduleitemid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Cutoff Event" name="appbase_cutoffevent" type="string" customfield="true" />
+      <field displayname="Default For" name="appbase_defaultfor" type="string" customfield="true" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="Item Number" name="appbase_itemnumber" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Records Disposition" name="appbase_recordsdisposition" type="optionsetvalue" customfield="true" />
+      <field displayname="Records Schedule" name="appbase_recordsschedule" type="entityreference" lookupType="appbase_recordsschedule" customfield="true" />
+      <field displayname="Records Schedule Item" name="appbase_recordsscheduleitemid" type="guid" primaryKey="true" />
+      <field displayname="Retention Period" name="appbase_retentionperiod" type="number" customfield="true" />
+      <field displayname="Retention Period Unit" name="appbase_retentionperiodunit" type="optionsetvalue" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_recordssearch" displayname="Records Search" etc="10667" primaryidfield="appbase_recordssearchid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Due Date" name="appbase_duedate" type="datetime" customfield="true" />
+      <field displayname="Locations Searched" name="appbase_locationssearched" type="string" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Organization Unit" name="appbase_organizationunit" type="entityreference" lookupType="appbase_organizationunit" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Records Found" name="appbase_recordsfound" type="optionsetvalue" customfield="true" />
+      <field displayname="Records Hold" name="appbase_recordshold" type="entityreference" lookupType="appbase_recordshold" customfield="true" />
+      <field displayname="Records Search" name="appbase_recordssearchid" type="guid" primaryKey="true" />
+      <field displayname="Records Search Status" name="appbase_recordssearchstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Records Search Type" name="appbase_recordssearchtype" type="optionsetvalue" customfield="true" />
+      <field displayname="Request Number" name="appbase_requestnumber" type="string" customfield="true" />
+      <field displayname="Requested By Account" name="appbase_requestedbyaccount" type="entityreference" lookupType="account" customfield="true" />
+      <field displayname="Requested By Person" name="appbase_requestedbyperson" type="entityreference" lookupType="contact" customfield="true" />
+      <field displayname="Result Details" name="appbase_resultdetails" type="string" customfield="true" />
+      <field displayname="Returned Date" name="appbase_returneddate" type="datetime" customfield="true" />
+      <field displayname="Scope" name="appbase_scope" type="string" customfield="true" />
+      <field displayname="Search Terms" name="appbase_searchterms" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="appbase_retentionrecord" displayname="Retention Record" etc="10664" primaryidfield="appbase_retentionrecordid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Approved DateTime" name="appbase_approveddatetime" type="datetime" customfield="true" />
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Cutoff Date" name="appbase_cutoffdate" type="datetime" customfield="true" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
+      <field displayname="Dispose After Date" name="appbase_disposeafterdate" type="datetime" customfield="true" />
+      <field displayname="Disposed Date" name="appbase_disposeddate" type="datetime" customfield="true" />
+      <field displayname="Disposition Completed" name="appbase_dispositioncompleted" type="optionsetvalue" customfield="true" />
+      <field displayname="Document" name="appbase_document" type="entityreference" lookupType="appbase_document" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="On Hold" name="appbase_onhold" type="optionsetvalue" customfield="true" />
+      <field displayname="Organization Unit" name="appbase_organizationunit" type="entityreference" lookupType="appbase_organizationunit" customfield="true" />
+      <field displayname="Owner" name="ownerid" type="owner" />
+      <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
+      <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Retention Record" name="appbase_retentionrecordid" type="guid" primaryKey="true" />
+      <field displayname="Retention Status" name="appbase_retentionstatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Schedule Item" name="appbase_scheduleitem" type="entityreference" lookupType="appbase_recordsscheduleitem" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+      <field displayname="Storage Location" name="appbase_storagelocation" type="string" customfield="true" />
+      <field displayname="Transfer Reference" name="appbase_transferreference" type="string" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+</entities>

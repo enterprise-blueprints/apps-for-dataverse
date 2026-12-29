@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{aa56a480-ada7-44c7-b25d-9e5c0198fa3a}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{B38631B5-F89E-44B0-BE5B-2D9C911FAE34}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec0" id="{BCFD4051-5195-499E-9430-B423A569ED83}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Held Record" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{99EDB455-874C-4400-A4A8-80A82D5FA5C8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{0DF1DAF1-86F5-4530-A59E-36843297F054}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{AA046786-A751-478F-B9B5-066E9FAB6479}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Records Hold" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recordshold" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recordshold" disabled="false" />
+                      </cell>
+                      <cell id="{16789CBC-1835-4A1F-8801-899957EDEAB7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Retention Record" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_retentionrecord" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_retentionrecord" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C0084AAD-BFD5-42DF-B022-A432A353680B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Held DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_helddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_helddatetime" disabled="false" />
+                      </cell>
+                      <cell id="{97E9458C-F82F-4CA0-B99F-287DAA9F7EB8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Released DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_releaseddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_releaseddatetime" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{586AE7B6-1D1C-4A6A-BE26-6D8ED09E630A}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{1E659EEA-DECD-4F10-BD24-0DCB713A6DBA}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Held DateTime" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_helddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_helddatetime" disabled="false" />
+            </cell>
+            <cell id="{723402DC-D96E-4306-85B7-1FD4D72E0303}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Released DateTime" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_releaseddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_releaseddatetime" disabled="false" />
+            </cell>
+            <cell id="{ACA0424D-1D73-4B8E-8D9D-25094F93AEBA}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{9A9B953C-C864-4989-A9DB-EA576050E4C9}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{C87AB388-5C39-4CDA-AF06-C5602F79D39E}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{C87AB388-5C39-4CDA-AF06-C5602F79D39E}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{C87AB388-5C39-4CDA-AF06-C5602F79D39E}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

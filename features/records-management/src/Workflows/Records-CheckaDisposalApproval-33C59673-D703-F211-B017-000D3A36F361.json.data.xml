@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{33c59673-d703-f211-b017-000d3a36f361}" Name="Records - Check a Disposal Approval" Description="When someone approves a file's disposal, records who approved it and when. If the file is on hold, has no schedule item, or has no dispose after date or one that hasn't come, it sets the file back to Retained and says why. It also sends an approved file back when a hold is placed on it before it's disposed of. When a file goes back to Open File or Retained, it clears the approval. Today's date is the UTC date." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Records-CheckaDisposalApproval-33C59673-D703-F211-B017-000D3A36F361.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Records - Check a Disposal Approval" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When someone approves a file's disposal, records who approved it and when. If the file is on hold, has no schedule item, or has no dispose after date or one that hasn't come, it sets the file back to Retained and says why. It also sends an approved file back when a hold is placed on it before it's disposed of. When a file goes back to Open File or Retained, it clears the approval. Today's date is the UTC date." />
+  </Descriptions>
+</Workflow>

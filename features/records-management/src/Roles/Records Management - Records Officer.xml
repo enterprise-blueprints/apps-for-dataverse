@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{599a225e-d703-f211-b017-000d3a36f361}" name="Records Management - Records Officer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Keeps records schedules and their items for the organization, works every retention record, hold and search in the business unit, and approves disposal.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_HeldRecord" level="Local" />
+    <RolePrivilege name="prvAppendappbase_RecordsHold" level="Local" />
+    <RolePrivilege name="prvAppendappbase_RecordsSchedule" level="Global" />
+    <RolePrivilege name="prvAppendappbase_RecordsScheduleItem" level="Global" />
+    <RolePrivilege name="prvAppendappbase_RecordsSearch" level="Local" />
+    <RolePrivilege name="prvAppendappbase_RetentionRecord" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_HeldRecord" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_RecordsHold" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_RecordsSchedule" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_RecordsScheduleItem" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_RecordsSearch" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_RetentionRecord" level="Local" />
+    <RolePrivilege name="prvAssignappbase_HeldRecord" level="Local" />
+    <RolePrivilege name="prvAssignappbase_RecordsHold" level="Local" />
+    <RolePrivilege name="prvAssignappbase_RecordsSearch" level="Local" />
+    <RolePrivilege name="prvAssignappbase_RetentionRecord" level="Local" />
+    <RolePrivilege name="prvCreateappbase_HeldRecord" level="Local" />
+    <RolePrivilege name="prvCreateappbase_RecordsHold" level="Local" />
+    <RolePrivilege name="prvCreateappbase_RecordsSchedule" level="Global" />
+    <RolePrivilege name="prvCreateappbase_RecordsScheduleItem" level="Global" />
+    <RolePrivilege name="prvCreateappbase_RecordsSearch" level="Local" />
+    <RolePrivilege name="prvCreateappbase_RetentionRecord" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_HeldRecord" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_RecordsHold" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_RecordsSchedule" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_RecordsScheduleItem" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_RecordsSearch" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_RetentionRecord" level="Local" />
+    <RolePrivilege name="prvReadappbase_HeldRecord" level="Local" />
+    <RolePrivilege name="prvReadappbase_RecordsHold" level="Local" />
+    <RolePrivilege name="prvReadappbase_RecordsSchedule" level="Global" />
+    <RolePrivilege name="prvReadappbase_RecordsScheduleItem" level="Global" />
+    <RolePrivilege name="prvReadappbase_RecordsSearch" level="Local" />
+    <RolePrivilege name="prvReadappbase_RetentionRecord" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_HeldRecord" level="Local" />
+    <RolePrivilege name="prvShareappbase_RecordsHold" level="Local" />
+    <RolePrivilege name="prvShareappbase_RecordsSearch" level="Local" />
+    <RolePrivilege name="prvShareappbase_RetentionRecord" level="Local" />
+    <RolePrivilege name="prvWriteappbase_HeldRecord" level="Local" />
+    <RolePrivilege name="prvWriteappbase_RecordsHold" level="Local" />
+    <RolePrivilege name="prvWriteappbase_RecordsSchedule" level="Global" />
+    <RolePrivilege name="prvWriteappbase_RecordsScheduleItem" level="Global" />
+    <RolePrivilege name="prvWriteappbase_RecordsSearch" level="Local" />
+    <RolePrivilege name="prvWriteappbase_RetentionRecord" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

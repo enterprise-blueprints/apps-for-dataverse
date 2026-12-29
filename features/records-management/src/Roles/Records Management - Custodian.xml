@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{62497864-d703-f211-b017-000d3a36f361}" name="Records Management - Custodian" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Works the records searches they own, and places holds and names the files under them. Adds a retention record for a file that has none, but can't change one.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_HeldRecord" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_RecordsHold" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_RecordsSearch" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_RetentionRecord" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_HeldRecord" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_RecordsHold" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_RecordsSchedule" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_RecordsScheduleItem" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_RecordsSearch" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_RetentionRecord" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_HeldRecord" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_RecordsHold" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_RetentionRecord" level="Basic" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_HeldRecord" level="Basic" />
+    <RolePrivilege name="prvReadappbase_RecordsHold" level="Basic" />
+    <RolePrivilege name="prvReadappbase_RecordsSchedule" level="Global" />
+    <RolePrivilege name="prvReadappbase_RecordsScheduleItem" level="Global" />
+    <RolePrivilege name="prvReadappbase_RecordsSearch" level="Basic" />
+    <RolePrivilege name="prvReadappbase_RetentionRecord" level="Basic" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_HeldRecord" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_RecordsHold" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_RecordsSearch" level="Basic" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

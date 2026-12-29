@@ -5,6 +5,10 @@
       "summary": "The base every other module installs first. It holds the records agencies share across their work, such as organization units, locations, programs, people, legal authorities and compliance frameworks, and the common choices modules reuse.",
       "icon": "appbase_organizationunit"
     },
+    "records-management": {
+      "summary": "Keeping, holding, searching and publishing records, for any module's files. It works out when a file can be disposed of from its records schedule, keeps files under a lawsuit's or request's hold until the hold is released, records what each search for records looked for and found, and tracks the approved public copies an agency publishes.",
+      "icon": "appbase_retentionrecord"
+    },
     "investigations": {
       "summary": "Case management for an Office of Inspector General. It follows a complaint from intake through the investigation, interviews, evidence custody and findings, to referrals to agencies and prosecutors, and the money recovered. Complainants' identities are protected throughout.",
       "icon": "appbase_investigation",

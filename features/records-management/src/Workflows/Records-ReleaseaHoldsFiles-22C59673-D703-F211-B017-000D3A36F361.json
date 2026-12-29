@@ -1,0 +1,125 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_hold_is_released": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a hold is added, or its released time changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_recordshold",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_releaseddatetime"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_it_released": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/appbase_releaseddatetime']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "List_the_files_still_under_it": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_heldrecords",
+                  "$select": "appbase_heldrecordid",
+                  "$filter": "_appbase_recordshold_value eq @{triggerOutputs()?['body/appbase_recordsholdid']} and appbase_releaseddatetime eq null and statecode eq 0"
+                }
+              }
+            },
+            "For_each_file": {
+              "type": "Foreach",
+              "runAfter": {
+                "List_the_files_still_under_it": [
+                  "Succeeded"
+                ]
+              },
+              "foreach": "@outputs('List_the_files_still_under_it')?['body/value']",
+              "actions": {
+                "Release_the_file": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_heldrecords",
+                      "recordId": "@items('For_each_file')?['appbase_heldrecordid']",
+                      "item/appbase_releaseddatetime": "@triggerOutputs()?['body/appbase_releaseddatetime']"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

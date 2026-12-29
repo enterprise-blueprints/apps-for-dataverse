@@ -1,0 +1,258 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_files_status_or_hold_changes": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a retention record is added, or its status or On Hold changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_retentionrecord",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_retentionstatus,appbase_onhold"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_the_file": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_retentionrecords",
+              "recordId": "@triggerOutputs()?['body/appbase_retentionrecordid']",
+              "$select": "appbase_retentionstatus,appbase_onhold,_appbase_scheduleitem_value,appbase_disposeafterdate,appbase_approveddatetime"
+            }
+          },
+          "description": "The trigger carries the file as it was, so read it again."
+        },
+        "Is_disposal_approved": {
+          "type": "If",
+          "runAfter": {
+            "Get_the_file": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Get_the_file')?['body/appbase_retentionstatus']",
+                  147130008
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "List_the_open_holds_on_the_file": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_heldrecords",
+                  "$select": "appbase_heldrecordid",
+                  "$top": 1,
+                  "$filter": "_appbase_retentionrecord_value eq @{triggerOutputs()?['body/appbase_retentionrecordid']} and appbase_releaseddatetime eq null and statecode eq 0 and appbase_RecordsHold/appbase_releaseddatetime eq null"
+                }
+              },
+              "description": "On Hold can be a moment behind, so check the holds themselves."
+            },
+            "Work_out_what_stops_it": {
+              "type": "Compose",
+              "runAfter": {
+                "List_the_open_holds_on_the_file": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": "@concat(if(or(greater(length(outputs('List_the_open_holds_on_the_file')?['body/value']), 0), equals(outputs('Get_the_file')?['body/appbase_onhold'], 147130008)), 'The file is on hold. ', ''), if(equals(outputs('Get_the_file')?['body/_appbase_scheduleitem_value'], null), 'It has no schedule item. ', ''), if(equals(outputs('Get_the_file')?['body/appbase_disposeafterdate'], null), 'It has no dispose after date. ', if(greater(coalesce(outputs('Get_the_file')?['body/appbase_disposeafterdate'], '1900-01-01'), formatDateTime(utcNow(), 'yyyy-MM-dd')), concat('It can''t be disposed of until ', coalesce(outputs('Get_the_file')?['body/appbase_disposeafterdate'], ''), '. '), '')))"
+            },
+            "Can_it_be_disposed_of": {
+              "type": "If",
+              "runAfter": {
+                "Work_out_what_stops_it": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('Work_out_what_stops_it')",
+                      ""
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Is_the_approval_new": {
+                  "type": "If",
+                  "runAfter": {},
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@outputs('Get_the_file')?['body/appbase_approveddatetime']",
+                          "@null"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Record_who_approved_it": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {},
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "parameters": {
+                          "entityName": "appbase_retentionrecords",
+                          "recordId": "@triggerOutputs()?['body/appbase_retentionrecordid']",
+                          "item/appbase_ApprovedBy@odata.bind": "/systemusers(@{triggerOutputs()?['body/_modifiedby_value']})",
+                          "item/appbase_approveddatetime": "@utcNow()",
+                          "item/appbase_returnreason": "@null"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Send_it_back": {
+                    "type": "OpenApiConnection",
+                    "runAfter": {},
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord"
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "parameters": {
+                        "entityName": "appbase_retentionrecords",
+                        "recordId": "@triggerOutputs()?['body/appbase_retentionrecordid']",
+                        "item/appbase_retentionstatus": 147130007,
+                        "item/appbase_ApprovedBy@odata.bind": "@null",
+                        "item/appbase_approveddatetime": "@null",
+                        "item/appbase_returnreason": "@trim(outputs('Work_out_what_stops_it'))"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Is_an_old_approval_left_on_it": {
+                "type": "If",
+                "runAfter": {},
+                "expression": {
+                  "and": [
+                    {
+                      "not": {
+                        "equals": [
+                          "@outputs('Get_the_file')?['body/appbase_approveddatetime']",
+                          "@null"
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "equals": [
+                          "@outputs('Get_the_file')?['body/appbase_retentionstatus']",
+                          147130009
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "actions": {
+                  "Clear_the_approval": {
+                    "type": "OpenApiConnection",
+                    "runAfter": {},
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord"
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "parameters": {
+                        "entityName": "appbase_retentionrecords",
+                        "recordId": "@triggerOutputs()?['body/appbase_retentionrecordid']",
+                        "item/appbase_ApprovedBy@odata.bind": "@null",
+                        "item/appbase_approveddatetime": "@null"
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "actions": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

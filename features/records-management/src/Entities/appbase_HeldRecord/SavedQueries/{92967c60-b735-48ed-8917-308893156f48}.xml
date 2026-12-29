@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{92967c60-b735-48ed-8917-308893156f48}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_heldrecords" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_heldrecord" id="appbase_heldrecordid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_retentionrecord" width="180" />
+          <cell name="appbase_recordshold" width="180" />
+          <cell name="appbase_helddatetime" width="140" />
+          <cell name="appbase_releaseddatetime" width="140" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_heldrecord">
+          <attribute name="appbase_heldrecordid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_retentionrecord" />
+          <attribute name="appbase_recordshold" />
+          <attribute name="appbase_helddatetime" />
+          <attribute name="appbase_releaseddatetime" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Held Record Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

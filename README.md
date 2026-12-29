@@ -13,7 +13,7 @@ Solutions are organized into domain-based categories:
 ### Solution Categories
 
 - **core/** - Core: people, organization units, locations and the reference data every module uses
-- **features/** - Shared features: process automation, knowledge management, shift scheduling
+- **features/** - Shared features: process automation, knowledge management, shift scheduling, records management
 - **foundation/** - Foundation solutions: records several domain modules in one business area share, such as the Adjudication and Workforce foundations
 - **adjudication/** - Appeals and Court Case Management, on the Adjudication foundation
 - **oversight/** - Investigations and personnel security

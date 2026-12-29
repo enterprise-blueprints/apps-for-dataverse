@@ -9,6 +9,7 @@
     python .scripts/dataverse/check_roles.py workforce        # in DOMAINS, with the Workforce foundation's, Positions' and Personnel's sample data
     python .scripts/dataverse/check_roles.py misconduct       # in DOMAINS, with Misconduct's sample data
     python .scripts/dataverse/check_roles.py eeo              # in DOMAINS, with EEO's sample data
+    python .scripts/dataverse/check_roles.py records          # in DOMAINS, with Records Management's sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
 passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
@@ -900,9 +901,92 @@ def eeo():
     user.set_roles(["Basic User"])
 
 
+def records():
+    """Records Management's roles, on its sample data: who approves disposal, and that a custodian sees only their own work."""
+    user = TestUser("DOMAINS")
+    a = user.admin
+    sets = {"schedule": "appbase_recordsschedules", "schedule item": "appbase_recordsscheduleitems", "retention record": "appbase_retentionrecords", "hold": "appbase_recordsholds",
+            "held record": "appbase_heldrecords", "search": "appbase_recordssearchs", "release": "appbase_publicreleases"}
+    temp = [("appbase_heldrecords", "appbase_heldrecordid"), ("appbase_recordssearchs", "appbase_recordssearchid"), ("appbase_recordsholds", "appbase_recordsholdid"),
+            ("appbase_retentionrecords", "appbase_retentionrecordid"), ("appbase_publicreleases", "appbase_publicreleaseid"), ("appbase_recordsscheduleitems", "appbase_recordsscheduleitemid")]
+    cleanup(user, temp)
+    total = {k: len(a.all(f"{v}?$select=createdon")) for k, v in sets.items()}
+    seen = lambda k: user.count(sets[k])
+    status = lambda method, path, body=None: user.call(method, path, body)[0]
+    now = "2026-12-29T15:00:00Z"
+    schedule = one(a, sets["schedule"], "Employee Relations Records")
+    item = one(a, sets["schedule item"], "EEO formal complaints")
+    file = one(a, sets["retention record"], "EEO-2018-004")
+    search = one(a, sets["search"], "Fabrikam lawsuit - Information Technology")
+    me = a.get(f"{sets['search']}({search})?$select=_ownerid_value")["_ownerid_value"]
+    document = a.get(f"{sets['release']}?$select=_appbase_document_value&$top=1")["value"][0]["_appbase_document_value"]
+    new_file = {"appbase_name": TEMP, "appbase_retentionstatus": option(a, "appbase_retentionstatus", "Open File"),
+                "appbase_ScheduleItem@odata.bind": f"/{sets['schedule item']}({item})"}
+    new_hold = {"appbase_name": TEMP, "appbase_recordsholdtype": option(a, "appbase_recordsholdtype", "Other"), "appbase_scope": TEMP, "appbase_placeddatetime": now}
+    new_release = {"appbase_name": TEMP, "appbase_editionnumber": 1, "appbase_publicreleasestatus": option(a, "appbase_publicreleasestatus", "Draft"),
+                   "appbase_Document@odata.bind": f"/appbase_documents({document})"}
+    new_search = {"appbase_name": TEMP, "appbase_recordssearchtype": option(a, "appbase_recordssearchtype", "FOIA Request"), "appbase_scope": TEMP,
+                  "appbase_recordssearchstatus": option(a, "appbase_recordssearchstatus", "Assigned")}
+    new_item = {"appbase_name": TEMP, "appbase_itemnumber": "T1", "appbase_cutoffevent": TEMP, "appbase_recordsdisposition": option(a, "appbase_recordsdisposition", "Destroy"),
+                "appbase_RecordsSchedule@odata.bind": f"/{sets['schedule']}({schedule})"}
+    approve = {"appbase_retentionstatus": option(a, "appbase_retentionstatus", "Disposal Approved")}
+    held = lambda: {"appbase_name": TEMP, "appbase_helddatetime": now, "appbase_RecordsHold@odata.bind": f"/{sets['hold']}({one(a, sets['hold'], TEMP)})",
+                    "appbase_RetentionRecord@odata.bind": f"/{sets['retention record']}({one(a, sets['retention record'], TEMP)})"}
+
+    print("\nBasic User only")
+    user.set_roles(["Basic User"])
+    for k in sets:
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+
+    print("\nRecords Management - Custodian")
+    user.set_roles(["Basic User", "Core - User", "Records Management - Custodian"], [sets["search"], sets["schedule"]])
+    for k in ("schedule", "schedule item"):
+        check(f"{k}s (organization)", eventually(lambda: seen(k), total[k]), total[k])
+    for k in ("retention record", "hold", "held record", "search"):
+        check(f"{k}s, owning none", eventually(lambda: seen(k), 0), 0)
+    check("releases", eventually(lambda: seen("release"), "denied"), "denied")
+    a.patch(f"{sets['search']}({search})", {"ownerid@odata.bind": f"/systemusers({user.id})"})
+    check("a search assigned to them", eventually(lambda: seen("search"), 1), 1)
+    check("work that search", eventually(lambda: status("PATCH", f"{sets['search']}({search})", {"appbase_requestnumber": "1:26-cv-00417"}), 204), 204)
+    check("add a search", eventually(lambda: status("POST", sets["search"], new_search), 403), 403)
+    check("place a hold", eventually(lambda: status("POST", sets["hold"], new_hold), 204), 204)
+    check("add a retention record for a file", eventually(lambda: status("POST", sets["retention record"], new_file), 204), 204)
+    check("put the file under the hold", eventually(lambda: status("POST", sets["held record"], held()), 204), 204)
+    check("approve its disposal", eventually(lambda: status("PATCH", f"{sets['retention record']}({one(a, sets['retention record'], TEMP)})", approve), 403), 403)
+    check("change a schedule item", eventually(lambda: status("PATCH", f"{sets['schedule item']}({item})", {"appbase_itemnumber": "111"}), 403), 403)
+    a.patch(f"{sets['search']}({search})", {"ownerid@odata.bind": f"/systemusers({me})"})
+    cleanup(user, temp)
+
+    print("\nRecords Management - Records Officer")
+    user.set_roles(["Basic User", "Core - User", "Records Management - Records Officer"], [sets["retention record"], sets["search"]])
+    for k in ("schedule", "schedule item", "retention record", "hold", "held record", "search"):
+        check(f"{k}s", eventually(lambda: seen(k), total[k]), total[k])
+    check("releases", eventually(lambda: seen("release"), "denied"), "denied")
+    check("add a schedule item", eventually(lambda: status("POST", sets["schedule item"], new_item), 204), 204)
+    check("delete it", eventually(lambda: status("DELETE", f"{sets['schedule item']}({one(a, sets['schedule item'], TEMP)})"), 204), 204)
+    check("change someone else's file", eventually(lambda: status("PATCH", f"{sets['retention record']}({file})", {"appbase_name": "EEO-2018-004"}), 204), 204)
+    check("add a retention record", eventually(lambda: status("POST", sets["retention record"], new_file), 204), 204)
+    check("assign a search", eventually(lambda: status("PATCH", f"{sets['search']}({search})", {"ownerid@odata.bind": f"/systemusers({user.id})"}), 204), 204)
+    a.patch(f"{sets['search']}({search})", {"ownerid@odata.bind": f"/systemusers({me})"})
+    cleanup(user, temp)
+
+    print("\nRecords Management - Release Approver")
+    user.set_roles(["Basic User", "Core - User", "Records Management - Release Approver"], [sets["release"]])
+    check("releases (business unit)", eventually(lambda: seen("release"), total["release"]), total["release"])
+    check("read the document a release names", eventually(lambda: status("GET", f"appbase_documents({document})?$select=appbase_name"), 200), 200)
+    check("change that document", eventually(lambda: status("PATCH", f"appbase_documents({document})", {"appbase_name": TEMP}), 403), 403)
+    check("add a release", eventually(lambda: status("POST", sets["release"], new_release), 204), 204)
+    check("publish it", eventually(lambda: status("PATCH", f"{sets['release']}({one(a, sets['release'], TEMP)})", {
+        "appbase_publicreleasestatus": option(a, "appbase_publicreleasestatus", "Published")}), 204), 204)
+    for k in ("retention record", "hold", "search"):
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+    cleanup(user, temp)
+    user.set_roles(["Basic User"])
+
+
 if __name__ == "__main__":
     suites = {"core": core, "investigations": investigations, "appeals": appeals, "courts": courts, "family": family, "access": access, "workforce": workforce,
-              "misconduct": misconduct, "eeo": eeo}
+              "misconduct": misconduct, "eeo": eeo, "records": records}
     if len(sys.argv) != 2 or sys.argv[1] not in suites:
         raise SystemExit(f"Usage: check_roles.py {'|'.join(suites)}")
     suites[sys.argv[1]]()

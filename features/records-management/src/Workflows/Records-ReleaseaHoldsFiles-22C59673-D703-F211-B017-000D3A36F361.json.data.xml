@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{22c59673-d703-f211-b017-000d3a36f361}" Name="Records - Release a Hold's Files" Description="When a hold is released, releases every file still under it, at the same time. The Keep a File's Hold Current flow then updates each file. Clearing the hold's released time doesn't put the files back." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Records-ReleaseaHoldsFiles-22C59673-D703-F211-B017-000D3A36F361.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Records - Release a Hold's Files" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a hold is released, releases every file still under it, at the same time. The Keep a File's Hold Current flow then updates each file. Clearing the hold's released time doesn't put the files back." />
+  </Descriptions>
+</Workflow>

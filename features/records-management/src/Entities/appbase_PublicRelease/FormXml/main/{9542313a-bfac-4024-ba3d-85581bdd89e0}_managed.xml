@@ -1,0 +1,269 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{9542313a-bfac-4024-ba3d-85581bdd89e0}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{7203EAA7-82E9-4EC4-A122-222FE90B2A89}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec0" id="{5F823BA9-C7B4-4D37-9AA3-E8632A59F9C1}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Release" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8598EA60-6D35-40F2-8DD1-76A7E3723C0D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{52DA5304-6503-4274-A310-37F416BADB4D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C8C2066F-65F3-4F63-B3E8-1B8444AC1B31}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_editionnumber" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_editionnumber" disabled="false" />
+                      </cell>
+                      <cell id="{A105D463-C829-4892-948B-F54CD8510D08}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_publicreleasestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_publicreleasestatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{47FFE75C-65A6-4849-9CB4-3C2F32340B28}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_document" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_document" disabled="false" />
+                      </cell>
+                      <cell id="{CDDE2B8A-6F6E-4746-A5C5-E7089B92BD24}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_informationomitted" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_informationomitted" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secSummary" id="{B29A25A4-1D31-419E-905B-65370A637FBC}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Summary" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{C13FC151-DE54-4438-A90A-8F58C3A0CC0D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_summary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_summary" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec1" id="{4184B2EF-62D7-4443-8BDE-90CF3C849219}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Approval And Publishing" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{45EE377B-F17A-457C-BCF2-C0733B8DE0E6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_approvedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_approvedby" disabled="false" />
+                      </cell>
+                      <cell id="{C5415964-158F-471A-99B7-0A4ACF47003D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_approveddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_approveddatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0B8E7FB9-5E28-4C96-B66F-33583304F7B9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_publisheddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_publisheddatetime" disabled="false" />
+                      </cell>
+                      <cell id="{DAD057E2-DE2D-4282-9C5B-011D1173B35A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_publicaddress" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_publicaddress" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec2" id="{1F3689F9-9375-4857-8601-0A7BE0C210E1}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Corrections And Withdrawal" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{DB57349F-A0EE-4FCF-BF09-070A678EA9D0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_replacesrelease" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_replacesrelease" disabled="false" />
+                      </cell>
+                      <cell id="{2A5BE376-001C-4B5D-B7AC-B9F3ED74BC59}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_withdrawndate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_withdrawndate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secCorrectionDetails" id="{7B77D29B-2009-47BA-95F4-A56A60450B36}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Correction Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{10AA1E89-D08A-44F9-9DAA-E2F902DE92C2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_correctiondetails" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_correctiondetails" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secWithdrawalReason" id="{2FE42341-E2DB-431D-A80A-5FAE40E22B0E}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Withdrawal Reason" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0878658E-16D1-4AFE-B672-C5355418CA83}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_withdrawalreason" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_withdrawalreason" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_latereditions" id="{A6F45EB9-2F7E-4712-AE3D-0F81AFDCE7F0}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Later Editions" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secLaterEditionsEditionsThatReplacedThisOne" id="{33D6A001-BC4A-4859-87DE-B11656D6F1BC}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Editions That Replaced This One" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7C89A56B-BAF6-41C8-92E9-BAD974C8F88E}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Editions That Replaced This One" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_publicrelease_ReplacesRelease" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_publicrelease_ReplacesRelease</RelationshipName>
+                            <TargetEntityType>appbase_publicrelease</TargetEntityType>
+                            <ViewId>{abf476bc-4f86-45d8-b79f-9bf27329c92c}</ViewId>
+                            <ViewIds>{abf476bc-4f86-45d8-b79f-9bf27329c92c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{F87BCE33-6194-41EF-94A9-B02FFFCB9E3D}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{374A6BF2-2D08-42BD-9B4D-C881E5A70A7D}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_publicreleasestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_publicreleasestatus" disabled="false" />
+            </cell>
+            <cell id="{5F36CE49-1B40-4E0E-A5BF-76E96D7CA429}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_editionnumber" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_editionnumber" disabled="false" />
+            </cell>
+            <cell id="{9300F6EB-414F-4580-A6CD-529F7EBE9318}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_publisheddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_publisheddatetime" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{F66650D7-78C6-44CB-AF92-3B1BF01507E4}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{AE816D29-0190-43EE-B853-582B06FBA707}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{AE816D29-0190-43EE-B853-582B06FBA707}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{AE816D29-0190-43EE-B853-582B06FBA707}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

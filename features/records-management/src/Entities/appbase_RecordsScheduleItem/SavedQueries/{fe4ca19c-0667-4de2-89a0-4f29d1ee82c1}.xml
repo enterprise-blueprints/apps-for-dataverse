@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{fe4ca19c-0667-4de2-89a0-4f29d1ee82c1}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_recordsscheduleitemid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_recordsschedule" width="180" />
+          <cell name="appbase_itemnumber" width="130" />
+          <cell name="appbase_retentionperiod" width="130" />
+          <cell name="appbase_retentionperiodunit" width="130" />
+          <cell name="appbase_recordsdisposition" width="130" />
+          <cell name="appbase_cutoffevent" width="130" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_recordsscheduleitem">
+          <attribute name="appbase_recordsscheduleitemid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_recordsschedule" />
+          <attribute name="appbase_itemnumber" />
+          <attribute name="appbase_retentionperiod" />
+          <attribute name="appbase_retentionperiodunit" />
+          <attribute name="appbase_recordsdisposition" />
+          <attribute name="appbase_cutoffevent" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Records Schedule Items" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

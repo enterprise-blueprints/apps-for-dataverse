@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_recordssearchs" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_recordssearch" id="appbase_recordssearchid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_recordssearchtype" width="130" />
+          <cell name="appbase_requestnumber" width="130" />
+          <cell name="appbase_recordssearchstatus" width="130" />
+          <cell name="appbase_duedate" width="110" />
+          <cell name="appbase_custodian" width="180" />
+          <cell name="appbase_organizationunit" width="180" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_recordssearch">
+          <attribute name="appbase_recordssearchid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_recordssearchtype" />
+          <attribute name="appbase_requestnumber" />
+          <attribute name="appbase_recordssearchstatus" />
+          <attribute name="appbase_duedate" />
+          <attribute name="appbase_custodian" />
+          <attribute name="appbase_organizationunit" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Records Search Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

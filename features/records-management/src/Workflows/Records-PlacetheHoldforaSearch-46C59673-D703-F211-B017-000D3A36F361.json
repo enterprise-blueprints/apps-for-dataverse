@@ -1,0 +1,160 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_search_is_added": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a records search is added.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "appbase_recordssearch",
+              "subscriptionRequest/scope": 4
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_the_search": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_recordssearchs",
+              "recordId": "@triggerOutputs()?['body/appbase_recordssearchid']"
+            }
+          },
+          "description": "The trigger carries the search as it was, so read it again."
+        },
+        "Does_it_need_a_hold": {
+          "type": "If",
+          "runAfter": {
+            "Get_the_search": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Get_the_search')?['body/_appbase_recordshold_value']",
+                  "@null"
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_the_search')?['body/appbase_recordssearchstatus']",
+                    147130026
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_the_search')?['body/appbase_recordssearchstatus']",
+                    147130027
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "Place_the_hold": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_recordsholds",
+                  "item/appbase_name": "@{concat('Hold for ', outputs('Get_the_search')?['body/appbase_name'])}",
+                  "item/appbase_recordsholdtype": "@if(or(equals(outputs('Get_the_search')?['body/appbase_recordssearchtype'], 147130020), equals(outputs('Get_the_search')?['body/appbase_recordssearchtype'], 147130021)), 147130010, if(equals(outputs('Get_the_search')?['body/appbase_recordssearchtype'], 147130022), 147130012, if(equals(outputs('Get_the_search')?['body/appbase_recordssearchtype'], 147130023), 147130013, 147130014)))",
+                  "item/appbase_scope": "@outputs('Get_the_search')?['body/appbase_scope']",
+                  "item/appbase_placeddatetime": "@utcNow()",
+                  "item/appbase_referencenumber": "@outputs('Get_the_search')?['body/appbase_requestnumber']",
+                  "item/appbase_PlacedBy@odata.bind": "/systemusers(@{outputs('Get_the_search')?['body/_createdby_value']})",
+                  "item/appbase_RequestedByPerson@odata.bind": "@if(empty(outputs('Get_the_search')?['body/_appbase_requestedbyperson_value']), null, concat('/contacts(', outputs('Get_the_search')?['body/_appbase_requestedbyperson_value'], ')'))",
+                  "item/appbase_RequestedByAccount@odata.bind": "@if(empty(outputs('Get_the_search')?['body/_appbase_requestedbyaccount_value']), null, concat('/accounts(', outputs('Get_the_search')?['body/_appbase_requestedbyaccount_value'], ')'))",
+                  "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                }
+              },
+              "description": "Owned by the search's owner, so they can add files to it."
+            },
+            "Link_it_to_the_search": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Place_the_hold": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_recordssearchs",
+                  "recordId": "@triggerOutputs()?['body/appbase_recordssearchid']",
+                  "item/appbase_RecordsHold@odata.bind": "/appbase_recordsholds(@{outputs('Place_the_hold')?['body/appbase_recordsholdid']})"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

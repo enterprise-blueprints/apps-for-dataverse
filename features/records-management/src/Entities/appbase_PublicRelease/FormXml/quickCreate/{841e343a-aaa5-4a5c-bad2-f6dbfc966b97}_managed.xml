@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{841e343a-aaa5-4a5c-bad2-f6dbfc966b97}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="D49C472D-D092-46EA-BF2E-BBC96F68C973" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="519B49F1-A79D-4C74-9AD6-91A103030678" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Public Release" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6FD18D7B-4F57-4F86-A849-1A3328501F60}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5061E746-DB2C-46DE-B84D-BD306EC8DF51}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Edition Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_editionnumber" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_editionnumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{03956C6A-1EE6-4A7E-8190-9BF90C7060E6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Public Release Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_publicreleasestatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_publicreleasestatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3D0D1524-DC19-40A2-AB61-D04C3069D32E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Document" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_document" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_document" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A0272C29-443C-40C1-ABE6-8C1DA2900A08}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Approved DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_approveddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_approveddatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{653FB852-A66E-46B2-BE67-7DABF596E1AF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Published DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_publisheddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_publisheddatetime" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

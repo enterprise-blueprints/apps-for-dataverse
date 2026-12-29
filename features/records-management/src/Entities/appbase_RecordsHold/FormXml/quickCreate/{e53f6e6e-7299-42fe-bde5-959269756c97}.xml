@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e53f6e6e-7299-42fe-bde5-959269756c97}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="6048E7CB-06EE-42A8-8971-EEF51170572D" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="80A742BC-5338-4C24-9A17-FE240DF8438D" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Records Hold" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8F071779-308D-44B1-BD5A-EFDBE5AF364F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{DE12677D-7D2C-45A9-9298-BE05862CDE03}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Records Hold Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recordsholdtype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_recordsholdtype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{53FA411C-C2E6-4958-89B4-02092B5EF58F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Placed DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_placeddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_placeddatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8293EC9D-0950-4415-9FE4-6F0362C459BA}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Scope" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_scope" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_scope" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{FE8A289A-6472-4C0F-9C3F-D4FEFC9899BA}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reference Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_referencenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_referencenumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BAD82572-2B9F-4267-911C-6A74EF99EA06}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Released DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_releaseddatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_releaseddatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{438B0E92-3E5A-446E-AA18-8AE2522D5CAB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Requested By Account" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requestedbyaccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_requestedbyaccount" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{bfba7c6d-d703-f211-b017-000d3a36f361}" Name="Records - Set a File's Disposal Date" Description="When a file's cutoff date or schedule item changes, sets its dispose after date to the cutoff date plus the item's retention period. It clears the date when the file has no cutoff date or item, and when the item keeps records permanently or has no period. It leaves a date entered on a new file alone, and doesn't touch a file that's already disposed of." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Records-SetaFilesDisposalDate-BFBA7C6D-D703-F211-B017-000D3A36F361.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Records - Set a File's Disposal Date" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a file's cutoff date or schedule item changes, sets its dispose after date to the cutoff date plus the item's retention period. It clears the date when the file has no cutoff date or item, and when the item keeps records permanently or has no period. It leaves a date entered on a new file alone, and doesn't touch a file that's already disposed of." />
+  </Descriptions>
+</Workflow>

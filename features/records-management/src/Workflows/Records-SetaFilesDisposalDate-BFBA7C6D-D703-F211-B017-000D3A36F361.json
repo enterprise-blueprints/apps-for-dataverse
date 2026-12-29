@@ -1,0 +1,205 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_file_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a retention record is added, or its cutoff date or schedule item changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_retentionrecord",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_cutoffdate,appbase_scheduleitem"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_the_file": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_retentionrecords",
+              "recordId": "@triggerOutputs()?['body/appbase_retentionrecordid']",
+              "$select": "appbase_cutoffdate,_appbase_scheduleitem_value,appbase_disposeafterdate,appbase_retentionstatus"
+            }
+          },
+          "description": "The trigger carries the file as it was, so read it again."
+        },
+        "Should_the_date_change": {
+          "type": "If",
+          "runAfter": {
+            "Get_the_file": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_the_file')?['body/appbase_retentionstatus']",
+                    147130009
+                  ]
+                }
+              },
+              {
+                "or": [
+                  {
+                    "equals": [
+                      "@outputs('Get_the_file')?['body/appbase_disposeafterdate']",
+                      "@null"
+                    ]
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@triggerOutputs()?['body/SdkMessage']",
+                        "Create"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Does_it_have_a_cutoff_and_an_item": {
+              "type": "If",
+              "runAfter": {},
+              "expression": {
+                "and": [
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_the_file')?['body/appbase_cutoffdate']",
+                        "@null"
+                      ]
+                    }
+                  },
+                  {
+                    "not": {
+                      "equals": [
+                        "@outputs('Get_the_file')?['body/_appbase_scheduleitem_value']",
+                        "@null"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "actions": {
+                "Get_its_schedule_item": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_recordsscheduleitems",
+                      "recordId": "@outputs('Get_the_file')?['body/_appbase_scheduleitem_value']",
+                      "$select": "appbase_retentionperiod,appbase_retentionperiodunit,appbase_recordsdisposition"
+                    }
+                  }
+                },
+                "Set_the_dispose_after_date": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {
+                    "Get_its_schedule_item": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_retentionrecords",
+                      "recordId": "@triggerOutputs()?['body/appbase_retentionrecordid']",
+                      "item/appbase_disposeafterdate": "@if(or(equals(outputs('Get_its_schedule_item')?['body/appbase_retentionperiod'], null), equals(outputs('Get_its_schedule_item')?['body/appbase_retentionperiodunit'], null), equals(outputs('Get_its_schedule_item')?['body/appbase_recordsdisposition'], 147130005)), null, formatDateTime(addToTime(outputs('Get_the_file')?['body/appbase_cutoffdate'], coalesce(outputs('Get_its_schedule_item')?['body/appbase_retentionperiod'], 0), if(equals(outputs('Get_its_schedule_item')?['body/appbase_retentionperiodunit'], 147130000), 'Day', if(equals(outputs('Get_its_schedule_item')?['body/appbase_retentionperiodunit'], 147130001), 'Month', 'Year'))), 'yyyy-MM-dd'))"
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Clear_the_dispose_after_date": {
+                    "type": "OpenApiConnection",
+                    "runAfter": {},
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord"
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "parameters": {
+                        "entityName": "appbase_retentionrecords",
+                        "recordId": "@triggerOutputs()?['body/appbase_retentionrecordid']",
+                        "item/appbase_disposeafterdate": "@null"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

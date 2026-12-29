@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{58654970-205a-442f-b41d-f9fec29e2caa}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="72669146-618A-43C1-A7D2-9F3A9048323A" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="3162E8C4-DF78-4447-BF34-67E9F5B20DE2" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Records Schedule Item" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9B7FB3B4-112E-490F-B7DE-7211E244E668}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BA1396F9-6B74-41F6-B56A-6553C9B24A03}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Records Schedule" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recordsschedule" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_recordsschedule" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C764D207-5136-4FEB-A0E3-A9EA0C12CF56}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Item Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_itemnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_itemnumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9C9CD5FB-6D4B-493B-A22C-4DA3DB75B8F5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Cutoff Event" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_cutoffevent" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_cutoffevent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2C0D09E9-676A-416A-B471-4F4C2C5F9F8F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Records Disposition" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_recordsdisposition" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_recordsdisposition" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2CBC81A5-5C56-4907-BDC8-2E5AF3DE8F76}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Retention Period" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_retentionperiod" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="appbase_retentionperiod" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0EFEFD91-A731-4521-BB2F-8D4975F0F135}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Retention Period Unit" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_retentionperiodunit" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_retentionperiodunit" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

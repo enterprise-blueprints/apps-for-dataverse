@@ -9,6 +9,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 ## Calling the Web API
 
 - **Binding a global choice by name fails** with "Guid should contain 32 digits". Bind it by its MetadataId, which `schema.choice()` does.
+- **A table's name in a web address is its logical name plus an "s",** unless something else was set when it was created. `appbase_recordssearch` became `appbase_recordssearchs`, not "searches". A flow saved with the wrong name gives no error until it runs. Look the name up with `EntityDefinitions(LogicalName='...')?$select=EntitySetName`.
 - **`RemoveSolutionComponent` needs the table's MetadataId,** not the solution component's ID. `schema.remove_shells()` handles this.
 - **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.
 - **A script that runs longer than an hour outlives its token,** and Dataverse answers 401. `dv.py` gets a new token after 45 minutes, and once more on a 401.
@@ -64,6 +65,9 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **Double an apostrophe in a step's name** when an expression refers to it: `outputs('List_the_employee''s_assignments')`. A single one saves without a complaint, then the flow won't turn on ("Unable to parse template language expression").
 - **A trigger doesn't carry the display names of lookups or choices.** `triggerOutputs()?['body/_appbase_employee_value@OData.Community.Display.V1.FormattedValue']` is empty, and nothing fails. Look the record up with a Get a row step and use its name.
 - **Send null, not an empty string, to leave a lookup blank.** Write `@if(empty(...), null, concat(...))`, not `@{if(...)}`, which turns null into an empty string. Creating a record ignores the empty string, but updating one fails with "The supplied reference link -- -- is invalid".
+- **`@null` in an update clears a date, a text column or a lookup.** For a lookup, send it to the `@odata.bind` item.
+- **An "added or changed" trigger says which one it was** in `triggerOutputs()?['body/SdkMessage']`: `Create` or `Update`.
+- **`addToTime()` with Month or Year stops at the end of a short month.** August 31 plus 6 months is February 28.
 - **A flow that checks for a record before creating it needs to run one at a time.** Two quick changes start two runs, and both find nothing. Set the trigger's `runtimeConfiguration` to `{"concurrency": {"runs": 1, "maximumWaitingRuns": 100}}`.
 - **A trigger carries the record as it was when it changed,** not as it is when the run starts. A run that waited its turn still sees an empty lookup that an earlier run has since filled. Read the record again with a Get a row step before deciding what to create.
 - **`createArray()` with no arguments saves, then fails when it runs** with "expects a comma separated list of parameters". Use `json('[]')` for an empty list.
@@ -78,6 +82,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **Access team templates are solution components.** They land in `src/Other/Customizations.xml`, and a form's access team grid refers to the template by ID. Removing a record's last team member deletes that record's team.
 - **Cascaded access doesn't show in the Share dialog.** Dataverse records it as inherited access, which neither the dialog nor `RetrieveSharedPrincipalsAndAccess` lists. Query `principalobjectaccessset` for the record and look at `inheritedaccessrightsmask` to see it.
 - **`AddPrivilegesRole` never removes a privilege.** `schema.set_privileges()` uses it, so rerunning it with fewer rights leaves the old ones. Take a privilege away in the role editor or with `RemovePrivilegeRole`.
+- **Setting a lookup needs Append To on the record it points to,** at a depth that reaches that record, as well as Append on the record being changed. A role with full rights to a table still gets 403 when a required lookup names someone else's record. Test creating a record with every required lookup filled in.
 - **An access team template is component type 511,** not 92. A template created with the solution header is already in the solution.
 - **An activity table has no privileges of its own,** so `set_privileges()` fails with "No such privileges" for one such as Core's Action Item. Activities use the shared Activity privileges.
 - **Sharing a record only reaches tables a role already covers.** A user on a case's access team sees the records under it only if one of their roles has at least User-depth Read on those tables. A module whose records judges or other staff read through the case team needs a role that gives them those privileges.

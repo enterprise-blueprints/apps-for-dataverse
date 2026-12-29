@@ -7,17 +7,18 @@ Where the work stood on December 29, 2026, for whoever picks it up next. The [ba
 ## Where things stand
 
 - **Everything is on `main`.** No build work is waiting on another branch.
-- **Built, following the [domain alignment](proposals/domain-alignment.md):** the [Workforce foundation](../foundation/workforce/DESIGN.md), and [Positions](../workforce/positions/DESIGN.md), [Personnel](../workforce/personnel/DESIGN.md), [Misconduct](../workforce/misconduct/DESIGN.md) and [EEO](../workforce/eeo/DESIGN.md) on top of it. This finishes steps 1 to 3 of its [order of work](proposals/domain-alignment.md#6-order-of-work).
+- **Built, following the [domain alignment](proposals/domain-alignment.md):** the [Workforce foundation](../foundation/workforce/DESIGN.md), and [Positions](../workforce/positions/DESIGN.md), [Personnel](../workforce/personnel/DESIGN.md), [Misconduct](../workforce/misconduct/DESIGN.md) and [EEO](../workforce/eeo/DESIGN.md) on top of it. This finishes steps 1 to 3 of its [order of work](proposals/domain-alignment.md#6-order-of-work). [Records Management](../features/records-management/DESIGN.md), the first half of step 4, is built too, but no module is connected to it yet.
 - **Removed:** HR Administration, which Positions and Personnel replace, and Dispute Resolution, which EEO and Misconduct replace. Their source is in git history.
 - **Checked:** the role checks for Core, Workforce, Misconduct and EEO all pass, and EEO and Misconduct build and import without errors.
 
 ## Not tested yet
 
+- **The Records Management app on screen.** Its flows, roles, views and sample data are tested through the Web API, but nobody has looked through its forms.
 - **Seven smaller tabs in the EEO and Misconduct apps,** and both apps as someone with only one of their roles. The [backlog](backlog.md#open-items) lists the tabs. Everything else in the two apps has been looked through on screen in APP BASE - DOMAINS.
 
 ## By hand: turning on the flows
 
-On in APP BASE - DOMAINS, and tested: the flows of the Workforce foundation (2), Misconduct (4), EEO (3), Investigations (1), the Adjudication foundation (5), Appeals (1), Court Case Management (9) and Hiring (1). One is still off:
+On in APP BASE - DOMAINS, and tested: the flows of the Workforce foundation (2), Misconduct (4), EEO (3), Investigations (1), the Adjudication foundation (5), Appeals (1), Court Case Management (9), Hiring (1) and Records Management (6). One is still off:
 
 | Solution | Flows off | Design notes |
 | --- | --- | --- |
@@ -31,7 +32,7 @@ On in APP BASE - DOMAINS, and tested: the flows of the Workforce foundation (2),
 
 `python .scripts/release.py status` lists what's waiting, and `check <module>` says what blocks one. [Versions and releases](releasing.md) has the steps. Release in this order, because a solution can only require released versions:
 
-1. **Core.** The solutions below require a newer Core than the released one.
+1. **Core.** The solutions below require a newer Core than the released one. Records Management, which needs only Core, can follow it at any time.
 2. **The Adjudication and Workforce foundations.** Neither has been released.
 3. **The modules on them:** Appeals and Court Case Management, then Positions, Personnel, Hiring, Time, Travel & Expenses, Misconduct and EEO.
 
@@ -41,7 +42,7 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 The main goal is to align the modules and the library with each other. Improvements to one module's app wait for later rounds, in the backlog's [open items](backlog.md#open-items). The maintainer picks. This is the suggested order:
 
-1. Review the [Records Management and AI Assistance proposal](proposals/records-management-and-ai-assistance.md), step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work). Build what's approved, then carry on down that order.
+1. Connect Records Management to Investigations, the Adjudication foundation, EEO and Misconduct, then build AI Assistance and connect it to Investigations. The [proposal](proposals/records-management-and-ai-assistance.md#order-of-work) for both is approved. They're step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work); then carry on down that order.
 2. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.
 3. Offer the library the changes listed in the [backlog](backlog.md#library-changes), the [domain alignment](proposals/domain-alignment.md#7-library-changes) and the [EEO and Misconduct proposal](proposals/eeo-and-misconduct.md#library-changes).
 4. Crosswalk the modules that have a domain but no crosswalk yet: Hiring, Positions, Personnel, Learning and Contact Center.

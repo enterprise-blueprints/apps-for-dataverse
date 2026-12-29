@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_recordssearchtype" localizedName="Records Search Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Records Search Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130017" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="FOIA Request" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130018" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Privacy Act Request" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130019" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="State Public Records Request" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130020" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Litigation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130021" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Discovery Request" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130022" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Audit Request" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130023" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Investigation Request" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

@@ -1,0 +1,141 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_held_record_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a held record is added, or its file, hold, release or status changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_heldrecord",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_releaseddatetime,appbase_retentionrecord,appbase_recordshold,statecode"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_the_open_holds_on_the_file": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_heldrecords",
+              "$select": "appbase_heldrecordid",
+              "$top": 1,
+              "$filter": "_appbase_retentionrecord_value eq @{triggerOutputs()?['body/_appbase_retentionrecord_value']} and appbase_releaseddatetime eq null and statecode eq 0 and appbase_RecordsHold/appbase_releaseddatetime eq null"
+            }
+          },
+          "description": "A file can be under more than one hold, so check them all."
+        },
+        "Get_the_file": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "List_the_open_holds_on_the_file": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_retentionrecords",
+              "recordId": "@triggerOutputs()?['body/_appbase_retentionrecord_value']",
+              "$select": "appbase_onhold"
+            }
+          }
+        },
+        "Has_it_changed": {
+          "type": "If",
+          "runAfter": {
+            "Get_the_file": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_the_file')?['body/appbase_onhold']",
+                    "@if(greater(length(outputs('List_the_open_holds_on_the_file')?['body/value']), 0), 147130008, 147130009)"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "Update_the_file": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_retentionrecords",
+                  "recordId": "@triggerOutputs()?['body/_appbase_retentionrecord_value']",
+                  "item/appbase_onhold": "@if(greater(length(outputs('List_the_open_holds_on_the_file')?['body/value']), 0), 147130008, 147130009)"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

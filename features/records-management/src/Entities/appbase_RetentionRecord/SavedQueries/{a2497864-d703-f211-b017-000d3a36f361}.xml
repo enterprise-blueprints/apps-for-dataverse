@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{a2497864-d703-f211-b017-000d3a36f361}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_retentionrecordid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_cutoffdate" width="130" />
+          <cell name="appbase_onhold" width="130" />
+          <cell name="appbase_organizationunit" width="180" />
+          <cell name="appbase_description" width="260" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_retentionrecord">
+          <attribute name="appbase_retentionrecordid" />
+          <attribute name="appbase_name" />
+          <attribute name="appbase_cutoffdate" />
+          <attribute name="appbase_onhold" />
+          <attribute name="appbase_organizationunit" />
+          <attribute name="appbase_description" />
+          <order attribute="appbase_cutoffdate" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="appbase_retentionstatus" operator="eq" value="147130007" />
+            <condition attribute="appbase_scheduleitem" operator="null" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Closed Files With No Schedule Item" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Closed files that nobody has matched to a schedule item, so they have no disposal date." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>
