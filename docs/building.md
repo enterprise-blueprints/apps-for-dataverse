@@ -12,6 +12,7 @@ The scripts in [`.scripts/dataverse`](../.scripts/dataverse) carry out the steps
 | `schema.py` | Creates tables, columns, lookups and choices, changes choice values, deletes columns and removes shell tables from a solution |
 | `forms.py` | Writes main and quick create forms, subgrids, access team grids and view columns, and takes a column off forms and views |
 | `sample_data.py` | Edits a module's `sample-data/data.zip` and `schema.xml` |
+| `convert_dates.py` | Changes a solution's date-only columns to Date Only and converts the stored dates; run it by itself, as the [proposal](proposals/date-only-columns.md) describes |
 
 Each script's docstring has an example. Write a short script for each change that imports them, and keep it out of the repository.
 
@@ -101,6 +102,7 @@ A cloud flow is a solution component like a table: the sync writes it to `src/Wo
 - **A trigger doesn't carry the display names of lookups or choices.** `triggerOutputs()?['body/_appbase_employee_value@OData.Community.Display.V1.FormattedValue']` is empty, and nothing fails. Look the record up with a Get a row step and use its name.
 - **Send null, not an empty string, to leave a lookup blank.** Write `@if(empty(...), null, concat(...))`, not `@{if(...)}`, which turns null into an empty string. Creating a record ignores the empty string, but updating one fails with "The supplied reference link -- -- is invalid".
 - **A flow that checks for a record before creating it needs to run one at a time.** Two quick changes start two runs, and both find nothing. Set the trigger's `runtimeConfiguration` to `{"concurrency": {"runs": 1, "maximumWaitingRuns": 100}}`.
+- **After changing a column's type or behavior, turn the flows that write to it off and on again.** The Dataverse connector remembers the old type, so a flow that's on keeps sending values the old way and fails, such as a time in a Date Only column ("Cannot convert the literal ... to the expected type 'Edm.Date'").
 - **A flow's runs are in the `flowruns` table,** with each run's status and any error, so a script can check a run without opening the portal.
 - **Test what the flow does,** not only that it saved. `check_roles.py investigations` assigns the test user to a case and checks that the assignment flow gives it the case, then ends the assignment and checks that the case goes away. It skips that check while the flow is off.
 
@@ -138,6 +140,7 @@ Order matters, and getting it wrong either fails or loses data.
 - **A form rewritten under a new ID adds a second form** instead of replacing the first. `forms.quick_create()` keeps the existing ID, and `forms.main_form()` keeps the file.
 - **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.
 - **New choice values continue the module's series,** 147130xxx. Values only need to be unique within one choice, but continuing the series avoids confusion. Check `src/OptionSets` for the highest value in use.
+- **The import can lose a record and still say "Data import is complete"** when the connection drops. Look for "Completed Importing 5 of 6" in its output, and run it again. It updates records by ID, so running it twice is safe.
 - **A lookup to a user in sample data doesn't load** in another environment, because the user doesn't exist there. The import drops it without an error, so leave those lookups out.
 - **The data import fills some lookups in a second pass,** when the target record comes later in the file. Its log shows "queued for second pass updates", and that's normal.
 - **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.

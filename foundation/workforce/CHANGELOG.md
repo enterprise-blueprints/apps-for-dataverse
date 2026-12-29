@@ -13,6 +13,7 @@
 - Sample data: a Suspension action type, which Misconduct's sample case requests.
 
 ### Fixed
+- The 12 date-only columns, such as Effective Date and Start Date, store a date with no time. Dates that flows or the sample data filled in no longer show a day early in US time zones.
 - Both flows turn on. Apostrophes in their step names had broken their expressions.
 - Workforce - Fill In an Action's Current Position works when the position has no pay grade, location or organization unit.
 - Workforce - Apply a Processed Personnel Action names each new assignment after its employee and position.

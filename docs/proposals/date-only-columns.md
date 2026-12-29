@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Building and changing modules](../building.md) · [Versions and releases](../releasing.md)
 
-**Proposed December 29, 2026. Waiting for the maintainer's decisions.** No column has been changed.
+**Proposed December 29, 2026. The maintainer approved the trial, which ran the same day.** The Workforce foundation's 12 columns are now Date Only, and the [results](#what-the-trial-showed) are below. The other 786 columns wait for the maintainer's review.
 
 A date-only column, such as Filed Date, shows only a date on screen, but in nearly every module it stores a date and a time. Dataverse shifts that time into each person's time zone before showing it. When a flow or the sample data writes February 24, Dataverse stores midnight UTC, and someone in Central time sees February 23. This proposal changes those columns to Dataverse's Date Only behavior, which stores no time, so everyone sees the same date.
 
@@ -10,7 +10,7 @@ A date-only column, such as Filed Date, shows only a date on screen, but in near
 
 - **798 columns change,** on 237 tables in 27 solutions. The number excludes the `test` solution.
 - **The error matters most for deadlines.** The EEO and Misconduct flows calculate legal deadlines, and each one shows a day early to anyone in a US time zone.
-- **Little else has to change.** No view filters these columns by hours, and there are no calculated columns, rollup columns, business rules or classic workflows on them. The flows already receive these dates without a time.
+- **Little else has to change.** No view filters these columns by hours, and there are no calculated columns, rollup columns, business rules or classic workflows on them. Flows that are on need turning off and on again after the switch.
 - **Stored dates can be converted with one rule:** keep the UTC date. It gives the right date for all 7,435 values in APP BASE - DOMAINS.
 - **It can't be undone.** Dataverse doesn't let a Date Only column change back.
 - **It's cheapest before the next releases,** since most modules would otherwise release twice.
@@ -36,7 +36,7 @@ These points come from Microsoft's pages for [makers](https://learn.microsoft.co
 - User Local can change to either of the others, once. Nothing changes back.
 - A managed column can be changed only by its publisher, through an upgrade of the solution that added it.
 - Changing the behavior doesn't change stored values. A separate system job, `ConvertDateAndTimeBehavior`, does that. It needs a system administrator. It runs no flows or plug-ins and leaves Modified On alone, but it is audited.
-- The pages don't say whether installing an upgrade converts stored values. The trial has to answer that.
+- The pages don't say whether installing an upgrade converts stored values. The trial showed that it doesn't.
 
 ## What's in the repository
 
@@ -73,7 +73,7 @@ The time stored with a date shows how it got there. These are all the values in 
 | 07:00 or 08:00 | 125 | Midnight in a US time zone, mostly Pacific |
 | 23:59 | 3 | The end of a day |
 
-Midnight in any US state falls between 04:00 and 10:00 UTC on the same date, so keeping the UTC date is right for every row above. Converting by a US time zone, or by the zone of each record's creator, would look like the natural choice. It would move the 1,139 dates written without a time back a day.
+Midnight in any US state falls between 04:00 and 10:00 UTC on the same date, so keeping the UTC date is right for every row above. Converting by a US time zone would look like the natural choice, but it moves back a day any date typed in a zone further east. In the trial, converting by Central time turned an Eastern July 24 into July 23. The conversion skips dates already stored at 00:00, whichever zone it uses.
 
 The rule in Dataverse's terms is `SpecificTimeZone` with time zone code 92, which is UTC. It's wrong for dates typed east of UTC, such as in Guam, where midnight falls on the previous UTC date. An agency there would need its own time zone instead, and any dates its flows wrote would need checking.
 
@@ -84,25 +84,41 @@ The rule in Dataverse's terms is `SpecificTimeZone` with time zone code 92, whic
 | Forms and views | None expected. Date Only rejects filters that count hours or minutes, and no view uses one on these columns. |
 | Flow triggers | None expected. Run history shows triggers already send `2027-04-12`, with no time. |
 | Flow steps that list or get rows | These send `2027-09-01T00:00:00Z` today and would send `2027-09-01`. The date expressions should accept both, and the trial's flow checks confirm it for the tested flows. |
-| Flows that write dates | None expected. Each writes `yyyy-MM-dd` or copies another date-only column. One flow copies a date into a column with a time, [covered below](#what-this-doesnt-fix). |
-| Scripts that call the Web API | Dates come back as `2027-04-12`, and a write that includes a time may be refused. The test scripts and `check_roles.py` need a look. |
-| Sample data | The files store times such as `T05:00:00Z`. The trial shows whether the import accepts them. If not, a script rewrites them as dates. |
+| Flows that write dates | A flow that's on fails until it's turned off and on again. After that, nothing changes: each writes `yyyy-MM-dd` or copies another date-only column. One flow copies a date into a column with a time, [covered below](#what-this-doesnt-fix). |
+| Scripts that call the Web API | Dates come back as `2027-04-12`, and Dataverse refuses a write that includes a time. The repository's scripts already write plain dates. |
+| Sample data | None. The files store times such as `T05:00:00Z`, and `pac data import` loads them with the right date. |
+
+## What the trial showed
+
+The trial had two parts: a throwaway table in APP BASE - FOUNDATION, since deleted, and the Workforce foundation's 12 columns, switched in FOUNDATION and upgraded in APP BASE - DOMAINS.
+
+- **All 69 stored Workforce dates in DOMAINS stayed the same.** On the throwaway table, all 11 test dates kept the right date, from 00:00 to 23:59 UTC and including February 29 and December 31.
+- **An upgrade changes the columns but doesn't convert the dates.** Unconverted dates look right on screen, but a filter for an exact date misses them: it found 1 of 6 on the throwaway table. So each installation has to run the conversion after it upgrades.
+- **Flows that are on break until they're turned off and on again.** Power Automate's Dataverse connector keeps the old column type and adds a time to each date it writes, and Dataverse refuses it: "Cannot convert the literal '2027-01-11T00:00:00Z' to the expected type 'Edm.Date'". Three flows failed this way, and still failed 10 minutes after the upgrade. Turning each off and on fixed it.
+- **For a minute or so after the upgrade, Dataverse returned some dates as empty.** They weren't lost, and came back by themselves.
+- **The conversion isn't in the Web API.** `convert_dates.py` calls Dataverse's older SOAP service, and compares the dates with the ones it saved first.
+
+After the flows were turned off and on, all of these checks passed:
+
+- the 12 Workforce foundation flow checks and the 37 Misconduct and EEO ones
+- the 34 Workforce role checks
+- a sample start date of February 24, 2026, which showed as February 23 to a Central time user before the switch and now shows as February 24
 
 ## Order of work
 
-1. **Trial on a throwaway table** in APP BASE - FOUNDATION, deleted afterwards. It holds one value for each stored time above. It confirms the conversion rule, how the source files record Date Only, and what the sample data import accepts.
-2. **Trial on the Workforce foundation.** Change and convert its 12 columns in FOUNDATION, then upgrade the managed copy in DOMAINS and see what happens to the stored dates. Compare every date before and after, check them as a Central time user, and rerun the 12 foundation flow checks and the 37 Misconduct and EEO ones. **Stop here for the maintainer's review.**
-3. **Change the tools and the rule.** `date()` in `schema.py` creates Date Only columns, and `datetime()`, which builds on it, stays User Local. The [design conventions](../design-conventions.md#column-types) say so. A new script, `convert_dates.py`, changes a solution's columns, runs the conversion and compares the dates before and after.
+1. **Trial on a throwaway table.** Done.
+2. **Trial on the Workforce foundation.** Done. **The work stops here for the maintainer's review.**
+3. **Change the tools and the rule.** `date()` in `schema.py` creates Date Only columns, and `datetime()`, which builds on it, stays User Local. The [design conventions](../design-conventions.md#column-types) say so. The trial's script, `.scripts/dataverse/convert_dates.py`, gets a step that turns the flows off and on.
 4. **Core,** then its upgrades in FEATURES, FOUNDATION and DOMAINS.
 5. **The Adjudication foundation,** its upgrade in DOMAINS, and Shift Scheduling's source files.
 6. **The 23 domain modules** in DOMAINS, a few at a time. Run one conversion job at a time, and import nothing while one runs, as Microsoft advises.
-7. **For each module:** sync the source, update the sample data and changelog, and commit.
+7. **For each solution:** save its dates, switch the columns, convert the dates in every environment that has it, and turn the flows that are on off and on again. Then rerun its checks, sync the source, update the changelog and commit.
 
-Before each solution, the script saves its dates to a file outside the repository, so a wrong conversion can be put right.
+The script saves the dates to a file outside the repository, so a wrong conversion can be put right.
 
 ## Releases and upgrades
 
-Each changed solution gets a **Changed** entry, which raises Minor under the [version rules](../releasing.md#versions). The entry says that an upgrade can't be undone. If the trial shows that upgrades don't convert stored dates, it also says how to run the conversion.
+Each changed solution gets a **Changed** entry, which raises Minor under the [version rules](../releasing.md#versions). The entry says that the switch can't be undone, and that after upgrading, an administrator has to run the conversion and turn the flows off and on again.
 
 The modules have no known installations outside the APP BASE environments. That's the main reason to do this now: later, each agency would have to convert its own records.
 
