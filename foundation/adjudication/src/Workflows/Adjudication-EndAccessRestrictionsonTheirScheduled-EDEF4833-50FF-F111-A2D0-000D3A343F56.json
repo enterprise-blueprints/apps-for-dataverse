@@ -27,13 +27,16 @@
       "triggers": {
         "Every_day": {
           "type": "Recurrence",
-          "description": "Runs once a day, early in the morning.",
+          "description": "Runs once a day at 11:00 UTC, early in the morning across the United States.",
           "recurrence": {
             "frequency": "Day",
             "interval": 1,
             "schedule": {
               "hours": [
-                "5"
+                "11"
+              ],
+              "minutes": [
+                0
               ]
             }
           }

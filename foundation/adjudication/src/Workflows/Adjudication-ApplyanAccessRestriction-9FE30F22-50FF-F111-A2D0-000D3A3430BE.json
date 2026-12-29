@@ -41,54 +41,82 @@
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_restrictionstatus,appbase_restrictionlevel,appbase_filing,appbase_document"
             }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
           }
         }
       },
       "actions": {
-        "List_the_whole-case_restrictions_in_effect": {
-          "type": "OpenApiConnection",
-          "runAfter": {},
-          "inputs": {
-            "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-              "connectionName": "shared_commondataserviceforapps",
-              "operationId": "ListRecords"
-            },
-            "authentication": "@parameters('$authentication')",
-            "parameters": {
-              "entityName": "appbase_adjudicationaccessrestrictions",
-              "$select": "appbase_restrictionlevel",
-              "$top": 1,
-              "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and _appbase_filing_value eq null and _appbase_document_value eq null and appbase_restrictionstatus eq 147130274",
-              "$orderby": "appbase_restrictionlevel desc"
-            }
-          }
-        },
-        "Set_the_case's_access": {
-          "type": "OpenApiConnection",
-          "runAfter": {
-            "List_the_whole-case_restrictions_in_effect": [
-              "Succeeded"
+        "Is_it_on_the_whole_case": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_appbase_filing_value']",
+                  "@null"
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/_appbase_document_value']",
+                  "@null"
+                ]
+              }
             ]
           },
-          "inputs": {
-            "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-              "connectionName": "shared_commondataserviceforapps",
-              "operationId": "UpdateOnlyRecord"
+          "actions": {
+            "List_the_whole-case_restrictions_in_effect": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationaccessrestrictions",
+                  "$select": "appbase_restrictionlevel",
+                  "$top": 1,
+                  "$filter": "_appbase_adjudicationcase_value eq @{triggerOutputs()?['body/_appbase_adjudicationcase_value']} and _appbase_filing_value eq null and _appbase_document_value eq null and appbase_restrictionstatus eq 147130274",
+                  "$orderby": "appbase_restrictionlevel desc"
+                }
+              }
             },
-            "authentication": "@parameters('$authentication')",
-            "parameters": {
-              "entityName": "appbase_adjudicationcases",
-              "recordId": "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
-              "item/appbase_caseaccess": "@if(empty(outputs('List_the_whole-case_restrictions_in_effect')?['body/value']), 147130025, if(equals(first(outputs('List_the_whole-case_restrictions_in_effect')?['body/value'])?['appbase_restrictionlevel'], 147130268), 147130228, if(equals(first(outputs('List_the_whole-case_restrictions_in_effect')?['body/value'])?['appbase_restrictionlevel'], 147130269), 147130026, 147130027)))"
+            "Set_the_case's_access": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "List_the_whole-case_restrictions_in_effect": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationcases",
+                  "recordId": "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
+                  "item/appbase_caseaccess": "@if(empty(outputs('List_the_whole-case_restrictions_in_effect')?['body/value']), 147130025, if(equals(first(outputs('List_the_whole-case_restrictions_in_effect')?['body/value'])?['appbase_restrictionlevel'], 147130268), 147130228, if(equals(first(outputs('List_the_whole-case_restrictions_in_effect')?['body/value'])?['appbase_restrictionlevel'], 147130269), 147130026, 147130027)))"
+                }
+              }
             }
-          }
+          },
+          "runAfter": {}
         },
         "Is_it_on_a_filing": {
           "type": "If",
           "runAfter": {
-            "Set_the_case's_access": [
+            "Is_it_on_the_whole_case": [
               "Succeeded"
             ]
           },
@@ -140,7 +168,7 @@
                 "parameters": {
                   "entityName": "appbase_adjudicationfilings",
                   "recordId": "@triggerOutputs()?['body/_appbase_filing_value']",
-                  "item/appbase_ispublic": "@if(empty(outputs('List_the_filing's_restrictions_in_effect')?['body/value']), 147130008, 147130009)"
+                  "item/appbase_ispublic": "@if(empty(outputs('List_the_filing''s_restrictions_in_effect')?['body/value']), 147130008, 147130009)"
                 }
               }
             }

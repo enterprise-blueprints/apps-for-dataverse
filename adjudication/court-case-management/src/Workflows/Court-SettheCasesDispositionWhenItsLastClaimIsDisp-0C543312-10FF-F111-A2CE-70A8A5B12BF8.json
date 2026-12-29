@@ -101,7 +101,7 @@
                 ]
               },
               "inputs": {
-                "from": "@outputs('List_the_case's_dispositions')?['body/value']",
+                "from": "@outputs('List_the_case''s_dispositions')?['body/value']",
                 "select": "@coalesce(item()?['_appbase_claim_value'], 'whole case')"
               }
             },
@@ -116,7 +116,7 @@
                 ]
               },
               "inputs": {
-                "from": "@outputs('List_the_case's_claims')?['body/value']",
+                "from": "@outputs('List_the_case''s_claims')?['body/value']",
                 "where": "@not(contains(body('Claims_disposed_of'), item()?['appbase_adjudicationfilingid']))"
               }
             },

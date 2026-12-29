@@ -41,31 +41,58 @@
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_servicestatus,appbase_serveddatetime"
             }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
           }
         }
       },
       "actions": {
+        "Get_the_service": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_courtservices",
+              "recordId": "@triggerOutputs()?['body/appbase_courtserviceid']",
+              "$select": "appbase_servicestatus,appbase_serveddatetime,_appbase_responsedeadline_value,_appbase_partyserved_value,_appbase_adjudicationcase_value"
+            }
+          }
+        },
         "Is_it_served_with_no_response_deadline": {
           "type": "If",
-          "runAfter": {},
+          "runAfter": {
+            "Get_the_service": [
+              "Succeeded"
+            ]
+          },
           "expression": {
             "and": [
               {
                 "equals": [
-                  "@triggerOutputs()?['body/appbase_servicestatus']",
+                  "@outputs('Get_the_service')?['body/appbase_servicestatus']",
                   147130012
                 ]
               },
               {
                 "equals": [
-                  "@triggerOutputs()?['body/_appbase_responsedeadline_value']",
+                  "@outputs('Get_the_service')?['body/_appbase_responsedeadline_value']",
                   "@null"
                 ]
               },
               {
                 "not": {
                   "equals": [
-                    "@triggerOutputs()?['body/appbase_serveddatetime']",
+                    "@outputs('Get_the_service')?['body/appbase_serveddatetime']",
                     "@null"
                   ]
                 }
@@ -85,7 +112,7 @@
                 "authentication": "@parameters('$authentication')",
                 "parameters": {
                   "entityName": "appbase_adjudicationcases",
-                  "recordId": "@triggerOutputs()?['body/_appbase_adjudicationcase_value']",
+                  "recordId": "@outputs('Get_the_service')?['body/_appbase_adjudicationcase_value']",
                   "$select": "appbase_adjudicationcaseid",
                   "$expand": "appbase_CaseType($select=appbase_responseperioddays)"
                 }
@@ -116,13 +143,13 @@
                 "authentication": "@parameters('$authentication')",
                 "parameters": {
                   "entityName": "appbase_adjudicationdeadlines",
-                  "item/appbase_name": "@{concat('Response due: ', triggerOutputs()?['body/_appbase_partyserved_value@OData.Community.Display.V1.FormattedValue'])}",
+                  "item/appbase_name": "@{concat('Response due: ', outputs('Get_the_service')?['body/_appbase_partyserved_value@OData.Community.Display.V1.FormattedValue'])}",
                   "item/appbase_deadlinetype": 147130189,
                   "item/appbase_rule": "@{concat(string(outputs('Response_period_days')), ' days after service')}",
-                  "item/appbase_duedate": "@{formatDateTime(addDays(formatDateTime(triggerOutputs()?['body/appbase_serveddatetime'], 'yyyy-MM-dd'), int(outputs('Response_period_days'))), 'yyyy-MM-dd')}",
+                  "item/appbase_duedate": "@{formatDateTime(addDays(formatDateTime(outputs('Get_the_service')?['body/appbase_serveddatetime'], 'yyyy-MM-dd'), int(outputs('Response_period_days'))), 'yyyy-MM-dd')}",
                   "item/appbase_deadlinestatus": 147130199,
-                  "item/appbase_AdjudicationCase@odata.bind": "/appbase_adjudicationcases(@{triggerOutputs()?['body/_appbase_adjudicationcase_value']})",
-                  "item/appbase_ResponsibleParty@odata.bind": "/appbase_adjudicationparties(@{triggerOutputs()?['body/_appbase_partyserved_value']})",
+                  "item/appbase_AdjudicationCase@odata.bind": "/appbase_adjudicationcases(@{outputs('Get_the_service')?['body/_appbase_adjudicationcase_value']})",
+                  "item/appbase_ResponsibleParty@odata.bind": "/appbase_adjudicationparties(@{outputs('Get_the_service')?['body/_appbase_partyserved_value']})",
                   "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
                 }
               },

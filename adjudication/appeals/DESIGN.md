@@ -62,7 +62,7 @@ Issues, preliminary questions and review petitions look up the case, and their r
 
 ## Instructions become action items
 
-The flow **Appeals - Create Action Items for Instructions** runs when a decision's status changes. When it becomes Issued, the flow creates one Core Action Item regarding each active instruction on the decision's findings, owned by the decision's owner and due when the instruction is. It checks first, so an instruction never gets a second action item, even if the decision is issued again. Instruction has activities enabled for that. The flow uses Core's Dataverse connection reference, so it runs once a connection is picked and it's turned on.
+The flow **Appeals - Create Action Items for Instructions** runs when a decision's status changes. When it becomes Issued, the flow creates one Core Action Item regarding each active instruction on the decision's findings, owned by the decision's owner and due on the instruction's due date, at 22:00 UTC (5 or 6 p.m. Eastern). It checks first, so an instruction never gets a second action item, even if the decision is issued again. Instruction has activities enabled for that. The flow uses Core's Dataverse connection reference, so it runs once a connection is picked and it's turned on.
 
 ## Security roles
 

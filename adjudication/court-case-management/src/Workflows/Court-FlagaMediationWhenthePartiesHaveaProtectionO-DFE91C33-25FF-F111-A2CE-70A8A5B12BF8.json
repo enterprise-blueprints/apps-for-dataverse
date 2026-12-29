@@ -91,7 +91,7 @@
                 ]
               },
               "inputs": {
-                "from": "@outputs('List_the_case's_parties')?['body/value']",
+                "from": "@outputs('List_the_case''s_parties')?['body/value']",
                 "select": "@concat('appbase_ProtectedParty/_appbase_person_value eq ', item()?['_appbase_person_value'], ' or appbase_RestrainedParty/_appbase_person_value eq ', item()?['_appbase_person_value'])"
               }
             },

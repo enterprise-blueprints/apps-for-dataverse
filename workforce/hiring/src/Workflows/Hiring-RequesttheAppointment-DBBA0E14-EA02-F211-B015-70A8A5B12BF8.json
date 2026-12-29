@@ -41,6 +41,12 @@
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_candidateresponse"
             }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
           }
         }
       },
@@ -80,7 +86,7 @@
                 "parameters": {
                   "entityName": "appbase_hrcandidates",
                   "recordId": "@triggerOutputs()?['body/_appbase_hrcandidate_value']",
-                  "$select": "_appbase_person_value"
+                  "$select": "appbase_name,_appbase_person_value"
                 }
               }
             },
@@ -131,7 +137,7 @@
                 }
               }
             },
-            "Request_the_appointment": {
+            "List_this_offer's_appointments": {
               "type": "OpenApiConnection",
               "runAfter": {
                 "Find_an_appointment_action_type": [
@@ -142,29 +148,67 @@
                 "host": {
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "CreateRecord"
+                  "operationId": "ListRecords"
                 },
                 "authentication": "@parameters('$authentication')",
                 "parameters": {
                   "entityName": "appbase_personnelactions",
-                  "item/appbase_name": "@{concat('Appointment - ', triggerOutputs()?['body/_appbase_hrcandidate_value@OData.Community.Display.V1.FormattedValue'])}",
-                  "item/appbase_Employee@odata.bind": "/contacts(@{outputs('Get_the_candidate')?['body/_appbase_person_value']})",
-                  "item/appbase_ActionType@odata.bind": "/appbase_personnelactiontypes(@{first(outputs('Find_an_appointment_action_type')?['body/value'])?['appbase_personnelactiontypeid']})",
-                  "item/appbase_actionsource": 147130042,
-                  "item/appbase_actionstatus": 147130016,
-                  "item/appbase_effectivedate": "@{coalesce(triggerOutputs()?['body/appbase_actualstartdate'], triggerOutputs()?['body/appbase_proposedstartdate'], formatDateTime(utcNow(), 'yyyy-MM-dd'))}",
-                  "item/appbase_requestedon": "@{formatDateTime(utcNow(), 'yyyy-MM-dd')}",
-                  "item/appbase_ToPosition@odata.bind": "@{if(empty(outputs('Get_the_application's_requisition')?['body/appbase_HRRequisition/_appbase_position_value']), null, concat('/appbase_positions(', outputs('Get_the_application's_requisition')?['body/appbase_HRRequisition/_appbase_position_value'], ')'))}",
-                  "item/appbase_ToOrganizationUnit@odata.bind": "@{if(empty(triggerOutputs()?['body/_appbase_organizationunit_value']), null, concat('/appbase_organizationunits(', triggerOutputs()?['body/_appbase_organizationunit_value'], ')'))}",
-                  "item/appbase_ToPayGrade@odata.bind": "@{if(empty(triggerOutputs()?['body/_appbase_paygrade_value']), null, concat('/appbase_paygrades(', triggerOutputs()?['body/_appbase_paygrade_value'], ')'))}",
-                  "item/appbase_ToLocation@odata.bind": "@{if(empty(triggerOutputs()?['body/_appbase_worklocation_value']), null, concat('/appbase_locations(', triggerOutputs()?['body/_appbase_worklocation_value'], ')'))}",
-                  "item/appbase_tosalary": "@triggerOutputs()?['body/appbase_offeredsalary']",
-                  "item/appbase_toemploymenttype": "@triggerOutputs()?['body/appbase_employmenttype']",
-                  "item/appbase_SelectionDecision@odata.bind": "@{if(empty(triggerOutputs()?['body/_appbase_hrselectiondecision_value']), null, concat('/appbase_hrselectiondecisions(', triggerOutputs()?['body/_appbase_hrselectiondecision_value'], ')'))}",
-                  "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                  "$select": "appbase_personnelactionid",
+                  "$top": 1,
+                  "$filter": "_appbase_employee_value eq @{outputs('Get_the_candidate')?['body/_appbase_person_value']} and appbase_actionsource eq 147130042 and appbase_actionstatus ne 147130021 and _appbase_selectiondecision_value eq @{coalesce(triggerOutputs()?['body/_appbase_hrselectiondecision_value'], 'null')} and createdon ge @{triggerOutputs()?['body/createdon']}"
+                }
+              }
+            },
+            "Is_there_none_yet": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@length(outputs('List_this_offer''s_appointments')?['body/value'])",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Request_the_appointment": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_personnelactions",
+                      "item/appbase_name": "@{concat('Appointment - ', outputs('Get_the_candidate')?['body/appbase_name'])}",
+                      "item/appbase_Employee@odata.bind": "/contacts(@{outputs('Get_the_candidate')?['body/_appbase_person_value']})",
+                      "item/appbase_ActionType@odata.bind": "/appbase_personnelactiontypes(@{first(outputs('Find_an_appointment_action_type')?['body/value'])?['appbase_personnelactiontypeid']})",
+                      "item/appbase_actionsource": 147130042,
+                      "item/appbase_actionstatus": 147130016,
+                      "item/appbase_effectivedate": "@{coalesce(triggerOutputs()?['body/appbase_actualstartdate'], triggerOutputs()?['body/appbase_proposedstartdate'], formatDateTime(utcNow(), 'yyyy-MM-dd'))}",
+                      "item/appbase_requestedon": "@{formatDateTime(utcNow(), 'yyyy-MM-dd')}",
+                      "item/appbase_ToPosition@odata.bind": "@if(empty(outputs('Get_the_application''s_requisition')?['body/appbase_HRRequisition/_appbase_position_value']), null, concat('/appbase_positions(', outputs('Get_the_application''s_requisition')?['body/appbase_HRRequisition/_appbase_position_value'], ')'))",
+                      "item/appbase_ToOrganizationUnit@odata.bind": "@if(empty(triggerOutputs()?['body/_appbase_organizationunit_value']), null, concat('/appbase_organizationunits(', triggerOutputs()?['body/_appbase_organizationunit_value'], ')'))",
+                      "item/appbase_ToPayGrade@odata.bind": "@if(empty(triggerOutputs()?['body/_appbase_paygrade_value']), null, concat('/appbase_paygrades(', triggerOutputs()?['body/_appbase_paygrade_value'], ')'))",
+                      "item/appbase_ToLocation@odata.bind": "@if(empty(triggerOutputs()?['body/_appbase_worklocation_value']), null, concat('/appbase_locations(', triggerOutputs()?['body/_appbase_worklocation_value'], ')'))",
+                      "item/appbase_tosalary": "@triggerOutputs()?['body/appbase_offeredsalary']",
+                      "item/appbase_toemploymenttype": "@triggerOutputs()?['body/appbase_employmenttype']",
+                      "item/appbase_SelectionDecision@odata.bind": "@if(empty(triggerOutputs()?['body/_appbase_hrselectiondecision_value']), null, concat('/appbase_hrselectiondecisions(', triggerOutputs()?['body/_appbase_hrselectiondecision_value'], ')'))",
+                      "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                    }
+                  },
+                  "description": "Owned by the offer's owner."
                 }
               },
-              "description": "Owned by the offer's owner."
+              "runAfter": {
+                "List_this_offer's_appointments": [
+                  "Succeeded"
+                ]
+              }
             }
           },
           "else": {

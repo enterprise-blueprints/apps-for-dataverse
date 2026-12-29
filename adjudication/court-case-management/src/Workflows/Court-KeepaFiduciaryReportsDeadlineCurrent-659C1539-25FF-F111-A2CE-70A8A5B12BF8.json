@@ -41,18 +41,45 @@
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_duedate,appbase_fileddate"
             }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
           }
         }
       },
       "actions": {
+        "Get_the_report": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_courtfiduciaryreports",
+              "recordId": "@triggerOutputs()?['body/appbase_courtfiduciaryreportid']",
+              "$select": "appbase_reporttype,appbase_duedate,appbase_fileddate,_appbase_deadline_value,_appbase_fiduciary_value,_appbase_adjudicationcase_value"
+            }
+          }
+        },
         "Does_it_have_a_deadline": {
           "type": "If",
-          "runAfter": {},
+          "runAfter": {
+            "Get_the_report": [
+              "Succeeded"
+            ]
+          },
           "expression": {
             "and": [
               {
                 "equals": [
-                  "@triggerOutputs()?['body/_appbase_deadline_value']",
+                  "@outputs('Get_the_report')?['body/_appbase_deadline_value']",
                   "@null"
                 ]
               }
@@ -71,14 +98,14 @@
                 "authentication": "@parameters('$authentication')",
                 "parameters": {
                   "entityName": "appbase_adjudicationdeadlines",
-                  "item/appbase_name": "@{concat(triggerOutputs()?['body/appbase_reporttype@OData.Community.Display.V1.FormattedValue'], ' due: ', triggerOutputs()?['body/_appbase_fiduciary_value@OData.Community.Display.V1.FormattedValue'])}",
+                  "item/appbase_name": "@{concat(coalesce(outputs('Get_the_report')?['body/appbase_reporttype@OData.Community.Display.V1.FormattedValue'], 'Report'), ' due: ', outputs('Get_the_report')?['body/_appbase_fiduciary_value@OData.Community.Display.V1.FormattedValue'])}",
                   "item/appbase_deadlinetype": 147130194,
                   "item/appbase_rule": "Fiduciary report",
-                  "item/appbase_duedate": "@triggerOutputs()?['body/appbase_duedate']",
-                  "item/appbase_metdate": "@triggerOutputs()?['body/appbase_fileddate']",
-                  "item/appbase_deadlinestatus": "@if(equals(triggerOutputs()?['body/appbase_fileddate'], null), 147130199, 147130200)",
-                  "item/appbase_AdjudicationCase@odata.bind": "/appbase_adjudicationcases(@{triggerOutputs()?['body/_appbase_adjudicationcase_value']})",
-                  "item/appbase_ResponsibleParty@odata.bind": "/appbase_adjudicationparties(@{triggerOutputs()?['body/_appbase_fiduciary_value']})",
+                  "item/appbase_duedate": "@outputs('Get_the_report')?['body/appbase_duedate']",
+                  "item/appbase_metdate": "@outputs('Get_the_report')?['body/appbase_fileddate']",
+                  "item/appbase_deadlinestatus": "@if(equals(outputs('Get_the_report')?['body/appbase_fileddate'], null), 147130199, 147130200)",
+                  "item/appbase_AdjudicationCase@odata.bind": "/appbase_adjudicationcases(@{outputs('Get_the_report')?['body/_appbase_adjudicationcase_value']})",
+                  "item/appbase_ResponsibleParty@odata.bind": "/appbase_adjudicationparties(@{outputs('Get_the_report')?['body/_appbase_fiduciary_value']})",
                   "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
                 }
               },
@@ -101,7 +128,7 @@
                 "parameters": {
                   "entityName": "appbase_courtfiduciaryreports",
                   "recordId": "@triggerOutputs()?['body/appbase_courtfiduciaryreportid']",
-                  "item/appbase_Deadline@odata.bind": "/appbase_adjudicationdeadlines(@{body('Create_the_report's_deadline')?['appbase_adjudicationdeadlineid']})"
+                  "item/appbase_Deadline@odata.bind": "/appbase_adjudicationdeadlines(@{body('Create_the_report''s_deadline')?['appbase_adjudicationdeadlineid']})"
                 }
               }
             }
@@ -120,10 +147,10 @@
                   "authentication": "@parameters('$authentication')",
                   "parameters": {
                     "entityName": "appbase_adjudicationdeadlines",
-                    "recordId": "@triggerOutputs()?['body/_appbase_deadline_value']",
-                    "item/appbase_duedate": "@triggerOutputs()?['body/appbase_duedate']",
-                    "item/appbase_metdate": "@triggerOutputs()?['body/appbase_fileddate']",
-                    "item/appbase_deadlinestatus": "@if(equals(triggerOutputs()?['body/appbase_fileddate'], null), 147130199, 147130200)"
+                    "recordId": "@outputs('Get_the_report')?['body/_appbase_deadline_value']",
+                    "item/appbase_duedate": "@outputs('Get_the_report')?['body/appbase_duedate']",
+                    "item/appbase_metdate": "@outputs('Get_the_report')?['body/appbase_fileddate']",
+                    "item/appbase_deadlinestatus": "@if(equals(outputs('Get_the_report')?['body/appbase_fileddate'], null), 147130199, 147130200)"
                   }
                 }
               }

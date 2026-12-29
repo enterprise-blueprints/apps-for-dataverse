@@ -26,3 +26,7 @@
 ### Changed
 - The 34 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 
+### Fixed
+- Court - Flag a Mediation When the Parties Have a Protection Order, Court - Keep a Fiduciary Report's Deadline Current, and Court - Set the Case's Disposition When Its Last Claim Is Disposed Of turn on. Apostrophes in their step names had broken their expressions.
+- The two flows that update Next Event Date work when a case has no scheduled hearing.
+- Court - Set the Response Deadline When Papers Are Served and Court - Keep a Fiduciary Report's Deadline Current name the deadline after the party, and quick changes to a record no longer make a second deadline.

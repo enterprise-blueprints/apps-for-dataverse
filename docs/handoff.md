@@ -13,22 +13,17 @@ Where the work stood on December 28, 2026, at commit 233f08d, for whoever picks 
 
 ## Not tested yet
 
-- **The flows still off in the table below have never run,** and seven of them need [fixes](backlog.md#open-items) before they'll turn on.
 - **Nobody has opened the EEO and Misconduct apps on screen.** The forms, views and navigation were only checked through imports and the Web API, so look through both apps in APP BASE - DOMAINS.
 
 ## By hand: turning on the flows
 
-On in APP BASE - DOMAINS, and tested: the Workforce foundation's two flows, Misconduct's four, EEO's three, and Investigations' flow, which adds assigned agents to the case team. These are off:
+On in APP BASE - DOMAINS, and tested: the flows of the Workforce foundation (2), Misconduct (4), EEO (3), Investigations (1), the Adjudication foundation (5), Appeals (1), Court Case Management (9) and Hiring (1). One is still off:
 
 | Solution | Flows off | Design notes |
 | --- | --- | --- |
-| Hiring | 1, Request the Appointment | [Changelog](../workforce/hiring/CHANGELOG.md) |
-| Adjudication foundation | 5 | [Adjudication foundation](../foundation/adjudication/DESIGN.md) |
-| Appeals | 1 | [Appeals](../adjudication/appeals/DESIGN.md) |
-| Court Case Management | 9 | [Court Case Management](../adjudication/court-case-management/DESIGN.md) |
 | Knowledge Management | 1, List SharePoint Content | [Open items](backlog.md#open-items) |
 
-- **In APP BASE - DOMAINS,** Core's Dataverse connection reference already has a connection, so the first four rows need only their fixes and turning on. Knowledge Management's flow still needs a SharePoint connection, which someone has to sign in to make.
+- **Knowledge Management's flow** needs a SharePoint connection, which someone has to sign in to make.
 - **In the other environments,** neither connection reference has a connection. Pick one there before turning on a flow.
 - In another environment, turn on the Workforce foundation's flows before Hiring's, Misconduct's or EEO's, because those three request personnel actions that the foundation's flows then handle. [Cloud flows](building.md#cloud-flows) says how to turn flows on and read their runs.
 
@@ -40,13 +35,13 @@ On in APP BASE - DOMAINS, and tested: the Workforce foundation's two flows, Misc
 2. **The Adjudication and Workforce foundations.** Neither has been released.
 3. **The modules on them:** Appeals and Court Case Management, then Positions, Personnel, Hiring, Time, Travel & Expenses, Misconduct and EEO.
 
-Other solutions with unreleased changes show up in `status`. Look through the apps and test the flows before releasing the modules that have them.
+Other solutions with unreleased changes show up in `status`. Look through the apps before releasing the modules that have them.
 
 ## What to do next
 
 The maintainer picks. This is the suggested order:
 
-1. Look through the EEO and Misconduct apps, then fix and test the flows in the table above. The [time zone setting](proposals/time-zone-setting.md) for flows is on hold.
+1. Look through the EEO and Misconduct apps. The [time zone setting](proposals/time-zone-setting.md) for flows is on hold.
 2. Release, in the order above.
 3. Propose Records Management and AI Assistance, step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work).
 4. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.

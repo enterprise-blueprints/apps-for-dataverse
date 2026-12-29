@@ -71,9 +71,30 @@
             ]
           },
           "actions": {
-            "List_the_hearing's_open_interpreter_requests": {
+            "Get_the_hearing": {
               "type": "OpenApiConnection",
               "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adjudicationhearings",
+                  "recordId": "@triggerOutputs()?['body/appbase_adjudicationhearingid']",
+                  "$select": "appbase_hearingstatus"
+                }
+              }
+            },
+            "List_the_hearing's_open_interpreter_requests": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Get_the_hearing": [
+                  "Succeeded"
+                ]
+              },
               "inputs": {
                 "host": {
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
@@ -95,7 +116,7 @@
                   "Succeeded"
                 ]
               },
-              "foreach": "@outputs('List_the_hearing's_open_interpreter_requests')?['body/value']",
+              "foreach": "@outputs('List_the_hearing''s_open_interpreter_requests')?['body/value']",
               "actions": {
                 "Cancel_the_request": {
                   "type": "OpenApiConnection",
@@ -111,7 +132,7 @@
                       "entityName": "appbase_adjudicationinterpreterrequests",
                       "recordId": "@items('For_each_request')?['appbase_adjudicationinterpreterrequestid']",
                       "item/appbase_interpreterstatus": 147130251,
-                      "item/appbase_outcomenotes": "@{concat('The hearing was ', toLower(triggerOutputs()?['body/appbase_hearingstatus@OData.Community.Display.V1.FormattedValue']), '.')}"
+                      "item/appbase_outcomenotes": "@{concat('The hearing was ', toLower(outputs('Get_the_hearing')?['body/appbase_hearingstatus@OData.Community.Display.V1.FormattedValue']), '.')}"
                     }
                   }
                 }

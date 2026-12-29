@@ -41,6 +41,12 @@
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_decisionstatus"
             }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
           }
         }
       },
@@ -162,9 +168,9 @@
                               "entityName": "appbase_actionitems",
                               "item/subject": "@{concat('Instruction: ', items('Apply_to_each_instruction')?['appbase_name'])}",
                               "item/description": "@items('Apply_to_each_instruction')?['appbase_requiredaction']",
-                              "item/scheduledend": "@items('Apply_to_each_instruction')?['appbase_duedate']",
+                              "item/scheduledend": "@if(empty(items('Apply_to_each_instruction')?['appbase_duedate']), null, concat(formatDateTime(items('Apply_to_each_instruction')?['appbase_duedate'], 'yyyy-MM-dd'), 'T22:00:00Z'))",
                               "item/regardingobjectid_appbase_appealinstruction_appbase_actionitem@odata.bind": "/appbase_appealinstructions(@{items('Apply_to_each_instruction')?['appbase_appealinstructionid']})",
-                              "item/ownerid@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
+                              "item/ownerid_appbase_actionitem@odata.bind": "/@{triggerOutputs()?['body/_ownerid_type']}(@{triggerOutputs()?['body/_ownerid_value']})"
                             }
                           },
                           "description": "One action item regarding the instruction, owned by the decision's owner, due when the instruction is."

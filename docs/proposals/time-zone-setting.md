@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Dataverse notes](../dataverse-notes.md) · [Date-only columns](date-only-columns.md)
 
-**Proposed December 29, 2026, and on hold.** The maintainer wants to think about it more, so nothing is built. Two of the ten flows can be corrected without the setting; the [backlog](../backlog.md#open-items) says how.
+**Proposed December 29, 2026, and on hold.** The maintainer wants to think about it more, so nothing is built. Since then, all ten flows have been turned on and tested in APP BASE - DOMAINS. Two of them got their dates right without the setting: End Access Restrictions now runs at 11:00 UTC, and Appeals' action items are due at 22:00 UTC. That leaves eight, so questions 4 to 6 are settled, and the rest of this page describes the flows as they were.
 
 A flow runs on UTC, not on the agency's clock. When a flow needs today's date, or the date papers were served, it takes the UTC date, and in the evening in the United States that's already tomorrow. This proposal adds one setting to Core that holds the agency's time zone, and changes ten flows to use it.
 

@@ -19,6 +19,9 @@
 ### Removed
 - **Breaking:** the ten Court Case tables (Court Case, Court Case Decision, Court Case Docket Entry, Court Case Filing, Court Case Hearing, Court Case Order, Court Case Party, Court Case Representation, Court Case Work Item and Court Session), their fourteen choices, the Court Case Management app and its sample data. The Adjudication Foundation's tables replace them, and work items become Core Action Items regarding the case. No agency used the module, so there's no migration; an installation that has court case records should export them before removing the old solution.
 
+### Fixed
+- Appeals - Create Action Items for Instructions makes each action item due at 22:00 UTC on the instruction's due date, which is that same date everywhere in the 50 states. It also gives the action item its owner, and runs one at a time, so issuing a decision twice quickly doesn't make two.
+
 ## [1.3.1.0] - 2026-05-06
 
 ### Added

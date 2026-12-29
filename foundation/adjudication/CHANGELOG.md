@@ -30,3 +30,9 @@
 ### Changed
 - The 33 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 - Case Order no longer tracks compliance itself. Its Compliance Details, Compliance Due Date, Compliance Status and Responsible Party columns are gone, and the order's conditions take their place. The sample order to pay the judgment in Johnson v. Chen is now a Payment condition.
+
+### Fixed
+- Adjudication - Apply an Access Restriction, Adjudication - Cancel Interpreter Requests When a Hearing Is Called Off, and Adjudication - List Who's Expected at a New Hearing turn on. Apostrophes in their step names had broken their expressions.
+- Adjudication - Apply an Access Restriction changes a case's Case Access only for a restriction on the whole case. A restriction on one filing used to mark a case Public when its Case Access had been set by hand. It also runs one at a time.
+- Adjudication - End Access Restrictions on Their Scheduled End Date runs at 11:00 UTC, not 05:00, so restrictions no longer end the evening before in US time zones.
+- Adjudication - Cancel Interpreter Requests When a Hearing Is Called Off writes how the hearing was called off in the request's Outcome Notes.

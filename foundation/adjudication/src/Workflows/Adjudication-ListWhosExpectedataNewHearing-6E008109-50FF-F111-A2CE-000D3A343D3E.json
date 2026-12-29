@@ -69,7 +69,7 @@
               "Succeeded"
             ]
           },
-          "foreach": "@outputs('List_the_case's_current_parties')?['body/value']",
+          "foreach": "@outputs('List_the_case''s_current_parties')?['body/value']",
           "actions": {
             "Add_an_expected_appearance": {
               "type": "OpenApiConnection",

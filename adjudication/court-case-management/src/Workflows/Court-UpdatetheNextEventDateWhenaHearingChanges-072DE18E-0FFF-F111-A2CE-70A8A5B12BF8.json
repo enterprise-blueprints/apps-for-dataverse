@@ -41,6 +41,12 @@
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_adjudicationcase,appbase_scheduleddatetime,appbase_hearingstatus,statecode"
             }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
           }
         }
       },
@@ -121,7 +127,7 @@
                 ]
               },
               "description": "Each upcoming date in ticks, so the earliest is the smallest.",
-              "inputs": "@union(body('Their_effective_dates'), if(empty(outputs('List_the_next_scheduled_hearing')?['body/value']), createArray(), createArray(ticks(first(outputs('List_the_next_scheduled_hearing')?['body/value'])?['appbase_scheduleddatetime']))))"
+              "inputs": "@union(body('Their_effective_dates'), if(empty(outputs('List_the_next_scheduled_hearing')?['body/value']), json('[]'), createArray(ticks(first(outputs('List_the_next_scheduled_hearing')?['body/value'])?['appbase_scheduleddatetime']))))"
             },
             "Set_the_case's_next_event_date": {
               "type": "OpenApiConnection",
