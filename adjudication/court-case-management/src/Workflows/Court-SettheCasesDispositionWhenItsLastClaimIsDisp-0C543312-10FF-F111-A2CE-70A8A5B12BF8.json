@@ -55,6 +55,14 @@
                   "@triggerOutputs()?['body/statecode']",
                   0
                 ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/appbase_dispositiontype']",
+                    "@null"
+                  ]
+                }
               }
             ]
           },

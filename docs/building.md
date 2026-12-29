@@ -98,7 +98,7 @@ A cloud flow is a solution component like a table: the sync writes it to `src/Wo
 - **All flows run as the connection's user,** so that user needs the roles every module's flows need, and shares its request limits across them. A service account is the usual choice.
 - **Name flows** `<Module> - <What it does>`, like roles.
 - **A connection needs someone to sign in,** so a script can't make one. Importing in the maker portal asks for a connection for each connection reference, then turns the flows on. An import that can't do that, such as `pac solution import` into an environment with no connection, leaves them off: open the solution, pick a connection for each connection reference, and turn the flows on. Once there's a connection, a script can turn a flow on by setting its `statecode` to 1, which checks the flow the way the designer does. A flow runs as its connection's user, so choose one who has the rights the flow needs.
-- **Test what the flow does,** not only that it saved. `check_roles.py investigations` assigns the test user to a case and checks that the assignment flow gives it the case, then ends the assignment and checks that the case goes away. It skips that check while the flow is off.
+- **Test what the flow does,** not only that it saved. `check_roles.py investigations` assigns the test user to a case and checks that the assignment flow gives it the case, then ends the assignment and checks that the case goes away. It skips that check while the flow is off. The role checks also add records to sample cases, which sets off any flow that's on, so check afterwards that no sample record kept a change.
 - **When a flow fails or won't turn on,** look in the [Dataverse notes](dataverse-notes.md#cloud-flows).
 
 ## Removing things

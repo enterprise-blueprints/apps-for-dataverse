@@ -29,4 +29,5 @@
 ### Fixed
 - Court - Flag a Mediation When the Parties Have a Protection Order, Court - Keep a Fiduciary Report's Deadline Current, and Court - Set the Case's Disposition When Its Last Claim Is Disposed Of turn on. Apostrophes in their step names had broken their expressions.
 - The two flows that update Next Event Date work when a case has no scheduled hearing.
+- Court - Set the Case's Disposition When Its Last Claim Is Disposed Of waits until a disposition has a type. One with no type used to clear the case's Disposition Type.
 - Court - Set the Response Deadline When Papers Are Served and Court - Keep a Fiduciary Report's Deadline Current name the deadline after the party, and quick changes to a record no longer make a second deadline.
