@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- The 26 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 - Program table, Program Type choice and program sample records moved to Core. Service still looks up Program, now in Core. Install App Base - Core 1.3.0.0 before upgrading, so the Program table and its records move to Core instead of being removed.
 
 ## [1.2.1.0] - 2026-05-06

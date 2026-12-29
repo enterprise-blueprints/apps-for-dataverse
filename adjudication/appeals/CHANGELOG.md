@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- The 7 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 - **Breaking:** renamed from Court Case Management to Appeals, for agency appeals boards, administrative law judge hearing offices and appellate courts. The solution's unique name changed from `appbase_courtcasemanagement` to `appbase_appeals`, its display name to "App Base - Appeals", and its folder from `government/court-case-management` to `government/appeals`. Dataverse treats a new unique name as a different solution, so an existing Court Case Management installation can't upgrade in place. Trial courts will get their own Court Case Management module on the same foundation.
 - Appeals now requires the Adjudication Foundation, which holds the cases, parties, filings, docket, hearings, motions, orders, decisions and adjudicators every forum shares, and Core 1.5.0.0.
 

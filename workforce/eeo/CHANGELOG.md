@@ -13,5 +13,8 @@
 - The EEO app.
 - Security roles: EEO - Specialist, EEO - Investigator, EEO - Decision Writer, EEO - Director.
 
+### Changed
+- The 46 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
+
 ### Fixed
 - EEO - Request the Personnel Action for Relief names the action after its type, and runs one at a time, so quick changes no longer request a second one.

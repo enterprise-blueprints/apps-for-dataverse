@@ -7,6 +7,9 @@
 - Choice: Overtime Type. Time off uses the Workforce foundation's Leave Type, so the module now requires the Workforce foundation 1.0.0.0.
 - Sample data: HR Administration's 9 time off requests, 59 time off entries and 12 overtime entries.
 
+### Changed
+- The 38 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
+
 ## [1.2.1.0] - 2026-05-06
 
 ### Added

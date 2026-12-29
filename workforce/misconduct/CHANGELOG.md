@@ -13,6 +13,9 @@
 - The Misconduct app.
 - Security roles: Misconduct - Anti-Harassment Coordinator, Misconduct - Fact-Finder, Misconduct - Manager, Misconduct - Employee Relations Specialist.
 
+### Changed
+- The 35 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
+
 ### Fixed
 - Misconduct - Request the Personnel Action for Discipline names the action after its type and employee.
 - Misconduct - Ask the Manager for a Decision and Misconduct - Request the Personnel Action for Discipline run one at a time, so quick changes no longer create a second record.
