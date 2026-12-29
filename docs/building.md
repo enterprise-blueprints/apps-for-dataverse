@@ -82,6 +82,7 @@ Dataverse starts every new role with nine privileges of its own, such as reading
 An administrator sees everything, so a role can only be tested as someone else. The test user is an application user: an app registration added to the environment, which needs no license.
 
 - **Run the checks** with `python .scripts/dataverse/check_roles.py core` (in CORE) or `python .scripts/dataverse/check_roles.py investigations` (in DOMAINS, with Investigations' sample data); `appeals`, `courts` and `family` check the Adjudication foundation's roles with each module's, in DOMAINS with their sample data; `family` covers Court Case Management's family and probate tables, and `access` covers the foundation's appearances, interpreter and accommodation requests, access restrictions and internal notes. `workforce` checks the Workforce foundation's roles with Positions' and Personnel's, in DOMAINS with their sample data. `misconduct` and `eeo` check those modules' roles and access teams, in DOMAINS with their sample data. Each one gives the test user one role at a time and checks what it can read, create, change and delete, along with access teams and sharing. It ends with how many checks passed, and removes the records it made.
+- **Run one set of checks at a time.** They all share one test user, and each one changes its roles. Don't load sample data while they run either, because some checks count records.
 - **Dataverse can serve old privileges for a while** after a role changes, and the delay varies from call to call, so a check can be denied by a role that allows it. The old privileges can allow too much as well as too little. Wrap each check in `eventually()`, which retries it for up to 90 seconds and counts a denial only when three calls in a row give it, so one stale denial can't pass a role that allows too much. `set_roles` can also wait until a list of tables is readable.
 - **When a module's roles change,** add checks for it to `check_roles.py`. `test_user.py` sets the test user's roles, adds it to access teams, shares records with it, and calls the Web API as it.
 - **The test identity** is in `.config/test-identity.json`, which git ignores. To set one up, create an app registration and a client secret with the Azure CLI (`az ad app create`, `az ad sp create`, `az ad app credential reset`), and fill in a copy of `.config/test-identity-template.json`. `TestUser` adds it to each environment the first time. The secret expires, so make a new one with `az ad app credential reset` when it does.
@@ -117,6 +118,7 @@ Order matters, and getting it wrong either fails or loses data.
 
   Dataverse keeps a deleted value's number on records it missed, with no label. The changelog entry should tell upgraders which values to move before they upgrade.
 - **A record moved to another table:** The data import adds and updates records but never deletes them. Delete the old records in each environment yourself.
+- **A whole module:** Export the solution first as a backup, and check that nothing outside it depends on it. Delete the app and site map, take every field but Name off the forms and publish. Then delete the tables, repeating until none are left, because they refer to each other. Delete the choices, icons and the solution last. Deleting only the solution leaves its tables and data behind.
 - **A table that's still used:** If another solution depends on it, the delete fails. Check `src/Other/Solution.xml` in the other modules first.
 
 ## Things that have gone wrong
@@ -125,6 +127,9 @@ Order matters, and getting it wrong either fails or loses data.
 - **`RemoveSolutionComponent` needs the table's MetadataId,** not the solution component's ID. `schema.remove_shells()` handles this.
 - **Syncing from inside `src` fails** with "file being used by another process", because the shell holds the folder open. A failed sync can leave `src` half empty, and the next sync then fails with a versioning error. Run `git checkout -- src` and sync again from the module folder.
 - **A reference that's still in use blocks an import.** For example, a subgrid on another table's form stops the import with "dependent component does not exist" once its table moves elsewhere. Remove the reference first.
+- **Two columns don't fit every form.** `forms.section()` makes two columns unless told otherwise, and Dataverse rejects that on quick create and card forms. Pass `columns=1` there.
+- **Changing the schema during an import** makes one of them fail. Wait for the import to finish before running a script that changes tables, or a sync.
+- **A new environment refuses `--async` imports at first,** with "Async operations are currently disabled". Import without `--async` until it accepts them.
 - **Every form has two files,** `<id>.xml` and `<id>_managed.xml`. Change both; the `forms.py` helpers do.
 - **A form rewritten under a new ID adds a second form** instead of replacing the first. `forms.quick_create()` keeps the existing ID, and `forms.main_form()` keeps the file.
 - **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.

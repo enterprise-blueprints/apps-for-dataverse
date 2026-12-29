@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-**Proposed and approved December 28, 2026.** The maintainer approved all seven decisions as written. Step 1 of the order of work is done: the conventions are in the [design conventions](../design-conventions.md#handoffs-between-domains), the folders moved, and the five solutions are removed. Event Management moved to `administrative/`, since it matches no library domain.
+**Proposed and approved December 28, 2026.** The maintainer approved all seven decisions as written. Steps 1 to 3 of the order of work are done. The [Workforce foundation](workforce-foundation.md) and [EEO and Misconduct](eeo-and-misconduct.md) have proposals of their own. For step 1, the conventions are in the [design conventions](../design-conventions.md#handoffs-between-domains), the folders moved, and the five solutions are removed. Event Management moved to `administrative/`, since it matches no library domain.
 
 Three domain modules are now built from the library: Investigations, Appeals and Court Case Management. Every other library domain has a module decided for it in the [backlog](../backlog.md#domains). Before building more, this proposal looks at the whole map, not one domain at a time. It asks where the records that domains hand to each other should live, where the library's shared patterns go, how the repository's business areas line up with the library's topics, and what happens to the modules that serve no domain.
 

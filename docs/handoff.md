@@ -1,0 +1,71 @@
+# Handoff
+
+[Backlog](backlog.md) · [Building and changing modules](building.md) · [Versions and releases](releasing.md) · [Design conventions](design-conventions.md)
+
+Where the work stood on December 28, 2026, at commit 233f08d, for whoever picks it up next. The [backlog](backlog.md) stays the list of open work, so update this page or remove it once it's out of date.
+
+## Where things stand
+
+- **Everything is on `main`.** No build work is waiting on another branch.
+- **Built, following the [domain alignment](proposals/domain-alignment.md):** the [Workforce foundation](../foundation/workforce/DESIGN.md), and [Positions](../workforce/positions/DESIGN.md), [Personnel](../workforce/personnel/DESIGN.md), [Misconduct](../workforce/misconduct/DESIGN.md) and [EEO](../workforce/eeo/DESIGN.md) on top of it. This finishes steps 1 to 3 of its [order of work](proposals/domain-alignment.md#6-order-of-work).
+- **Removed:** HR Administration, which Positions and Personnel replace, and Dispute Resolution, which EEO and Misconduct replace. Their source is in git history.
+- **Checked:** the role checks for Core, Workforce, Misconduct and EEO all pass, and EEO and Misconduct build and import without errors.
+
+## Not tested yet
+
+- **Misconduct's four flows and EEO's three have never run.** They're off.
+- **Nobody has opened the EEO and Misconduct apps on screen.** The forms, views and navigation were only checked through imports and the Web API, so look through both apps in APP BASE - DOMAINS.
+
+## By hand: turning on the flows
+
+Almost every flow is off in APP BASE - DOMAINS. Investigations' flow, which adds assigned agents to the case team, is the only one on.
+
+| Solution | Flows off | Design notes |
+| --- | --- | --- |
+| Workforce foundation | 2 | [Workforce foundation](../foundation/workforce/DESIGN.md) |
+| Hiring | 1, Request the Appointment | [Changelog](../workforce/hiring/CHANGELOG.md) |
+| Misconduct | 4 | [Misconduct](../workforce/misconduct/DESIGN.md) |
+| EEO | 3 | [EEO](../workforce/eeo/DESIGN.md) |
+| Adjudication foundation | 5 | [Adjudication foundation](../foundation/adjudication/DESIGN.md) |
+| Appeals | 1 | [Appeals](../adjudication/appeals/DESIGN.md) |
+| Court Case Management | 9 | [Court Case Management](../adjudication/court-case-management/DESIGN.md) |
+| Knowledge Management | 1, List SharePoint Content | [Open items](backlog.md#open-items) |
+
+- **In APP BASE - DOMAINS,** Core's Dataverse connection reference already has a connection, so the first seven rows only need turning on. Knowledge Management's flow still needs a SharePoint connection, which someone has to sign in to make.
+- **In the other environments,** neither connection reference has a connection. Pick one there before turning on a flow.
+- Turn on the Workforce foundation's flows before testing Hiring's, Misconduct's or EEO's, because those three request personnel actions that the foundation's flows then handle. [Cloud flows](building.md#cloud-flows) says how to turn flows on and read their runs.
+
+## Releasing
+
+`python .scripts/release.py status` lists what's waiting, and `check <module>` says what blocks one. [Versions and releases](releasing.md) has the steps. Release in this order, because a solution can only require released versions:
+
+1. **Core.** The solutions below require a newer Core than the released one.
+2. **The Adjudication and Workforce foundations.** Neither has been released.
+3. **The modules on them:** Appeals and Court Case Management, then Positions, Personnel, Hiring, Time, Travel & Expenses, Misconduct and EEO.
+
+Other solutions with unreleased changes show up in `status`. Look through the apps and test the flows before releasing the modules that have them.
+
+## What to do next
+
+The maintainer picks. This is the suggested order:
+
+1. Test the seven Misconduct and EEO flows, then the rest of the flows in the table above.
+2. Release, in the order above.
+3. Propose Records Management and AI Assistance, step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work).
+4. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.
+5. Build Court Case Management's [fourth round](proposals/court-case-management-third-round.md#later-rounds), assignment and appointment.
+6. Build the [second round](proposals/eeo-and-misconduct.md#second-round) of EEO and Misconduct.
+7. Offer the library the changes listed in the [backlog](backlog.md#library-changes), the [domain alignment](proposals/domain-alignment.md#7-library-changes) and the [EEO and Misconduct proposal](proposals/eeo-and-misconduct.md#library-changes).
+
+## Loose ends
+
+- Three examples in `ui-tools` still name Dispute Resolution: two in `backend/services/simulation_hydrator.py` and one in `QUICK_CREATE_IMPLEMENTATION.md`.
+- Wage, safety and general grievances, which Dispute Resolution also took, have no module, and the library has no domain for them.
+- EEO is built for a federal rule that applies to matters started on or after April 8, 2027. [Its design notes](../workforce/eeo/DESIGN.md) say how it handles earlier ones. Check the rule again before that date.
+
+## Working notes
+
+- **Nothing here has users to protect yet.** Tables and columns can be reworked, renamed or dropped to get the design right, in the modules or in the library. Mark removals **Breaking:** in the changelog all the same.
+- **Ground new features in real requirements,** such as those the library draws from agencies' requests for information, and not only in its list of records.
+- **The crosswalk script reads the library's data from `../public-sector-blueprints/data`,** the private checkout the library was built in. On December 28, 2026 that was the newest copy. The public library repository matches it, except that Court case management hasn't been published there, so links to `#courts` on the library site don't open that domain yet. To use another copy, pass `--library` or set `BLUEPRINTS_DATA`. A copy without Court case management can't refresh the courts crosswalk.
+- **`.config/environments.json` and `.config/test-identity.json` are local files** that git ignores. A new checkout needs both before the Dataverse scripts and role checks work; see [Before you start](building.md#before-you-start) and [Testing roles](building.md#testing-roles).

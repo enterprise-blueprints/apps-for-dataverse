@@ -4,6 +4,7 @@ Dataverse solutions for public sector agencies, continuing Microsoft's archived 
 
 - The solutions sit in four layers: `core/` is Core, `features/` holds the Shared features, and `foundation/` holds foundation solutions, which hold the records several domain modules in one business area share. The remaining top-level folders hold domain modules, grouped by business area, following the library's topics (`adjudication`, `oversight`, `public-services`, `workforce`, `financial`), with modules that match no library domain in `administrative` and `operations`. Each solution's unpacked source is in its `src` folder, with its `.cdsproj` alongside.
 - `docs/backlog.md` lists what's next. `docs/design-conventions.md` sets the rules for tables, columns, choices and layering. `docs/building.md` gives the build workflow and its pitfalls. `docs/releasing.md` covers versions and changelogs. `docs/crosswalks/` compares modules with the library. `site/` and `.scripts/site/build.py` generate the docs site from the solution source; GitHub Pages deploys it on each push to `main` (see the end of `docs/building.md`).
+- `docs/handoff.md` says where the work stood on December 28, 2026: what's untested, what blocks the releases and what to do next.
 - To change a module, use the `change-a-module` skill.
 
 Rules for working here:

@@ -55,6 +55,7 @@ DOCS = [
     ("building", "How to change a module: the build workflow, the helper scripts and the pitfalls."),
     ("releasing", "How versions are numbered and how a module is released."),
     ("backlog", "What's planned next, module by module."),
+    ("handoff", "Where the work stood on December 28, 2026, and how to pick it up."),
 ]
 
 
