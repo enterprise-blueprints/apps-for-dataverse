@@ -2,7 +2,7 @@
 
 [Backlog](backlog.md) · [Building and changing modules](building.md) · [Versions and releases](releasing.md) · [Design conventions](design-conventions.md)
 
-Where the work stood on December 28, 2026, at commit 233f08d, for whoever picks it up next. The [backlog](backlog.md) stays the list of open work, so update this page or remove it once it's out of date.
+Where the work stood on December 29, 2026, for whoever picks it up next. The [backlog](backlog.md) stays the list of open work, so update this page or remove it once it's out of date.
 
 ## Where things stand
 
@@ -39,15 +39,15 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 ## What to do next
 
-The maintainer picks. This is the suggested order:
+The main goal is to align the modules and the library with each other. Improvements to one module's app wait for later rounds, in the backlog's [open items](backlog.md#open-items). The maintainer picks. This is the suggested order:
 
-1. Decide whether people can be added to a misconduct report's access team directly, or only through access grants. The [time zone setting](proposals/time-zone-setting.md) for flows is on hold.
-2. Release, in the order above.
-3. Propose Records Management and AI Assistance, step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work).
-4. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.
-5. Build Court Case Management's [fourth round](proposals/court-case-management-third-round.md#later-rounds), assignment and appointment.
-6. Build the [second round](proposals/eeo-and-misconduct.md#second-round) of EEO and Misconduct.
-7. Offer the library the changes listed in the [backlog](backlog.md#library-changes), the [domain alignment](proposals/domain-alignment.md#7-library-changes) and the [EEO and Misconduct proposal](proposals/eeo-and-misconduct.md#library-changes).
+1. Propose Records Management and AI Assistance, step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work), then carry on down that order.
+2. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.
+3. Offer the library the changes listed in the [backlog](backlog.md#library-changes), the [domain alignment](proposals/domain-alignment.md#7-library-changes) and the [EEO and Misconduct proposal](proposals/eeo-and-misconduct.md#library-changes).
+4. Crosswalk the modules that have a domain but no crosswalk yet: Hiring, Positions, Personnel, Learning and Contact Center.
+5. Release, in the order above, whenever the maintainer wants to.
+
+Later: Court Case Management's [fourth round](proposals/court-case-management-third-round.md#later-rounds), assignment and appointment, and the [second round](proposals/eeo-and-misconduct.md#second-round) of EEO and Misconduct. The [time zone setting](proposals/time-zone-setting.md) for flows is on hold.
 
 ## Loose ends
 

@@ -4,6 +4,8 @@
 
 Apps for Dataverse is a public sector reference: working Dataverse apps for the domains in the [Enterprise Blueprints](https://enterprise-blueprints.github.io/) library. This list tracks open work. The first section lists what to do next, in a suggested order. The second holds known gaps and loose ends. The third collects field-level fixes for a later cleanup pass. The next two map the library's domains to this repository's modules, and the last lists changes to propose on the library side.
 
+The main goal now is to align the modules and the library with each other, and either side can change. Improvements to one module's app, such as search, forms and command buttons, wait for later rounds.
+
 Work happens at the table level first: which records each module has, compared with its library domain. Fixes to individual fields, such as a missing column, a lookup that points to the wrong table or wording that varies between modules, wait for the cleanup pass, so they're fixed consistently across modules rather than one at a time.
 
 ## Next
@@ -22,7 +24,7 @@ The maintainer picks from this list. When an item is finished, remove it here an
 | Item | Where | What would close it |
 | --- | --- | --- |
 | Seven tabs in the EEO and Misconduct apps haven't been opened on screen, and nobody has used either app with only one of its roles. The tabs are a request's Resolution Efforts, a proposed dismissal's Claims, an ADR session's Settlements, a settlement's Terms To Carry Out, a decision's Relief And Appeals, an inquiry's Statements and a corrective action decision's Discipline. | Misconduct, EEO | Open them in APP BASE - DOMAINS, and sign in as someone with one role. |
-| A misconduct report's Access tab lists the people on its access team and lets someone add a user there, which goes around the access grants that record who was given access and why. | Misconduct | Decide whether the list should be read-only. |
+| A misconduct report's Access tab lists the people on its access team and lets someone add a user there, which goes around the access grants that record who was given access and why. | Misconduct | Make the list read-only in a later round. Setting `disabled` on the grid doesn't do it: New User and Add user stay. It would take a command rule that hides those buttons, or removing the list and relying on Access Grants. |
 | Searching a list or lookup looks only at the name in 342 tables, so a case number or a person finds nothing. EEO and Misconduct are done. | Every module but EEO and Misconduct | Add each table's number and person columns with `forms.set_find_columns()`, starting with the tables people search most, such as cases, investigations and positions. |
 | Some forms list records whose tables aren't in the app, so New opens the full form instead of the quick create form. | Core, Financial Management, Investigations | Add the tables to each `AppModule.xml`: Core's credential assignments, after action reports, formal decisions, judicial districts, agreements, analyses, documents, impacts, risk items, legal amendments and legal cross references; Financial Management's request items, order lines and contract lines; and Investigations' action items and issues. |
 | Shift Scheduling's 4 date-only columns were changed to Date Only in its source files only, because it isn't installed in any APP BASE environment. | Shift Scheduling | Check them the next time it's imported. |
