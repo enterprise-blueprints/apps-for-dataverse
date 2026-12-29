@@ -1,15 +1,17 @@
 """Change date-only columns from User Local to Dataverse's Date Only behavior, and convert the dates already stored.
 
-    python .scripts/dataverse/convert_dates.py list FOUNDATION appbase_workforcefoundation
-    python .scripts/dataverse/convert_dates.py change FOUNDATION appbase_workforcefoundation
-    python .scripts/dataverse/convert_dates.py save DOMAINS appbase_workforcefoundation
-    python .scripts/dataverse/convert_dates.py convert DOMAINS appbase_workforcefoundation --before <file>
+    python .scripts/dataverse/convert_dates.py list core
+    python .scripts/dataverse/convert_dates.py change core CORE
+    python .scripts/dataverse/convert_dates.py save core DOMAINS
+    python .scripts/dataverse/convert_dates.py convert core DOMAINS --before <file>
+    python .scripts/dataverse/convert_dates.py flows core DOMAINS
 
-`list` changes nothing. `change` is for the environment where the solution is unmanaged: it saves the dates to
-a file, changes the columns, publishes, converts the stored dates and compares them with the file. Where the
-solution is managed, `save` the dates, install the upgrade, then `convert`. A Date Only column can't change
-back. Afterwards, turn the flows that are on off and on again, because they keep the old column type and fail.
-See docs/proposals/date-only-columns.md.
+The columns come from the module's source, because a solution's tables in Dataverse also show the columns other
+solutions add to them. `list` changes nothing. `change` is for the environment where the solution is unmanaged:
+it saves the dates to a file, changes the columns, publishes, converts the stored dates and compares them with
+the file. Sync afterwards. Where the solution is managed, `save` the dates, install the upgrade, then `convert`.
+Last, `flows` turns the flows that are on off and on again, because a running flow keeps the old column type and
+fails. A Date Only column can't change back. See docs/proposals/date-only-columns.md.
 
 The conversion keeps the UTC date, which is right for dates typed anywhere in the 50 states and for dates
 written without a time. Saved dates go to C:/tmp or the --folder given, never into the repository, because they
@@ -26,7 +28,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(Path(__file__).parent))
-from dv import Dataverse, error_text  # noqa: E402
+from dv import ROOT, Dataverse, error_text  # noqa: E402
 
 DATE = "Microsoft.Dynamics.CRM.DateTimeAttributeMetadata"
 UTC = 92  # Dataverse's time zone code for UTC
@@ -35,24 +37,23 @@ GENERIC = "http://schemas.datacontract.org/2004/07/System.Collections.Generic"
 XSD = "http://www.w3.org/2001/XMLSchema"
 
 
-def columns(dv, solution, behavior="UserLocal", prefix="appbase_"):
-    """The solution's date-only columns with this behavior: {table: [columns]}."""
-    parts = dv.all("solutioncomponents?$select=objectid,componenttype&$filter=solutionid/uniquename eq "
-                   f"'{solution}' and (componenttype eq 1 or componenttype eq 2)")
-    tables = {p["objectid"] for p in parts if p["componenttype"] == 1}
-    loose = {p["objectid"] for p in parts if p["componenttype"] == 2}
+USER_LOCAL, DATE_ONLY = "1", "2"  # the behaviors as the source files write them; 3 is Time Zone Independent
+
+
+def columns(module, *behaviors):
+    """The date-only columns with these behaviors in a module's source: {table: [columns]}."""
     out = {}
-    for t in dv.get("EntityDefinitions?$select=LogicalName,MetadataId")["value"]:
-        if t["MetadataId"] not in tables or not (t["LogicalName"].startswith(prefix) or loose):
-            continue
-        found = dv.get(f"EntityDefinitions(LogicalName='{t['LogicalName']}')/Attributes/{DATE}"
-                       "?$select=LogicalName,Format,DateTimeBehavior,MetadataId&$filter=IsCustomAttribute eq true")["value"]
-        names = sorted(c["LogicalName"] for c in found if c["Format"] == "DateOnly"
-                       and c["DateTimeBehavior"]["Value"] == behavior and c["LogicalName"].startswith(prefix)
-                       and (t["LogicalName"].startswith(prefix) or c["MetadataId"] in loose))
-        if names:
-            out[t["LogicalName"]] = names
-    return out
+    for f in sorted((ROOT / module / "src" / "Entities").glob("*/Entity.xml")):
+        for a in re.findall(r"<attribute PhysicalName=.*?</attribute>", f.read_text(encoding="utf-8-sig"), re.S):
+            tag = dict(re.findall(r"<(Type|LogicalName|IsCustomField|Format|Behavior)>(.*?)</", a))
+            if (tag.get("Type"), tag.get("IsCustomField"), tag.get("Format")) == ("datetime", "1", "date") \
+                    and tag.get("Behavior") in behaviors:
+                out.setdefault(f.parent.name.lower(), []).append(tag["LogicalName"])
+    return {t: sorted(names) for t, names in out.items()}
+
+
+def solution_name(module):
+    return re.search(r"<UniqueName>(.*?)<", (ROOT / module / "src/Other/Solution.xml").read_text(encoding="utf-8-sig"))[1]
 
 
 def snapshot(dv, cols):
@@ -80,14 +81,18 @@ def count(dates):
 def change(dv, cols):
     """Set the columns to Date Only and publish. dv needs its solution set."""
     for table, names in cols.items():
+        now = {c["LogicalName"]: c["DateTimeBehavior"]["Value"] for c in dv.get(
+            f"EntityDefinitions(LogicalName='{table}')/Attributes/{DATE}?$select=LogicalName,DateTimeBehavior")["value"]}
         for n in names:
+            if now[n] == "DateOnly":  # changed by an earlier run that stopped partway
+                continue
             path = f"EntityDefinitions(LogicalName='{table}')/Attributes(LogicalName='{n}')"
             body = dv.get(f"{path}/{DATE}")
             body.pop("@odata.context", None)
             body["@odata.type"] = "#" + DATE
             body["DateTimeBehavior"] = {"Value": "DateOnly"}
             dv.call("PUT", path, body, {"MSCRM.MergeLabels": "true"})
-            print(f"  changed {table}.{n}", flush=True)
+        print(f"  changed {table}: {', '.join(names)}", flush=True)
     dv.publish_all()
 
 
@@ -122,7 +127,14 @@ def convert(dv, cols, zone=UTC, auto=False):
         "Authorization": "Bearer " + dv.token(), "Content-Type": "text/xml; charset=utf-8",
         "SOAPAction": "http://schemas.microsoft.com/xrm/2011/Contracts/Services/IOrganizationService/Execute"})
     try:
-        reply = urllib.request.urlopen(request, timeout=300).read().decode()
+        for attempt in range(4):  # running it twice is safe: it skips dates that are already converted
+            try:
+                reply = urllib.request.urlopen(request, timeout=300).read().decode()
+                break
+            except (urllib.error.URLError, TimeoutError) as e:
+                if isinstance(e, urllib.error.HTTPError) or attempt == 3:
+                    raise
+                time.sleep(10)
     except urllib.error.HTTPError as e:
         text = e.read().decode(errors="replace")
         raise SystemExit("The conversion was refused: " + (re.findall(r"<faultstring[^>]*>(.*?)</faultstring>", text, re.S) or [text[:800]])[0])
@@ -170,35 +182,44 @@ def compare(before, after, quiet=False):
     return wrong
 
 
+def restart_flows(dv):
+    """Turn each of our flows that's on off and on again, so its connector reads the new column types."""
+    for f in dv.all("workflows?$select=name,clientdata&$filter=category eq 5 and type eq 1 and statecode eq 1"):
+        if "appbase_" not in (f.get("clientdata") or ""):
+            continue
+        path = f"workflows({f['workflowid']})"
+        dv.patch(path, {"statecode": 0, "statuscode": 1})
+        dv.patch(path, {"statecode": 1, "statuscode": 2})
+        print(f"  restarted {f['name']}", flush=True)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("action", choices=["list", "save", "change", "convert"])
-    p.add_argument("environment")
-    p.add_argument("solution")
+    p.add_argument("action", choices=["list", "save", "change", "convert", "flows"])
+    p.add_argument("module", help="the module's folder, such as core or workforce/eeo")
+    p.add_argument("environment", nargs="?", help="not needed for list")
     p.add_argument("--folder", default="C:/tmp/date-columns", help="where the saved dates go")
     p.add_argument("--before", help="the file `save` wrote, for `convert`")
     a = p.parse_args()
-    dv = Dataverse(a.environment, solution=a.solution)
-    name = f"{a.environment if '/' not in a.environment else 'env'}-{a.solution}"
-    if a.action == "convert":
-        before = json.loads(Path(a.before).read_text(encoding="utf-8")) if a.before else None
-        cols = {t: sorted({n for v in rows.values() for n in v}) for t, rows in before.items()} if before \
-            else columns(dv, a.solution, "DateOnly")
-        cols = {t: n for t, n in cols.items() if n}
-        convert(dv, cols)
-        if before:
-            sys.exit(1 if check(dv, before, cols) else 0)
-        return
-    cols = columns(dv, a.solution)
-    print(f"{sum(map(len, cols.values()))} columns on {len(cols)} tables are still User Local")
+    old, every = columns(a.module, USER_LOCAL), columns(a.module, USER_LOCAL, DATE_ONLY)
+    print(f"{a.module}: {sum(map(len, old.values()))} of {sum(map(len, every.values()))} columns are User Local in the source")
     if a.action == "list":
-        for t, names in cols.items():
+        for t, names in old.items():
             print(f"  {t}: {', '.join(names)}")
         return
+    dv = Dataverse(a.environment, solution=solution_name(a.module))
+    if a.action == "flows":
+        restart_flows(dv)
+        return
+    if a.action == "convert":
+        before = json.loads(Path(a.before).read_text(encoding="utf-8")) if a.before else None
+        convert(dv, every)
+        sys.exit(1 if before and check(dv, before, every) else 0)
+    cols = old if a.action == "change" else every
     if not cols:
         return
     before = snapshot(dv, cols)
-    save(before, a.folder, name)
+    save(before, a.folder, f"{re.sub(r'[^A-Za-z0-9]+', '-', a.environment).strip('-')}-{a.module.replace('/', '-')}")
     if a.action == "change":
         change(dv, cols)
         convert(dv, cols)

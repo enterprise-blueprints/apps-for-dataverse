@@ -87,16 +87,16 @@ def memo(schema_name, display, required=False, rich=False):
 
 
 def date(schema_name, display, required=False):
-    """Date only. Name it ...Date."""
+    """Date only, stored with no time, so everyone sees the same date. Name it ...Date."""
     return {"@odata.type": "Microsoft.Dynamics.CRM.DateTimeAttributeMetadata", "SchemaName": schema_name,
-            "DisplayName": label(display), "Format": "DateOnly", "DateTimeBehavior": {"Value": "UserLocal"},
+            "DisplayName": label(display), "Format": "DateOnly", "DateTimeBehavior": {"Value": "DateOnly"},
             "RequiredLevel": required_level(required)}
 
 
 def datetime(schema_name, display, required=False):
     """Date and time, for when the exact time could matter. Name it ...DateTime."""
     body = date(schema_name, display, required)
-    body["Format"] = "DateAndTime"
+    body.update({"Format": "DateAndTime", "DateTimeBehavior": {"Value": "UserLocal"}})
     return body
 
 
