@@ -23,13 +23,13 @@
                     <row>
                       <cell id="{B018D229-F5B9-4470-A20E-8F3ADDC1A979}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
                       </cell>
                       <cell id="{C56D0F85-2265-4064-8911-587B07EA0446}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
                       </cell>
@@ -37,13 +37,13 @@
                     <row>
                       <cell id="{E27366EA-8870-4F60-A252-F08141B0B0EC}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Service Offering" languagecode="1033" />
                         </labels>
                         <control id="appbase_serviceoffering" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_serviceoffering" disabled="false" />
                       </cell>
                       <cell id="{92EA51C2-30F0-477D-A167-4714F96C86D6}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Geographic Scope" languagecode="1033" />
                         </labels>
                         <control id="appbase_geographicscope" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_geographicscope" disabled="false" />
                       </cell>
@@ -51,13 +51,13 @@
                     <row>
                       <cell id="{1852FA2E-57C5-40E5-A479-A9F47D90A917}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Location" languagecode="1033" />
                         </labels>
                         <control id="appbase_location" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_location" disabled="false" />
                       </cell>
                       <cell id="{700FD2C0-D777-4D0F-85EA-9F8F3D684749}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Judicial District" languagecode="1033" />
                         </labels>
                         <control id="appbase_judicialdistrict" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_judicialdistrict" disabled="false" />
                       </cell>
@@ -65,7 +65,7 @@
                     <row>
                       <cell id="{B3CDD2FE-EEAD-4868-B036-05824044B0B3}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Is Primary" languagecode="1033" />
                         </labels>
                         <control id="appbase_isprimary" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_isprimary" disabled="false" />
                       </cell>
@@ -86,7 +86,7 @@
                     <row>
                       <cell id="{3329411A-FF50-4C52-8AFE-2EE3A0CF5F56}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Service Area Description" languagecode="1033" />
                         </labels>
                         <control id="appbase_serviceareadescription" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_serviceareadescription" disabled="false" />
                       </cell>
@@ -105,13 +105,13 @@
                     <row>
                       <cell id="{5E0E8257-91B1-4820-8DCF-6B34AF9FEB7B}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Effective Start Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_effectivestartdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_effectivestartdate" disabled="false" />
                       </cell>
                       <cell id="{1E19AB47-00E3-4680-96D1-63FA1F1B350E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Effective End Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_effectiveenddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_effectiveenddate" disabled="false" />
                       </cell>

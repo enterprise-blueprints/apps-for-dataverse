@@ -28,6 +28,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **A table in one solution shows the columns every other solution adds to it.** To list a solution's own columns, read its source files, not the environment's table definition.
 - **Raise Revision in the environment, then sync.** Patch `version` on the solution's row in `solutions` where it's unmanaged. The sync writes it to `Solution.xml`.
 - **A sync writes what the environment has, even where it's behind the repository.** Read the whole diff before committing it. A full sync of the domain modules lowered Investigations' version from 3.0.0.0 to 2.1.0.0, brought back a table that had moved to Core, and saved flows as turned on, which would turn them on for everyone who installs. Restore those lines, or make a small change in the source by hand.
+- **Moving a table to another solution doesn't take it out of the old one.** Where the old solution is unmanaged, remove the table, its choices and its icon with `RemoveSolutionComponent`, which takes them out without deleting them. First check in `solutioncomponents` that the new solution holds them. Otherwise the next sync brings the table's source back.
 - **A sync can drop one of Microsoft's own views,** such as Account's Active Accounts, when nothing in it changed. Restore the file with `git checkout`.
 
 ## Tables and choices
