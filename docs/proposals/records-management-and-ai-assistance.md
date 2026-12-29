@@ -299,7 +299,7 @@ Following the [handoff convention](../design-conventions.md#handoffs-between-dom
 - **Hiring, Personnel, Positions, Learning and Contact Center** connect in their own crosswalk rounds. Personnel's accommodation files, for one, start their period when the employee leaves, which needs its own design.
 - **AI suggestions connect one module at a time,** when that module's first agent is built. That keeps AI Assistance out of agencies that don't use it.
 
-**Names can reveal a sensitive case.** Records officers see retention records across the business unit, and EEO complaints are named for people. Before connecting EEO and Misconduct, test whether a case lookup shows the case's name to someone who can't open the case. If it does, secure those lookups with column security.
+**Names can reveal a sensitive case.** Records officers see retention records across the business unit, and EEO complaints are named for people. Before connecting EEO and Misconduct, test whether a case lookup shows the case's name to someone who can't open the case. If it does, secure those lookups with column security. *Tested December 29, 2026: it does, so those lookups get column security.*
 
 ## Sample data
 
