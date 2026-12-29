@@ -21,7 +21,7 @@ A flow runs on UTC, not on the agency's clock. When a flow needs today's date, o
 3. **Use one time zone for each environment?** Recommended for now. See [what this doesn't cover](#what-this-doesnt-cover).
 4. **Make action items from Appeals instructions due at 5:00 p.m. on the due date?** Recommended. The column holds a time, so the flow has to choose one. The other choice is 11:59 p.m., which shows as the next day to anyone in a time zone further east.
 5. **Move the nightly access restriction flow from 05:00 to 11:00 UTC?** Recommended. See [the nightly flow](#the-nightly-flow).
-6. **Fix the other faults in the flows that are off in the same round?** Recommended. Eight of the ten flows are off and have never run. Three of those eight have other faults too, and so do four flows outside the ten.
+6. **Fix the other faults in the flows that are off in the same round?** Recommended. Eight of the ten flows are off and have never run. Three of those eight have other faults too, and so do five flows outside the ten.
 
 ## The setting
 
