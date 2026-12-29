@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_positiondescriptions" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_positiondescription" id="appbase_positiondescriptionid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="240" />
+          <cell name="appbase_position" width="220" />
+          <cell name="appbase_versionnumber" width="100" />
+          <cell name="appbase_descriptionstatus" width="120" />
+          <cell name="appbase_effectivedate" width="110" />
         </row>
       </grid>
     </layoutxml>

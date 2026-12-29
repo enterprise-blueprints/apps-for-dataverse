@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_courtbonds" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_courtbond" id="appbase_courtbondid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_fiduciary" width="200" />
+          <cell name="appbase_bondkind" width="130" />
+          <cell name="appbase_amount" width="130" />
+          <cell name="appbase_fileddate" width="130" />
+          <cell name="appbase_bondstatus" width="130" />
         </row>
       </grid>
     </layoutxml>

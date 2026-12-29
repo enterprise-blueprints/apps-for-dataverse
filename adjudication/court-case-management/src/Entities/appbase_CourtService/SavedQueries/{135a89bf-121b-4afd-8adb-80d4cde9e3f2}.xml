@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_courtservices" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_courtservice" id="appbase_courtserviceid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_partyserved" width="200" />
+          <cell name="appbase_servicemethod" width="130" />
+          <cell name="appbase_serveddatetime" width="130" />
+          <cell name="appbase_servicestatus" width="130" />
         </row>
       </grid>
     </layoutxml>

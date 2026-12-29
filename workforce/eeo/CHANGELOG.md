@@ -18,3 +18,6 @@
 
 ### Fixed
 - EEO - Request the Personnel Action for Relief names the action after its type, and runs one at a time, so quick changes no longer request a second one.
+- Lists of EEO's 11 tables inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.
+- Searching a list or a lookup finds records by number and person, such as a complaint's number or its complainant. Before, it looked only at the name. A search matches from the start of the number or name, so to find someone by last name, put an asterisk first, as in `*Okafor`.
+- Conflict Declaration, Document, Personnel Action, Proposed Dismissal and EEO Sworn Statement are in the EEO app, so adding one from another record's form opens the quick create form.

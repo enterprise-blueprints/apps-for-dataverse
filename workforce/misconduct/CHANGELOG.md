@@ -19,3 +19,6 @@
 ### Fixed
 - Misconduct - Request the Personnel Action for Discipline names the action after its type and employee.
 - Misconduct - Ask the Manager for a Decision and Misconduct - Request the Personnel Action for Discipline run one at a time, so quick changes no longer create a second record.
+- Lists of Misconduct's 13 tables inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.
+- Searching a list or a lookup finds records by number and person, such as a report's number or an action's employee. Before, it looked only at the name. A search matches from the start of the number or name, so to find someone by last name, put an asterisk first, as in `*Cox`.
+- Conflict Declaration, Disciplinary Charge, Disciplinary Material, Disciplinary Reply, Document, Misconduct Access Grant, Misconduct Party and Misconduct Statement are in the Misconduct app, so adding one from another record's form opens the quick create form.

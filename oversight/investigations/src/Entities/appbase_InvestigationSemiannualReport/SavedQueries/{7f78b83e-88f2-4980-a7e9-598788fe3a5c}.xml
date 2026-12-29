@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_investigationsemiannualreports" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationsemiannualreport" id="appbase_investigationsemiannualreportid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_periodenddate" width="110" />
+          <cell name="appbase_reportstatus" width="140" />
+          <cell name="appbase_agencyheadduedate" width="130" />
+          <cell name="appbase_senttoagencyheaddate" width="140" />
+          <cell name="appbase_senttocongressdate" width="130" />
         </row>
       </grid>
     </layoutxml>

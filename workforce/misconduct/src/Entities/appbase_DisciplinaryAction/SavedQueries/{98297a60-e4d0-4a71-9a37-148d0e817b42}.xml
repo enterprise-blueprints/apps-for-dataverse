@@ -10,8 +10,14 @@
     <layoutxml>
       <grid name="appbase_disciplinaryactions" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_disciplinaryaction" id="appbase_disciplinaryactionid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_employee" width="180" />
+          <cell name="appbase_actionnumber" width="130" />
+          <cell name="appbase_actionstatus" width="130" />
+          <cell name="appbase_proposedpenalty" width="130" />
+          <cell name="appbase_decidedpenalty" width="130" />
+          <cell name="appbase_replyduedate" width="110" />
+          <cell name="appbase_effectivedate" width="110" />
         </row>
       </grid>
     </layoutxml>

@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_eeoswornstatements" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_eeoswornstatement" id="appbase_eeoswornstatementid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_witnessperson" width="180" />
+          <cell name="appbase_witnessrole" width="130" />
+          <cell name="appbase_duedate" width="110" />
+          <cell name="appbase_sworndate" width="110" />
+          <cell name="appbase_failurenoted" width="130" />
+          <cell name="appbase_eeoinvestigation" width="180" />
         </row>
       </grid>
     </layoutxml>

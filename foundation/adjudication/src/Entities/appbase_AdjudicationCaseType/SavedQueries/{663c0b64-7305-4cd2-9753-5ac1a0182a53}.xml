@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_adjudicationcasetypes" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_adjudicationcasetype" id="appbase_adjudicationcasetypeid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_code" width="200" />
+          <cell name="appbase_forumtype" width="200" />
+          <cell name="appbase_casecategory" width="200" />
+          <cell name="appbase_targetdaystodecision" width="200" />
         </row>
       </grid>
     </layoutxml>

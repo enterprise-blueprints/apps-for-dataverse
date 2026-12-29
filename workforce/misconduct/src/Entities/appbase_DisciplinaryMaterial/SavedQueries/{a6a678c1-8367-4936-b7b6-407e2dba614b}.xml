@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_disciplinarymaterials" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_disciplinarymaterial" id="appbase_disciplinarymaterialid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_document" width="180" />
+          <cell name="appbase_addeddate" width="110" />
+          <cell name="appbase_discloseddate" width="110" />
+          <cell name="appbase_disciplinaryaction" width="180" />
         </row>
       </grid>
     </layoutxml>

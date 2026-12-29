@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_appealreviewpetitions" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_appealreviewpetition" id="appbase_appealreviewpetitionid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_petitionerparty" width="200" />
+          <cell name="appbase_receiveddate" width="200" />
+          <cell name="appbase_petitionstatus" width="200" />
         </row>
       </grid>
     </layoutxml>

@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_eeofinaldecisions" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_eeofinaldecision" id="appbase_eeofinaldecisionid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_decisiontype" width="130" />
+          <cell name="appbase_decisionresult" width="130" />
+          <cell name="appbase_issueddate" width="110" />
+          <cell name="appbase_appealduedate" width="110" />
+          <cell name="appbase_eeocomplaint" width="180" />
         </row>
       </grid>
     </layoutxml>

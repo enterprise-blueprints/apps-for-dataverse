@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_investigationprosecutivereferrals" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationprosecutivereferral" id="appbase_investigationprosecutivereferralid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="258" />
+          <cell name="appbase_investigation" width="180" />
+          <cell name="appbase_adjudicationtype" width="130" />
+          <cell name="appbase_prosecutoraccount" width="180" />
+          <cell name="appbase_presenteddate" width="120" />
+          <cell name="appbase_prosecutiondecision" width="150" />
+          <cell name="appbase_decisiondate" width="110" />
         </row>
       </grid>
     </layoutxml>

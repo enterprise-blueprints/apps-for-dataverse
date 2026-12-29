@@ -28,6 +28,8 @@
           </filter>
           <filter type="or" isquickfindfields="1">
             <condition attribute="appbase_name" operator="like" value="{0}" />
+            <condition attribute="appbase_misconductparty" operator="like" value="{0}" />
+            <condition attribute="appbase_decidedbyperson" operator="like" value="{0}" />
           </filter>
         </entity>
       </fetch>

@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_eeocomplaints" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_eeocomplaint" id="appbase_eeocomplaintid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_complainantperson" width="180" />
+          <cell name="appbase_complaintnumber" width="130" />
+          <cell name="appbase_complaintstatus" width="130" />
+          <cell name="appbase_fileddate" width="110" />
+          <cell name="appbase_investigationduedate" width="110" />
+          <cell name="appbase_decisionduedate" width="110" />
         </row>
       </grid>
     </layoutxml>

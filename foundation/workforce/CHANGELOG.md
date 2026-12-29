@@ -17,3 +17,4 @@
 - Both flows turn on. Apostrophes in their step names had broken their expressions.
 - Workforce - Fill In an Action's Current Position works when the position has no pay grade, location or organization unit.
 - Workforce - Apply a Processed Personnel Action names each new assignment after its employee and position.
+- Lists of positions, assignments, personnel actions and job classifications inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.

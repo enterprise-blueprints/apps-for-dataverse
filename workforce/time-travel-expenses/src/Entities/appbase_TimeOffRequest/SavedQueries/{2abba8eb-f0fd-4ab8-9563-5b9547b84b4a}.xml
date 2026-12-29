@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_timeoffrequests" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_timeoffrequest" id="appbase_timeoffrequestid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_person" width="180" />
+          <cell name="appbase_leavetype" width="140" />
+          <cell name="appbase_startdate" width="110" />
+          <cell name="appbase_enddate" width="110" />
+          <cell name="appbase_approvalstatus" width="130" />
         </row>
       </grid>
     </layoutxml>

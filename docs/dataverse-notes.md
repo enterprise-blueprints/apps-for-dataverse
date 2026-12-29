@@ -51,6 +51,11 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **Every form has two files,** `<id>.xml` and `<id>_managed.xml`. Change both; the `forms.py` helpers do.
 - **A form rewritten under a new ID adds a second form** instead of replacing the first. `forms.quick_create()` keeps the existing ID, and `forms.main_form()` keeps the file.
 - **A view made through the Web API needs the table's type code in its layout.** A `savedqueries` record's `layoutxml` must have `<grid name="resultset" object="<ObjectTypeCode>" ...>`, or Dataverse answers "The required attribute 'object' is missing."
+- **A list on a form can show empty columns without an error.** It shows the columns in the view's `layoutxml` but gets only the ones in its `fetchxml`, so the two must match. In an associated view, the layout's row is named after the table instead of `result`, and a script that looked for `result` once changed only the fetch in 92 views. `forms.set_view_columns()` sets both, and stops if it can't find the row.
+- **New on a form's list opens the quick create form only when the table is in the app.** Otherwise it opens the full form, with no error. Add the table to `AppModule.xml`; it doesn't need a place in the site map.
+- **Search looks only where the Quick Find view says,** which is only the name on a new table. `forms.set_find_columns()` adds more. A lookup in it matches on the name the lookup shows.
+- **Search matches from the start of the text,** so "Cox" doesn't find Kenneth Cox. `*Cox` does.
+- **A Quick Find view's query can't be changed through the Web API.** Patching its `fetchxml` fails with "An unexpected error occurred.", even with the same text. Change it in the source and import the solution.
 
 ## Cloud flows
 

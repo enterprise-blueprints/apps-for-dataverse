@@ -31,3 +31,4 @@
 - The two flows that update Next Event Date work when a case has no scheduled hearing.
 - Court - Set the Case's Disposition When Its Last Claim Is Disposed Of waits until a disposition has a type. One with no type used to clear the case's Disposition Type.
 - Court - Set the Response Deadline When Papers Are Served and Court - Keep a Fiduciary Report's Deadline Current name the deadline after the party, and quick changes to a record no longer make a second deadline.
+- Lists of service, default requests, dispositions, judgment awards, writs, protection orders, mediations, fiduciary reports and bonds inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.

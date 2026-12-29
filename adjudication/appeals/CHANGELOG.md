@@ -21,6 +21,7 @@
 
 ### Fixed
 - Appeals - Create Action Items for Instructions makes each action item due at 22:00 UTC on the instruction's due date, which is that same date everywhere in the 50 states. It also gives the action item its owner, and runs one at a time, so issuing a decision twice quickly doesn't make two.
+- Lists of issues, findings, instructions, preliminary questions and review petitions inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.
 
 ## [1.3.1.0] - 2026-05-06
 

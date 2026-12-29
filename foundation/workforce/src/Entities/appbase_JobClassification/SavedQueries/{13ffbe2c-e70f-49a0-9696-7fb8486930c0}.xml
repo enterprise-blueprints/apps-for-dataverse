@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_jobclassifications" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_jobclassification" id="appbase_jobclassificationid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="240" />
+          <cell name="appbase_classificationcode" width="120" />
+          <cell name="appbase_jobseries" width="180" />
+          <cell name="appbase_defaultpaygrade" width="140" />
+          <cell name="appbase_flsastatus" width="110" />
         </row>
       </grid>
     </layoutxml>

@@ -10,8 +10,14 @@
     <layoutxml>
       <grid name="appbase_misconductreports" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_misconductreport" id="appbase_misconductreportid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_reportnumber" width="130" />
+          <cell name="appbase_reportstatus" width="130" />
+          <cell name="appbase_misconducttype" width="130" />
+          <cell name="appbase_receiveddate" width="110" />
+          <cell name="appbase_reportsource" width="130" />
+          <cell name="appbase_handling" width="130" />
+          <cell name="appbase_organizationunit" width="180" />
         </row>
       </grid>
     </layoutxml>

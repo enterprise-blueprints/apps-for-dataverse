@@ -10,8 +10,8 @@
     <layoutxml>
       <grid name="appbase_languages" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_language" id="appbase_languageid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_languagecode" width="120" />
         </row>
       </grid>
     </layoutxml>

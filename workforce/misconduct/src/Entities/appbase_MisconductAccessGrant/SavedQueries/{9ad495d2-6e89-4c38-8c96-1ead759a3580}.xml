@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_misconductaccessgrants" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_misconductaccessgrant" id="appbase_misconductaccessgrantid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_grantedto" width="180" />
+          <cell name="appbase_granteddate" width="110" />
+          <cell name="appbase_endeddate" width="110" />
+          <cell name="appbase_grantedby" width="180" />
+          <cell name="appbase_misconductreport" width="180" />
         </row>
       </grid>
     </layoutxml>

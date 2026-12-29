@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_investigationcomplainants" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationcomplainant" id="appbase_investigationcomplainantid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="258" />
+          <cell name="appbase_intake" width="180" />
+          <cell name="appbase_person" width="160" />
+          <cell name="appbase_confidentialityrequested" width="170" />
+          <cell name="appbase_consenttodisclose" width="150" />
+          <cell name="appbase_isemployee" width="110" />
         </row>
       </grid>
     </layoutxml>

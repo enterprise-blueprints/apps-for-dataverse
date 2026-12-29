@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_adjudicationaccommodationrequests" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_adjudicationaccommodationrequest" id="appbase_adjudicationaccommodationrequestid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_person" width="180" />
+          <cell name="appbase_accommodationtype" width="160" />
+          <cell name="appbase_requesteddate" width="120" />
+          <cell name="appbase_accommodationdecision" width="150" />
+          <cell name="appbase_accommodationstatus" width="130" />
         </row>
       </grid>
     </layoutxml>

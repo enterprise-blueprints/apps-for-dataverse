@@ -8,7 +8,7 @@
     <Descriptions>
       <Description description="The records every human resources module shares: positions and who holds them, personnel actions and their types, and job classifications." languagecode="1033" />
     </Descriptions>
-    <Version>1.0.0.3</Version>
+    <Version>1.0.0.4</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>appbase</UniqueName>
@@ -107,143 +107,143 @@
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_clearancelevel" parentDisplayName="Clearance Level" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_clearancelevel" parentDisplayName="Clearance Level" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_RequiredClearanceLevel" displayName="appbase_position_RequiredClearanceLevel" parentSchemaName="appbase_clearancelevel" parentDisplayName="Clearance Level" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_graderank" parentDisplayName="Grade-Rank" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_graderank" parentDisplayName="Grade-Rank" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_GradeRank" displayName="appbase_position_GradeRank" parentSchemaName="appbase_graderank" parentDisplayName="Grade-Rank" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_jobseries" parentDisplayName="Job Series" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_jobseries" parentDisplayName="Job Series" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_jobclassification_JobSeries" displayName="appbase_jobclassification_JobSeries" parentSchemaName="appbase_jobseries" parentDisplayName="Job Series" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_jobseries" parentDisplayName="Job Series" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_jobseries" parentDisplayName="Job Series" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_JobSeries" displayName="appbase_position_JobSeries" parentSchemaName="appbase_jobseries" parentDisplayName="Job Series" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_personnelaction_LegalAuthority" displayName="appbase_personnelaction_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_personnelactiontype_DefaultLegalAuthority" displayName="appbase_personnelactiontype_DefaultLegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_personnelaction_FromLocation" displayName="appbase_personnelaction_FromLocation" parentSchemaName="appbase_location" parentDisplayName="Location" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_personnelaction_ToLocation" displayName="appbase_personnelaction_ToLocation" parentSchemaName="appbase_location" parentDisplayName="Location" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_Location" displayName="appbase_position_Location" parentSchemaName="appbase_location" parentDisplayName="Location" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_personnelaction_FromOrganizationUnit" displayName="appbase_personnelaction_FromOrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_personnelaction_ToOrganizationUnit" displayName="appbase_personnelaction_ToOrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_OrganizationUnit" displayName="appbase_position_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_jobclassification_DefaultPayGrade" displayName="appbase_jobclassification_DefaultPayGrade" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_personnelaction_FromPayGrade" displayName="appbase_personnelaction_FromPayGrade" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_personnelaction_ToPayGrade" displayName="appbase_personnelaction_ToPayGrade" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_CareerLadderGrade" displayName="appbase_position_CareerLadderGrade" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_PayGrade" displayName="appbase_position_PayGrade" parentSchemaName="appbase_paygrade" parentDisplayName="Pay Grade" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_personneltype" parentDisplayName="Personnel Type" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_personneltype" parentDisplayName="Personnel Type" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_PersonnelType" displayName="appbase_position_PersonnelType" parentSchemaName="appbase_personneltype" parentDisplayName="Personnel Type" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_program" parentDisplayName="Program" solution="appbase_core (1.5.0.1)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_program" parentDisplayName="Program" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_position_Program" displayName="appbase_position_Program" parentSchemaName="appbase_program" parentDisplayName="Program" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_employmenttype" displayName="Employment Type" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_employmenttype" displayName="Employment Type" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_fromemploymenttype" displayName="From Employment Type" parentSchemaName="appbase_personnelaction" parentDisplayName="Personnel Action" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_employmenttype" displayName="Employment Type" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_employmenttype" displayName="Employment Type" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_toemploymenttype" displayName="To Employment Type" parentSchemaName="appbase_personnelaction" parentDisplayName="Personnel Action" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_employmenttype" displayName="Employment Type" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_employmenttype" displayName="Employment Type" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_employmenttype" displayName="Employment Type" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_exemptionstatus" displayName="Exemption Status" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_exemptionstatus" displayName="Exemption Status" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_flsastatus" displayName="FLSA Status" parentSchemaName="appbase_jobclassification" parentDisplayName="Job Classification" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_positiondesignation" displayName="Position Designation" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_positiondesignation" displayName="Position Designation" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_positiondesignation" displayName="Position Designation" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_bargaininguniteligible" displayName="Bargaining Unit Eligible" parentSchemaName="appbase_jobclassification" parentDisplayName="Job Classification" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_management" displayName="Management" parentSchemaName="appbase_jobclassification" parentDisplayName="Job Classification" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_requirescertification" displayName="Requires Certification" parentSchemaName="appbase_jobclassification" parentDisplayName="Job Classification" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_supervisory" displayName="Supervisory" parentSchemaName="appbase_jobclassification" parentDisplayName="Job Classification" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_requiresapproval" displayName="Requires Approval" parentSchemaName="appbase_personnelactiontype" parentDisplayName="Personnel Action Type" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_management" displayName="Management" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_requiresclearance" displayName="Requires Clearance" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_supervisory" displayName="Supervisory" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.1)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_primary" displayName="Primary" parentSchemaName="appbase_positionassignment" parentDisplayName="Position Assignment" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.1)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Workforce - Fill In an Action's Current Position" id="{92491ccc-e502-f211-b015-000d3a3430be}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.1)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Workforce - Apply a Processed Personnel Action" id="{bdf9a9cd-e502-f211-b015-000d3a343d3e}" />
       </MissingDependency>
     </MissingDependencies>

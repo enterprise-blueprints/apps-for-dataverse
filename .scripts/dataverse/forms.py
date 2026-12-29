@@ -272,13 +272,28 @@ def set_view_columns(src, table, querytype, columns, widths):
         if f"<querytype>{querytype}</querytype>" not in text or (querytype == 0 and "<isdefault>1</isdefault>" not in text):
             continue
         cells = "".join(f'          <cell name="{c}" width="{w}" />\n' for c, w in zip(columns, widths))
-        text = re.sub(r'(<row name="result" id="[^"]+">\n).*?(        </row>)', lambda m: m[1] + cells + m[2], text, count=1, flags=re.S)
+        # The row is named "result" in most views, but after the table in associated views.
+        text, n = re.subn(r'(<row name="[^"]+" id="[^"]+">\n).*?(        </row>)', lambda m: m[1] + cells + m[2], text, count=1, flags=re.S)
+        assert n, f"no columns found in {path}"
         m = re.search(r'(<entity name="' + ln + r'">\n)(.*?)(        </entity>)', text, re.S)
         inner = re.sub(r'\s*<attribute name="(?!' + ln + r'id")[^"]+" />', "", m[2]).rstrip("\n") + "\n"
         inner = inner.replace(f'<attribute name="{ln}id" />', f'<attribute name="{ln}id" />\n          <attribute name="appbase_name" />', 1)
         inner += "".join(f'          <attribute name="{c}" />\n' for c in columns if c != "appbase_name")
         _write(path, text[:m.start(2)] + inner + text[m.end(2):], bom, crlf)
         print(f"view {querytype}: {path.name}")
+
+
+def set_find_columns(src, table, columns):
+    """Set the columns that searching the table's lists and lookups looks in: Name, then these. Lookups match on the name they show."""
+    for path in (Path(src) / "Entities" / table / "SavedQueries").glob("*.xml"):
+        text, bom, crlf = _read(path)
+        if "<querytype>4</querytype>" not in text:
+            continue
+        rows = "".join(f'            <condition attribute="{c}" operator="like" value="{{0}}" />\n' for c in ["appbase_name", *columns])
+        text, n = re.subn(r'(<filter type="or" isquickfindfields="1">\n).*?(          </filter>)', lambda m: m[1] + rows + m[2], text, count=1, flags=re.S)
+        assert n, f"no search columns found in {path}"
+        _write(path, text, bom, crlf)
+        print(f"search: {path.name}")
 
 
 def rename_views(src, table, old, new):

@@ -10,6 +10,9 @@
 ### Changed
 - The 38 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 
+### Fixed
+- Lists of time off requests, time off entries and overtime entries inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.
+
 ## [1.2.1.0] - 2026-05-06
 
 ### Added

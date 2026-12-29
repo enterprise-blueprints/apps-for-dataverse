@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_adjudicationparties" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_adjudicationparty" id="appbase_adjudicationpartyid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_partyrole" width="200" />
+          <cell name="appbase_person" width="200" />
+          <cell name="appbase_account" width="200" />
         </row>
       </grid>
     </layoutxml>

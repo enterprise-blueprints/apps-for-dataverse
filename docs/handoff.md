@@ -13,7 +13,7 @@ Where the work stood on December 28, 2026, at commit 233f08d, for whoever picks 
 
 ## Not tested yet
 
-- **Nobody has opened the EEO and Misconduct apps on screen.** The forms, views and navigation were only checked through imports and the Web API, so look through both apps in APP BASE - DOMAINS.
+- **Seven smaller tabs in the EEO and Misconduct apps,** and both apps as someone with only one of their roles. The [backlog](backlog.md#open-items) lists the tabs. Everything else in the two apps has been looked through on screen in APP BASE - DOMAINS.
 
 ## By hand: turning on the flows
 
@@ -41,7 +41,7 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 The maintainer picks. This is the suggested order:
 
-1. Look through the EEO and Misconduct apps. The [time zone setting](proposals/time-zone-setting.md) for flows is on hold.
+1. Decide whether people can be added to a misconduct report's access team directly, or only through access grants. The [time zone setting](proposals/time-zone-setting.md) for flows is on hold.
 2. Release, in the order above.
 3. Propose Records Management and AI Assistance, step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work).
 4. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.

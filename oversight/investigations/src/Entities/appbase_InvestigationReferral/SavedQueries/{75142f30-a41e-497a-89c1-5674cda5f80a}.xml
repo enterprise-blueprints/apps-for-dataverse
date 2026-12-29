@@ -10,8 +10,15 @@
     <layoutxml>
       <grid name="appbase_investigationreferrals" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationreferral" id="appbase_investigationreferralid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="258" />
+          <cell name="appbase_intake" width="160" />
+          <cell name="appbase_investigativereferraltype" width="180" />
+          <cell name="appbase_referraldate" width="110" />
+          <cell name="appbase_referralstatus" width="120" />
+          <cell name="appbase_referredtoaccount" width="160" />
+          <cell name="appbase_responseduedate" width="130" />
+          <cell name="appbase_responsereceiveddate" width="150" />
+          <cell name="appbase_sufficiencydecision" width="150" />
         </row>
       </grid>
     </layoutxml>

@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_investigationsubpoenas" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationsubpoena" id="appbase_investigationsubpoenaid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_subpoenastatus" width="130" />
+          <cell name="appbase_recipientaccount" width="180" />
+          <cell name="appbase_recipientperson" width="150" />
+          <cell name="appbase_serveddate" width="100" />
+          <cell name="appbase_duedate" width="100" />
         </row>
       </grid>
     </layoutxml>

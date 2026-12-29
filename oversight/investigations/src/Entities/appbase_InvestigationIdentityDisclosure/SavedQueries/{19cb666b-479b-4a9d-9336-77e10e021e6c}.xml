@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_investigationidentitydisclosures" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationidentitydisclosure" id="appbase_investigationidentitydisclosureid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="258" />
+          <cell name="appbase_complainant" width="180" />
+          <cell name="appbase_disclosedtoperson" width="160" />
+          <cell name="appbase_disclosedtoaccount" width="160" />
+          <cell name="appbase_disclosuredate" width="120" />
+          <cell name="appbase_complainantconsented" width="150" />
+          <cell name="appbase_approvedby" width="140" />
         </row>
       </grid>
     </layoutxml>

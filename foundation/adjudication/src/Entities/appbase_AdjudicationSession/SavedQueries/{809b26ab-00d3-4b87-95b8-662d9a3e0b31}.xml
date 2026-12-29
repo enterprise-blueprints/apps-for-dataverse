@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_adjudicationsessions" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_adjudicationsession" id="appbase_adjudicationsessionid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_sessiontype" width="200" />
+          <cell name="appbase_organizationunit" width="200" />
+          <cell name="appbase_startdatetime" width="200" />
+          <cell name="appbase_sessionstatus" width="200" />
         </row>
       </grid>
     </layoutxml>

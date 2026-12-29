@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_eeosettlements" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_eeosettlement" id="appbase_eeosettlementid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_signeddate" width="110" />
+          <cell name="appbase_signedbyperson" width="180" />
+          <cell name="appbase_implementeddate" width="110" />
+          <cell name="appbase_eeocomplaint" width="180" />
+          <cell name="appbase_requestforresolution" width="180" />
         </row>
       </grid>
     </layoutxml>

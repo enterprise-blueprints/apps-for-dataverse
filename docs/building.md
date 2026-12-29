@@ -50,7 +50,7 @@ Run every command from the module's folder, the one with the `.cdsproj`.
    The sync writes the new tables, columns, choices and default forms and views into `src`.
 4. **Write forms, views and navigation in the repository.**
    - Use `forms.py` for forms, subgrids and views.
-   - Add new tables to `src/AppModules/<app>/AppModule.xml` and to the site map in `src/AppModuleSiteMaps`. Both have a `_managed` copy to change too.
+   - Add new tables to `src/AppModules/<app>/AppModule.xml` and to the site map in `src/AppModuleSiteMaps`. Both have a `_managed` copy to change too. A table that people only reach through a list on another record's form belongs in `AppModule.xml` too, but not in the site map.
 5. **Build, import and publish.**
 
    ```

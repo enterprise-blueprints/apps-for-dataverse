@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_eeoadrsessions" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_eeoadrsession" id="appbase_eeoadrsessionid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_adrmethod" width="130" />
+          <cell name="appbase_sessiondatetime" width="140" />
+          <cell name="appbase_neutralperson" width="180" />
+          <cell name="appbase_adroutcome" width="130" />
+          <cell name="appbase_eeocomplaint" width="180" />
+          <cell name="appbase_requestforresolution" width="180" />
         </row>
       </grid>
     </layoutxml>

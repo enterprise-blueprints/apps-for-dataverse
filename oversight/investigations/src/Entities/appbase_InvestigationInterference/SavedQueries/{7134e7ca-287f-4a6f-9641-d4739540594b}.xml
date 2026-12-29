@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_investigationinterferences" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationinterference" id="appbase_investigationinterferenceid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_interferencetype" width="160" />
+          <cell name="appbase_startdate" width="100" />
+          <cell name="appbase_enddate" width="100" />
+          <cell name="appbase_semiannualreport" width="180" />
         </row>
       </grid>
     </layoutxml>

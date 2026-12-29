@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_misconductallegations" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_misconductallegation" id="appbase_misconductallegationid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_accusedparty" width="180" />
+          <cell name="appbase_misconducttype" width="130" />
+          <cell name="appbase_allegeddate" width="110" />
+          <cell name="appbase_findingresult" width="130" />
+          <cell name="appbase_misconductreport" width="180" />
         </row>
       </grid>
     </layoutxml>

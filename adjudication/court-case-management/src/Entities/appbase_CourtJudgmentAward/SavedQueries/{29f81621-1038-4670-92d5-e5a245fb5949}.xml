@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_courtjudgmentawards" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_courtjudgmentaward" id="appbase_courtjudgmentawardid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_judgment" width="200" />
+          <cell name="appbase_creditor" width="200" />
+          <cell name="appbase_debtor" width="200" />
+          <cell name="appbase_amount" width="130" />
+          <cell name="appbase_awardstatus" width="130" />
         </row>
       </grid>
     </layoutxml>

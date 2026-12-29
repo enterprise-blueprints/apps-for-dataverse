@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_adjudicationconflictdeclarations" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_adjudicationconflictdeclaration" id="appbase_adjudicationconflictdeclarationid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_declaredby" width="200" />
+          <cell name="appbase_signeddatetime" width="200" />
+          <cell name="appbase_hasconflict" width="200" />
+          <cell name="appbase_recused" width="200" />
         </row>
       </grid>
     </layoutxml>

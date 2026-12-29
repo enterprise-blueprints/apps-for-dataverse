@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_investigationcustomernotices" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationcustomernotice" id="appbase_investigationcustomernoticeid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="200" />
+          <cell name="appbase_customer" width="150" />
+          <cell name="appbase_sentdate" width="100" />
+          <cell name="appbase_objectionduedate" width="120" />
+          <cell name="appbase_challengeresult" width="120" />
         </row>
       </grid>
     </layoutxml>

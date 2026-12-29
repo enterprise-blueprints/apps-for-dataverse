@@ -36,3 +36,4 @@
 - Adjudication - Apply an Access Restriction changes a case's Case Access only for a restriction on the whole case. A restriction on one filing used to mark a case Public when its Case Access had been set by hand. It also runs one at a time.
 - Adjudication - End Access Restrictions on Their Scheduled End Date runs at 11:00 UTC, not 05:00, so restrictions no longer end the evening before in US time zones.
 - Adjudication - Cancel Interpreter Requests When a Hearing Is Called Off writes how the hearing was called off in the request's Outcome Notes.
+- Lists of a case's and a hearing's records, such as parties, filings and deadlines, inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.

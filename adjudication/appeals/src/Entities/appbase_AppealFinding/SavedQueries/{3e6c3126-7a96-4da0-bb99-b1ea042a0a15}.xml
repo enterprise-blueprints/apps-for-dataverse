@@ -10,8 +10,11 @@
     <layoutxml>
       <grid name="appbase_appealfindings" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_appealfinding" id="appbase_appealfindingid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_findingnumber" width="100" />
+          <cell name="appbase_issue" width="200" />
+          <cell name="appbase_findingresult" width="200" />
+          <cell name="appbase_decision" width="200" />
         </row>
       </grid>
     </layoutxml>

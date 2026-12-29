@@ -10,8 +10,12 @@
     <layoutxml>
       <grid name="appbase_eeoreliefs" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_eeorelief" id="appbase_eeoreliefid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_relieftype" width="130" />
+          <cell name="appbase_responsibleperson" width="180" />
+          <cell name="appbase_duedate" width="110" />
+          <cell name="appbase_completeddate" width="110" />
+          <cell name="appbase_eeocomplaint" width="180" />
         </row>
       </grid>
     </layoutxml>

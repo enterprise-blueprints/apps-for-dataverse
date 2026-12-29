@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_misconductinterimmeasures" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_misconductinterimmeasure" id="appbase_misconductinterimmeasureid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_measuretype" width="130" />
+          <cell name="appbase_affectedparty" width="180" />
+          <cell name="appbase_startdate" width="110" />
+          <cell name="appbase_nextreviewdate" width="110" />
+          <cell name="appbase_enddate" width="110" />
+          <cell name="appbase_misconductreport" width="180" />
         </row>
       </grid>
     </layoutxml>

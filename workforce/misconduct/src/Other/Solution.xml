@@ -138,95 +138,99 @@
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.2)" />
+        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.4)" />
         <Dependent type="62" schemaName="appbase_Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.2)" />
+        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.4)" />
         <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" solution="appbase_core (1.5.0.2)" />
+        <Required type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" solution="appbase_core (1.5.0.4)" />
         <Dependent type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_document" displayName="Document" solution="appbase_core (1.5.0.2)" />
+        <Required type="1" schemaName="appbase_document" displayName="Document" solution="appbase_core (1.5.0.4)" />
         <Dependent type="1" schemaName="appbase_document" displayName="Document" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.0)" />
+        <Required type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.0)" />
+        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Dependent type="29" displayName="Misconduct - Request the Personnel Action for Discipline" id="{96f9770f-2103-f211-b015-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="62" schemaName="appbase_Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.0)" />
+        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_disciplinarymaterial_Document" displayName="appbase_disciplinarymaterial_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_misconductstatement_Document" displayName="appbase_misconductstatement_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_disciplinaryaction_LegalAuthority" displayName="appbase_disciplinaryaction_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_misconductallegation_PolicyViolated" displayName="appbase_misconductallegation_PolicyViolated" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_misconductallegation_Location" displayName="appbase_misconductallegation_Location" parentSchemaName="appbase_location" parentDisplayName="Location" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_misconductparty_OrganizationUnit" displayName="appbase_misconductparty_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.2)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_misconductreport_OrganizationUnit" displayName="appbase_misconductreport_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_personnelactiontype" parentDisplayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.0)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_personnelactiontype" parentDisplayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="10" schemaName="appbase_disciplinaryaction_PersonnelActionType" displayName="appbase_disciplinaryaction_PersonnelActionType" parentSchemaName="appbase_personnelactiontype" parentDisplayName="Personnel Action Type" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.0)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="10" schemaName="appbase_disciplinaryaction_Position" displayName="appbase_disciplinaryaction_Position" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.0)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="10" schemaName="appbase_misconductparty_Position" displayName="appbase_misconductparty_Position" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Conflict Declaration Associated View" displayName="Conflict Declaration Associated View" parentSchemaName="appbase_conflictdeclaration" parentDisplayName="Conflict Declaration" solution="appbase_core (1.5.0.2)" id="{67e030cd-da69-48a1-be1a-2d0184588e46}" />
+        <Required type="26" schemaName="Conflict Declaration Associated View" displayName="Conflict Declaration Associated View" parentSchemaName="appbase_conflictdeclaration" parentDisplayName="Conflict Declaration" solution="appbase_core (1.5.0.4)" id="{67e030cd-da69-48a1-be1a-2d0184588e46}" />
         <Dependent type="60" displayName="Information" parentDisplayName="Misconduct Report" id="{a4edc3e9-a359-4a4c-8a95-7eb79c65d90b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Document Associated View" displayName="Document Associated View" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.2)" id="{1bb491c3-2415-408d-8457-57b5af2f5369}" />
+        <Required type="26" schemaName="Document Associated View" displayName="Document Associated View" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" id="{1bb491c3-2415-408d-8457-57b5af2f5369}" />
         <Dependent type="60" displayName="Information" parentDisplayName="Misconduct Report" id="{a4edc3e9-a359-4a4c-8a95-7eb79c65d90b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Personnel Action Associated View" displayName="Personnel Action Associated View" parentSchemaName="appbase_personnelaction" parentDisplayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.0)" id="{2b263776-ad74-426d-bf2b-5b80f42eff46}" />
+        <Required type="26" schemaName="Personnel Action Associated View" displayName="Personnel Action Associated View" parentSchemaName="appbase_personnelaction" parentDisplayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.4)" id="{2b263776-ad74-426d-bf2b-5b80f42eff46}" />
         <Dependent type="60" displayName="Information" parentDisplayName="Disciplinary Action" id="{0f47e0f7-1220-4f5d-9eb5-9f41e17ae3aa}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="61" schemaName="appbase_conflictdeclarationicon" displayName="appbase_conflictdeclarationicon" solution="appbase_core (1.5.0.2)" />
+        <Required type="61" schemaName="appbase_conflictdeclarationicon" displayName="appbase_conflictdeclarationicon" solution="appbase_core (1.5.0.4)" />
         <Dependent type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="61" schemaName="appbase_documenticon" displayName="appbase_documenticon" solution="appbase_core (1.5.0.2)" />
+        <Required type="61" schemaName="appbase_documenticon" displayName="appbase_documenticon" solution="appbase_core (1.5.0.4)" />
         <Dependent type="1" schemaName="appbase_document" displayName="Document" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="61" schemaName="appbase_personnelactionicon" displayName="appbase_personnelactionicon" solution="appbase_workforcefoundation (1.0.0.0)" />
+        <Required type="61" schemaName="appbase_personnelactionicon" displayName="appbase_personnelactionicon" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" />
       </MissingDependency>
       <MissingDependency>
@@ -236,47 +240,47 @@
         <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_findingresult" displayName="Finding Result" solution="appbase_core (1.5.0.2)" />
+        <Required type="9" schemaName="appbase_findingresult" displayName="Finding Result" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_findingresult" displayName="Finding Result" parentSchemaName="appbase_misconductallegation" parentDisplayName="Misconduct Allegation" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_participationmode" displayName="Participation Mode" solution="appbase_core (1.5.0.2)" />
+        <Required type="9" schemaName="appbase_participationmode" displayName="Participation Mode" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_interviewmode" displayName="Interview Mode" parentSchemaName="appbase_misconductstatement" parentDisplayName="Misconduct Statement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.2)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_medicaldocumentationreceived" displayName="Medical Documentation Received" parentSchemaName="appbase_disciplinaryreply" parentDisplayName="Disciplinary Reply" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.2)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_consentgiven" displayName="Consent Given" parentSchemaName="appbase_misconductinterimmeasure" parentDisplayName="Interim Measure" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.2)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_bargainingunitemployee" displayName="Bargaining Unit Employee" parentSchemaName="appbase_misconductparty" parentDisplayName="Misconduct Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.2)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_significant" displayName="Significant" parentSchemaName="appbase_misconductreport" parentDisplayName="Misconduct Report" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.2)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_rightsgiven" displayName="Rights Given" parentSchemaName="appbase_misconductstatement" parentDisplayName="Misconduct Statement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.2)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Ask the Manager for a Decision" id="{795a43f6-2003-f211-b015-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.2)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Request the Personnel Action for Discipline" id="{96f9770f-2103-f211-b015-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.2)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Give Access to a Report" id="{c93be10c-2103-f211-b015-6045bd094974}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.2)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Set a Report's Deadlines" id="{fc2e9cf3-2003-f211-b015-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>

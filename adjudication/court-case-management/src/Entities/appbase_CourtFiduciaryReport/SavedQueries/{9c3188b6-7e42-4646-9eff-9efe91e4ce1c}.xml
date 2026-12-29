@@ -10,8 +10,13 @@
     <layoutxml>
       <grid name="appbase_courtfiduciaryreports" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_courtfiduciaryreport" id="appbase_courtfiduciaryreportid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_adjudicationcase" width="200" />
+          <cell name="appbase_fiduciary" width="200" />
+          <cell name="appbase_reporttype" width="130" />
+          <cell name="appbase_duedate" width="130" />
+          <cell name="appbase_fileddate" width="130" />
+          <cell name="appbase_reportstatus" width="130" />
         </row>
       </grid>
     </layoutxml>
