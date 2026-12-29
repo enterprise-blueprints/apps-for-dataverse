@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{0269aa18-19ce-48d8-9def-590cdb26f4ef}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_eeoproposeddismissalid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_sentdate" width="110" />
+          <cell name="appbase_responseduedate" width="110" />
+          <cell name="appbase_responsedate" width="110" />
+          <cell name="appbase_decision" width="130" />
+          <cell name="appbase_eeocomplaint" width="180" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_eeoproposeddismissal">
+          <attribute name="appbase_eeoproposeddismissalid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_sentdate" />
+          <attribute name="appbase_responseduedate" />
+          <attribute name="appbase_responsedate" />
+          <attribute name="appbase_decision" />
+          <attribute name="appbase_eeocomplaint" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Proposed Dismissals" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

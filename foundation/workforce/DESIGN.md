@@ -8,7 +8,8 @@ Notes for anyone implementing or extending this solution. The Workforce foundati
 - [Personnel](../../workforce/personnel/DESIGN.md) processes personnel actions and adds accommodation requests, telework agreements, leave donations and service milestones.
 - [Hiring](../../workforce/hiring) links requisitions to positions and requests the appointment when a candidate accepts an offer.
 - [Misconduct](../../workforce/misconduct/DESIGN.md) requests the personnel action when a disciplinary action is decided.
-- Performance, Misconduct, Retirement, Separations and EEO request actions the same way when they're built.
+- [EEO](../../workforce/eeo/DESIGN.md) requests the personnel action when relief changes an employee's position or pay.
+- Performance, Retirement and Separations request actions the same way when they're built.
 
 The foundation ships tables, forms, views, flows and security roles, but no app. Each domain module's app shows the foundation's tables next to its own.
 

@@ -2,7 +2,7 @@
 
 [Domain alignment](domain-alignment.md) · [Workforce foundation](workforce-foundation.md) · [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-**Proposed and approved December 28, 2026.** The first round is being built.
+**Proposed and approved December 28, 2026, and built the same day.** As built, the Conflict Declaration's signed date is Signed DateTime, and Misconduct has four flows rather than three, because the manager's decision deadline starts from the inquiry and a flow has one trigger. Dispute Resolution stays until the maintainer approves its removal.
 
 Dispute Resolution handles every workplace dispute with one generic case. The library has two domains for that work: [Federal EEO complaints](https://enterprise-blueprints.github.io/#eeo) and [Workplace misconduct and discipline](https://enterprise-blueprints.github.io/#misconduct). This proposal replaces Dispute Resolution with a module for each, built on Core and the Workforce foundation, and says what the first round of each one holds.
 

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_eeodecisiontype" localizedName="EEO Decision Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="EEO Decision Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130096" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Dismissal" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130097" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Liability" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130098" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Relief" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

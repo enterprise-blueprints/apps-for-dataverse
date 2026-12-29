@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{f7879365-741f-4641-9c5c-53f2bc3b31ff}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_eeoappealid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_appealforum" width="130" />
+          <cell name="appbase_forumreferencenumber" width="130" />
+          <cell name="appbase_fileddate" width="110" />
+          <cell name="appbase_appealoutcome" width="130" />
+          <cell name="appbase_decideddate" width="110" />
+          <cell name="appbase_eeocomplaint" width="180" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_eeoappeal">
+          <attribute name="appbase_eeoappealid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_appealforum" />
+          <attribute name="appbase_forumreferencenumber" />
+          <attribute name="appbase_fileddate" />
+          <attribute name="appbase_appealoutcome" />
+          <attribute name="appbase_decideddate" />
+          <attribute name="appbase_eeocomplaint" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active EEO Appeals" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

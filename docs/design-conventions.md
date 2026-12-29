@@ -60,7 +60,7 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Fees and waivers, debts owed to the agency | Fees and Debts, a Shared feature |
 | Caseload | Views and dashboards in each module |
 
-These are built when their first domain needs them. Until then, the Adjudication foundation's and Investigations' own conflict declarations stay, and merge into Core's when it's built.
+These are built when their first domain needs them. Core's Conflict Declaration is built, and Misconduct and EEO use it. The Adjudication foundation's and Investigations' own conflict declarations stay until they merge into it.
 
 ### Choices
 

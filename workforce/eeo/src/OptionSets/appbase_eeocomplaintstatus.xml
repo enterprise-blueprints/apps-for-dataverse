@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_eeocomplaintstatus" localizedName="EEO Complaint Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="EEO Complaint Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130024" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Filed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130025" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Dismissal Proposed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130026" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Investigating" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130027" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Deciding Liability" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130028" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Deciding Relief" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130029" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Decided" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130030" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="On Appeal" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130031" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Closed" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

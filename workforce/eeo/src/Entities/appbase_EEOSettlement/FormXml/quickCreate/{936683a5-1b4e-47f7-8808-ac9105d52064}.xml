@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{936683a5-1b4e-47f7-8808-ac9105d52064}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="5DF7F21E-2D38-489D-B6C1-F374C0D66AC4" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="62FE22B1-2E80-48C6-98C2-30B56459BA4C" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New EEO Settlement" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{551FF268-D989-41D4-983A-DB440E5275A5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{F00CCAAE-DD9E-482E-AA07-FC7D40601D97}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Signed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_signeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_signeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{156EE10C-2920-4BC6-8488-9101A9D25F87}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Signed By Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_signedbyperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_signedbyperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7B5C35EC-3841-421B-A693-A68E11305DAD}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Implemented Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_implementeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_implementeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{601EB792-A80D-4FC4-B251-0CDB1375F4AB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="EEO Complaint" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_eeocomplaint" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_eeocomplaint" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BED67145-7638-4889-B59E-B85B9DBCCF10}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request For Resolution" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requestforresolution" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_requestforresolution" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

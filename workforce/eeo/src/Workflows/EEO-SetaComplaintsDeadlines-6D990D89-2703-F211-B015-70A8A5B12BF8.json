@@ -1,0 +1,143 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_complaint_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a complaint is added, or its filed date, rules, mixed case or status changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_eeocomplaint",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_fileddate,appbase_applicablerules,appbase_mixedcase,appbase_complaintstatus"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_it_under_the_revised_rule": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_applicablerules']",
+                  147130000
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/appbase_fileddate']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "List_the_complaint's_proposed_dismissals": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_eeoproposeddismissals",
+                  "$select": "appbase_eeoproposeddismissalid",
+                  "$top": 1,
+                  "$filter": "_appbase_eeocomplaint_value eq @{triggerOutputs()?['body/appbase_eeocomplaintid']} and statecode eq 0"
+                }
+              }
+            },
+            "List_its_liability_investigation_with_a_sent_file": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "List_the_complaint's_proposed_dismissals": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_eeoinvestigations",
+                  "$select": "appbase_filesentdate",
+                  "$top": 1,
+                  "$orderby": "appbase_filesentdate desc",
+                  "$filter": "_appbase_eeocomplaint_value eq @{triggerOutputs()?['body/appbase_eeocomplaintid']} and statecode eq 0 and appbase_filesentdate ne null and appbase_investigationtype eq 147130081"
+                }
+              }
+            },
+            "Set_the_deadlines": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "List_its_liability_investigation_with_a_sent_file": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_eeocomplaints",
+                  "recordId": "@triggerOutputs()?['body/appbase_eeocomplaintid']",
+                  "item/appbase_investigationduedate": "@if(or(empty(triggerOutputs()?['body/appbase_investigationduedate']), equals(triggerOutputs()?['body/appbase_investigationduedate'], formatDateTime(addDays(addDays(triggerOutputs()?['body/appbase_fileddate'], 180), if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_fileddate'], 180)), 6), 2, if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_fileddate'], 180)), 0), 1, 0))), 'yyyy-MM-dd'))), if(greater(length(outputs('List_the_complaint''s_proposed_dismissals')?['body/value']), 0), formatDateTime(addDays(addDays(triggerOutputs()?['body/appbase_fileddate'], 210), if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_fileddate'], 210)), 6), 2, if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_fileddate'], 210)), 0), 1, 0))), 'yyyy-MM-dd'), formatDateTime(addDays(addDays(triggerOutputs()?['body/appbase_fileddate'], 180), if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_fileddate'], 180)), 6), 2, if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_fileddate'], 180)), 0), 1, 0))), 'yyyy-MM-dd')), triggerOutputs()?['body/appbase_investigationduedate'])",
+                  "item/appbase_decisionduedate": "@if(not(empty(triggerOutputs()?['body/appbase_decisionduedate'])), triggerOutputs()?['body/appbase_decisionduedate'], if(equals(triggerOutputs()?['body/appbase_mixedcase'], 147130008), formatDateTime(addDays(addDays(triggerOutputs()?['body/appbase_fileddate'], 120), if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_fileddate'], 120)), 6), 2, if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_fileddate'], 120)), 0), 1, 0))), 'yyyy-MM-dd'), if(empty(first(outputs('List_its_liability_investigation_with_a_sent_file')?['body/value'])?['appbase_filesentdate']), null, formatDateTime(addDays(addDays(coalesce(first(outputs('List_its_liability_investigation_with_a_sent_file')?['body/value'])?['appbase_filesentdate'], triggerOutputs()?['body/appbase_fileddate']), 60), if(equals(dayOfWeek(addDays(coalesce(first(outputs('List_its_liability_investigation_with_a_sent_file')?['body/value'])?['appbase_filesentdate'], triggerOutputs()?['body/appbase_fileddate']), 60)), 6), 2, if(equals(dayOfWeek(addDays(coalesce(first(outputs('List_its_liability_investigation_with_a_sent_file')?['body/value'])?['appbase_filesentdate'], triggerOutputs()?['body/appbase_fileddate']), 60)), 0), 1, 0))), 'yyyy-MM-dd'))))"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

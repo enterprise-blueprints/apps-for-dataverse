@@ -1,0 +1,103 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_request_is_added_or_changed": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a request is added, or its received date, rules or due date changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_eeorequest",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_receiveddate,appbase_applicablerules,appbase_resolutionduedate"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Does_it_need_a_due_date": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_applicablerules']",
+                  147130000
+                ]
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@triggerOutputs()?['body/appbase_receiveddate']",
+                    "@null"
+                  ]
+                }
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/appbase_resolutionduedate']",
+                  "@null"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Set_the_resolution_due_date": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_eeorequests",
+                  "recordId": "@triggerOutputs()?['body/appbase_eeorequestid']",
+                  "item/appbase_resolutionduedate": "@formatDateTime(addDays(addDays(triggerOutputs()?['body/appbase_receiveddate'], 45), if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_receiveddate'], 45)), 6), 2, if(equals(dayOfWeek(addDays(triggerOutputs()?['body/appbase_receiveddate'], 45)), 0), 1, 0))), 'yyyy-MM-dd')"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

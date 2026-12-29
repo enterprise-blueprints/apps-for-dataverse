@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8c3b9ee2-2b10-4ba0-8fe7-6df1ed929ead}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="BC7E4360-09C1-4707-8F9B-88B5BE770DCF" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="C951FC08-BC10-4DA2-B49E-66263D1783F3" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New EEO Sworn Statement" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{41605C62-1E73-46E6-B4C0-51958FB4328C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3FFB57D6-53DA-4052-81C7-1E6B9CD90DA6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="EEO Investigation" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_eeoinvestigation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_eeoinvestigation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9F826C22-49A4-49C9-BDB3-A9A97E571AF4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Witness Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_witnessperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_witnessperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A8D44A22-6ABB-43E5-A750-838B7BA916E7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Witness Role" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_witnessrole" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_witnessrole" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{FDE29B27-15B6-4E7B-8150-DB70834AFE62}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_duedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_duedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{26E07E7D-B5CA-4D68-9C9D-3413EFA9C236}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Sworn Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_sworndate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_sworndate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2A2D477E-41A8-4D0A-ADD0-C1949FC9EDA6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Failure Noted" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_failurenoted" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_failurenoted" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

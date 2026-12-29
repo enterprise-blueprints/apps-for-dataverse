@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.171" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26112.00171">
+  <Entities />
+  <Roles />
+  <Workflows />
+  <FieldSecurityProfiles />
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <WebResources />
+  <CustomControls />
+  <AppModuleSiteMaps />
+  <teamtemplates>
+    <teamtemplate teamtemplateid="d2d9053c-2703-f211-b015-70a8a5b12bf8">
+      <entitylogicalname>appbase_eeocomplaint</entitylogicalname>
+      <defaultaccessrightsmask>17</defaultaccessrightsmask>
+      <description>People given access to an EEO complaint and the records under it.</description>
+      <iscustomizable>1</iscustomizable>
+      <issystem>0</issystem>
+      <teamtemplatename>EEO Complaint Team</teamtemplatename>
+    </teamtemplate>
+  </teamtemplates>
+  <AppModules />
+  <EntityDataProviders />
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>

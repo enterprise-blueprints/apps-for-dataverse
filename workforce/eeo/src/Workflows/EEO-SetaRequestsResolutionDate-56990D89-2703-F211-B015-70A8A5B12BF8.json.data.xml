@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{56990d89-2703-f211-b015-70a8a5b12bf8}" Name="EEO - Set a Request's Resolution Date" Description="When a request under the revised rule has a received date and no resolution due date, sets the due date to 45 days after receipt, moved to Monday when it lands on a weekend. Staff move a date that lands on a holiday, and enter the dates of matters under other rules by hand." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/EEO-SetaRequestsResolutionDate-56990D89-2703-F211-B015-70A8A5B12BF8.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="EEO - Set a Request's Resolution Date" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a request under the revised rule has a received date and no resolution due date, sets the due date to 45 days after receipt, moved to Monday when it lands on a weekend. Staff move a date that lands on a holiday, and enter the dates of matters under other rules by hand." />
+  </Descriptions>
+</Workflow>

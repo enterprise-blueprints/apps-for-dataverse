@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{84990d89-2703-f211-b015-70a8a5b12bf8}" Name="EEO - Request the Personnel Action for Relief" Description="When a relief item has a personnel action type and an effective date, requests that personnel action for the complainant, from EEO Complaint. A settlement reached before a complaint uses the person who made the request. It does nothing when one was already requested. The HR specialist prepares the action." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/EEO-RequestthePersonnelActionforRelief-84990D89-2703-F211-B015-70A8A5B12BF8.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="EEO - Request the Personnel Action for Relief" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a relief item has a personnel action type and an effective date, requests that personnel action for the complainant, from EEO Complaint. A settlement reached before a complaint uses the person who made the request. It does nothing when one was already requested. The HR specialist prepares the action." />
+  </Descriptions>
+</Workflow>

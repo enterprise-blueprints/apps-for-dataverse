@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_eeoliabilityfinding" localizedName="EEO Liability Finding" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="EEO Liability Finding" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130069" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Discrimination Found" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130070" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="No Discrimination Found" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130071" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not Decided" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

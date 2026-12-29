@@ -1,0 +1,100 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.eeo",
+  "module": "workforce/eeo",
+  "entities": {
+    "Request for resolution": {
+      "tables": [
+        "appbase_eeorequest"
+      ],
+      "fields": {
+        "person": "appbase_requesterperson",
+        "representative": "appbase_representativeperson",
+        "dateOfMatter": "appbase_matterdate",
+        "resolutionEndsAt": "appbase_resolutionduedate",
+        "extendedTo": "appbase_extendedduedate",
+        "noticeSentAt": "appbase_noticeofrighttofiledate",
+        "office": "appbase_organizationunit",
+        "nameAllowedAt": "appbase_namedisclosurealloweddate"
+      }
+    },
+    "Complaint": {
+      "tables": [
+        "appbase_eeocomplaint"
+      ],
+      "fields": {
+        "extensions": "appbase_extensiondetails",
+        "office": "appbase_organizationunit"
+      }
+    },
+    "Claim": {
+      "tables": [
+        "appbase_eeoclaim"
+      ],
+      "fields": {
+        "basis": "appbase_bases",
+        "dateOfAct": "appbase_actdate",
+        "decidedAt": "appbase_dispositiondate",
+        "law": "appbase_legalauthority",
+        "official": "appbase_responsibleofficialperson"
+      }
+    },
+    "Proposed dismissal": {
+      "tables": [
+        "appbase_eeoproposeddismissal"
+      ]
+    },
+    "ADR session": {
+      "tables": [
+        "appbase_eeoadrsession"
+      ],
+      "fields": {
+        "sessions": "appbase_sessiondatetime"
+      }
+    },
+    "Settlement agreement": {
+      "tables": [
+        "appbase_eeosettlement"
+      ]
+    },
+    "Investigation": {
+      "tables": [
+        "appbase_eeoinvestigation"
+      ],
+      "fields": {
+        "practitionerId": "appbase_investigatorperson",
+        "transmittedAt": "appbase_filesentdate",
+        "kind": "appbase_investigationtype"
+      }
+    },
+    "Sworn statement": {
+      "tables": [
+        "appbase_eeoswornstatement"
+      ]
+    },
+    "Final agency decision": {
+      "tables": [
+        "appbase_eeofinaldecision"
+      ],
+      "fields": {
+        "kind": "appbase_decisiontype",
+        "findings": "appbase_decisiontext"
+      }
+    },
+    "Appeal": {
+      "tables": [
+        "appbase_eeoappeal"
+      ]
+    },
+    "Relief": {
+      "tables": [
+        "appbase_eeorelief"
+      ],
+      "fields": {
+        "kind": "appbase_relieftype",
+        "owner": "appbase_responsibleperson",
+        "doneAt": "appbase_completeddate"
+      }
+    }
+  }
+}

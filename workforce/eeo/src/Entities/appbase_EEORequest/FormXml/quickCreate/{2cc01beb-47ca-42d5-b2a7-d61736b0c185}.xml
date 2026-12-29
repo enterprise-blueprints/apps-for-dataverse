@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{2cc01beb-47ca-42d5-b2a7-d61736b0c185}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="DDE61E10-B1B2-4AF0-BEAE-B3E7BA8BDC2E" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="798FDC7E-AC4B-4E7A-810D-2FA37033DA9A" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Request For Resolution" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{27D55812-A8DA-4424-BB25-ADEA8B2A0574}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{91B0BA8A-6834-4C6E-844D-715473EA7784}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Requester Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requesterperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_requesterperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8EE47834-3F9A-47E3-9DCA-6A1E804B250B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8550699D-4A9A-4B37-836E-1ACA180E41DF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Applicable Rules" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_applicablerules" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_applicablerules" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9C109EAA-89D7-4993-A931-5E41BB20A05B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requestnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_requestnumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{CB9FE5CE-E626-4E27-89B1-65F276BBB5F2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Resolution Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_resolutionduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_resolutionduedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{524DBA5E-5423-4170-A728-761B01003D88}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request Outcome" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requestoutcome" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_requestoutcome" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{58F2BA85-F472-405C-BEBA-3B77AACC1BCC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Organization Unit" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_organizationunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_organizationunit" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

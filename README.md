@@ -18,7 +18,7 @@ Solutions are organized into domain-based categories:
 - **adjudication/** - Appeals and Court Case Management, on the Adjudication foundation
 - **oversight/** - Investigations and personnel security
 - **public-services/** - Contact Center, and Programs and Services until Public Benefits replaces it
-- **workforce/** - Hiring, Positions and Personnel, on the Workforce foundation; Learning, benefits, dispute resolution, time and expenses, gamification
+- **workforce/** - Hiring, Positions, Personnel, Misconduct and EEO, on the Workforce foundation; Learning, benefits, dispute resolution, time and expenses, gamification
 - **financial/** - Financial management
 - **administrative/** - Executive coordination, event management, member organizations
 - **operations/** - Asset management, IT service management, operational excellence, project tracking, request tracker

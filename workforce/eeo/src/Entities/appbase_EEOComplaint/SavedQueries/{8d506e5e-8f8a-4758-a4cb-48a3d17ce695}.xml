@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{8d506e5e-8f8a-4758-a4cb-48a3d17ce695}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_eeocomplaintid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_complainantperson" width="180" />
+          <cell name="appbase_complaintnumber" width="130" />
+          <cell name="appbase_complaintstatus" width="130" />
+          <cell name="appbase_fileddate" width="110" />
+          <cell name="appbase_investigationduedate" width="110" />
+          <cell name="appbase_decisionduedate" width="110" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_eeocomplaint">
+          <attribute name="appbase_eeocomplaintid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_complainantperson" />
+          <attribute name="appbase_complaintnumber" />
+          <attribute name="appbase_complaintstatus" />
+          <attribute name="appbase_fileddate" />
+          <attribute name="appbase_investigationduedate" />
+          <attribute name="appbase_decisionduedate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active EEO Complaints" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

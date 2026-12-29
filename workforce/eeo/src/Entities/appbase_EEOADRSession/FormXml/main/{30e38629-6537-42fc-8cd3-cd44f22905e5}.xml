@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{30e38629-6537-42fc-8cd3-cd44f22905e5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{C9036088-ABFD-4DF4-AD83-669B222279B1}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec0" id="{0F3F4C4C-2DE4-45BA-95E7-B284394783C5}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Session" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{29A7623D-93A0-4B08-BE47-EA93DD6C4286}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{6094DA2F-FF58-40F0-93E1-8F29BE78C308}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B0B41810-AC38-41E5-B139-8FBA17AC5484}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request For Resolution" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requestforresolution" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_requestforresolution" disabled="false" />
+                      </cell>
+                      <cell id="{A2F4AE8D-8FB4-40E7-9795-B2E4CF82E743}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="EEO Complaint" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_eeocomplaint" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_eeocomplaint" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{FDDBA591-27FA-4AE7-8D04-C119F79F4D2A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ADR Method" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adrmethod" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adrmethod" disabled="false" />
+                      </cell>
+                      <cell id="{39CA4F79-E536-4A90-8183-A12FCD2BC5E3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Neutral Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_neutralperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_neutralperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B1738247-DEE9-46E0-9B78-BF4A9333A0AC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Settlement Official Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_settlementofficialperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_settlementofficialperson" disabled="false" />
+                      </cell>
+                      <cell id="{CCA7408E-EC81-4C23-9B92-A2095076A138}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Offered Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_offereddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_offereddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3318BC55-DE0F-4D26-96BD-073C4F6F421A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Accepted Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_accepteddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_accepteddate" disabled="false" />
+                      </cell>
+                      <cell id="{890A1A24-197F-48DB-8354-EE5D19DD3D1C}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Session DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_sessiondatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_sessiondatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{FC8EE99F-8565-48EA-A257-D78B8448FBFB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ADR Outcome" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adroutcome" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adroutcome" disabled="false" />
+                      </cell>
+                      <cell id="{18B521A1-7A4B-4D61-B7B7-6694A527CED5}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secAttendees" id="{F98A60C9-5EEB-41BB-97D0-9DD018CD9078}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Attendees" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{22CD342C-044A-40EA-BE47-F4FB997A7EC6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Attendees" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_attendees" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_attendees" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_settlements" id="{AA3A2F51-E61A-4D06-8DA6-FAF73D6AEB32}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Settlements" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secSettlementsSettlements" id="{CC8A1EF4-F93D-4BC0-B3B5-0D32FC33AB76}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Settlements" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{AB1F9955-AF4A-4446-97F8-DF8A12CC4225}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Settlements" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_eeosettlement_ADRSession" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_eeosettlement_ADRSession</RelationshipName>
+                            <TargetEntityType>appbase_eeosettlement</TargetEntityType>
+                            <ViewId>{bae64f24-cb03-4ce9-8635-7e3410af44c8}</ViewId>
+                            <ViewIds>{bae64f24-cb03-4ce9-8635-7e3410af44c8}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{209468EE-08AE-41B3-883D-96F2E86D0841}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{D03897B6-B37E-43B7-86D3-FE18CC6735BB}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Session DateTime" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_sessiondatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_sessiondatetime" disabled="false" />
+            </cell>
+            <cell id="{196BD041-EA9F-4C06-BB11-4663F4E4FF24}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="ADR Outcome" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_adroutcome" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adroutcome" disabled="false" />
+            </cell>
+            <cell id="{217613C2-434A-4C05-BFBE-498C61809A88}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{181D2073-EE1A-4F50-BCC3-A75DAA6F8C4E}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{D365C9D0-9444-4867-8435-69C00B62C06C}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{D365C9D0-9444-4867-8435-69C00B62C06C}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{D365C9D0-9444-4867-8435-69C00B62C06C}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

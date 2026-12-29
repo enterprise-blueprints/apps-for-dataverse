@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{bb2d7e3e-2703-f211-b015-000d3a3182d1}" name="EEO - Specialist" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Works the requests and complaints they own or whose team they're on, including dispute resolution and settlements.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_EEOADRSession" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEOAppeal" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEOClaim" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEOComplaint" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEOFinalDecision" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEOInvestigation" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEOProposedDismissal" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEORelief" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEORequest" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEOSettlement" level="Basic" />
+    <RolePrivilege name="prvAppendappbase_EEOSwornStatement" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOADRSession" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOAppeal" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOClaim" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOComplaint" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOFinalDecision" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOInvestigation" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOProposedDismissal" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEORelief" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEORequest" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOSettlement" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_EEOSwornStatement" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOADRSession" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOAppeal" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOClaim" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOComplaint" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOFinalDecision" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOInvestigation" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOProposedDismissal" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEORelief" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEORequest" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOSettlement" level="Basic" />
+    <RolePrivilege name="prvCreateappbase_EEOSwornStatement" level="Basic" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadappbase_EEOADRSession" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEOAppeal" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEOClaim" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEOComplaint" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEOFinalDecision" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEOInvestigation" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEOProposedDismissal" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEORelief" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEORequest" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEOSettlement" level="Basic" />
+    <RolePrivilege name="prvReadappbase_EEOSwornStatement" level="Basic" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWriteappbase_EEOADRSession" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEOAppeal" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEOClaim" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEOComplaint" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEOFinalDecision" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEOInvestigation" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEOProposedDismissal" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEORelief" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEORequest" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEOSettlement" level="Basic" />
+    <RolePrivilege name="prvWriteappbase_EEOSwornStatement" level="Basic" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

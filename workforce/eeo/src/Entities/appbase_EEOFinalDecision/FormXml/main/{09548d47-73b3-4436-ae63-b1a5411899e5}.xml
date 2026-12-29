@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{09548d47-73b3-4436-ae63-b1a5411899e5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{21A0A63A-180E-4F2F-963A-696E53EE2A01}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec0" id="{0629DDC1-2BB8-4F7D-BD1C-86B8E8B75099}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Decision" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{BB7F4980-8DA5-4219-A013-7A6171AD0E0F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{5A969CFD-FD5F-4F62-A6E3-59A403160984}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{58473CFB-183D-4748-A4CA-470EE87E9431}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="EEO Complaint" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_eeocomplaint" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_eeocomplaint" disabled="false" />
+                      </cell>
+                      <cell id="{5EBA99D1-437C-4B29-ACB6-602AA0290BD0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Type" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decisiontype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_decisiontype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BCF6444A-6AAA-4978-9FC2-C5461C4CE0AB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Result" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decisionresult" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_decisionresult" disabled="false" />
+                      </cell>
+                      <cell id="{42F190A8-7BAB-4817-A485-17451FFFF802}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Drafted By" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_draftedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_draftedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{A74B58DF-FF74-4FDA-A88B-ECD249A42C0E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Issued By" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_issuedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_issuedby" disabled="false" />
+                      </cell>
+                      <cell id="{097C58E2-1869-4B59-8268-AE84E5E37E64}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Issued Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_issueddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_issueddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{077DA8CC-16AC-43E6-AA86-098384F8CBAD}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+                      </cell>
+                      <cell id="{6FCA24F7-BEB7-4423-AC66-431989E2F747}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Appeal Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_appealduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_appealduedate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C720E597-13CE-4D88-883D-2A2AEE8AFF17}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Document" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_document" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_document" disabled="false" />
+                      </cell>
+                      <cell id="{5BF2D564-A78C-4B94-A525-A3C2227C9701}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="secDecisionText" id="{EAA2E7A2-E911-4667-84A7-1D2CACA650A4}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Decision Text" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{79AA1C1E-6A47-4262-890D-433AEA35CFD3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Decision Text" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_decisiontext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_decisiontext" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_reliefandappeals" id="{93BCC893-BE8A-40D4-BD72-7C7E08DE50BB}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Relief And Appeals" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secReliefAndAppealsRelief" id="{DB5B57A8-A1CA-4405-BF5B-9A755D985DA6}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Relief" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{85F6EBE7-3776-4D90-9D43-7C38E92A430D}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Relief" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_eeorelief_FinalAgencyDecision" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_eeorelief_FinalAgencyDecision</RelationshipName>
+                            <TargetEntityType>appbase_eeorelief</TargetEntityType>
+                            <ViewId>{5c3170fd-349a-446f-b082-76860d8b3028}</ViewId>
+                            <ViewIds>{5c3170fd-349a-446f-b082-76860d8b3028}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secReliefAndAppealsAppeals" id="{B73BFBFC-D526-4CDA-85B7-97D45AFE9D2F}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Appeals" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{880F2F08-B027-42D2-9997-DD014A6D0497}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Appeals" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_eeoappeal_FinalAgencyDecision" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_eeoappeal_FinalAgencyDecision</RelationshipName>
+                            <TargetEntityType>appbase_eeoappeal</TargetEntityType>
+                            <ViewId>{12d35215-3c63-4e2d-a1c2-95b46f68d2e6}</ViewId>
+                            <ViewIds>{12d35215-3c63-4e2d-a1c2-95b46f68d2e6}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{F8CC4451-2E4D-4F48-9B47-684A5622854D}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{5E87FD08-95B1-4760-A0BB-12914E87C949}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Decision Type" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_decisiontype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_decisiontype" disabled="false" />
+            </cell>
+            <cell id="{9D9C86EC-ECAD-488E-86B2-02DA60D3B436}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Decision Result" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_decisionresult" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_decisionresult" disabled="false" />
+            </cell>
+            <cell id="{E00B3F46-BC4D-44AC-B4DA-136EF7120366}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Appeal Due Date" languagecode="1033" />
+              </labels>
+              <control id="header_appbase_appealduedate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_appealduedate" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{561F7931-4C7E-4FCA-AC87-7B59BFF72E8A}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{E1391791-48A3-49E0-BEB9-A9384543E396}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{E1391791-48A3-49E0-BEB9-A9384543E396}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{E1391791-48A3-49E0-BEB9-A9384543E396}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{47ecafac-84f0-4de1-8ffc-6a0c570957d0}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="0AECB9F8-D021-4CF7-A93C-AAD94AF7F668" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="3A359D9D-C347-4960-A1A6-C270F4F1168A" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New ADR Session" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{57CDF0D5-57CC-436B-AC78-95618C8CB1D1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{AD456B06-8FB6-4E53-8096-77FAAB9224B3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ADR Method" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adrmethod" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adrmethod" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8330FBDD-0967-43AE-8B0B-FB87D380E3DE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Session DateTime" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_sessiondatetime" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_sessiondatetime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{10C929C0-C5B2-4D18-AEA2-DC7A984CE6D0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Neutral Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_neutralperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_neutralperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{51142AF4-D63F-44DC-A115-6283E26C6ACB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ADR Outcome" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adroutcome" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adroutcome" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{C7EEC266-6623-4470-993D-1D3634954614}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="EEO Complaint" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_eeocomplaint" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_eeocomplaint" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{32B6E7A6-B9E5-47D2-BC6A-AEBE14DCD2FC}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request For Resolution" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_requestforresolution" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_requestforresolution" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

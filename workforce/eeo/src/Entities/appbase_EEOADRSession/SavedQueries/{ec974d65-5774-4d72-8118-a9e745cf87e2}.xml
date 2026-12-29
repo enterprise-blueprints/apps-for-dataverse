@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{ec974d65-5774-4d72-8118-a9e745cf87e2}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_eeoadrsessionid">
+          <cell name="appbase_name" width="220" />
+          <cell name="appbase_adrmethod" width="130" />
+          <cell name="appbase_sessiondatetime" width="140" />
+          <cell name="appbase_neutralperson" width="180" />
+          <cell name="appbase_adroutcome" width="130" />
+          <cell name="appbase_eeocomplaint" width="180" />
+          <cell name="appbase_requestforresolution" width="180" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_eeoadrsession">
+          <attribute name="appbase_eeoadrsessionid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_adrmethod" />
+          <attribute name="appbase_sessiondatetime" />
+          <attribute name="appbase_neutralperson" />
+          <attribute name="appbase_adroutcome" />
+          <attribute name="appbase_eeocomplaint" />
+          <attribute name="appbase_requestforresolution" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active ADR Sessions" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

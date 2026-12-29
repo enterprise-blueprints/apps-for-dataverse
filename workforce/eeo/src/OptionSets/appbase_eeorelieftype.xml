@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_eeorelieftype" localizedName="EEO Relief Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="EEO Relief Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130099" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Back Pay" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130100" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Reinstatement" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130101" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Retroactive Promotion" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130102" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Compensatory Damages" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130103" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Attorney Fees" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130104" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Reasonable Accommodation" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130105" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Training" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130106" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Record Correction" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130107" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Notice Posting" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130108" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Other" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>
