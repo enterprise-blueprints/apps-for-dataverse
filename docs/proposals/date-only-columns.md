@@ -142,7 +142,7 @@ The modules have no known installations outside the APP BASE environments. That'
 
 **One flow puts a date into a column with a time.** Appeals' Create Action Items for Instructions copies an instruction's Due Date to the action item's due date and time. That's midnight UTC, so the action item is still due the evening before for US users.
 
-A flow has no user whose time zone it could use, so the fix for all ten is probably a setting in Core that holds the agency's time zone. That's new schema, so it would come as its own proposal. Eight of the ten flows are still off, so it fits with fixing those.
+A flow has no user whose time zone it could use, so the fix for all ten is probably a setting in Core that holds the agency's time zone. That's new schema, so it has [its own proposal](time-zone-setting.md). Eight of the ten flows are still off, so it fits with fixing those.
 
 ## Alternatives
 
