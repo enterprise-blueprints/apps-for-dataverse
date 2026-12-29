@@ -27,6 +27,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **A sync can delete `src` partway.** When a shell's working directory was inside the module's `src`, `pac solution sync` deleted the folder's files, failed, and then couldn't run again because `src/Other/Solution.xml` was gone. Restore the folder with `git checkout -- <module>/src`, then sync again from the module folder; the sync brings back everything in the dev environment, including what wasn't committed yet. Run each sync from a shell outside `src`.
 - **A table in one solution shows the columns every other solution adds to it.** To list a solution's own columns, read its source files, not the environment's table definition.
 - **Raise Revision in the environment, then sync.** Patch `version` on the solution's row in `solutions` where it's unmanaged. The sync writes it to `Solution.xml`.
+- **A sync writes what the environment has, even where it's behind the repository.** Read the whole diff before committing it. A full sync of the domain modules lowered Investigations' version from 3.0.0.0 to 2.1.0.0, brought back a table that had moved to Core, and saved flows as turned on, which would turn them on for everyone who installs. Restore those lines, or make a small change in the source by hand.
 - **A sync can drop one of Microsoft's own views,** such as Account's Active Accounts, when nothing in it changed. Restore the file with `git checkout`.
 
 ## Tables and choices
@@ -39,6 +40,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **Store a date-only column as Date Only.** `schema.date()` does. Dataverse's default, User Local, stores midnight in someone's time zone, so a date that a flow or an import writes shows a day early west of UTC. The [date-only columns proposal](proposals/date-only-columns.md) has the full story.
 - **The behavior can change once, from User Local, and never back.** Changing it doesn't convert stored values, and neither does installing an upgrade. Unconverted dates look right on screen, but a filter for an exact date misses them. `convert_dates.py` does the whole job.
 - **A Date Only column refuses a time.** Write `2027-01-11` through the Web API, not `2027-01-11T00:00:00Z`. `pac data import` accepts either.
+- **In the source, `Behavior` is 1 for User Local, 2 for Date Only and 3 for Time Zone Independent.**
 - **`utcNow()` in a flow is already tomorrow on a US evening.** A flow that records today's date gets the wrong one after 7 or 8 p.m. Eastern.
 - **Check dates as someone in another time zone.** An account set to UTC hides these faults. Set `timezonecode` on the test user's row in `usersettingscollection` to 20 for Central, then put back 92 for UTC.
 

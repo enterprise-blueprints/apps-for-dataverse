@@ -46,7 +46,7 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 The maintainer picks. This is the suggested order:
 
-1. Look through the EEO and Misconduct apps, review the trial in the [date-only columns proposal](proposals/date-only-columns.md), then fix and test the flows in the table above.
+1. Look through the EEO and Misconduct apps, propose a [time zone setting](proposals/date-only-columns.md#what-this-doesnt-fix) for flows, then fix and test the flows in the table above.
 2. Release, in the order above.
 3. Propose Records Management and AI Assistance, step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work).
 4. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.

@@ -2,13 +2,13 @@
 
 [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Building and changing modules](../building.md) · [Versions and releases](../releasing.md)
 
-**Proposed December 29, 2026. The maintainer approved the trial, which ran the same day.** The Workforce foundation's 12 columns are now Date Only, and the [results](#what-the-trial-showed) are below. The other 786 columns wait for the maintainer's review.
+**Proposed, approved and done December 29, 2026.** The [trial](#what-the-trial-showed) switched the Workforce foundation's 12 columns, and after reviewing it the maintainer approved the other 786. All 798 columns are now Date Only, and [every stored date kept its value](#the-result). The sections before the trial's results describe the columns as they were.
 
 A date-only column, such as Filed Date, shows only a date on screen, but in nearly every module it stores a date and a time. Dataverse shifts that time into each person's time zone before showing it. When a flow or the sample data writes February 24, Dataverse stores midnight UTC, and someone in Central time sees February 23. This proposal changes those columns to Dataverse's Date Only behavior, which stores no time, so everyone sees the same date.
 
 ## In short
 
-- **798 columns change,** on 237 tables in 27 solutions. The number excludes the `test` solution.
+- **798 columns change,** on 233 tables in 27 solutions. The number excludes the `test` solution.
 - **The error matters most for deadlines.** The EEO and Misconduct flows calculate legal deadlines, and each one shows a day early to anyone in a US time zone.
 - **Little else has to change.** No view filters these columns by hours, and there are no calculated columns, rollup columns, business rules or classic workflows on them. Flows that are on need turning off and on again after the switch.
 - **Stored dates can be converted with one rule:** keep the UTC date. It gives the right date for all 7,435 values in APP BASE - DOMAINS.
@@ -104,11 +104,22 @@ After the flows were turned off and on, all of these checks passed:
 - the 34 Workforce role checks
 - a sample start date of February 24, 2026, which showed as February 23 to a Central time user before the switch and now shows as February 24
 
+## The result
+
+- **Every stored date matches the copy saved before its switch.** That's all 7,435 in APP BASE - DOMAINS, and the few in the other three environments.
+- **All 277 views that use one of the columns open without an error.**
+- **The same 49 flow checks pass,** along with the role checks for Core, the foundations, Misconduct, EEO, Appeals, Court Case Management and Investigations.
+- **Shift Scheduling's 4 columns are changed only in its source,** and it builds. Check them when it's next installed.
+- **Tables are shared across layers.** The environment's list of a module's columns also shows what Core or a foundation put on the same table, so `convert_dates.py` reads each module's own source instead.
+
 ## Order of work
 
 1. **Trial on a throwaway table.** Done.
-2. **Trial on the Workforce foundation.** Done. **The work stops here for the maintainer's review.**
-3. **Change the tools and the rule.** `date()` in `schema.py` creates Date Only columns, and `datetime()`, which builds on it, stays User Local. The [design conventions](../design-conventions.md#column-types) say so. The trial's script, `.scripts/dataverse/convert_dates.py`, gets a step that turns the flows off and on.
+2. **Trial on the Workforce foundation.** Done, and reviewed by the maintainer.
+
+The rest followed after the review, all on December 29, 2026:
+
+3. **Change the tools and the rule.** `date()` in `schema.py` creates Date Only columns, and `datetime()`, which builds on it, stays User Local. The [design conventions](../design-conventions.md#column-types) say so. The trial's script, `.scripts/dataverse/convert_dates.py`, has a step that turns the flows off and on.
 4. **Core,** then its upgrades in FEATURES, FOUNDATION and DOMAINS.
 5. **The Adjudication foundation,** its upgrade in DOMAINS, and Shift Scheduling's source files.
 6. **The 23 domain modules** in DOMAINS, a few at a time. Run one conversion job at a time, and import nothing while one runs, as Microsoft advises.
