@@ -27,7 +27,7 @@
       "triggers": {
         "When_relief_is_added_or_changed": {
           "type": "OpenApiConnectionWebhook",
-          "description": "Runs when a relief item is added, or its personnel action type, effective date, complaint or settlement changes.",
+          "description": "Runs when a relief item is added, or its personnel action type, effective date, complaint or settlement changes. One at a time, so two quick changes don't both create a record.",
           "inputs": {
             "host": {
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
@@ -40,6 +40,12 @@
               "subscriptionRequest/entityname": "appbase_eeorelief",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_personnelactiontype,appbase_effectivedate,appbase_eeocomplaint,appbase_eeosettlement"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
             }
           }
         }
@@ -202,9 +208,31 @@
                 ]
               },
               "actions": {
-                "Request_the_personnel_action": {
+                "Get_the_type": {
                   "type": "OpenApiConnection",
                   "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_personnelactiontypes",
+                      "recordId": "@triggerOutputs()?['body/_appbase_personnelactiontype_value']",
+                      "$select": "appbase_name"
+                    }
+                  },
+                  "description": "A trigger doesn't carry the display names of lookups, so look the name up."
+                },
+                "Request_the_personnel_action": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {
+                    "Get_the_type": [
+                      "Succeeded"
+                    ]
+                  },
                   "inputs": {
                     "host": {
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
@@ -214,7 +242,7 @@
                     "authentication": "@parameters('$authentication')",
                     "parameters": {
                       "entityName": "appbase_personnelactions",
-                      "item/appbase_name": "@triggerOutputs()?['body/_appbase_personnelactiontype_value@OData.Community.Display.V1.FormattedValue']",
+                      "item/appbase_name": "@outputs('Get_the_type')?['body/appbase_name']",
                       "item/appbase_Employee@odata.bind": "/contacts(@{coalesce(outputs('Get_the_complaint')?['body/_appbase_complainantperson_value'], outputs('Get_the_settlement')?['body/appbase_EEOComplaint/_appbase_complainantperson_value'], outputs('Get_the_settlement')?['body/appbase_RequestForResolution/_appbase_requesterperson_value'])})",
                       "item/appbase_ActionType@odata.bind": "/appbase_personnelactiontypes(@{triggerOutputs()?['body/_appbase_personnelactiontype_value']})",
                       "item/appbase_actionsource": 147130048,

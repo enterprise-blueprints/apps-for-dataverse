@@ -87,13 +87,13 @@
                 "or": [
                   {
                     "equals": [
-                      "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                      "@outputs('Get_the_action''s_type')?['body/appbase_assignmenteffect']",
                       147130035
                     ]
                   },
                   {
                     "equals": [
-                      "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                      "@outputs('Get_the_action''s_type')?['body/appbase_assignmenteffect']",
                       147130036
                     ]
                   }
@@ -124,7 +124,7 @@
                       "Succeeded"
                     ]
                   },
-                  "foreach": "@outputs('List_the_employee's_current_assignments')?['body/value']",
+                  "foreach": "@outputs('List_the_employee''s_current_assignments')?['body/value']",
                   "actions": {
                     "End_the_assignment": {
                       "type": "OpenApiConnection",
@@ -186,13 +186,13 @@
                     "or": [
                       {
                         "equals": [
-                          "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                          "@outputs('Get_the_action''s_type')?['body/appbase_assignmenteffect']",
                           147130034
                         ]
                       },
                       {
                         "equals": [
-                          "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                          "@outputs('Get_the_action''s_type')?['body/appbase_assignmenteffect']",
                           147130036
                         ]
                       }
@@ -209,9 +209,52 @@
                 ]
               },
               "actions": {
-                "Start_the_new_assignment": {
+                "Get_the_employee": {
                   "type": "OpenApiConnection",
                   "runAfter": {},
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "contacts",
+                      "recordId": "@triggerOutputs()?['body/_appbase_employee_value']",
+                      "$select": "fullname"
+                    }
+                  },
+                  "description": "A trigger doesn't carry the display names of lookups, so look the name up."
+                },
+                "Get_the_new_position": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {
+                    "Get_the_employee": [
+                      "Succeeded"
+                    ]
+                  },
+                  "inputs": {
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "GetItem"
+                    },
+                    "authentication": "@parameters('$authentication')",
+                    "parameters": {
+                      "entityName": "appbase_positions",
+                      "recordId": "@triggerOutputs()?['body/_appbase_toposition_value']",
+                      "$select": "appbase_name"
+                    }
+                  }
+                },
+                "Start_the_new_assignment": {
+                  "type": "OpenApiConnection",
+                  "runAfter": {
+                    "Get_the_new_position": [
+                      "Succeeded"
+                    ]
+                  },
                   "inputs": {
                     "host": {
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
@@ -221,7 +264,7 @@
                     "authentication": "@parameters('$authentication')",
                     "parameters": {
                       "entityName": "appbase_positionassignments",
-                      "item/appbase_name": "@{concat(triggerOutputs()?['body/_appbase_employee_value@OData.Community.Display.V1.FormattedValue'], ' - ', triggerOutputs()?['body/_appbase_toposition_value@OData.Community.Display.V1.FormattedValue'])}",
+                      "item/appbase_name": "@{concat(outputs('Get_the_employee')?['body/fullname'], ' - ', outputs('Get_the_new_position')?['body/appbase_name'])}",
                       "item/appbase_assignmenttype": 147130007,
                       "item/appbase_assignmentstatus": 147130014,
                       "item/appbase_startdate": "@triggerOutputs()?['body/appbase_effectivedate']",
@@ -274,7 +317,7 @@
                     "or": [
                       {
                         "equals": [
-                          "@outputs('Get_the_action's_type')?['body/appbase_assignmenteffect']",
+                          "@outputs('Get_the_action''s_type')?['body/appbase_assignmenteffect']",
                           147130037
                         ]
                       }

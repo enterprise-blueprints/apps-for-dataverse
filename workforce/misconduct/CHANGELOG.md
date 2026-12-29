@@ -12,3 +12,7 @@
 - Sample data: six of Dispute Resolution's harassment, retaliation, nepotism and privacy disputes, re-created as reports, and a new case that runs from a report through a suspension to its personnel action.
 - The Misconduct app.
 - Security roles: Misconduct - Anti-Harassment Coordinator, Misconduct - Fact-Finder, Misconduct - Manager, Misconduct - Employee Relations Specialist.
+
+### Fixed
+- Misconduct - Request the Personnel Action for Discipline names the action after its type and employee.
+- Misconduct - Ask the Manager for a Decision and Misconduct - Request the Personnel Action for Discipline run one at a time, so quick changes no longer create a second record.

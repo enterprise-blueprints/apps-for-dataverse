@@ -12,3 +12,6 @@
 - Sample data: Dispute Resolution's six age, disability, religion, pregnancy, race and sex discrimination disputes, re-created as requests and complaints. The age case runs from a request to a retroactive promotion. A seventh request follows the revised rule.
 - The EEO app.
 - Security roles: EEO - Specialist, EEO - Investigator, EEO - Decision Writer, EEO - Director.
+
+### Fixed
+- EEO - Request the Personnel Action for Relief names the action after its type, and runs one at a time, so quick changes no longer request a second one.

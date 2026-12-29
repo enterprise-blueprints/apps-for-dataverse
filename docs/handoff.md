@@ -13,27 +13,24 @@ Where the work stood on December 28, 2026, at commit 233f08d, for whoever picks 
 
 ## Not tested yet
 
-- **Misconduct's four flows and EEO's three have never run.** They're off.
+- **The flows still off in the table below have never run,** and seven of them need [fixes](backlog.md#open-items) before they'll turn on.
 - **Nobody has opened the EEO and Misconduct apps on screen.** The forms, views and navigation were only checked through imports and the Web API, so look through both apps in APP BASE - DOMAINS.
 
 ## By hand: turning on the flows
 
-Almost every flow is off in APP BASE - DOMAINS. Investigations' flow, which adds assigned agents to the case team, is the only one on.
+On in APP BASE - DOMAINS, and tested: the Workforce foundation's two flows, Misconduct's four, EEO's three, and Investigations' flow, which adds assigned agents to the case team. These are off:
 
 | Solution | Flows off | Design notes |
 | --- | --- | --- |
-| Workforce foundation | 2 | [Workforce foundation](../foundation/workforce/DESIGN.md) |
 | Hiring | 1, Request the Appointment | [Changelog](../workforce/hiring/CHANGELOG.md) |
-| Misconduct | 4 | [Misconduct](../workforce/misconduct/DESIGN.md) |
-| EEO | 3 | [EEO](../workforce/eeo/DESIGN.md) |
 | Adjudication foundation | 5 | [Adjudication foundation](../foundation/adjudication/DESIGN.md) |
 | Appeals | 1 | [Appeals](../adjudication/appeals/DESIGN.md) |
 | Court Case Management | 9 | [Court Case Management](../adjudication/court-case-management/DESIGN.md) |
 | Knowledge Management | 1, List SharePoint Content | [Open items](backlog.md#open-items) |
 
-- **In APP BASE - DOMAINS,** Core's Dataverse connection reference already has a connection, so the first seven rows only need turning on. Knowledge Management's flow still needs a SharePoint connection, which someone has to sign in to make.
+- **In APP BASE - DOMAINS,** Core's Dataverse connection reference already has a connection, so the first four rows need only their fixes and turning on. Knowledge Management's flow still needs a SharePoint connection, which someone has to sign in to make.
 - **In the other environments,** neither connection reference has a connection. Pick one there before turning on a flow.
-- Turn on the Workforce foundation's flows before testing Hiring's, Misconduct's or EEO's, because those three request personnel actions that the foundation's flows then handle. [Cloud flows](building.md#cloud-flows) says how to turn flows on and read their runs.
+- In another environment, turn on the Workforce foundation's flows before Hiring's, Misconduct's or EEO's, because those three request personnel actions that the foundation's flows then handle. [Cloud flows](building.md#cloud-flows) says how to turn flows on and read their runs.
 
 ## Releasing
 
@@ -49,7 +46,7 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 The maintainer picks. This is the suggested order:
 
-1. Test the seven Misconduct and EEO flows, then the rest of the flows in the table above.
+1. Look through the EEO and Misconduct apps, decide how [date-only columns](backlog.md#open-items) should store dates, then fix and test the flows in the table above.
 2. Release, in the order above.
 3. Propose Records Management and AI Assistance, step 4 of the [order of work](proposals/domain-alignment.md#6-order-of-work).
 4. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.

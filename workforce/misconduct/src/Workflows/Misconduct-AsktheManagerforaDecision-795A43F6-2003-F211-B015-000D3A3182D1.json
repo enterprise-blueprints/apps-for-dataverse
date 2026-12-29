@@ -27,7 +27,7 @@
       "triggers": {
         "When_an_inquiry_is_added_or_changed": {
           "type": "OpenApiConnectionWebhook",
-          "description": "Runs when an inquiry is added, or the date it went to the manager changes.",
+          "description": "Runs when an inquiry is added, or the date it went to the manager changes. One at a time, so two quick changes don't both create a record.",
           "inputs": {
             "host": {
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
@@ -40,6 +40,12 @@
               "subscriptionRequest/entityname": "appbase_misconductinquiry",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_senttomanagerdate"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
             }
           }
         }

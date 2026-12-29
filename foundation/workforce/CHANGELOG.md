@@ -11,3 +11,8 @@
 - Security roles: Workforce - HR Specialist and Workforce - Supervisor.
 - Sample data: HR Administration's positions, assignments, personnel actions, action types and job classifications, moved to the new tables, with nature of action codes and assignment effects on the action types.
 - Sample data: a Suspension action type, which Misconduct's sample case requests.
+
+### Fixed
+- Both flows turn on. Apostrophes in their step names had broken their expressions.
+- Workforce - Fill In an Action's Current Position works when the position has no pay grade, location or organization unit.
+- Workforce - Apply a Processed Personnel Action names each new assignment after its employee and position.
