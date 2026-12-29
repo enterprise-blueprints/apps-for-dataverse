@@ -1,8 +1,8 @@
 # Building and changing modules
 
-[Backlog](backlog.md) · [Design conventions](design-conventions.md) · [Versions and releases](releasing.md)
+[Backlog](backlog.md) · [Dataverse notes](dataverse-notes.md) · [Design conventions](design-conventions.md) · [Versions and releases](releasing.md)
 
-This page describes how a change gets from a decision to a commit: which environment to change, in what order, and the mistakes we've already made once. It's written for anyone building modules, people and coding agents alike. The [`change-a-module` skill](../.claude/skills/change-a-module/SKILL.md) points Claude Code here.
+This page describes how a change gets from a decision to a commit: which environment to change, and in what order. The [Dataverse notes](dataverse-notes.md) cover how Dataverse behaves and the mistakes we've already made once. It's written for anyone building modules, people and coding agents alike. The [`change-a-module` skill](../.claude/skills/change-a-module/SKILL.md) points Claude Code here, and the [`dataverse-notes` skill](../.claude/skills/dataverse-notes/SKILL.md) keeps the notes up to date.
 
 The scripts in [`.scripts/dataverse`](../.scripts/dataverse) carry out the steps:
 
@@ -65,7 +65,8 @@ Run every command from the module's folder, the one with the `.cdsproj`.
    - Add the change under `## Unreleased` in the module's `CHANGELOG.md`, and mark it **Breaking:** if an upgrade removes something.
    - Leave the version in `Solution.xml` alone, because the release sets it; see [Versions and releases](releasing.md).
    - Update the module's `DESIGN.md`, its `design/data-models` files, and the crosswalk and backlog where they mention the change. Rerun the module's [crosswalk script](#crosswalks) if it has one.
-   - Commit all of it together.
+   - Commit all of it together, then check `git status --ignored` for files you expected to add. A `.gitignore` rule for `design` once hid new data model files.
+   - Add what you learned about Dataverse to the [Dataverse notes](dataverse-notes.md).
 
 ## Security roles and access
 
@@ -97,14 +98,8 @@ A cloud flow is a solution component like a table: the sync writes it to `src/Wo
 - **All flows run as the connection's user,** so that user needs the roles every module's flows need, and shares its request limits across them. A service account is the usual choice.
 - **Name flows** `<Module> - <What it does>`, like roles.
 - **A connection needs someone to sign in,** so a script can't make one. Importing in the maker portal asks for a connection for each connection reference, then turns the flows on. An import that can't do that, such as `pac solution import` into an environment with no connection, leaves them off: open the solution, pick a connection for each connection reference, and turn the flows on. Once there's a connection, a script can turn a flow on by setting its `statecode` to 1, which checks the flow the way the designer does. A flow runs as its connection's user, so choose one who has the rights the flow needs.
-- **Records as action inputs are objects.** A bound or unbound action's record input, such as AddUserToRecordTeam's Record and TeamTemplate, takes an object like the Web API's, with the type and the ID: `{"@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate", "teamtemplateid": "<id>"}`. A string like `teamtemplates(<id>)` fails with "not convertible to type/format 'Object'". Write the key `@@odata.type`, because a flow reads anything starting with `@` as an expression.
-- **Double an apostrophe in a step's name** when an expression refers to it: `outputs('List_the_employee''s_assignments')`. A single one saves without a complaint, then the flow won't turn on ("Unable to parse template language expression").
-- **A trigger doesn't carry the display names of lookups or choices.** `triggerOutputs()?['body/_appbase_employee_value@OData.Community.Display.V1.FormattedValue']` is empty, and nothing fails. Look the record up with a Get a row step and use its name.
-- **Send null, not an empty string, to leave a lookup blank.** Write `@if(empty(...), null, concat(...))`, not `@{if(...)}`, which turns null into an empty string. Creating a record ignores the empty string, but updating one fails with "The supplied reference link -- -- is invalid".
-- **A flow that checks for a record before creating it needs to run one at a time.** Two quick changes start two runs, and both find nothing. Set the trigger's `runtimeConfiguration` to `{"concurrency": {"runs": 1, "maximumWaitingRuns": 100}}`.
-- **After changing a column's type or behavior, turn the flows that write to it off and on again.** The Dataverse connector remembers the old type, so a flow that's on keeps sending values the old way and fails, such as a time in a Date Only column ("Cannot convert the literal ... to the expected type 'Edm.Date'").
-- **A flow's runs are in the `flowruns` table,** with each run's status and any error, so a script can check a run without opening the portal.
 - **Test what the flow does,** not only that it saved. `check_roles.py investigations` assigns the test user to a case and checks that the assignment flow gives it the case, then ends the assignment and checks that the case goes away. It skips that check while the flow is off.
+- **When a flow fails or won't turn on,** look in the [Dataverse notes](dataverse-notes.md#cloud-flows).
 
 ## Removing things
 
@@ -126,38 +121,6 @@ Order matters, and getting it wrong either fails or loses data.
 - **A record moved to another table:** The data import adds and updates records but never deletes them. Delete the old records in each environment yourself.
 - **A whole module:** Export the solution first as a backup, and check that nothing outside it depends on it. Delete the app and site map, take every field but Name off the forms and publish. Then delete the tables, repeating until none are left, because they refer to each other. Delete the choices, icons and the solution last. Deleting only the solution leaves its tables and data behind.
 - **A table that's still used:** If another solution depends on it, the delete fails. Check `src/Other/Solution.xml` in the other modules first.
-
-## Things that have gone wrong
-
-- **Binding a global choice by name fails** with "Guid should contain 32 digits". Bind it by its MetadataId, which `schema.choice()` does.
-- **`RemoveSolutionComponent` needs the table's MetadataId,** not the solution component's ID. `schema.remove_shells()` handles this.
-- **Syncing from inside `src` fails** with "file being used by another process", because the shell holds the folder open. A failed sync can leave `src` half empty, and the next sync then fails with a versioning error. Run `git checkout -- src` and sync again from the module folder.
-- **A reference that's still in use blocks an import.** For example, a subgrid on another table's form stops the import with "dependent component does not exist" once its table moves elsewhere. Remove the reference first.
-- **Two columns don't fit every form.** `forms.section()` makes two columns unless told otherwise, and Dataverse rejects that on quick create and card forms. Pass `columns=1` there.
-- **Changing the schema during an import** makes one of them fail. Wait for the import to finish before running a script that changes tables, or a sync.
-- **A new environment refuses `--async` imports at first,** with "Async operations are currently disabled". Import without `--async` until it accepts them.
-- **Every form has two files,** `<id>.xml` and `<id>_managed.xml`. Change both; the `forms.py` helpers do.
-- **A form rewritten under a new ID adds a second form** instead of replacing the first. `forms.quick_create()` keeps the existing ID, and `forms.main_form()` keeps the file.
-- **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.
-- **New choice values continue the module's series,** 147130xxx. Values only need to be unique within one choice, but continuing the series avoids confusion. Check `src/OptionSets` for the highest value in use.
-- **The import can lose a record and still say "Data import is complete"** when the connection drops. Look for "Completed Importing 5 of 6" in its output, and run it again. It updates records by ID, so running it twice is safe.
-- **A lookup to a user in sample data doesn't load** in another environment, because the user doesn't exist there. The import drops it without an error, so leave those lookups out.
-- **The data import fills some lookups in a second pass,** when the target record comes later in the file. Its log shows "queued for second pass updates", and that's normal.
-- **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.
-- **A script that runs longer than an hour outlives its token,** and Dataverse answers 401. `dv.py` gets a new token after 45 minutes, and once more on a 401.
-- **Access team templates are solution components.** They land in `src/Other/Customizations.xml`, and a form's access team grid refers to the template by ID. Removing a record's last team member deletes that record's team.
-- **Cascaded access doesn't show in the Share dialog.** Dataverse records it as inherited access, which neither the dialog nor `RetrieveSharedPrincipalsAndAccess` lists. Query `principalobjectaccessset` for the record and look at `inheritedaccessrightsmask` to see it.
-- **`AddPrivilegesRole` never removes a privilege.** `schema.set_privileges()` uses it, so rerunning it with fewer rights leaves the old ones. Take a privilege away in the role editor or with `RemovePrivilegeRole`.
-- **An access team template is component type 511,** not 92. A template created with the solution header is already in the solution.
-- **An activity table has no privileges of its own,** so `set_privileges()` fails with "No such privileges" for one such as Core's Action Item. Activities use the shared Activity privileges.
-- **A managed install can't move to a lower version.** A dev environment with Core installed as managed at 1.3.0.0 can't take 1.2.1.1 back. See [Versions and releases](releasing.md#versions).
-- **A new choice value doesn't show in reads until it's published.** `GlobalOptionSetDefinitions` returns the published values, so a script that adds values with `schema.add_option()` and then orders them with `schema.order_options()` has to order them from the values it added, not from a fresh read.
-- **A view made through the Web API needs the table's type code in its layout.** A `savedqueries` record's `layoutxml` must have `<grid name="resultset" object="<ObjectTypeCode>" ...>`, or Dataverse answers "The required attribute 'object' is missing."
-- **Sharing a record only reaches tables a role already covers.** A user on a case's access team sees the records under it only if one of their roles has at least User-depth Read on those tables. A module whose records judges or other staff read through the case team needs a role that gives them those privileges.
-- **A user joins an access team only with every right the template gives.** `AddUserToRecordTeam` fails with "The user can't be added to the team because the user doesn't have the \"prvWrite...\" privilege" when none of the user's roles holds one of the template's rights on the table, at User depth or more. A role whose holders join a case's team needs Write on cases even when they only read the case. In `check_roles.py`, add the test user to a team after giving it the roles being checked, so the join is tested too.
-- **A sync can delete `src` partway.** When a shell's working directory was inside the module's `src`, `pac solution sync` deleted the folder's files, failed, and then couldn't run again because `src/Other/Solution.xml` was gone. Restore the folder with `git checkout -- <module>/src`, then sync again from the module folder; the sync brings back everything in the dev environment, including what wasn't committed yet. Run each sync from a shell outside `src`.
-- **An organization-owned table's sample records have no owner.** `pac data import` fails its schema check for a table such as Case Type when the records carry owner fields. Call `SampleData.organization_owned()` on it after adding records.
-- **A `.gitignore` rule can hide new files.** A rule for `design` once hid new data model files. After committing, check `git status --ignored` for files you expected to add.
 
 ## Sample data
 

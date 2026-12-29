@@ -1,0 +1,78 @@
+# Dataverse notes
+
+[Building and changing modules](building.md) · [Design conventions](design-conventions.md) · [Versions and releases](releasing.md)
+
+What we've learned about how Dataverse and Power Automate behave, mostly from things that went wrong. [Building and changing modules](building.md) has the steps to follow; look here before trying something new, and when something fails.
+
+Each note says what happens, then what to do about it. Add one when Dataverse does something the documentation doesn't say or that cost time to work out. Correct or remove one that turns out to be wrong.
+
+## Calling the Web API
+
+- **Binding a global choice by name fails** with "Guid should contain 32 digits". Bind it by its MetadataId, which `schema.choice()` does.
+- **`RemoveSolutionComponent` needs the table's MetadataId,** not the solution component's ID. `schema.remove_shells()` handles this.
+- **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.
+- **A script that runs longer than an hour outlives its token,** and Dataverse answers 401. `dv.py` gets a new token after 45 minutes, and once more on a 401.
+- **A new choice value doesn't show in reads until it's published.** `GlobalOptionSetDefinitions` returns the published values, so a script that adds values with `schema.add_option()` and then orders them with `schema.order_options()` has to order them from the values it added, not from a fresh read.
+- **A few messages exist only in the older SOAP service,** such as `ConvertDateAndTimeBehavior`. The `sdkmessages` table lists a message that the Web API's `$metadata` doesn't. `convert_dates.py` shows how to call one, and `pac`'s copy of `Microsoft.Xrm.Sdk.dll` can write a sample request to copy the format from.
+- **Reads can be out of date for a minute or so after a schema change or an import.** Some servers still use the old column definitions, so counts disagree and values come back empty. Read again before treating it as lost data.
+- **Opening a connection for every call is slow and drops more often.** A script with hundreds of calls should reuse one connection per thread, and must keep a separate one for each environment. A connection reused for a second environment answers from the first one without an error.
+
+## Solutions, syncs and imports
+
+- **Syncing from inside `src` fails** with "file being used by another process", because the shell holds the folder open. A failed sync can leave `src` half empty, and the next sync then fails with a versioning error. Run `git checkout -- src` and sync again from the module folder.
+- **A reference that's still in use blocks an import.** For example, a subgrid on another table's form stops the import with "dependent component does not exist" once its table moves elsewhere. Remove the reference first.
+- **Changing the schema during an import** makes one of them fail. Wait for the import to finish before running a script that changes tables, or a sync.
+- **A new environment refuses `--async` imports at first,** with "Async operations are currently disabled". Import without `--async` until it accepts them.
+- **A managed install can't move to a lower version.** A dev environment with Core installed as managed at 1.3.0.0 can't take 1.2.1.1 back. See [Versions and releases](releasing.md#versions).
+- **A sync can delete `src` partway.** When a shell's working directory was inside the module's `src`, `pac solution sync` deleted the folder's files, failed, and then couldn't run again because `src/Other/Solution.xml` was gone. Restore the folder with `git checkout -- <module>/src`, then sync again from the module folder; the sync brings back everything in the dev environment, including what wasn't committed yet. Run each sync from a shell outside `src`.
+- **A table in one solution shows the columns every other solution adds to it.** To list a solution's own columns, read its source files, not the environment's table definition.
+- **Raise Revision in the environment, then sync.** Patch `version` on the solution's row in `solutions` where it's unmanaged. The sync writes it to `Solution.xml`.
+- **A sync can drop one of Microsoft's own views,** such as Account's Active Accounts, when nothing in it changed. Restore the file with `git checkout`.
+
+## Tables and choices
+
+- **New choice values continue the module's series,** 147130xxx. Values only need to be unique within one choice, but continuing the series avoids confusion. Check `src/OptionSets` for the highest value in use.
+- **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.
+
+## Dates
+
+- **Store a date-only column as Date Only.** `schema.date()` does. Dataverse's default, User Local, stores midnight in someone's time zone, so a date that a flow or an import writes shows a day early west of UTC. The [date-only columns proposal](proposals/date-only-columns.md) has the full story.
+- **The behavior can change once, from User Local, and never back.** Changing it doesn't convert stored values, and neither does installing an upgrade. Unconverted dates look right on screen, but a filter for an exact date misses them. `convert_dates.py` does the whole job.
+- **A Date Only column refuses a time.** Write `2027-01-11` through the Web API, not `2027-01-11T00:00:00Z`. `pac data import` accepts either.
+- **`utcNow()` in a flow is already tomorrow on a US evening.** A flow that records today's date gets the wrong one after 7 or 8 p.m. Eastern.
+- **Check dates as someone in another time zone.** An account set to UTC hides these faults. Set `timezonecode` on the test user's row in `usersettingscollection` to 20 for Central, then put back 92 for UTC.
+
+## Forms and views
+
+- **Two columns don't fit every form.** `forms.section()` makes two columns unless told otherwise, and Dataverse rejects that on quick create and card forms. Pass `columns=1` there.
+- **Every form has two files,** `<id>.xml` and `<id>_managed.xml`. Change both; the `forms.py` helpers do.
+- **A form rewritten under a new ID adds a second form** instead of replacing the first. `forms.quick_create()` keeps the existing ID, and `forms.main_form()` keeps the file.
+- **A view made through the Web API needs the table's type code in its layout.** A `savedqueries` record's `layoutxml` must have `<grid name="resultset" object="<ObjectTypeCode>" ...>`, or Dataverse answers "The required attribute 'object' is missing."
+
+## Cloud flows
+
+- **Records as action inputs are objects.** A bound or unbound action's record input, such as AddUserToRecordTeam's Record and TeamTemplate, takes an object like the Web API's, with the type and the ID: `{"@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate", "teamtemplateid": "<id>"}`. A string like `teamtemplates(<id>)` fails with "not convertible to type/format 'Object'". Write the key `@@odata.type`, because a flow reads anything starting with `@` as an expression.
+- **Double an apostrophe in a step's name** when an expression refers to it: `outputs('List_the_employee''s_assignments')`. A single one saves without a complaint, then the flow won't turn on ("Unable to parse template language expression").
+- **A trigger doesn't carry the display names of lookups or choices.** `triggerOutputs()?['body/_appbase_employee_value@OData.Community.Display.V1.FormattedValue']` is empty, and nothing fails. Look the record up with a Get a row step and use its name.
+- **Send null, not an empty string, to leave a lookup blank.** Write `@if(empty(...), null, concat(...))`, not `@{if(...)}`, which turns null into an empty string. Creating a record ignores the empty string, but updating one fails with "The supplied reference link -- -- is invalid".
+- **A flow that checks for a record before creating it needs to run one at a time.** Two quick changes start two runs, and both find nothing. Set the trigger's `runtimeConfiguration` to `{"concurrency": {"runs": 1, "maximumWaitingRuns": 100}}`.
+- **After changing a column's type or behavior, turn the flows that write to it off and on again.** The Dataverse connector remembers the old type, so a flow that's on keeps sending values the old way and fails, such as a time in a Date Only column ("Cannot convert the literal ... to the expected type 'Edm.Date'").
+- **A flow's runs are in the `flowruns` table,** with each run's status and any error, so a script can check a run without opening the portal.
+- **A failed run's real error is inside the failed step.** `flowruns` often says only "An action failed". Get the run from `api.flow.microsoft.com` with `$expand=properties/actions` and an Azure CLI token for `https://service.flow.microsoft.com/`, then open the step's `outputsLink` for Dataverse's message.
+
+## Roles and access teams
+
+- **Access team templates are solution components.** They land in `src/Other/Customizations.xml`, and a form's access team grid refers to the template by ID. Removing a record's last team member deletes that record's team.
+- **Cascaded access doesn't show in the Share dialog.** Dataverse records it as inherited access, which neither the dialog nor `RetrieveSharedPrincipalsAndAccess` lists. Query `principalobjectaccessset` for the record and look at `inheritedaccessrightsmask` to see it.
+- **`AddPrivilegesRole` never removes a privilege.** `schema.set_privileges()` uses it, so rerunning it with fewer rights leaves the old ones. Take a privilege away in the role editor or with `RemovePrivilegeRole`.
+- **An access team template is component type 511,** not 92. A template created with the solution header is already in the solution.
+- **An activity table has no privileges of its own,** so `set_privileges()` fails with "No such privileges" for one such as Core's Action Item. Activities use the shared Activity privileges.
+- **Sharing a record only reaches tables a role already covers.** A user on a case's access team sees the records under it only if one of their roles has at least User-depth Read on those tables. A module whose records judges or other staff read through the case team needs a role that gives them those privileges.
+- **A user joins an access team only with every right the template gives.** `AddUserToRecordTeam` fails with "The user can't be added to the team because the user doesn't have the \"prvWrite...\" privilege" when none of the user's roles holds one of the template's rights on the table, at User depth or more. A role whose holders join a case's team needs Write on cases even when they only read the case. In `check_roles.py`, add the test user to a team after giving it the roles being checked, so the join is tested too.
+
+## Sample data
+
+- **The import can lose a record and still say "Data import is complete"** when the connection drops. Look for "Completed Importing 5 of 6" in its output, and run it again. It updates records by ID, so running it twice is safe.
+- **A lookup to a user in sample data doesn't load** in another environment, because the user doesn't exist there. The import drops it without an error, so leave those lookups out.
+- **The data import fills some lookups in a second pass,** when the target record comes later in the file. Its log shows "queued for second pass updates", and that's normal.
+- **An organization-owned table's sample records have no owner.** `pac data import` fails its schema check for a table such as Case Type when the records carry owner fields. Call `SampleData.organization_owned()` on it after adding records.

@@ -7,7 +7,8 @@ description: Use when adding, changing or removing tables, columns, choices, for
 
 Read these before starting, and follow them:
 
-- `docs/building.md` covers the workflow, the order for removals and the mistakes already made. Its scripts are in `.scripts/dataverse`.
+- `docs/building.md` covers the workflow and the order for removals. Its scripts are in `.scripts/dataverse`.
+- `docs/dataverse-notes.md` covers how Dataverse behaves and the mistakes already made. Read the sections that fit the change. The `dataverse-notes` skill says how to add to it.
 - `docs/design-conventions.md` covers layering, names, column types, choices, people as contacts and security roles.
 - `docs/releasing.md` covers the changelog and versions.
 
@@ -34,6 +35,7 @@ Read these before starting, and follow them:
 10. **Write it down in the same commit.**
     - Add a `## Unreleased` entry in the module's `CHANGELOG.md`, marked **Breaking:** with upgrade steps when something is removed.
     - Update the module's `DESIGN.md` and `design/data-models/*.yaml`, plus the crosswalk and backlog where they mention the change.
+    - Add anything new you learned about Dataverse to `docs/dataverse-notes.md`.
     - Don't change the version in `Solution.xml`; the release sets it. The exception: raise only Revision when a dev environment has the solution installed as managed and needs an upgrade.
 11. **Rebuild the docs site** with `python .scripts/site/build.py` and fix anything it reports. Look at the module's pages, its Data model map and diagram, and each changed table, for blank icons and "No description yet". When the change adds a module the site should show, add it to `site/modules.json`; when it adds a doc to `docs/`, add it to `DOCS` in `.scripts/site/build.py`. See "The docs site" in `docs/building.md`.
 12. **Commit locally.** Never push or publish a release without the maintainer's go-ahead.
