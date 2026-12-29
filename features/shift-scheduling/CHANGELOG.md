@@ -53,4 +53,5 @@ All notable changes to the Shift Scheduling module will be documented in this fi
 - Location-based organization: Shift Location as parent container for schedules, requirements, and assignments
 
 ### Changed
+- The 4 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](../../.scripts/dataverse/convert_dates.py) does.
 
