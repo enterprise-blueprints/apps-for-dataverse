@@ -67,7 +67,8 @@ def created(status_and_body, key):
 
 def core():
     user = TestUser("CORE")
-    temp = [("appbase_countries", "appbase_countryid"), ("appbase_documents", "appbase_documentid"), ("contacts", "contactid")]
+    temp = [("appbase_countries", "appbase_countryid"), ("appbase_documents", "appbase_documentid"), ("contacts", "contactid"),
+            ("appbase_conflictdeclarations", "appbase_conflictdeclarationid")]
     cleanup(user, temp)
     total = {s: len(user.admin.all(f"{s}?$select=createdon")) for s in
              ("appbase_countries", "appbase_locations", "appbase_documents", "appbase_personalinformations", "contacts")}
@@ -91,6 +92,12 @@ def core():
     s, _ = user.call("POST", "appbase_documents?$select=appbase_documentid", {"appbase_name": TEMP}, rep)
     check("create a document", s, 201)
     check("documents, with its own", user.count("appbase_documents"), 1)
+    a = user.admin
+    a.post("appbase_conflictdeclarations", {"appbase_name": TEMP + " by someone else"})
+    check("someone else's conflict declaration", eventually(lambda: user.count("appbase_conflictdeclarations"), 0), 0)
+    s, _ = user.call("POST", "appbase_conflictdeclarations", {"appbase_name": TEMP})
+    check("sign a conflict declaration", s, 204)
+    check("conflict declarations, with its own", eventually(lambda: user.count("appbase_conflictdeclarations"), 1), 1)
     s, _ = user.call("POST", "appbase_countries", {"appbase_name": TEMP})
     check("create a country", s, 403)
 

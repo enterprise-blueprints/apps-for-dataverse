@@ -10,3 +10,4 @@
 - Flows: Workforce - Fill In an Action's Current Position and Workforce - Apply a Processed Personnel Action. Both are saved off.
 - Security roles: Workforce - HR Specialist and Workforce - Supervisor.
 - Sample data: HR Administration's positions, assignments, personnel actions, action types and job classifications, moved to the new tables, with nature of action codes and assignment effects on the action types.
+- Sample data: a Suspension action type, which Misconduct's sample case requests.

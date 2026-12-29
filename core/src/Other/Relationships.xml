@@ -38,6 +38,8 @@
   <EntityRelationship Name="appbase_compliancerequirement_ParentComplianceRequirement_appbase_compliancerequirement" />
   <EntityRelationship Name="appbase_compliancerequirement_ResponsibleOrganizationUnit" />
   <EntityRelationship Name="appbase_compliancerequirement_SupportingDocument" />
+  <EntityRelationship Name="appbase_conflictdeclaration_DeclaredBy" />
+  <EntityRelationship Name="appbase_conflictdeclaration_DeclaredByPerson" />
   <EntityRelationship Name="appbase_credentialassignment_CredentialType" />
   <EntityRelationship Name="appbase_credentialassignment_Person" />
   <EntityRelationship Name="appbase_credentialassignment_SupportingDocument" />
@@ -112,6 +114,7 @@
   <EntityRelationship Name="business_unit_appbase_complianceframework" />
   <EntityRelationship Name="business_unit_appbase_complianceframeworkcategory" />
   <EntityRelationship Name="business_unit_appbase_compliancerequirement" />
+  <EntityRelationship Name="business_unit_appbase_conflictdeclaration" />
   <EntityRelationship Name="business_unit_appbase_contenttemplate" />
   <EntityRelationship Name="business_unit_appbase_country" />
   <EntityRelationship Name="business_unit_appbase_credentialassignment" />
@@ -161,6 +164,8 @@
   <EntityRelationship Name="lk_appbase_complianceframeworkcategory_modifiedby" />
   <EntityRelationship Name="lk_appbase_compliancerequirement_createdby" />
   <EntityRelationship Name="lk_appbase_compliancerequirement_modifiedby" />
+  <EntityRelationship Name="lk_appbase_conflictdeclaration_createdby" />
+  <EntityRelationship Name="lk_appbase_conflictdeclaration_modifiedby" />
   <EntityRelationship Name="lk_appbase_contenttemplate_createdby" />
   <EntityRelationship Name="lk_appbase_contenttemplate_modifiedby" />
   <EntityRelationship Name="lk_appbase_country_createdby" />
@@ -234,6 +239,7 @@
   <EntityRelationship Name="owner_appbase_complianceframework" />
   <EntityRelationship Name="owner_appbase_complianceframeworkcategory" />
   <EntityRelationship Name="owner_appbase_compliancerequirement" />
+  <EntityRelationship Name="owner_appbase_conflictdeclaration" />
   <EntityRelationship Name="owner_appbase_contenttemplate" />
   <EntityRelationship Name="owner_appbase_country" />
   <EntityRelationship Name="owner_appbase_credentialassignment" />
@@ -270,6 +276,7 @@
   <EntityRelationship Name="team_appbase_complianceframework" />
   <EntityRelationship Name="team_appbase_complianceframeworkcategory" />
   <EntityRelationship Name="team_appbase_compliancerequirement" />
+  <EntityRelationship Name="team_appbase_conflictdeclaration" />
   <EntityRelationship Name="team_appbase_contenttemplate" />
   <EntityRelationship Name="team_appbase_country" />
   <EntityRelationship Name="team_appbase_credentialassignment" />
@@ -312,6 +319,7 @@
   <EntityRelationship Name="user_appbase_complianceframework" />
   <EntityRelationship Name="user_appbase_complianceframeworkcategory" />
   <EntityRelationship Name="user_appbase_compliancerequirement" />
+  <EntityRelationship Name="user_appbase_conflictdeclaration" />
   <EntityRelationship Name="user_appbase_contenttemplate" />
   <EntityRelationship Name="user_appbase_country" />
   <EntityRelationship Name="user_appbase_credentialassignment" />

@@ -6,7 +6,7 @@
       <LocalizedName description="App Base - Core" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.5.0.1</Version>
+    <Version>1.5.0.2</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>appbase</UniqueName>
@@ -90,6 +90,7 @@
       <RootComponent type="1" schemaName="appbase_complianceframework" behavior="0" />
       <RootComponent type="1" schemaName="appbase_complianceframeworkcategory" behavior="0" />
       <RootComponent type="1" schemaName="appbase_compliancerequirement" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_conflictdeclaration" behavior="0" />
       <RootComponent type="1" schemaName="appbase_contenttemplate" behavior="0" />
       <RootComponent type="1" schemaName="appbase_country" behavior="0" />
       <RootComponent type="1" schemaName="appbase_credentialassignment" behavior="0" />
@@ -131,6 +132,7 @@
       <RootComponent type="61" schemaName="appbase_complianceframeworkcategoryicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_complianceframeworkicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_compliancerequirementicon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_conflictdeclarationicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_contenttemplateicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_coresidepaneutility" behavior="0" />
       <RootComponent type="61" schemaName="appbase_countryicon" behavior="0" />
@@ -144,6 +146,7 @@
       <RootComponent type="61" schemaName="appbase_impacticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_jobseriesicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_judicialdistricticon" behavior="0" />
+      <RootComponent type="61" schemaName="appbase_languageicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_legalamendmenticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_legalauthorityicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_legalcrossreferenceicon" behavior="0" />
@@ -250,7 +253,6 @@
       <RootComponent type="9" schemaName="appbase_verificationstatus" behavior="0" />
       <RootComponent type="9" schemaName="appbase_visibility" behavior="0" />
       <RootComponent type="9" schemaName="appbase_yesno" behavior="0" />
-      <RootComponent type="61" schemaName="appbase_languageicon" behavior="0" />
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>

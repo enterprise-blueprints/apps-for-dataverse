@@ -8,8 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 - Sample data: Patricia Adams, the HR Benefits Specialist Hiring's sample appoints.
+- Sample data: the employment discrimination and adverse action laws EEO's and Misconduct's sample cases use.
 - Sample data: Riverside Regional Library and the Department of Education, the Grant Appeals Board, the Office of Grants Management and a county court's Small Claims Division as organization units, and the Library Services Grant Program, which the Adjudication foundation's and Appeals' sample cases use
 - Table: Language, a language people speak or sign, with its ISO 639-3 code. Organization-owned reference data in the Core app, read by everyone with Core - User and kept by Core - Reference Data Manager.
+- Table: Conflict Declaration, a signed statement that a person has, or doesn't have, a tie to the people in a matter. Each module adds a lookup to its own case. Core - User grants it at User depth. EEO and Misconduct use it; Investigations and the Adjudication foundation keep their own declarations until a later merge.
 - Columns on Contact: Preferred Language and Interpreter Needed, on the contact form's new Language section. The Adjudication foundation books interpreters from them.
 - Participation Mode value Telephone, between Virtual and Hybrid.
 - Sample data: 15 languages courts book most often, and Wei Zhang, Anna Wu and Daniel Albright, whom Court Case Management's sample cases use.
