@@ -111,7 +111,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Project Tracking | |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
 | Event Management | |
-| Executive Coordination | Close to executive correspondence and tasking. |
+| Executive Coordination | Executive correspondence and tasking. The [design](proposals/correspondence-and-legal-matters.md) proposes reworking it to handle letters, clearance and signatures as well as assignments. |
 | Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |
 | Operational Excellence | Its inspections, findings and improvement work could suggest a readiness or continuous improvement domain. Its findings and recommendations suit Internal controls, the agency's side of an audit. |
 | Request Tracker | Too thin to serve public records requests or any other domain. *Decided December 29, 2026:* keep it for now. |
@@ -136,6 +136,7 @@ What the designs say the public needs so far:
 | Ethics | File and publish reports, if it serves a statewide commission. That's still open. | [Oversight](proposals/oversight.md) |
 | EEO | Show representatives and responsible officials only what's sent to them | [EEO and Misconduct](proposals/eeo-and-misconduct.md) |
 | Public records | Ask for records, follow a request, read what's been released. The design doesn't cover this yet. | [Public services](proposals/public-services.md) |
+| Correspondence and Legal | Write to an official and follow the reply; file a claim against the agency | [Correspondence and Legal matters](proposals/correspondence-and-legal-matters.md) |
 
 Settle these before the first one:
 
