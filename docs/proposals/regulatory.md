@@ -239,7 +239,7 @@ Every decision is approved, and 9 was settled by the Public services design. The
 4. **Use one Enforcement Case for fines and for discipline.** *Approved.*
 5. **Keep deadlines, pauses and the cost of being late as data on the type.** *Approved.*
 6. **Leave Core's credentials as they are,** and don't connect them to authorizations yet. *Approved.*
-7. **Reuse Core's Compliance Requirement for the rules inspectors cite.** *Approved.* Check its status column first, since that describes how well the agency itself complies.
+7. **Reuse Core's Compliance Requirement for the rules inspectors cite.** *Approved.* Check its status column first, since that describes how well the agency itself complies. *Changed December 30, 2026:* the status column [goes](system-authorization.md#core-move-risk-acceptance-there).
 8. **Build Permits, then Inspections, then Licensing.** *Approved.*
 9. **Use one appeal record in Core for every area.** *Approved,* as the [Decision Appeal](public-services.md#decision-appeal). Financial's bid protests [stay apart](financial.md#what-it-does-to-the-patterns).
 

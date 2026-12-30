@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library. The apps have a start in IT Service Management.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in IT Service Management.
 
 **System authorization** is how an agency decides that a computer system is safe enough to use. Someone writes down how the system is protected and someone else tests it. Then a senior official accepts the risk that's left. After that, the agency keeps checking and fixes what it finds.
 
@@ -187,19 +187,19 @@ A list of an agency's unfixed weaknesses is a map for an attacker. New York mark
 | Add the domain, as outlined above | It doesn't exist |
 | Add risk acceptance to the shared records | Internal controls and this domain both need it |
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved except 10, which is undecided. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Keep Corrective Action as approved,** and point each weakness to its fix. *Recommended.*
-2. **Move Risk Acceptance to Core.** *Recommended.* This changes the approved Internal controls design, which drops from 11 tables to 10.
-3. **Take the status column off Core's Compliance Requirement.** *Recommended.*
-4. **Create a Technology foundation** with seven tables from IT Service Management. *Recommended.* The other choice is to put IT System in Core.
-5. **Build System Authorization as a new module,** and leave eight tables for IT services. *Recommended.*
-6. **Do weaknesses, acceptances and approvals first,** then controls, then testing. *Recommended.*
-7. **Keep security controls apart** from Internal Controls' controls. *Recommended.*
-8. **Aim it at states, counties and smaller agencies.** *Recommended.*
-9. **Add it as step 13** of the build order. *Recommended.*
+1. **Keep Corrective Action as approved,** and point each weakness to its fix. *Approved.*
+2. **Move Risk Acceptance to Core.** *Approved.* This changes the approved Internal controls design, which drops from 11 tables to 10.
+3. **Take the status column off Core's Compliance Requirement.** *Approved.*
+4. **Create a Technology foundation** with seven tables from IT Service Management. *Approved.* The other choice is to put IT System in Core.
+5. **Build System Authorization as a new module,** and leave eight tables for IT services. *Approved.*
+6. **Do weaknesses, acceptances and approvals first,** then controls, then testing. *Approved.*
+7. **Keep security controls apart** from Internal Controls' controls. *Approved.*
+8. **Aim it at states, counties and smaller agencies.** *Approved.*
+9. **Add it as step 13** of the build order. *Approved.*
 10. **Decide whether to use business units** for one office serving many agencies. *Undecided.* It's the clearest case yet for something other than sharing, so I'd settle it together with [access to Oversight's records](oversight.md#who-sees-the-shared-records).
 
 ## What hasn't been checked

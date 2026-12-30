@@ -10,7 +10,7 @@
 
 - **Yes, share one record for fixing what was found.** Corrective Action goes in Core, because at least four domains in different areas need it, and leaders need one list.
 - **"The office says it's done" and "someone checked" are separate facts.** The clearest failures come from treating them as one.
-- **Internal Controls is a new module of 11 tables, in three rounds.** It sits on the Oversight foundation and uses its Recommendation.
+- **Internal Controls is a new module of 11 tables, in three rounds.** *Changed December 30, 2026:* 10, since Risk Acceptance [moves to Core](system-authorization.md#core-move-risk-acceptance-there). It sits on the Oversight foundation and uses its Recommendation.
 - **Answering audits comes first.** Every government gets audited. Fewer keep a list of controls.
 - **Operational Excellence can retire.** Every table has a new home or isn't worth keeping.
 
@@ -131,7 +131,7 @@ The module goes in `oversight/` and needs the Oversight foundation.
 | Round | Record | What it holds |
 | --- | --- | --- |
 | 1 | Audit Received | One audit of this agency by anyone: the auditor, the number, the key dates, who coordinates, and the comments on the draft |
-| 1 | Risk Acceptance | A decision not to fix something, or not yet: who decided, why, and when it ends |
+| 1 | Risk Acceptance | A decision not to fix something, or not yet: who decided, why, and when it ends. *Changed December 30, 2026:* it goes to [Core](system-authorization.md#core-move-risk-acceptance-there) instead. |
 | 2 | Assessable Unit | A program or office judged as one piece: its manager, how much money it handles, and when it was last reviewed |
 | 2 | Control | One check: what's done, how often, who owns it, who does it, whether it prevents or catches problems, and the proof it leaves |
 | 2 | Risk Rating | One rating of a risk on a date, before and after its controls: likelihood, impact, who rated it and why |
@@ -237,6 +237,6 @@ Every decision is approved. New tables, columns and choices still go to the main
 - **Relief for whistleblowers.** Investigations also uses its corrective action for a reprisal complaint. That's about one person, so it may need to stay in Investigations.
 - **The federal standards themselves.** The Government Accountability Office's site wouldn't let me read its 2025 edition. I used the circular, which lists the same 17 principles.
 - **Requests from a state's control office.** I found none. South Dakota's guide says it uses shared folders and SharePoint, and that may be out of date.
-- **How a security weakness fits.** Federal rules for those plans go further, and System authorization should test this record against them.
+- **How a security weakness fits.** *Checked December 30, 2026:* it fits [without new columns](system-authorization.md#does-corrective-action-hold-up).
 - **Payment integrity.** Federal agencies estimate improper payments each year. I left it out and didn't read those rules.
 - **Whether the follow-up official can see a count without the details.** Nothing was tried in Dataverse.

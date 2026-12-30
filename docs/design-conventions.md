@@ -34,6 +34,7 @@ Each business area has at most one foundation, named for the area. The [domain a
 | Oversight | `oversight/` | The Oversight File, one for each investigation or audit, and what they share: recommendations, recoveries, records requests, interference, serious problem reports, the office's report, peer reviews, time and referrals. |
 | Financial | `financial/` | Contract, purchase request, allotment, financial posting, eligibility check and signing authority. The funding source and financial classification go in Core. |
 | Property | A new area | Assets and who has them, and work orders with their plans, requests, deferrals, costs and meter readings, for Asset Management, Facilities Maintenance and Fleet. [Its first two tables](proposals/agency-property.md#a-property-foundation) and [the other ten](proposals/facilities-maintenance-and-fleet.md#the-property-foundation-grows) are approved. |
+| Technology | A new area | Systems, their components and technologies, and where they're hosted, for System Authorization and IT services. [Its seven tables](proposals/system-authorization.md#a-technology-foundation) come from IT Service Management and are approved. |
 
 A domain module in another area may depend on a foundation when it needs that area's records, as Budget does on the Workforce foundation for positions.
 
@@ -57,6 +58,7 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Conflicts of interest, quality review (samples of finished work only) | Core |
 | The appeal of a decision, whoever decides it | Core's [Decision Appeal](proposals/public-services.md#decision-appeal) |
 | Fixing what a review, audit, test or exercise found in this agency | Core's [Corrective Action](proposals/internal-controls.md#core-one-record-for-fixing-what-was-found). What an outside party has to fix stays in the module. |
+| Accepting a risk, or an exception to a rule or policy, until a set date | Core's [Risk Acceptance](proposals/system-authorization.md#core-move-risk-acceptance-there) |
 | AI assistance (the suggestion) | None for now. Microsoft Agent 365 governs the agents; see the [proposal](proposals/records-management-and-ai-assistance.md). |
 | Records retention, records searches and holds, public release | Records Management, a Shared feature |
 | Public contact | Public Contact, a Shared feature, moved down from Contact Center |
@@ -83,7 +85,7 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | A request for several things | Items from the start, if each can get its own answer |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
-The Holiday, Public Body, Review Request, Item Held, Emergency and Corrective Action tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
+The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action and Risk Acceptance tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
 
 ### Choices
 
