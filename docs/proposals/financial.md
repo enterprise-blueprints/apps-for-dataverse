@@ -89,7 +89,7 @@ That's eight tables, and a ninth in the second round: a **Contractor Rating** th
 | 1 | Invoice | Payment, reworked: received, due, approved, or returned with a reason. The payment itself is a posting. |
 | 1 | Contract Modification | Contract Amendment, with who asked, the contractor's signature and the funding confirmation |
 | 1 | Contract Option | The decision to extend, and the date by which the contractor must be told |
-| 2 | Closeout Item | One thing to finish before the contract closes |
+| 2 | Closeout Item | One thing to finish before the contract closes. *Changed December 29, 2026:* it's dropped. Closeout uses [tasks from a standard list](patterns-and-build-order.md#checklists). |
 | 2 | Performance Evaluation | Ratings, the contractor's comments and the review of a disagreement |
 | 2 | Cost Disallowance | Costs questioned, the notice, the answer and the decision |
 

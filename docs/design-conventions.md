@@ -43,7 +43,7 @@ A foundation solution can point to Shared features, but each one it depends on b
 The library records where one domain's process leads into another's, such as Hiring's selection leading into Personnel's personnel action. Since domain modules never depend on each other, a handoff follows two rules:
 
 1. **The receiving module watches a shared record, and the sending module never writes the receiver's tables.** Hiring creates a personnel action in the Workforce foundation. Personnel works the action, and Learning assigns new-hire training when the action is an appointment. Neither needs to know the other is installed. Where no shared record fits, as when Investigations refers a matter to Misconduct, the handoff is a referral by flow or message that carries the other side's reference number.
-2. **A shared record points at a domain's case through a lookup the domain module adds.** A records search lives in a Shared feature, and Investigations adds an Investigation lookup to it. The same goes for Core tables, as modules already do with Contact. When the case's name is sensitive, secure the lookup with `secure=True` and give the module a "<Module> - Case Links" field security profile, because a lookup shows a record's name even to people who can't open it. [EEO](../workforce/eeo/DESIGN.md#hidden-links-to-cases) and Misconduct do this.
+2. **A shared record points at a domain's case through a lookup the domain module adds.** A records search lives in a Shared feature, and Investigations adds an Investigation lookup to it. The same goes for Core tables, as modules already do with Contact. When the case's name is sensitive, secure the lookup with `secure=True` and give the module a "<Module> - Case Links" field security profile, because a lookup shows a record's name even to people who can't open it. [EEO](../workforce/eeo/DESIGN.md#hidden-links-to-cases) and Misconduct do this. The lookup must not cascade sharing, because a table allows only one relationship that does, and a second module that needed one couldn't be installed.
 
 ### Shared patterns
 
@@ -62,6 +62,22 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Caseload | Views and dashboards in each module |
 
 These are built when their first domain needs them. [Records Management](../features/records-management/DESIGN.md) is built, and Investigations, the Adjudication foundation, EEO and Misconduct are connected to it. Core's Conflict Declaration is built, and Misconduct and EEO use it. The Adjudication foundation's and Investigations' own conflict declarations stay until they merge into it.
+
+Put a new table in Core or a Shared feature only when three domains need the same fields and something gains from having the rows together. Otherwise each module keeps its own table. When these shapes come up, [follow the same design each time](proposals/patterns-and-build-order.md#the-open-patterns):
+
+| Shape | Rule |
+| --- | --- |
+| A list of work to do | Action Items made from a Process Automation template |
+| A list of things to prove | A table in the module: what's needed, whether it's required, when it came, who checked it, the result, and why it was waived |
+| A deadline set by a rule | The number of days, calendar or working days, what starts the clock, and the dates the rule is in force |
+| A deadline that moves once | The first date, the new date, the reason and who allowed it, on the record |
+| A clock that stops several times | A record for each stop, with the due date worked out from them |
+| Scoring against criteria | A record for each criterion, and each reviewer's own score with a reason. The combined result is worked out, never typed. |
+| A decision by a group | The body, the date, the result and the reason, on the request |
+| A request for several things | Items from the start, if each can get its own answer |
+| A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
+
+The Holiday table and the changes to Process Automation that these need are approved in principle and not built.
 
 ### Choices
 

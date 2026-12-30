@@ -34,7 +34,7 @@ Thirteen of the library's 21 domains have a crosswalk. The other eight have no m
 
 These come from scanning the library's records for all 21 domains, by name and field, and from designing seven Workforce domains in detail: Positions, Hiring, Personnel, Learning, Performance, Separations and Retirement. They're leads, not decisions. A lead becomes a pattern when at least three designed domains need the same record with the same fields.
 
-**A [proposal](proposals/patterns-and-build-order.md) answers every open question below,** and waits for the maintainer.
+**The open questions below were settled on December 29, 2026,** in [Shared patterns and a build order](proposals/patterns-and-build-order.md). How boards vote is the exception: it waits for the Boards, commissions and public meetings domain. The table shows how each question came up.
 
 | Pattern | What it is | Where it shows up in the library | Question to settle |
 | --- | --- | --- | --- |
@@ -114,5 +114,5 @@ The [full list of domains](domain-list.md) is settled. Next, take one business a
 3. *Done:* **Financial.** Budget, Acquisition, Contract administration and Grants are [designed](proposals/financial.md) with the Financial foundation.
 4. *Done:* **Oversight.** Audits, Ethics and the Oversight foundation are [designed](proposals/oversight.md).
 5. *Done:* **Public services.** Contact center, Benefit claims, Public records and Civil rights are [designed](proposals/public-services.md) with two shared features.
-6. **The open patterns and a build order** are [proposed](proposals/patterns-and-build-order.md), and wait for the maintainer.
+6. *Done:* **The open patterns and a build order** are [settled](proposals/patterns-and-build-order.md).
 7. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority.

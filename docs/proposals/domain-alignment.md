@@ -101,6 +101,8 @@ With this, each area has at most one foundation, named for the area (Workforce, 
 
 The Workforce foundation unlocks 9 of the library's 21 domains, and most handoffs inside one area are between HR domains. A suggested order:
 
+*Changed December 29, 2026:* steps 5 to 7 are replaced by the approved [build order](patterns-and-build-order.md#a-build-order), which puts Public Records first.
+
 1. **Conventions and folders.** Add the two handoff conventions, move the area folders and remove the five empty or broken solutions.
 2. **Workforce foundation,** with Position and the personnel action, then split HR Administration into Positions and Personnel.
 3. **EEO and Misconduct,** split from Dispute Resolution, on the Workforce foundation.

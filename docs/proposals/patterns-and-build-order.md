@@ -2,7 +2,7 @@
 
 [Patterns across domains](../patterns.md) · [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Handoff](../handoff.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. All 21 of the library's domains now have a design or a first round built. This page answers the questions the designs left open in the [candidate patterns](../patterns.md#candidate-patterns), and proposes what to build first.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. All 21 of the library's domains now have a design or a first round built. This page answers the questions the designs left open in the [candidate patterns](../patterns.md#candidate-patterns), and says what to build first.
 
 ## In short
 
@@ -24,7 +24,7 @@ This test is for Core and the Shared features. A foundation is different: two mo
 
 ## The open patterns
 
-| Pattern | Proposed answer | New tables |
+| Pattern | Answer | New tables |
 | --- | --- | --- |
 | [Checklist from a standard list](#checklists) | Tasks come from Process Automation. Things to prove stay in the module. | None |
 | [Rules held as data](#deadlines-and-the-days-they-count) | A rule for the columns, and holidays in Core | Holiday |
@@ -188,21 +188,23 @@ That way each module is built from a page that already says the right thing, and
 
 Its foundation has 18 tables, and one of them is Regulatory Appeal. Core's Decision Appeal replaces it, as [approved](public-services.md#decision-appeal). That leaves 17, with 14 for Permits and three more for Inspections. I missed this when I recorded the Public services decisions, and the [Regulatory page](regulatory.md#the-regulatory-foundation) now says so.
 
-## Decisions to make before building
+## Decisions
 
-1. **Put a table in Core or a Shared feature only when three domains need the same fields and something gains from having the rows together.** *Recommended.* Otherwise it's a rule for the design. Foundations keep their own test.
-2. **Make standard task lists with Process Automation,** and drop the planned Closeout Item. *Recommended.*
-3. **Keep a table in the module for things to prove,** with the same columns each time. *Recommended.*
-4. **Add Holiday to Core,** and one choice for calendar or working days. *Recommended,* after a look at Dataverse's own holiday schedules.
-5. **Use two shapes for a deadline that moves.** *Recommended.*
-6. **Choose access for each shared table,** and never cascade from a module's lookup to a lower layer. *Recommended.*
-7. **Try a flow first for access to Decision Appeal,** in Misconduct. *Recommended.*
-8. **Leave votes to the Boards domain.** *Recommended.* Until then, record the body and its result.
-9. **Keep scoring, ranking and the smaller patterns as rules.** *Recommended.*
-10. **Follow the build order above,** starting with the shared layers and then Public Records. *Recommended.*
-11. **Change the library first for each domain,** right before its module is built. *Recommended.*
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-Approving the order doesn't start any building. That still waits for the maintainer to say so.
+1. **Put a table in Core or a Shared feature only when three domains need the same fields and something gains from having the rows together.** *Approved.* Otherwise it's a rule for the design. Foundations keep their own test.
+2. **Make standard task lists with Process Automation,** and drop the planned Closeout Item. *Approved.*
+3. **Keep a table in the module for things to prove,** with the same columns each time. *Approved.*
+4. **Add Holiday to Core,** and one choice for calendar or working days. *Approved,* after a look at Dataverse's own holiday schedules.
+5. **Use two shapes for a deadline that moves.** *Approved.*
+6. **Choose access for each shared table,** and never cascade from a module's lookup to a lower layer. *Approved.*
+7. **Try a flow first for access to Decision Appeal,** in Misconduct. *Approved.*
+8. **Leave votes to the Boards domain.** *Approved.* Until then, record the body and its result.
+9. **Keep scoring, ranking and the smaller patterns as rules.** *Approved.*
+10. **Follow the build order above,** starting with the shared layers and then Public Records. *Approved.*
+11. **Change the library first for each domain,** right before its module is built. *Approved.*
+
+The approval covers the order. Building still waits for the maintainer to say so.
 
 ## What hasn't been checked
 
