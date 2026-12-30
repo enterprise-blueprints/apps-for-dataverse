@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Oversight design](oversight.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Access test](access-test.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026, and waiting for the maintainer's review.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 31 tables and 431 columns.
+**Written December 30, 2026.** **The maintainer approved all ten decisions the same day.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 31 tables and 431 columns.
 
 ## In short
 
@@ -11,7 +11,7 @@
 - **The office's figures become rows.** Congress rewrote the federal list in 2022, and a state office counts other things.
 - **Filing rules become a list.** Due dates, review days and late fees differ by state and by kind of report. The design said they had to be data, and had no table for them.
 - **A referral never shows the file it led to.** Otherwise, asking "is there an investigation?" would give away the answer.
-- **We can now answer an open question:** [who sees the shared records](#who-sees-what).
+- **This answers an open question:** [who sees the shared records](#who-sees-what).
 
 **How to read it:** every table also has a Name. **R** means required. **P** means a person or an account. **M** means the column exists today, sometimes under another name. "New choice" means a list we'd add. **The approval** means Approval Status (Core's), Approved By (a user), Approval Date and Approval Notes. A user or team owns every table here, except the three marked as the agency's.
 
@@ -739,18 +739,18 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 
 ## Decisions
 
-All of these are waiting for the maintainer.
+Every decision is approved.
 
-1. **Build the foundation's tables with these columns.** *Waiting.*
-2. **Add Recommendation Response,** so each answer is kept. *Waiting.*
-3. **Add Office Report Figure,** in place of number columns. *Waiting.*
-4. **Add Disclosure Report Type,** so each state's dates and fees are data. *Waiting.*
-5. **Keep the money on the recommendation,** and only a number and totals for a recovery. *Waiting.*
-6. **Never show a sender which file a referral led to.** *Waiting.*
-7. **Build Audits' 11 tables and Ethics' eight** with these columns. *Waiting.*
-8. **Give each investigation or engagement one team,** shared with it and its file. *Waiting.* This would settle [decision 12](oversight.md#decisions) in the design.
-9. **Use the five longer names.** *Waiting.*
-10. **Add the 28 new choices.** The foundation gets the ones its tables use, and the rest stay in their module. *Waiting.*
+1. **Build the foundation's tables with these columns.** *Approved.*
+2. **Add Recommendation Response,** so each answer is kept. *Approved.*
+3. **Add Office Report Figure,** in place of number columns. *Approved.*
+4. **Add Disclosure Report Type,** so each state's dates and fees are data. *Approved.*
+5. **Keep the money on the recommendation,** and only a number and totals for a recovery. *Approved.*
+6. **Never show a sender which file a referral led to.** *Approved.*
+7. **Build Audits' 11 tables and Ethics' eight** with these columns. *Approved.*
+8. **Give each investigation or engagement one team,** shared with it and its file. *Approved.* This settles [decision 12](oversight.md#decisions) in the design.
+9. **Use the five longer names.** *Approved.*
+10. **Add the 28 new choices.** The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
 
 ## What hasn't been checked
 

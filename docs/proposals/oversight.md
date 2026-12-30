@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · [Investigations crosswalk](../crosswalks/investigations.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decisions 11 and 12 are still open. Nothing new here is built. Investigations is built. Audits is in the library and has no module. Ethics and financial disclosure is new to both. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 11 is still open. Nothing new here is built. Investigations is built. Audits is in the library and has no module. Ethics and financial disclosure is new to both. Table names are working names.
 
 ## In short
 
@@ -203,7 +203,7 @@ They can be combined. For example, Investigations could keep its own cascade, an
 
 ## Decisions
 
-Every decision is approved except 11 and 12, which are undecided. The [columns](oversight-audits-ethics-columns.md) were written on December 30, 2026, and wait for the maintainer's review. They suggest three more tables, and an answer to decision 12.
+Every decision is approved except 11, which is undecided. The [columns](oversight-audits-ethics-columns.md) were approved on December 30, 2026. They add three tables, and settle decision 12.
 
 1. **Add an Oversight File to the foundation,** as the one place shared records point to. *Approved.*
 2. **Hold 12 tables in the foundation.** *Approved.* Now 11, since Corrective Action [goes to Core](internal-controls.md#decisions). The first plan had five. This adds the file, corrective actions, interference, serious problem reports, peer reviews with their cases, and referrals.
@@ -216,7 +216,7 @@ Every decision is approved except 11 and 12, which are undecided. The [columns](
 9. **Build the foundation with Investigations' move, then Audits, then Ethics.** *Approved.*
 10. **Leave Internal controls at priority 2.** *Approved.* It can use the foundation's recommendations and corrective actions when its turn comes.
 11. **Decide whether Ethics should also serve a statewide ethics commission.** *Undecided.* A commission takes reports from thousands of officials outside its own staff and publishes them, which needs a public website.
-12. **Choose how people get access to the shared records.** *Undecided.* It can wait until the foundation is built. I'd try cascading from the file first, because Investigations and Adjudication already work with case teams.
+12. **Choose how people get access to the shared records.** *Approved December 30, 2026:* [one team for each investigation or engagement](oversight-audits-ethics-columns.md#who-sees-what), shared with it and its file. The first answer was *undecided.* It can wait until the foundation is built. I'd try cascading from the file first, because Investigations and Adjudication already work with case teams.
 
 ## What hasn't been checked
 

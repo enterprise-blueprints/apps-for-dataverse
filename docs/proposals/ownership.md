@@ -9,7 +9,7 @@
 - **The owner is whoever has to move the record forward today.** That's a person, or a team while the work is waiting for one.
 - **The owner is about access and work, never a fact.** When someone needs to know later who was accountable, who approved or who did the work, that gets its own column.
 - **An administrator isn't the owner.** Their role lets them see every record in their office.
-- **The agency should own lists and rules: about 104 of our 760 tables.** A user or team should own everything else.
+- **The agency should own lists and rules: about 105 of our 760 tables.** A user or team should own everything else.
 - **When in doubt, choose user or team.** That can act like an agency-owned table later. The other way round can't be done.
 
 ## What the owner does in Dataverse
@@ -82,7 +82,7 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 | Core, built (24) | Clearance Level, Competency, Compliance Framework, Compliance Framework Category, Compliance Requirement, Content Template, Country, Credential Type, Fiscal Period, Grade-Rank, Job Series, Judicial District, Language, Legal Authority, Legal Amendment, Legal Cross-Reference, Location, Organization Unit, Organization Unit Type, Pay Grade, Personnel Type, Product, Program, State or Province |
 | Shared features (12) | Fee Schedule Item, Contact Topic, KM Category, KM Item Type, Process Template, Process Step, Records Schedule, Records Schedule Item, Shift Location, Shift Role, Shift Rotation Pattern, Shift Template |
 | Foundations (12) | Case Type, Authorization Type, Authorization Requirement, Inspection Checklist Item, Asset Type, Job Classification, Personnel Action Type, Leave Type, Workforce Audience, Component Type, Technology Type, Hosting Location |
-| Oversight and Technology (12) | Evidence Type, Evidence Storage Location, Investigative Category, Investigative Issue, Investigative Party Role, Investigative Referral Type, Investigative Type, Engagement Template, Template Step, Control Baseline, IT Catalog Item, Service Target |
+| Oversight and Technology (13) | Evidence Type, Evidence Storage Location, Investigative Category, Investigative Issue, Investigative Party Role, Investigative Referral Type, Investigative Type, Engagement Template, Engagement Template Step, Disclosure Report Type, Control Baseline, IT Catalog Item, Service Target |
 | Administrative (9) | Directive Type, Item Type, Matter Type, Meeting Rules, Project Criterion, Work Item Type, Records Request Track, Records Exemption, Event Type |
 | Workforce (21) | Vetting Standard, Training Requirement, Training Requirement Item, Certificate Requirement, Appraisal Program, Appraisal Cycle, Standard Element, Retirement Plan, Agreement Article, Grievance Procedure, Procedure Step, Pay Period, Travel Purpose, Travel Rate, Expense Category, HR Benefit Plan, HR Benefit Option, HR Benefit Coverage Level, HR Benefit Rate, HR Benefit Eligibility Rule, HR Benefit Enrollment Period |
 | Regulatory, Property and Public services (5) | Zone, Inspection Program, Response Target, Vehicle Rate, Eligibility Rule |
