@@ -84,7 +84,7 @@ It has 19 columns today. **The auditor who follows it up owns it.** The official
 | Column | Type | Notes |
 | --- | --- | --- |
 | Recommendation, R | Lookup | |
-| Recommendation Response Type, R | New choice | Decision, Changed Decision, New Date, Progress, Ready To Close |
+| Recommendation Response Type, R | New choice | Comment On The Draft, Decision, Changed Decision, New Date, Progress, Ready To Close |
 | Management Decision | The new choice above | For the first two |
 | Response Details, R, M | Long text | The plan, the reason for disagreeing, or why the date moved |
 | New Target Date | Date | |
@@ -241,7 +241,7 @@ New. A matter one side sends the other, or a question before starting. **The sid
 | Column | Type | Notes |
 | --- | --- | --- |
 | Oversight Referral Type, R | New choice | Possible Fraud, Weak Control, Check Before Starting, Other |
-| Oversight File | Lookup | The sender's file, if there is one |
+| Oversight File | Lookup | The sender's file, if there is one. Blank when an investigation sends it, so the audit side can't tell that a case exists. |
 | Sent To Organization Unit, R | Lookup | |
 | Matter Details, R | Long text | |
 | Sent By, R, P | Lookup to User | |
@@ -726,13 +726,13 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 
 ## Library changes
 
-*Changed December 30, 2026:* the Audits and Investigations changes are written, and not published yet. The two share 11 records. Ethics is still to write.
+*Changed December 30, 2026:* the Audits and Investigations changes are written and published. The two share 11 records.
 
-**Writing them turned up two things for these columns,** and neither is approved yet:
+**Writing them turned up two things for these columns.** Both are approved, and are in the tables above:
 
 | Table | Change | Why |
 | --- | --- | --- |
-| Recommendation Response | Add "Comment On The Draft" to Recommendation Response Type | The agency agrees or disagrees with each recommendation before the final report. The five values all come after it. |
+| Recommendation Response | Add "Comment On The Draft" to Recommendation Response Type | The agency agrees or disagrees with each recommendation before the final report. The other five values all come after it. |
 | Oversight Referral | Leave Oversight File blank when an investigation sends one | The audit side can open the referral, so a link to the file would tell it that a case exists. |
 
 | Domain | Change |
