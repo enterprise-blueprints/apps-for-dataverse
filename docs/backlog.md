@@ -144,6 +144,7 @@ What the designs say the public needs so far:
 | Strategic planning | Show goals, measures and results to the public, in more than one language | [Strategic planning](proposals/strategic-planning.md) |
 | Policy and directives | Read the policies in force, such as those police have to post in California | [Policy and directives](proposals/policy-and-directives.md) |
 | Disaster assistance | Apply, list losses and other help, see the decision and the payment, and appeal | [Disaster recovery](proposals/money-in-and-out.md#helping-people-two-more-tables-in-public-benefits) |
+| Rules, zoning and capital projects | See what's open for comment and send one, follow a zoning case or a construction project, ask for a rule; contractors send pay requests | [Places and public comment](proposals/places-and-public-comment.md), *proposed* |
 | Workplace safety | Let contractors and visitors report an injury or a danger | [Workplace safety](proposals/workplace-safety.md) |
 | IT services | Publish the list of systems that use AI, where the law asks for it | [IT services](proposals/it-services.md) |
 | Staff, not the public | Let staff see their own requests, policies and access without a license for the apps | [Staff without a license](proposals/staff-without-a-license.md) |
