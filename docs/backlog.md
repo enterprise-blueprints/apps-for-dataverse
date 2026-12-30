@@ -107,7 +107,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Module | Notes |
 | --- | --- |
 | Asset Management | Agency property. *Decided:* a Property foundation, plus requests, loss reports and rounds of offers before disposal. The [design](proposals/agency-property.md) is approved and not built. The [Facilities maintenance and Fleet design](proposals/facilities-maintenance-and-fleet.md) is approved too, and moves its service, inspection, cost and assignment records to the foundation. The module has no security roles yet. |
-| IT Service Management | Could suggest an agency IT operations domain. |
+| IT Service Management | System authorization, and IT services. The [System authorization design](proposals/system-authorization.md) splits it into a Technology foundation, a System Authorization module and what stays for IT services. It waits for the maintainer. |
 | Project Tracking | |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
 | Event Management | |
@@ -140,6 +140,7 @@ What the designs say the public needs so far:
 | Agency property | Browse surplus and ask for items; let contractors confirm what they hold | [Agency property](proposals/agency-property.md) |
 | Emergency management | Report damage, find a shelter, offer to volunteer, follow what's been fixed since the last disaster | [Emergency management](proposals/emergency-management.md) |
 | Internal controls | See which audit recommendations have been carried out | [Internal controls](proposals/internal-controls.md) |
+| System authorization | Let contractors that run a system update its weaknesses and upload proof | [System authorization](proposals/system-authorization.md) |
 
 Settle these before the first one:
 
