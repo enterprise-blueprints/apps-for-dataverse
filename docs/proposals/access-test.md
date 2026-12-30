@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Who owns a record](ownership.md) · [Build order](patterns-and-build-order.md#who-sees-shared-records) · [Oversight](oversight.md#who-sees-the-shared-records) · [The rule for people](people.md#a-bigger-question-who-can-read-contacts) · [Testing roles today](../building.md#testing-roles)
 
-**Written December 30, 2026,** for the maintainer to review. This is only the plan. Nothing has been run, and it needs a go-ahead before anything is created.
+**Written December 30, 2026,** and approved by the maintainer the same day, with a go-ahead to run it.
 
 ## In short
 
@@ -114,13 +114,15 @@ This affects any table that's both the request and the case, wherever staff are 
 | Tests 11 to 13 | What we tell an agency with several offices |
 | Test 14 | Whether contacts can be split, from the [rule for people](people.md#a-bigger-question-who-can-read-contacts) |
 
-## Decisions for the maintainer
+## Decisions
 
-1. **Run it in a new temporary sandbox,** and delete it afterward. *Recommended.*
-2. **Add a second test person** with no license and no secret. *Recommended.*
-3. **Drop the plan to share an appeal with the case's automatic team.** Choose between the other three after tests 8 to 10. *Recommended.*
-4. **Hold the rule about sharing a request back** until test 5 shows a safe way. *Recommended.*
-5. **Run all 19,** and stop after the first ten if they change the designs. *Recommended.*
+Every decision is approved.
+
+1. **Run it in a new temporary sandbox,** and delete it afterward. *Approved.*
+2. **Add a second test person** with no license and no secret. *Approved.*
+3. **Drop the plan to share an appeal with the case's automatic team.** Choose between the other three after tests 8 to 10. *Approved.*
+4. **Hold the rule about sharing a request back** until test 5 shows a safe way. *Approved.*
+5. **Run all 19,** and stop after the first ten if they change the designs. *Approved.*
 
 ## What it won't show
 
