@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Full list of domains](../domain-list.md) · [Patterns across domains](../patterns.md) · [Personnel vetting design](personnel-vetting.md) · [Performance design](performance.md) · [Workforce foundation](workforce-foundation.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. The domain is new to both projects, so this page covers what the library should say first, then what a module would hold.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 7 is still open. Nothing here is built. The domain is new to both projects, so this page covers what the library should say first, then what a module would hold.
 
 Labor relations is how an agency deals with its employees' unions: agreeing on a contract, living by it, and settling disputes about it. This page also covers grievances from employees with no union. Pay, safety and general grievances have had no home since Dispute Resolution was removed.
 
@@ -107,16 +107,16 @@ It would be a new module, Labor Relations, in `workforce/`.
 | Labor Charge | An unfair labor practice charge, by either side, with the board's number, dates and result |
 | Official Time | Time approved for union work, by purpose. Hours worked stay in Time, Travel & Expenses. |
 
-## Decisions to make before building
+## Decisions
 
-Each has a recommendation unless it says otherwise.
+Every decision is approved except 7, which is undecided. The columns still go to the maintainer for review before anything is built.
 
-1. **Cover grievances with no union in the same domain.** *Recommended.* The steps work the same way, and nothing else covers them.
-2. **Put the bargaining unit in the foundation,** and turn Position's text column into a lookup. *Recommended.*
-3. **Keep each contract's steps and deadlines as data.** *Recommended.*
-4. **Use Core's Agreement for the contract,** with a new type. *Recommended.*
-5. **Use Workforce Appeal to show a grievance to other modules.** *Recommended.*
-6. **Build contracts and grievances before bargaining.** *Recommended.* Grievances come in all year. Bargaining comes round every few years.
+1. **Cover grievances with no union in the same domain.** *Approved.* The steps work the same way, and nothing else covers them.
+2. **Put the bargaining unit in the foundation,** and turn Position's text column into a lookup. *Approved.*
+3. **Keep each contract's steps and deadlines as data.** *Approved.*
+4. **Use Core's Agreement for the contract,** with a new type. *Approved.*
+5. **Use Workforce Appeal to show a grievance to other modules.** *Approved.*
+6. **Build contracts and grievances before bargaining.** *Approved.* Grievances come in all year. Bargaining comes round every few years.
 7. **Decide how to show who can see a grievance.** Employees, the union and management each have private notes. *Undecided.* It depends on whether agencies let unions into the app at all.
 
 ## What hasn't been checked

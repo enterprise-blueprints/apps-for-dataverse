@@ -2,13 +2,13 @@
 
 [Backlog](../backlog.md) · [Full list of domains](../domain-list.md) · [Patterns across domains](../patterns.md) · [Labor relations design](labor-relations.md) · [Positions and Hiring design](positions-and-hiring.md) · [Workforce foundation](workforce-foundation.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library, so this page covers what the library should say first. The apps already have a module, Personnel Security, so the second half says how it should change.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 9 is still open. Nothing here is built. The domain is new to the library, so this page covers what the library should say first. The apps already have a module, Personnel Security, so the second half says how it should change.
 
 Personnel vetting is how an agency decides whether to trust someone with a job, with access to information, or with vulnerable people. It starts before they're hired and goes on for as long as they work there. It covers contractors and volunteers too.
 
 ## In short
 
-- **Suitability belongs here, not in Hiring.** That settles the open decision in the [Positions and Hiring design](positions-and-hiring.md#decisions). Hiring keeps only a status: waiting, may start, or not.
+- **Suitability belongs here, not in Hiring.** That settles decision 6 in the [Positions and Hiring design](positions-and-hiring.md#decisions). Hiring keeps only a status: waiting, may start, or not.
 - **One new shared record** carries that status between the modules.
 - **Vetting doesn't end when someone is hired.** Federal reinvestigations every few years are giving way to continuous vetting. The module can't handle that yet: it keeps only the last alert.
 - **The module can't refuse someone fairly.** The rules require written reasons, the evidence and time to answer. It records little more than that a notice went out.
@@ -121,18 +121,18 @@ The module takes the domain's name, **Personnel Vetting**, moves to `workforce/`
 | Misconduct, Performance | Tell OPM when disciplining an employee for conduct that could make them unsuitable | The July 2026 rule requires it. |
 | Separations | Lead to the new domain to end a person's eligibility | It leaves debriefing a clearance to the security office, which had no domain until now. |
 
-## Decisions to make before building
+## Decisions
 
-Each has a recommendation unless it says otherwise.
+Every decision is approved except 9, which is undecided. The columns still go to the maintainer for review before anything is built.
 
-1. **Move suitability from Hiring to Personnel vetting.** *Recommended.* It settles decision 6 in the Positions and Hiring design.
-2. **Put a vetting request in the foundation,** with a status and no reasons. *Recommended.*
-3. **Rename Personnel Security to Personnel Vetting,** and move it to `workforce/`. *Recommended.* "Security" suggests clearances only, and most people who are vetted never need one.
-4. **Keep the levels and checks as data.** *Recommended.*
-5. **Record each concern on its own.** *Recommended.*
-6. **Keep a proposed denial apart from Adverse Action.** *Recommended.*
-7. **Add security roles before anything else in the module.** *Recommended.*
-8. **Leave badges for Facility security.** *Recommended.*
+1. **Move suitability from Hiring to Personnel vetting.** *Approved.* It settles decision 6 in the Positions and Hiring design.
+2. **Put a vetting request in the foundation,** with a status and no reasons. *Approved.*
+3. **Rename Personnel Security to Personnel Vetting,** and move it to `workforce/`. *Approved.* "Security" suggests clearances only, and most people who are vetted never need one.
+4. **Keep the levels and checks as data.** *Approved.*
+5. **Record each concern on its own.** *Approved.*
+6. **Keep a proposed denial apart from Adverse Action.** *Approved.*
+7. **Add security roles before anything else in the module.** *Approved.*
+8. **Leave badges for Facility security.** *Approved.*
 9. **Decide whether classified details could ever be entered.** *Undecided.* The module isn't built for them, so it should probably say so on its forms. A security officer should decide the wording.
 
 ## What hasn't been checked

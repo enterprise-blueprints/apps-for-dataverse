@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Positions crosswalk](../crosswalks/positions.md) · [Hiring crosswalk](../crosswalks/hiring.md) · [Workforce foundation](workforce-foundation.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 6 is still open. Nothing here is built. The maintainer wants both projects designed across all their domains before anything else is built, so this page says what each side should become, and the build waits.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 6 was settled later that day. Nothing here is built. The maintainer wants both projects designed across all their domains before anything else is built, so this page says what each side should become, and the build waits.
 
 Positions and Hiring are designed together because one hands its work to the other. A manager gets approval for a position to exist, the position is classified and released, and only then does a manager ask to fill it. This design covers the records on both sides of that line, what the modules should change, and what the library should change.
 
@@ -102,11 +102,11 @@ The library's own tests point the same way. California's courts asked for writte
 
 ## Decisions
 
-Every decision is approved except 6, which is undecided. The columns still go to the maintainer for review before anything is built.
+Every decision is approved. The columns still go to the maintainer for review before anything is built.
 
 1. **Use the position as the only handoff,** with no link between the two modules. *Approved.*
 2. **Give a position request its own items.** *Approved,* on both sides.
 3. **Remove the candidate table,** and keep the person as a Contact. *Approved.* It follows the rule for people.
 4. **Call the record a certificate,** with "referral list" in its description. *Approved.* San Francisco, New Jersey and federal agencies all use certification for this step.
 5. **Rename the tables** without "HR", such as Hiring Vacancy and Hiring Application. *Approved.*
-6. **Decide where suitability lives.** Hiring's suitability decision overlaps with the Personnel Security module's adjudications and background investigations. *Undecided.* The [Personnel vetting design](personnel-vetting.md) recommends moving it there, with Hiring seeing only a status. That's waiting for the maintainer.
+6. **Decide where suitability lives.** Hiring's suitability decision overlaps with the Personnel Security module's adjudications and background investigations. *Approved: in [Personnel vetting](personnel-vetting.md),* with Hiring seeing only a status.

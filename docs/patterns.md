@@ -20,7 +20,7 @@ A domain is **compared** when it has a crosswalk, and **designed** when a page s
 | | Personnel, Learning | Compared and [designed](proposals/personnel-and-learning.md) |
 | | Performance | [Designed](proposals/performance.md). No module, so there's no crosswalk. |
 | | Separations, Retirement | [Designed](proposals/separations-and-retirement.md). No modules, so there are no crosswalks. |
-| | Labor relations, Personnel vetting | New to the library, and [both](proposals/labor-relations.md) [designed](proposals/personnel-vetting.md), waiting for approval. Personnel Security holds vetting today. |
+| | Labor relations, Personnel vetting | New to the library, and [both](proposals/labor-relations.md) [designed](proposals/personnel-vetting.md). Personnel Security holds vetting today. |
 | Financial | Budget, Acquisition, Contract administration | Not compared. Financial Management has tables for all three. |
 | | Grants | Not compared. No module. |
 | Public services | Contact center | Compared |
@@ -103,7 +103,7 @@ The result should be one table of every domain, built, designed or missing, with
 
 The [full list of domains](domain-list.md) is settled. Next, take one business area at a time, comparing the domains that haven't been compared and then designing the area as a set. New domains have no library content to compare yet, so designing one starts with research for the library.
 
-1. **The rest of Workforce:** settle the [Labor relations](proposals/labor-relations.md) and [Personnel vetting](proposals/personnel-vetting.md) designs. The seven other HR domains are designed, and EEO and Misconduct have their first rounds built.
+1. *Done:* **the rest of Workforce.** All nine HR domains without a first round are designed, including the new [Labor relations](proposals/labor-relations.md) and [Personnel vetting](proposals/personnel-vetting.md), and EEO and Misconduct have their first rounds built.
 2. **Regulatory:** Licensing, Permits and Inspections, with a Regulatory foundation. It's the biggest gap, and brings in state and local work.
 3. **Financial:** Budget, Acquisition, Contract administration and Grants, with the Financial foundation.
 4. **Oversight:** Audits with Investigations, the Oversight foundation, and Ethics.
