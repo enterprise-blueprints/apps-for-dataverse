@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Oversight design](oversight.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Access test](access-test.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved all ten decisions the same day.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 31 tables and 431 columns.
+**Written December 30, 2026.** **The maintainer approved the first ten decisions the same day.** An eleventh, from writing the library's Ethics domain, waits. Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 31 tables and 431 columns.
 
 ## In short
 
@@ -746,9 +746,31 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 | Audits, Investigations | Check both against the 2022 rewrite of the office report |
 | Ethics, new | Start with these eight records when the domain is written |
 
+*Changed December 30, 2026:* the Ethics domain is written, and waits to be published. It has 24 records: these eight, the gift report and copy request from the design's second round, a referral, the recusal, and the shared records for fees, letters, tasks and so on. The recusal is shared with the state courts.
+
+### What writing Ethics adds
+
+**None of this is approved yet.** The rules ask for these facts, and the columns above have no place for them.
+
+| Table | Add | Why |
+| --- | --- | --- |
+| Disclosure Report Type | Trade Notice Days and Longest Trade Days | A trade is due [30 days after the person hears of it, and no later than 45 days after it](https://www.law.cornell.edu/cfr/text/5/2634.201). |
+| Disclosure Report Type | Remedy Days | Three months is the federal limit. Other governments can differ. |
+| Disclosure Report Type | Supervisor Reviews First, yes or no | The rules let an agency choose. If it's no, the supervisor never sees the report. |
+| Disclosed Interest | Trade Date and Trade Notice Date | The due date comes from these two. |
+| Conflict Remedy | Filer Told Date and Filer Response | The person must be [told, and get a chance to respond](https://www.law.cornell.edu/cfr/text/5/2634.605), before a remedy is set. The three months start on that date. |
+| Ethics Referral, new | Person, Disclosure Report, Suspected Violation, Referred To Account, Referred By, Referred Date, Ethics Agency Told Date, Outcome, Closed Date | Someone who never files, or files falsely, is [referred](https://www.law.cornell.edu/cfr/text/5/2634.701) with no remedy to hang it on. The filer can read everything under their report, so it can't be there. |
+
+**With that table, Conflict Remedy loses Referred To Account and Referred Date.** Its Overdue And Referred status becomes Overdue.
+
+**Two differences are on purpose:**
+
+- **The late fee.** The library uses the shared fee, payment and waiver records. The app keeps four columns on the report, because Ethics needs only Core and Records Management.
+- **How a recusal is confirmed.** In the library, the recusal says when the supervisor confirmed it. Core's Recusal stays as approved, and the remedy keeps Supervisor Told Date.
+
 ## Decisions
 
-Every decision is approved.
+Every decision is approved except 11, which is new.
 
 1. **Build the foundation's tables with these columns.** *Approved.*
 2. **Add Recommendation Response,** so each answer is kept. *Approved.*
@@ -760,6 +782,7 @@ Every decision is approved.
 8. **Give each investigation or engagement one team,** shared with it and its file. *Approved.* This settles [decision 12](oversight.md#decisions) in the design.
 9. **Use the five longer names.** *Approved.*
 10. **Add the 28 new choices.** The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
+11. **Add eight columns and Ethics Referral,** [found while writing the library's Ethics domain](#what-writing-ethics-adds), and take two columns off Conflict Remedy. *Waiting for the maintainer.*
 
 ## What hasn't been checked
 
