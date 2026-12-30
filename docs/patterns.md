@@ -51,6 +51,8 @@ These come from scanning the library's records for all 21 domains, by name and f
 
 ## The full set, from the top down
 
+**Drafted December 29, 2026, and waiting for the maintainer's review:** the [full list of public sector domains](domain-list.md) answers the questions below. The rest of this section is what it started from.
+
 So far the list of domains has grown from the bottom up: from the modules the original project had, and from the domains the library happened to write. Nobody has started from what governments do and asked what's missing. That's the next step, so the patterns can be judged against the full set.
 
 **These gaps have already come up.** They're spread across both projects' backlogs, and none has been researched as a domain:
@@ -85,7 +87,7 @@ The result should be one table of every domain, built, designed or missing, with
 
 ## What's next
 
-**First, the top-down pass above.** It may change the areas and the order below.
+**First, the maintainer's review of the [full list](domain-list.md).** It suggests new areas, and moving Regulatory up to second in the order below.
 
 Then one business area at a time, comparing the domains that haven't been compared and then designing the area as a set:
 

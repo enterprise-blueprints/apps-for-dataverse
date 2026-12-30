@@ -10,7 +10,7 @@ Work happens at the table level first: which records each module has, compared w
 
 ## Next
 
-**Design first, for both projects.** Since December 29, 2026 the work is comparing and designing every domain, on both sides, before building or changing any app. The next step is a [top-down look](patterns.md#the-full-set-from-the-top-down) for public sector domains neither project has yet. [Patterns across domains](patterns.md) tracks how far the design has got and has the order. Items 1, 2 and 5 below mostly build, so they wait. Design goes on in items 3, 4 and 6.
+**Design first, for both projects.** Since December 29, 2026 the work is comparing and designing every domain, on both sides, before building or changing any app. The [full list of public sector domains](domain-list.md), for both projects, is drafted and waiting for the maintainer's review. [Patterns across domains](patterns.md) tracks how far the design has got and has the order. Items 1, 2 and 5 below mostly build, so they wait. Design goes on in items 3, 4 and 6.
 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 

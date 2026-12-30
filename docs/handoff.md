@@ -46,7 +46,7 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 The main goal is to align the modules and the library with each other. Improvements to one module's app wait for later rounds, in the backlog's [open items](backlog.md#open-items). The maintainer picks. This is the suggested order:
 
-1. **Start here: look for missing domains from the top down.** Begin with what governments do, not with the modules or the library, and list the public sector domains neither project has yet. [The full set, from the top down](patterns.md#the-full-set-from-the-top-down) has the gaps already known, the questions to answer and what the result should be.
+1. **Start here: settle the full list of domains.** The [list](domain-list.md) is drafted and ends with five decisions for the maintainer. Once they're made, add the agreed domains to the library's backlog too, and update the areas and order in [Patterns across domains](patterns.md#whats-next).
 2. Design the rest of Workforce: Personnel and Learning, then Performance, Separations and Retirement. [Positions and Hiring](proposals/positions-and-hiring.md) are designed. [Patterns across domains](patterns.md#whats-next) has the areas after that, and the [candidate patterns](patterns.md#candidate-patterns) so far.
 3. Do the same for the Financial, Oversight and Public services areas, then for the domains the first step adds.
 4. Settle the patterns, then choose what to build. What was next to build, such as the Oversight foundation in the [order of work](proposals/domain-alignment.md#6-order-of-work) and merging the older conflict declarations into Core's, waits for that.
