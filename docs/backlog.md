@@ -125,7 +125,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 
 ## Portals
 
-*Decided December 29, 2026:* public websites are a separate kind of app that the maintainer wants to build, possibly in a repository of their own named `portals-for-dataverse`. The repository doesn't exist yet, and nothing is designed. The modules here serve an agency's staff.
+*Decided December 29, 2026:* public websites are a separate kind of app that the maintainer wants to build, possibly in a repository of their own named `portals-for-dataverse`. The repository doesn't exist yet. A [proposal](proposals/portals.md) was written December 30, 2026. The modules here serve an agency's staff.
 
 What the designs say the public needs so far:
 
@@ -147,7 +147,7 @@ What the designs say the public needs so far:
 | IT services | Publish the list of systems that use AI, where the law asks for it | [IT services](proposals/it-services.md) |
 | Staff, not the public | Let staff see their own requests, policies and access without a license for the apps | [Staff without a license](proposals/staff-without-a-license.md) |
 
-Settle these before the first one:
+The [portals proposal](proposals/portals.md) answers these four questions and waits for the maintainer:
 
 - Whether portals get their own repository, and how a portal says which module versions it needs.
 - What they're built with. Power Pages is the obvious candidate, and nobody has compared it with anything else.
