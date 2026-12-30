@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Personnel crosswalk](../crosswalks/personnel.md) · [Learning crosswalk](../crosswalks/learning.md) · [Positions and Hiring design](positions-and-hiring.md) · [Workforce foundation](workforce-foundation.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. It says what each side should become, and the build waits until the rest of the domains are designed.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. It says what each side should become, and the build waits until the rest of the domains are designed.
 
 Personnel handles what employees and supervisors ask of the HR office: accommodations, telework, awards, incentives, step increases and leave. Learning handles their training. They're designed together because they share one record, the service agreement, and because both act when a personnel action starts, moves or ends someone's job.
 
@@ -133,15 +133,15 @@ The library tested Learning against a county and a university system, but only f
 | Performance, Misconduct | Consider using Learning's assignment for required training | Performance's supervisor training and Misconduct's training completion repeat it with fewer fields. Decide when Performance is designed. |
 | Both | Say which steps are federal rules | The SF-182, action codes and OPM reports are federal. Awards, leave cases, assignments and requests aren't. |
 
-## Decisions to make before building
+## Decisions
 
-These can wait until the rest of the domains are designed. Each has a recommendation unless it says otherwise.
+Every decision is approved. The columns still go to the maintainer for review before anything is built.
 
-1. **Put the service agreement in the Workforce foundation.** *Recommended.* Three domains use it.
-2. **Use the position assignment for details and temporary promotions,** with no table in Personnel. *Recommended.*
-3. **Give probation its own record,** in Personnel. *Recommended.*
-4. **Keep medical documents in one table with its own role,** shared by accommodations, leave and disability retirement. *Recommended.*
-5. **Move certificates to Core's credentials,** and remove Learning's two tables. *Recommended.*
-6. **Rename Qualification Requirement to Training Requirement.** *Recommended.* It says what the record is for. "Qualification" reads as what a job applicant needs, which Hiring and Positions hold.
-7. **Take FMLA out of the Leave Type choice.** *Recommended.* It's a right to be away, and the employee chooses which leave pays for it. Time off would mark the hours as family leave instead.
-8. **Decide where the rating of record lives.** Step increases, awards, incentives and layoffs all depend on it. *Recommended: the Workforce foundation.* The [Performance design](performance.md#performance-rating-and-rating-level-new) has the reasons.
+1. **Put the service agreement in the Workforce foundation.** *Approved.* Three domains use it.
+2. **Use the position assignment for details and temporary promotions,** with no table in Personnel. *Approved.*
+3. **Give probation its own record,** in Personnel. *Approved.*
+4. **Keep medical documents in one table with its own role,** shared by accommodations, leave and disability retirement. *Approved.*
+5. **Move certificates to Core's credentials,** and remove Learning's two tables. *Approved.*
+6. **Rename Qualification Requirement to Training Requirement.** *Approved.* It says what the record is for. "Qualification" reads as what a job applicant needs, which Hiring and Positions hold.
+7. **Take FMLA out of the Leave Type choice.** *Approved.* It's a right to be away, and the employee chooses which leave pays for it. Time off would mark the hours as family leave instead.
+8. **Decide where the rating of record lives.** Step increases, awards, incentives and layoffs all depend on it. *Approved: the Workforce foundation.* The [Performance design](performance.md#performance-rating-and-rating-level-new) has the reasons.

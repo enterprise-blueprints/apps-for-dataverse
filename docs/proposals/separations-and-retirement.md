@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Personnel and Learning design](personnel-and-learning.md) · [Performance design](performance.md) · [Workforce foundation](workforce-foundation.md) · Library: [Separations](https://enterprise-blueprints.github.io/#separations), [Retirement](https://enterprise-blueprints.github.io/#retirement)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. It says what each side should become, and the build waits until the rest of the domains are designed.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 8 is still open. Nothing here is built. It says what each side should become, and the build waits until the rest of the domains are designed.
 
 Separations covers everyone who leaves: clearing them out, paying them and, in a layoff, deciding who goes. Retirement covers the months of counseling and paperwork before one kind of leaving. Neither has a module or any tables, so there's no crosswalk to generate. This page compares the library's domains with the modules around them instead.
 
@@ -146,15 +146,15 @@ The [Performance design](performance.md) moves Misconduct's appeal table to the 
 | Retirement | Record who gave a second review | `req.certifypackage` records both names. The case has one counselor. |
 | Several | Share one record for an appeal outside the agency | Misconduct, Separations, Positions and Hiring each have their own version. |
 
-## Decisions to make before building
+## Decisions
 
-Each has a recommendation unless it says otherwise.
+Every decision is approved except 8, which is undecided. The columns still go to the maintainer for review before anything is built.
 
-1. **Keep Separations and Retirement as two modules.** *Recommended.*
-2. **Put placement priority in the foundation.** *Recommended.*
-3. **Put medical documentation in the foundation** instead of Personnel. *Recommended.*
-4. **Widen the appeal table** to cover anything in Workforce that can be appealed. *Recommended.*
-5. **Link each user to their contact in Core.** *Recommended.* Learning, Performance and Retirement all need it.
-6. **Keep the exit survey apart from the separation,** even though nobody can then follow up on an answer. *Recommended.* The promise matters more.
-7. **Use "Reduction In Force" for layoffs.** *Recommended.* The library uses it. Washington says "layoff", so the description should too.
+1. **Keep Separations and Retirement as two modules.** *Approved.*
+2. **Put placement priority in the foundation.** *Approved.*
+3. **Put medical documentation in the foundation** instead of Personnel. *Approved.*
+4. **Widen the appeal table** to cover anything in Workforce that can be appealed. *Approved.*
+5. **Link each user to their contact in Core.** *Approved.* Learning, Performance and Retirement all need it.
+6. **Keep the exit survey apart from the separation,** even though nobody can then follow up on an answer. *Approved.* The promise matters more.
+7. **Use "Reduction In Force" for layoffs.** *Approved.* The library uses it. Washington says "layoff", so the description should too.
 8. **Decide how the clearance list learns what someone holds.** *Undecided.* It depends on whether Asset Management takes on the foundation, which is a question for the Property area.

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Personnel and Learning design](personnel-and-learning.md) · [Misconduct](../../workforce/misconduct/DESIGN.md) · [Workforce foundation](workforce-foundation.md) · [Library domain](https://enterprise-blueprints.github.io/#performance)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. It says what each side should become, and the build waits until the rest of the domains are designed.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 6 is still open. Nothing here is built. It says what each side should become, and the build waits until the rest of the domains are designed.
 
 Performance covers the yearly cycle between an employee and a supervisor: the plan, the reviews through the year, the rating, and what happens when the work isn't good enough. No module has any tables for it, so there's no crosswalk to generate. This page compares the library's domain with the modules around it instead.
 
@@ -137,14 +137,14 @@ The library tested this domain against Delaware and the Illinois State Treasurer
 | Performance, Misconduct | Drop the supervisor training and training completion records, and use Learning's assignment | Performance's rule says Learning assigns and tracks the training. Misconduct's says completions come from the learning system. |
 | Performance | Allow a period that starts from the employee's own date, and more than one kind of appraisal | South Carolina and Ohio need them, and both state tests asked for them. |
 
-## Decisions to make before building
+## Decisions
 
-These can wait until the rest of the domains are designed. Each has a recommendation unless it says otherwise.
+Every decision is approved except 6, which is undecided. The columns still go to the maintainer for review before anything is built.
 
-1. **Put the final rating in the Workforce foundation,** with its levels as reference data. *Recommended.*
-2. **Move Misconduct's five disciplinary tables to the foundation** and use them for performance too. *Recommended, before Misconduct is first released.*
-3. **Call the shared record Adverse Action.** *Recommended.* HR offices know the term, though strictly it doesn't cover a reprimand. "Proposed Action" is plainer, but reads oddly once the action is decided.
-4. **Put the audience record in the foundation** instead of Learning. *Recommended.*
-5. **Keep every rating of an element,** not only the last. *Recommended.*
+1. **Put the final rating in the Workforce foundation,** with its levels as reference data. *Approved.*
+2. **Move Misconduct's five disciplinary tables to the foundation** and use them for performance too. *Approved, before Misconduct is first released.*
+3. **Call the shared record Adverse Action.** *Approved.* HR offices know the term, though strictly it doesn't cover a reprimand. "Proposed Action" is plainer, but reads oddly once the action is decided.
+4. **Put the audience record in the foundation** instead of Learning. *Approved.*
+5. **Keep every rating of an element,** not only the last. *Approved.*
 6. **Decide what a goal is.** An element supports a goal, and Core has only organization initiatives, which are closer to projects. *Undecided.* It's a question for Strategic planning. Until then, the goal is text.
-7. **Decide whether requests to reconsider share a record.** A rating change, a denied step increase and a waiver of what's owed all have much the same fields. *Recommended: no.* Separations and Retirement turned out to have none, so each stays where it is.
+7. **Decide whether requests to reconsider share a record.** A rating change, a denied step increase and a waiver of what's owed all have much the same fields. *Approved: no.* Separations and Retirement turned out to have none, so each stays where it is.

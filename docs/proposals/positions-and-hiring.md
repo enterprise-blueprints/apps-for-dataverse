@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Positions crosswalk](../crosswalks/positions.md) · [Hiring crosswalk](../crosswalks/hiring.md) · [Workforce foundation](workforce-foundation.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. The maintainer wants both projects designed across all their domains before anything else is built, so this page says what each side should become, and the build waits.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 6 is still open. Nothing here is built. The maintainer wants both projects designed across all their domains before anything else is built, so this page says what each side should become, and the build waits.
 
 Positions and Hiring are designed together because one hands its work to the other. A manager gets approval for a position to exist, the position is classified and released, and only then does a manager ask to fill it. This design covers the records on both sides of that line, what the modules should change, and what the library should change.
 
@@ -100,13 +100,13 @@ The library's own tests point the same way. California's courts asked for writte
 | Hiring | Test a state or local civil service procurement, then design eligible lists, exams and pass points | They were left out as not federal, and the library now serves states too. |
 | Both | Drop "federal" as the only setting in the wording, and say which steps are federal rules | Notices to OPM, USAJOBS and PIV cards are federal. Requests, funding, classification, certificates and offers aren't. |
 
-## Decisions to make before building
+## Decisions
 
-These can wait until the rest of the domains are designed. Each has a recommendation.
+Every decision is approved except 6, which is undecided. The columns still go to the maintainer for review before anything is built.
 
-1. **Use the position as the only handoff,** with no link between the two modules. *Recommended.*
-2. **Give a position request its own items.** *Recommended,* on both sides.
-3. **Remove the candidate table,** and keep the person as a Contact. *Recommended.* It follows the rule for people.
-4. **Call the record a certificate,** with "referral list" in its description. *Recommended.* San Francisco, New Jersey and federal agencies all use certification for this step.
-5. **Rename the tables** without "HR", such as Hiring Vacancy and Hiring Application. *Recommended.*
+1. **Use the position as the only handoff,** with no link between the two modules. *Approved.*
+2. **Give a position request its own items.** *Approved,* on both sides.
+3. **Remove the candidate table,** and keep the person as a Contact. *Approved.* It follows the rule for people.
+4. **Call the record a certificate,** with "referral list" in its description. *Approved.* San Francisco, New Jersey and federal agencies all use certification for this step.
+5. **Rename the tables** without "HR", such as Hiring Vacancy and Hiring Application. *Approved.*
 6. **Decide where suitability lives.** Hiring's suitability decision overlaps with the Personnel Security module's adjudications and background investigations. *Undecided.* It's a question for the oversight round.
