@@ -34,7 +34,7 @@ An agency that installs Hiring without Positions sets the release date by hand, 
 | --- | --- | --- |
 | Position Request | New | The kind (establish, change, move, abolish, change funded hours, reorganize), who asked, the reason, whether the staffing plan includes it, when it should take effect, its status, and the decision with its reason and date |
 | Position Request Item | New | One position the request covers, with what it is now and what it should become: organization, supervisor, series, grade or job class, and funded hours |
-| Funding Check | New | The program and fund, the cost this year and next, the hours remaining, and the result: confirmed, confirmed from a date, or declined |
+| Funding Check | New | The program and fund, the cost this year and next, the hours remaining, and the result: confirmed, confirmed from a date, or declined. *Changed December 29, 2026:* Core's [Funding Confirmation](financial.md#core-three-records) replaces this table. The hours remaining become a column that Positions adds. |
 | Vacancy Review | New | When the position became vacant, what the manager wants (fill as is, restructure, abolish), the decision, and any exception that applies |
 | Classification Action | New | One request to classify a position, why it's needed, and the dates that say how long it took |
 | Classification Evaluation | New | How one version of the description was classified: the standard, the factors and points, the duties that decided the grade, the result, and a second reviewer |

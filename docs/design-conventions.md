@@ -32,7 +32,7 @@ Each business area has at most one foundation, named for the area. The [domain a
 | Adjudication (built) | `adjudication/` | The case and everything a forum shares: parties, filings, the docket, calendar, hearings, motions, orders and decisions. |
 | Workforce (built) | `workforce/` | Position and the personnel action, which seven HR domains lead into. |
 | Oversight | `oversight/` | Recommendation, recovery, records request, the semiannual report and time charged to a case, which Investigations and Audits share. |
-| Financial | `financial/` | Contract, funding source, financial classification and commitment. |
+| Financial | `financial/` | Contract, purchase request, allotment, financial posting, eligibility check and signing authority. The funding source and financial classification go in Core. |
 
 A domain module in another area may depend on a foundation when it needs that area's records, as Budget does on the Workforce foundation for positions.
 

@@ -50,7 +50,7 @@ A set of duties the agency has established for one person, whether or not someon
 | Requires Clearance, Required Clearance Level | Yes/No, lookup to Clearance Level | Core |
 | Bargaining Unit | Text | |
 | Program | Lookup to Program | New. Core's Program, which the library's budget positions belong to |
-| Funding Code | Text | Renamed from Budget Code. Budget adds its own funding lookup when it's built, since the Financial foundation is out of reach. |
+| Funding Code | Text | Renamed from Budget Code. *Changed December 29, 2026:* it can become a lookup to the [funding source](financial.md#core-three-records), which moves to Core. |
 | Established Date | Date | Renamed from Authorized Date |
 | Released For Filling Date | Date | New, from the library. Hiring watches for positions released for filling. |
 | Abolished Date | Date | Replaces Effective Start Date and Effective End Date |

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · Crosswalks: [Budget](../crosswalks/budget.md), [Acquisition](../crosswalks/acquisition.md), [Contract administration](../crosswalks/contracts.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. The library already covers all four domains and has tested each one against procurements. The apps have one module, Financial Management, for the first three and nothing for Grants. So this page is mostly about the apps. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 11 is still open. Nothing here is built. The library already covers all four domains and has tested each one against procurements. The apps have one module, Financial Management, for the first three and nothing for Grants. So this page is mostly about the apps. Table names are working names.
 
 ## In short
 
@@ -193,18 +193,20 @@ That's eight tables, and a ninth in the second round: a **Contractor Rating** th
 | Challenge outside the domain | Not a third case for a shared appeal. A protest is filed by a losing vendor against someone else's award, it stops the work, and the agency has to send in its file. |
 | **Scoring against criteria** (new) | Acquisition, Grants and Hiring each have reviewers who score against published criteria and explain why. The shape is the same, but nobody needs to see another module's scores. |
 
-## Decisions to make before building
+## Decisions
 
-1. **Put Funding Source and Financial Classification in Core,** instead of the Financial foundation. *Recommended.* It changes an earlier decision.
-2. **Add one Funding Confirmation to Core,** and use it in place of Positions' Funding Check. *Recommended.*
-3. **Take amounts from the finance system as postings,** and drop Financial Commitment and the typed totals. *Recommended.*
-4. **Treat orders as contracts,** and drop Purchase Order and its lines. *Recommended.*
-5. **Put the purchase request in the foundation.** *Recommended.*
-6. **Add Eligibility Check and Signing Authority to the foundation.** *Recommended.*
-7. **Keep disallowed costs in each module.** *Recommended.*
-8. **Build Contract Administration, then Acquisition, Grants and Budget.** *Recommended.*
-9. **Add security roles before anything else in each module.** *Recommended.*
-10. **Keep the shared appeal question open until Public services.** *Recommended.* Benefit claims and Public records both have appeals, so they're the likeliest third case.
+Every decision is approved except 11, which is undecided. The columns still go to the maintainer for review before anything is built.
+
+1. **Put Funding Source and Financial Classification in Core,** instead of the Financial foundation. *Approved.* It changes an earlier decision.
+2. **Add one Funding Confirmation to Core,** and use it in place of Positions' Funding Check. *Approved.*
+3. **Take amounts from the finance system as postings,** and drop Financial Commitment and the typed totals. *Approved.*
+4. **Treat orders as contracts,** and drop Purchase Order and its lines. *Approved.*
+5. **Put the purchase request in the foundation.** *Approved.*
+6. **Add Eligibility Check and Signing Authority to the foundation.** *Approved.*
+7. **Keep disallowed costs in each module.** *Approved.*
+8. **Build Contract Administration, then Acquisition, Grants and Budget.** *Approved.*
+9. **Add security roles before anything else in each module.** *Approved.*
+10. **Keep the shared appeal question open until Public services.** *Approved.* Benefit claims and Public records both have appeals, so they're the likeliest third case.
 11. **Decide how postings arrive.** *Undecided.* It depends on each agency's finance system. A file import would suit the most agencies, but nobody has tried one here.
 
 ## What hasn't been checked

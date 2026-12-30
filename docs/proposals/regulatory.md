@@ -241,7 +241,7 @@ Every decision is approved except 9, which is undecided. The columns still go to
 6. **Leave Core's credentials as they are,** and don't connect them to authorizations yet. *Approved.*
 7. **Reuse Core's Compliance Requirement for the rules inspectors cite.** *Approved.* Check its status column first, since that describes how well the agency itself complies.
 8. **Build Permits, then Inspections, then Licensing.** *Approved.*
-9. **Decide whether one appeal record in Core should serve every area.** *Undecided.* Workforce and Regulatory now need the same one. Financial's bid protests may be the third, so I'd wait for that design.
+9. **Decide whether one appeal record in Core should serve every area.** *Undecided.* Workforce and Regulatory now need the same one. Financial's bid protests [aren't a third case](financial.md#what-it-does-to-the-patterns), so this waits for Public services.
 
 ## What hasn't been checked
 
