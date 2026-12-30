@@ -23,7 +23,6 @@
       "fields": {
         "description": "appbase_purpose",
         "estimate": "appbase_totalestimatedcost",
-        "fundingLine": "appbase_budgetlineitem",
         "suggestedSources": "appbase_preferredvendor",
         "neededBy": "appbase_deliveryrequireddate",
         "submittedAt": "appbase_requestdate",
@@ -111,6 +110,15 @@
       "tables": []
     },
     "Records search": {
+      "tables": []
+    },
+    "Funding confirmation": {
+      "tables": []
+    },
+    "Review request": {
+      "tables": []
+    },
+    "Signing authority": {
       "tables": []
     }
   }

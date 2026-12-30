@@ -487,5 +487,5 @@ Every decision is approved.
 - **Nothing was tried in Dataverse,** including the locks, the hidden columns and the choices that allow several values.
 - **How the finance system knows who to pay.** A disbursement holds a contact or account, and never a bank number. An agency's own system may need its payee number too.
 - **Agencies' own lists.** The values for kinds of emergency, site use and error are my reading of the designs. An agency will want to change some.
-- **The library.** Most of these records aren't shared there yet, so the names may move when they are.
+- **The library.** Eight of these records are now shared there, under the same names: Corrective Action, Required Report, Time Entry, Quality Review Error, Funding Confirmation, Review Request, Disbursement and Signing Authority. That change is committed and not published. The rest wait until two of the library's domains hold them.
 - **The domain modules' own columns.** Writing those may show something missing here.

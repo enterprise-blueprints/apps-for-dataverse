@@ -53,7 +53,6 @@
         "status": "appbase_stage",
         "approvedAt": "appbase_paymentapprovaldate",
         "approvedBy": "appbase_paymentapprovedby",
-        "paidAt": "appbase_paymentdate",
         "period": "appbase_paymentperiod"
       }
     },
@@ -109,6 +108,21 @@
       "tables": []
     },
     "Repayment plan": {
+      "tables": []
+    },
+    "Disbursement": {
+      "tables": [
+        "appbase_payment"
+      ],
+      "fields": {
+        "paidAt": "appbase_paymentdate",
+        "amount": "appbase_invoiceamount"
+      }
+    },
+    "Funding confirmation": {
+      "tables": []
+    },
+    "Signing authority": {
       "tables": []
     }
   }
