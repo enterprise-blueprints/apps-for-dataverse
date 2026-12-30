@@ -107,7 +107,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Module | Notes |
 | --- | --- |
 | Asset Management | Agency property. *Decided:* a Property foundation, plus requests, loss reports and rounds of offers before disposal. The [design](proposals/agency-property.md) is approved and not built. The [Facilities maintenance and Fleet design](proposals/facilities-maintenance-and-fleet.md) is approved too, and moves its service, inspection, cost and assignment records to the foundation. The module has no security roles yet. |
-| IT Service Management | System authorization, and IT services. The [System authorization design](proposals/system-authorization.md) splits it into a Technology foundation, a System Authorization module and what stays for IT services. It's approved and not built. |
+| IT Service Management | System authorization, and IT services. The [System authorization design](proposals/system-authorization.md) splits it into a Technology foundation, a System Authorization module and what stays for IT services. It's approved and not built. The [IT services design](proposals/it-services.md) waits for the maintainer. |
 | Project Tracking | |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
 | Event Management | |
@@ -144,6 +144,7 @@ What the designs say the public needs so far:
 | Strategic planning | Show goals, measures and results to the public, in more than one language | [Strategic planning](proposals/strategic-planning.md) |
 | Policy and directives | Read the policies in force, such as those police have to post in California | [Policy and directives](proposals/policy-and-directives.md) |
 | Workplace safety | Let contractors and visitors report an injury or a danger | [Workplace safety](proposals/workplace-safety.md) |
+| IT services | Publish the list of systems that use AI, where the law asks for it | [IT services](proposals/it-services.md) |
 
 Settle these before the first one:
 
