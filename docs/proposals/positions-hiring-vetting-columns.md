@@ -690,7 +690,7 @@ This is the Personnel Security Eligibility table, with 49 columns today.
 | Hiring | Keep an applicant's details as typed on the application, as Public records does |
 | Personnel vetting, new | Start with these ten records when the domain is written |
 
-The library comes first, as in every step. Its Hiring and Positions changes can be written now. Personnel vetting is a whole new domain, so it's a round of its own.
+The library comes first, as in every step. Its Hiring and Positions changes are written. Personnel vetting is a whole new domain, so it's a round of its own.
 
 ## Decisions
 

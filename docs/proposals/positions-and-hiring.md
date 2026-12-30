@@ -89,6 +89,8 @@ The library's own tests point the same way. California's courts asked for writte
 
 ## Library changes
 
+*Changed December 30, 2026:* the first six are written in the library, with [four more from the columns](positions-hiring-vetting-columns.md#library-changes). The last two are still to do.
+
 | Domain | Change | Why |
 | --- | --- | --- |
 | Positions | Let a position request cover several positions, with an item for each | `req.request` says one request can cover several and a reorganization moves a group. The record has one `positionId`, and its relationship says "one position". |

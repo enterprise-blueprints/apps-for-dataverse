@@ -21,7 +21,17 @@
       "tables": []
     },
     "Public release": {
-      "tables": []
+      "tables": [
+        "appbase_hrrequisitionposting"
+      ],
+      "fields": {
+        "vacancyId": "appbase_hrrequisition",
+        "postedTo": "appbase_postingchannel",
+        "address": "appbase_externalurl",
+        "publishedAt": "appbase_posteddate",
+        "opensAt": "appbase_postingstartdate",
+        "closesAt": "appbase_postingenddate"
+      }
     },
     "Contact": {
       "tables": []
@@ -50,16 +60,15 @@
       "fields": {
         "office": "appbase_requestingorganizationunit",
         "approvedAt": "appbase_approvaldate",
-        "fundingConfirmed": null
+        "fundingConfirmed": null,
+        "vacancyId": null
       }
     },
     "Vacancy": {
       "tables": [
-        "appbase_hrrequisition",
-        "appbase_hrrequisitionposting"
+        "appbase_hrrequisition"
       ],
       "fields": {
-        "requestId": "appbase_workforcerequest",
         "announcementNumber": "appbase_requisitionnumber",
         "opensAt": "appbase_openingdate",
         "closesAt": "appbase_closingdate",
@@ -82,7 +91,6 @@
       ],
       "fields": {
         "contact": "appbase_person",
-        "veteransPreference": "appbase_veteranstatus",
         "name": "appbase_name"
       }
     },
@@ -96,7 +104,13 @@
         "submittedAt": "appbase_applicationdate",
         "documents": "appbase_resumedocument",
         "status": "appbase_stage",
-        "reason": "appbase_disqualificationreason"
+        "reason": "appbase_disqualificationreason",
+        "releaseId": "appbase_hrrequisitionposting",
+        "preferenceClaimed": "appbase_veteranpreferenceclaimed",
+        "applicantName": null,
+        "applicantEmail": null,
+        "applicantPhone": null,
+        "applicantAddress": null
       }
     },
     "Rating": {
@@ -120,9 +134,10 @@
         "appbase_hrselectiondecision"
       ],
       "fields": {
-        "applicationId": "appbase_selectedapplication",
         "decidedBy": "appbase_hiringmanager",
-        "decidedAt": "appbase_decisiondate"
+        "decidedAt": "appbase_decisiondate",
+        "certificateCandidateId": null,
+        "requestId": null
       }
     },
     "Offer": {
@@ -132,7 +147,9 @@
       "fields": {
         "acceptedAt": "appbase_finalacceptancedate",
         "startDate": "appbase_actualstartdate",
-        "kind": null
+        "kind": null,
+        "expiresAt": "appbase_offerexpirationdate",
+        "declineReason": "appbase_declinereason"
       }
     },
     "Pre-employment check": {
@@ -183,6 +200,9 @@
       "tables": []
     },
     "Decision appeal": {
+      "tables": []
+    },
+    "Certificate candidate": {
       "tables": []
     }
   }

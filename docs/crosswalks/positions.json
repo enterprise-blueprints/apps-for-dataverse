@@ -34,7 +34,8 @@
         "payPlan": null,
         "supervisorPositionId": "appbase_reportstoposition",
         "fundingId": "appbase_fundingcode",
-        "fte": "appbase_fulltimeequivalent"
+        "fte": "appbase_fulltimeequivalent",
+        "jobClass": "appbase_jobclassification"
       }
     },
     "Position description": {
@@ -104,6 +105,20 @@
       "tables": []
     },
     "Funding confirmation": {
+      "tables": []
+    },
+    "Position assignment": {
+      "tables": [
+        "appbase_positionassignment"
+      ],
+      "fields": {
+        "employeeId": "appbase_employee",
+        "startsAt": "appbase_startdate",
+        "endsAt": "appbase_enddate",
+        "fte": "appbase_fulltimeequivalent"
+      }
+    },
+    "Position request item": {
       "tables": []
     }
   }
