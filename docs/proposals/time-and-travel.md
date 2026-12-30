@@ -186,7 +186,7 @@ It needs Core and the Fees and Debts feature. It doesn't need the Workforce foun
 | Step 8, Public Benefits | Adds Debt Person first |
 | Step 9, Legal Matters | Adds a lookup to Time Entry |
 | Step 10, Property foundation | A work order's labor comes from Time Entry. Work Order Cost keeps parts, shops and rentals. |
-| The library | A payment record, who a debt is owed to, and the order it's paid in. One time entry that Investigations and Audits share. Then two new domains. |
+| The library | *Written December 30, 2026:* a payment record, who a debt is owed to, and the order it's paid in. Still to do: one time entry that Investigations and Audits share. Then two new domains. |
 
 **Nothing here needs a public website.** Paying a court debt online belongs to Court financials.
 

@@ -247,7 +247,8 @@ The maintainer agreed to all seven as recommended on December 30, 2026.
 
 ## What hasn't been checked
 
-- **The library.** It says Account Entry, and has no payment record, part of a balance or fee schedule. Those go in first.
+- **The library** now has the payment, the part of a balance and the fee schedule, and says Balance Entry too. The change is written but not published yet, as of December 30, 2026.
+- **Free amounts by kind of requester.** Federal law gives commercial requesters no free pages. The library puts a fee category on its schedule item. Here, an agency would keep a separate schedule for each category, using Schedule Name. That needs a try with real prices.
 - **Balances.** Nobody has tried a rollup column or a flow on these tables.
 - **How to stop edits to an entry.** Leaving Write and Delete out of the roles should do most of it, but an administrator could still change one.
 - **Accounting rules.** An agency's finance system stays the official record, and I haven't checked what auditors would want from this one.

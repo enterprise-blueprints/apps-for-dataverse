@@ -309,7 +309,7 @@ Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **
 
 **The Public records changes are written.** *December 30, 2026:* the library's copy has all six, and is published. It also gained the date an answer is due, the date records are collected, and a page for checking a request without an account. Publishing a list of requests is still on its backlog.
 
-**The shared appeal and the fees and debts changes are written too,** *December 30, 2026,* and are published. Eight domains now keep one Decision appeal: Civil rights, EEO, Public records, Hiring, Performance, Positions, Separations and Misconduct. Fees and debts stay two patterns, because a debt has rights and deadlines a fee doesn't. They share the account entry and the waiver request, and debts have a repayment plan. The library has no fee schedule record yet.
+**The shared appeal and the fees and debts changes are written too,** *December 30, 2026,* and are published. Eight domains now keep one Decision appeal: Civil rights, EEO, Public records, Hiring, Performance, Positions, Separations and Misconduct. Fees and debts stay two patterns, because a debt has rights and deadlines a fee doesn't. They share the balance entry and the waiver request, and debts have a repayment plan. A second change, written the same day and not published yet, adds the payment received and the fee schedule item.
 
 **Benefit claims needs the most.** Add the household member, the income, expense or asset, the verification item, the interview and the disqualification, and a state example such as food assistance. The backlog already asks for applications as well as claims.
 
