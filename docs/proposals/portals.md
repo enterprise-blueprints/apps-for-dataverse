@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md#portals) · [Public services](public-services.md) · [Regulatory](regulatory.md) · [Staff without a license](staff-without-a-license.md) · [Records Management](../../features/records-management/DESIGN.md) · [Shared patterns and build order](patterns-and-build-order.md)
 
-**Written December 30, 2026, for the backlog.** Nothing here is approved, built or tested, and no repository exists. The maintainer decided on December 29 that public websites are a separate kind of app. This page answers the four questions the backlog said to settle first.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built or tested, and no repository exists. The maintainer decided on December 29 that public websites are a separate kind of app. This page answers the four questions the backlog said to settle first.
 
 **A portal** is a website for people who don't work in the apps: residents, businesses, contractors, board members, and staff without a license.
 
@@ -132,17 +132,17 @@ It would be a throwaway site in a development environment, with made-up data.
 
 **Test 3 matters most.** If parts can't be installed separately, each area has to be a page an agency turns on or off instead.
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved except the last, which waits for the Regulatory portal. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Never let anonymous visitors read Dataverse.** *Recommended.* Publish a copy instead.
-2. **Use Power Pages with ordinary pages** for everything that isn't reading. *Recommended.* Our own code is the fallback.
-3. **Keep portals in their own repository,** created only when the test is approved. *Recommended.*
-4. **Build one public website with a part for each area,** and a second one for staff later. *Recommended.*
-5. **Start with Public Records,** and add what the requester sees to its design. *Recommended.*
-6. **Never match a person on an email address alone.** *Recommended.*
-7. **Meet WCAG 2.1, Level AA in the first release.** *Recommended.*
+1. **Never let anonymous visitors read Dataverse.** *Approved.* Publish a copy instead.
+2. **Use Power Pages with ordinary pages** for everything that isn't reading. *Approved.* Our own code is the fallback.
+3. **Keep portals in their own repository,** created only when the test is approved. *Approved.*
+4. **Build one public website with a part for each area,** and a second one for staff later. *Approved.*
+5. **Start with Public Records,** and add what the requester sees to its design. *Approved.*
+6. **Never match a person on an email address alone.** *Approved.*
+7. **Meet WCAG 2.1, Level AA in the first release.** *Approved.*
 8. **Decide how one person acts for another.** *Undecided.* It belongs with the Regulatory portal.
 
 ## What hasn't been checked

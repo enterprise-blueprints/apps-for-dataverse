@@ -147,7 +147,7 @@ What the designs say the public needs so far:
 | IT services | Publish the list of systems that use AI, where the law asks for it | [IT services](proposals/it-services.md) |
 | Staff, not the public | Let staff see their own requests, policies and access without a license for the apps | [Staff without a license](proposals/staff-without-a-license.md) |
 
-The [portals proposal](proposals/portals.md) answers these four questions and waits for the maintainer:
+The [portals proposal](proposals/portals.md) answers these four questions, and the maintainer approved it on December 30, 2026:
 
 - Whether portals get their own repository, and how a portal says which module versions it needs.
 - What they're built with. Power Pages is the obvious candidate, and nobody has compared it with anything else.
