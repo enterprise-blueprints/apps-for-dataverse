@@ -303,7 +303,9 @@ Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **
 
 ## Library changes
 
-**The Public records changes are written.** *December 30, 2026:* the library's copy has all six, and isn't published yet. It also gained the date an answer is due, the date records are collected, and a page for checking a request without an account. Publishing a list of requests is still on its backlog.
+**The Public records changes are written.** *December 30, 2026:* the library's copy has all six, and is published. It also gained the date an answer is due, the date records are collected, and a page for checking a request without an account. Publishing a list of requests is still on its backlog.
+
+**The shared appeal and the fees and debts changes are written too,** *December 30, 2026,* and aren't published yet. Eight domains now keep one Decision appeal: Civil rights, EEO, Public records, Hiring, Performance, Positions, Separations and Misconduct. Fees and debts stay two patterns, because a debt has rights and deadlines a fee doesn't. They share the account entry and the waiver request, and debts have a repayment plan. The library has no fee schedule record yet.
 
 **Benefit claims needs the most.** Add the household member, the income, expense or asset, the verification item, the interview and the disqualification, and a state example such as food assistance. The backlog already asks for applications as well as claims.
 
@@ -329,8 +331,8 @@ Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **
 | Public records | Add the exemption list and release in parts | States have their own exemptions, and Washington ends a request when a part isn't collected. |
 | Public records | Put the estimated finish date on the request, and say how someone without an account follows one | The date is only on a contact and an extension. The library says nobody needs an account to ask, and not how they check. |
 | Public records | Remove a sentence that appears three times | "How it varies" repeats its last sentence on the public site. |
-| Every domain with an appeal | Share one appeal record | Workforce, Regulatory and Public services need the same facts. |
-| Fees and debts patterns | Join them, with entries, a repayment plan and a waiver request | Overpayments and records fees use the same ones. |
+| Every domain with an appeal | *Written:* share one appeal record | Workforce, Regulatory and Public services need the same facts. |
+| Fees and debts patterns | *Written:* share entries, a repayment plan and a waiver request, and keep the two patterns | Overpayments and records fees use the same ones. |
 
 ## Decisions
 

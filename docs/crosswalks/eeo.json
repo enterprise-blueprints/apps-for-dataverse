@@ -81,10 +81,16 @@
         "findings": "appbase_decisiontext"
       }
     },
-    "Appeal": {
+    "Decision appeal": {
       "tables": [
         "appbase_eeoappeal"
-      ]
+      ],
+      "fields": {
+        "caseNumber": "appbase_forumreferencenumber",
+        "remedy": "appbase_orders",
+        "noticeAt": null,
+        "noticeReceivedAt": "appbase_noticereceiveddate"
+      }
     },
     "Relief": {
       "tables": [

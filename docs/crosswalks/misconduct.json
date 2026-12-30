@@ -73,10 +73,14 @@
         "appbase_disciplinaryreply"
       ]
     },
-    "Appeal or grievance": {
+    "Decision appeal": {
       "tables": [
         "appbase_disciplinaryappeal"
-      ]
+      ],
+      "fields": {
+        "caseNumber": "appbase_forumreferencenumber",
+        "outcome": "appbase_appealresult"
+      }
     },
     "Retention": {
       "tables": [
