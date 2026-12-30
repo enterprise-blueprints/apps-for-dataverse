@@ -101,10 +101,22 @@ The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Actio
 
 The [Core review](proposals/core-review.md) set these rules, approved December 30, 2026:
 
-- **Choose who owns the table before creating it.** Dataverse can't change that later. The agency owns a list everyone reads. A user or team owns the rest. The review [sorts the approved tables](proposals/core-review.md#who-sees-what).
+- **Choose who owns the table before creating it.** Dataverse can't change that later. The next section has the rule.
 - **Name an approval the same way each time:** Approval Status, Approved By, Approval Date and Approval Notes. A decision about someone outside the agency uses Decision Status and Decision Date.
 - **Give each role one lookup,** and use a lookup to Funding Source instead of text.
 - **Keep the title plain.** A lookup shows a record's name even to someone who can't open it.
+
+### Who owns a record
+
+*Approved December 30, 2026.* The [rule for who owns a record](proposals/ownership.md) has the reasons, and every table the agency owns.
+
+- **The owner is whoever has to move the record forward today:** a person, or a team while the work waits for one. An administrator gets in through a role, and the person accountable gets a named column.
+- **The owner never proves who did something.** An administrator can reassign closed records too. Add a column when someone will ask later, when a rule compares the person, or when they can differ from the owner.
+- **The agency owns a list or rule** when everyone may read every row, nobody works on a row, a few people keep it and no row will ever be sensitive. If any of those is in doubt, choose user or team.
+- **Something that lasts, such as an agreement or an asset,** belongs to the team that keeps it up to date. A part of something bigger belongs to whoever owns the parent.
+- **When the app reassigns a request, it shares the request back** with the person who asked, to read only.
+- **A rule compares named people,** never only the owner.
+- **A flow that creates a record sets its owner.**
 
 ### Choices
 

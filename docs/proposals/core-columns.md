@@ -2,13 +2,13 @@
 
 [Backlog](../backlog.md) · [Review of Core](core-review.md) · [Table review](table-review.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The rule for people](people.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved all seven decisions the same day,** and asked for a general rule about who owns a record. Nothing here is built. It covers the 24 new Core tables that don't have columns yet, and the changes to eight that exist. [Step 1's columns](public-records-columns.md#step-1-core) are already approved.
+**Written December 30, 2026.** **The maintainer approved all seven decisions the same day,** and asked for a general rule about [who owns a record](ownership.md), which is now approved too. Nothing here is built. It covers the 24 new Core tables that don't have columns yet, and the changes to eight that exist. [Step 1's columns](public-records-columns.md#step-1-core) are already approved.
 
 ## In short
 
 - **The designs hold up as columns.** No two of the 24 tables turned out to be the same.
 - **Tables that move here get smaller.** Time Entry goes from 33 columns to 17, and Funding Source from 14 to 10.
-- **It comes to 289 columns and 27 new choices.** Three more choices move from the modules.
+- **It comes to 290 columns and 27 new choices.** Three more choices move from the modules.
 - **Checking against real rules added five columns** the designs had missed.
 - **A few choices differ from what you approved,** and they're [listed together](#where-this-differs-from-the-designs).
 
@@ -192,7 +192,8 @@ Step 4. Your own rows. Has Source Module. **The owner is the person who has to f
 | Action Status, R, M | Core's Action Status | |
 | Completion Date, M | Date | When the office said it was done |
 | Completion Notes, Supporting Document | Long text, lookup to Core's Document | The proof |
-| Checked By, P, M | Lookup to User | Never the owner |
+| Completed By, P, M | Lookup to User | Who did the work. *Added December 30, 2026,* with the [rule for who owns a record](ownership.md). |
+| Checked By, P, M | Lookup to User | Never the person in Completed By |
 | Checked Date, M | Date | |
 | Check Result | Core's Pass Fail Status | |
 | Check Notes, M | Long text | |
@@ -477,7 +478,7 @@ Every decision is approved.
 1. **Add the 24 tables with these columns.** Each one is still built only when its step comes. *Approved.*
 2. **Make the changes to the eight existing tables.** *Approved.*
 3. **Add Source Module and Senior Reviewer to Decision Appeal.** *Approved.*
-4. **Use the owner for whoever is responsible,** for agreements, corrective actions and risks. *Approved.*
+4. **Use the owner for whoever is responsible,** for agreements, corrective actions and risks. *Approved,* and made general by the [rule for who owns a record](ownership.md).
 5. **Let everyone read Signing Authority.** Required Report and Initiative Estimate show people their own rows. *Approved.*
 6. **Lock an approved time entry,** and correct it with a new row. *Approved.*
 7. **Put the 27 new choices in Core,** with the three that move there. *Approved.*
@@ -487,5 +488,5 @@ Every decision is approved.
 - **Nothing was tried in Dataverse,** including the locks, the hidden columns and the choices that allow several values.
 - **How the finance system knows who to pay.** A disbursement holds a contact or account, and never a bank number. An agency's own system may need its payee number too.
 - **Agencies' own lists.** The values for kinds of emergency, site use and error are my reading of the designs. An agency will want to change some.
-- **The library.** Eight of these records are now shared there, under the same names: Corrective Action, Required Report, Time Entry, Quality Review Error, Funding Confirmation, Review Request, Disbursement and Signing Authority. That change is committed and not published. The rest wait until two of the library's domains hold them.
+- **The library.** Eight of these records are now shared there, under the same names: Corrective Action, Required Report, Time Entry, Quality Review Error, Funding Confirmation, Review Request, Disbursement and Signing Authority. That change is published. The rest wait until two of the library's domains hold them.
 - **The domain modules' own columns.** Writing those may show something missing here.

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [The rule for people](people.md) · [Review of Core](core-review.md#who-sees-what) · [Core's columns](core-columns.md)
 
-**Written December 30, 2026,** for the maintainer to review. The maintainer asked for a general rule: is the owner whoever has the next action, a records administrator, or the person accountable? And which tables should the agency own? Nothing here is built.
+**Written December 30, 2026,** at the maintainer's request. **The maintainer approved all seven decisions the same day.** They asked for a general rule: is the owner whoever has the next action, a records administrator, or the person accountable? And which tables should the agency own? Nothing here is built.
 
 ## In short
 
@@ -132,15 +132,17 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 
 **I'd leave them.** Get it right on new tables, and on any list that's rebuilt or moved anyway, as Funding Source, Financial Classification and Time Code will be. For the rest, one "Reference Data" team owns every row, so nobody's departure matters.
 
-## Decisions for the maintainer
+## Decisions
 
-1. **The owner is whoever moves the record forward today,** a person or a team. *Recommended.*
-2. **The owner is never the proof of who did something.** Facts get their own column. *Recommended.*
-3. **Sort every table into the four kinds,** and use the four questions for agency-owned ones. *Recommended.*
-4. **Use the list above** for the tables the agency owns. *Recommended.*
-5. **Build in the seven rules.** *Recommended.*
-6. **Add Completed By to Corrective Action.** *Recommended.*
-7. **Leave the 51 built lists as they are,** owned by one team. *Recommended.*
+Every decision is approved.
+
+1. **The owner is whoever moves the record forward today,** a person or a team. *Approved.*
+2. **The owner is never the proof of who did something.** Facts get their own column. *Approved.*
+3. **Sort every table into the four kinds,** and use the four questions for agency-owned ones. *Approved.*
+4. **Use the list above** for the tables the agency owns. *Approved.*
+5. **Build in the seven rules.** *Approved.*
+6. **Add Completed By to Corrective Action.** *Approved.*
+7. **Leave the 51 built lists as they are,** owned by one team. *Approved.*
 
 ## What hasn't been checked
 
