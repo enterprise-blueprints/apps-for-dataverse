@@ -115,7 +115,7 @@
 
 ## The Regulatory foundation
 
-**A domain module can't see another domain module's records.** So whatever two of the three need has to sit below them. That puts 18 tables in the foundation, the same number as Workforce.
+**A domain module can't see another domain module's records.** So whatever two of the three need has to sit below them. That puts 17 tables in the foundation, the same number as Workforce. (It was 18 until the appeal moved to Core.)
 
 People are Contacts and businesses are Accounts, as everywhere else, so there's no "regulated party" table.
 
@@ -150,7 +150,7 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 | Regulatory Complaint | What was reported, about whom or where, its priority and what came of it |
 | Enforcement Case | One or more violations taken forward: the notice, the date to answer, the answer, the hearing and the decision |
 | Enforcement Sanction | One penalty or order in a case: a fine, a suspension, probation, whether it's on hold, and when it ends |
-| Regulatory Appeal | Where a refusal or a sanction was appealed, its number there, the result and the reason |
+| Regulatory Appeal | Where a refusal or a sanction was appealed, its number there, the result and the reason. *Changed December 29, 2026:* Core's [Decision Appeal](public-services.md#decision-appeal) replaces it, which leaves 17 tables in the foundation. |
 
 **Fees and fines** would use the Fees and Debts shared feature, which is planned and not built. **Letters, tasks and conflict declarations** come from Core, and **records retention** from Records Management.
 
@@ -196,7 +196,7 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 
 **Why this order.** Permits has the clearest evidence, with requirements from three local governments, and it uses the most of the foundation. Inspections adds enforcement. Licensing then needs the least that's new, but it has the most rules for each type.
 
-**The foundation can be built in two parts.** Permits needs the first two groups, plus the inspection, its results, the checklist and the violation. The complaint, the enforcement case, the sanction and the appeal can wait for Inspections. That's 14 tables, then four.
+**The foundation can be built in two parts.** Permits needs the first two groups, plus the inspection, its results, the checklist and the violation. The complaint, the enforcement case, the sanction and the appeal can wait for Inspections. That's 14 tables, then four. *Changed December 29, 2026:* with the appeal in Core, it's 14, then three.
 
 ## Rules to build in
 

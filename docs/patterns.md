@@ -34,6 +34,8 @@ Thirteen of the library's 21 domains have a crosswalk. The other eight have no m
 
 These come from scanning the library's records for all 21 domains, by name and field, and from designing seven Workforce domains in detail: Positions, Hiring, Personnel, Learning, Performance, Separations and Retirement. They're leads, not decisions. A lead becomes a pattern when at least three designed domains need the same record with the same fields.
 
+**A [proposal](proposals/patterns-and-build-order.md) answers every open question below,** and waits for the maintainer.
+
 | Pattern | What it is | Where it shows up in the library | Question to settle |
 | --- | --- | --- | --- |
 | **Proposed action** | An official proposes something unfavorable, the person gets notice and time to answer, and someone else decides | Misconduct's disciplinary action, Performance's removal, Hiring's suitability decision and pass-over request, EEO's proposed dismissal, Contracts' disallowance | Misconduct's and Performance's are the same process, so they share an [adverse action](proposals/performance.md#adverse-action-moved-from-misconduct) in the Workforce foundation. A suitability refusal stays apart, in [Personnel vetting](proposals/personnel-vetting.md), because applicants and contractors get one too and HR staff mustn't see the reasons. Regulatory's enforcement case has the same steps for the public, and is a table of its own. |
@@ -112,5 +114,5 @@ The [full list of domains](domain-list.md) is settled. Next, take one business a
 3. *Done:* **Financial.** Budget, Acquisition, Contract administration and Grants are [designed](proposals/financial.md) with the Financial foundation.
 4. *Done:* **Oversight.** Audits, Ethics and the Oversight foundation are [designed](proposals/oversight.md).
 5. *Done:* **Public services.** Contact center, Benefit claims, Public records and Civil rights are [designed](proposals/public-services.md) with two shared features.
-6. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority.
-7. **The patterns, across everything:** settle each question above, then choose what to build and in what order.
+6. **The open patterns and a build order** are [proposed](proposals/patterns-and-build-order.md), and wait for the maintainer.
+7. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority.
