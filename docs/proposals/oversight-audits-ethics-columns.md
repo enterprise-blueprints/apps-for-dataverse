@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Oversight design](oversight.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Access test](access-test.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved the first eleven decisions the same day. Decision 12 is waiting.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 32 tables and 446 columns, counting what [writing the library's Ethics domain](#what-writing-ethics-adds) added. Decision 12 would add [four tables and 39 columns](#what-testing-ethics-adds).
+**Written December 30, 2026.** **The maintainer approved all twelve decisions the same day.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 36 tables and 485 columns, counting what [writing the library's Ethics domain](#what-writing-ethics-adds) and [testing it](#what-testing-ethics-adds) added.
 
 ## In short
 
@@ -13,7 +13,7 @@
 - **A referral never shows the file it led to.** Otherwise, asking "is there an investigation?" would give away the answer.
 - **This answers an open question:** [who sees the shared records](#who-sees-what).
 
-**How to read it:** every table also has a Name. **R** means required. **P** means a person or an account. **M** means the column exists today, sometimes under another name. "New choice" means a list we'd add. **The approval** means Approval Status (Core's), Approved By (a user), Approval Date and Approval Notes. A user or team owns every table here, except the three marked as the agency's.
+**How to read it:** every table also has a Name. **R** means required. **P** means a person or an account. **M** means the column exists today, sometimes under another name. "New choice" means a list we'd add. **The approval** means Approval Status (Core's), Approved By (a user), Approval Date and Approval Notes. A user or team owns every table here, except the ones marked as the agency's.
 
 ## The Oversight foundation
 
@@ -497,6 +497,8 @@ Records Management's Public Release publishes the final report.
 | Column | Type | Notes |
 | --- | --- | --- |
 | Report Type Code, R | Text | |
+| Form Edition | Text | |
+| Reports Per Year | Whole number | San Diego's gift report is due twice a year |
 | Legal Authority | Lookup | |
 | Is Public Report, R | Yes or no | |
 | Kept In Other System, R | Yes or no | Such as the federal system, Integrity. We only track the dates. |
@@ -513,6 +515,53 @@ Records Management's Public Release publishes the final report.
 | Effective Start Date, R | Date | |
 | Effective End Date | Date | |
 
+### Disclosure Position
+
+The agency owns it. One job, or one seat on a board, whose holder files.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Disclosure Report Type, R | Lookup | |
+| Position Number | Text | A board seat may not have one |
+| Position Title, R | Text | |
+| Organization Unit | Lookup | |
+| Requirement Reason, R | Long text | Copied to the person's Disclosure Requirement |
+| What To Report | Long text | California lists it for each position |
+| Decided By, P | Lookup to User | |
+| Effective Start Date, R | Date | |
+| Effective End Date | Date | |
+| Last Checked Date | Date | California's state agencies [check their list in odd-numbered years](https://www.fppc.ca.gov/filing-officers/conflict-of-interest-code-rules/state-agencies) |
+
+### Prohibited Holding
+
+The agency owns it. One kind of interest that a law or the agency's own rule forbids.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Holding Description, R | Long text | |
+| Legal Authority | Lookup | |
+| Who It Covers, R | Long text | |
+| Covers Family, R | Yes or no | A spouse and minor children |
+| Exceptions | Long text | |
+| Days To Report, Days To Give Up | Whole number | [30 and 90 at Housing and Urban Development](https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec7501-104.xml) |
+| Effective Start Date, R | Date | |
+| Effective End Date | Date | |
+
+### Ethics Reviewer Assignment
+
+The agency owns it. One person's part for one office.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Assigned User, R, P | Lookup to User | |
+| Organization Unit, R | Lookup | |
+| Disclosure Report Type | Lookup | Blank for all of them |
+| Ethics Reviewer Part, R | New choice | Reviews, Certifies, Helps People File |
+| Start Date, R | Date | |
+| End Date | Date | |
+
+A flow gives a filed report to the reviewer for that office. The person who helps people file gets a list by email of who still has to file. They get no access to the reports.
+
 ### Disclosure Requirement
 
 Why one person has to file. **The ethics office owns it.** The design's name, Filing Requirement, sounds like the Adjudication foundation's Filing.
@@ -523,6 +572,7 @@ Why one person has to file. **The ethics office owns it.** The design's name, Fi
 | Disclosure Report Type, R | Lookup | |
 | Organization Unit | Lookup | |
 | Position Title, R | Text | The module doesn't need the Workforce foundation |
+| Disclosure Position | Lookup | Blank when the reason is the person and not the job |
 | Requirement Reason, R | Long text | |
 | Start Date, R | Date | |
 | Ethics Office Told Date | Date | Human resources has 15 days |
@@ -549,6 +599,8 @@ A flow makes each year's report from it.
 | Extension Approved By, P | Lookup to User | |
 | Nothing To Report | Yes or no | |
 | Filed Date | Date | The day it arrived. The review clock starts here. |
+| Received Method | Core's Method Of Contact | Some arrive on paper. The scan goes in Document. |
+| Entered By, P | Lookup to User | When staff enter a paper report |
 | Supervisor Reviewed By, P | Lookup to User | When the ethics office asks for it |
 | Supervisor Reviewed Date | Date | |
 | Reviewed By, P | Lookup to User | |
@@ -563,6 +615,7 @@ A flow makes each year's report from it.
 | Fee Waiver Result | Core's Item Acceptance Status | |
 | Fee Waiver Reason | Long text | |
 | Fee Paid Date | Date | |
+| Correction Asked Date, Correction Due Date | Date | The correction is a new report that points to this one |
 | Corrects Disclosure Report | Lookup | |
 | Outside System Number | Text | |
 | Document | Lookup to Core's Document | |
@@ -587,6 +640,9 @@ The filer types these in.
 | Start Date, End Date | Date | |
 | Trade Date, Trade Notice Date | Date | They set when a trade report is due |
 | Does Business With Agency | Yes or no | |
+| Is Publicly Traded | Yes or no | |
+| Fund Sector | Text | Blank for a diversified fund |
+| Prohibited Holding | Lookup | A reviewer decides that it matches |
 | Document | Lookup to Core's Document | Some states ask for the contract |
 
 **The range is two amounts, not a list.** Each law has its own ranges, and they change.
@@ -604,6 +660,17 @@ The filer types these in.
 | Extended Due Date | Date | |
 | Filer Answer | Long text | |
 | Answered Date | Date | |
+
+### Disclosure Review Note
+
+A reviewer's note for whoever looks at the report next. It has the same owner as the report. The filer can read it, like everything else under their report.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Disclosure Report, R | Lookup | |
+| Note Text, R | Long text | |
+| Written By, R, P | Lookup to User | |
+| Written Date, R | Date | |
 
 ### Conflict Remedy
 
@@ -742,7 +809,7 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 | Peer Review covers reviews of this office | Cover both directions | The law asks for both |
 | Records Request, Template Step, Report Statement, Filing Requirement, Report Question | Oversight Records Request, Engagement Template Step, Audit Report Statement, Disclosure Requirement, Disclosure Question | The short names could be taken for another module's |
 
-**The totals:** the foundation has 12 tables instead of 10, Audits still has 11, and Ethics has 9 instead of 7.
+**The totals:** the foundation has 12 tables instead of 10, Audits still has 11, and Ethics has 13 instead of 7.
 
 ## Library changes
 
@@ -790,59 +857,9 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 
 ### What testing Ethics adds
 
-**Waiting for the maintainer.** On December 30, 2026, we scored the library's Ethics domain against eight procurements. Six are federal, one is San Diego's, and one is from California's parks department. Of 143 items, 58 fit, 31 fit awkwardly, 12 had nowhere to go, and 42 were about the product or the contract. The library's changes are committed and not published.
+**All of it is approved,** and is in the tables above. On December 30, 2026, we scored the library's Ethics domain against eight procurements. Six are federal, one is San Diego's, and one is from California's parks department. Of 143 items, 58 fit, 31 fit awkwardly, 12 had nowhere to go, and 42 were about the product or the contract. The library's changes are published.
 
-**Four new tables for the first round.** The agency owns the first three.
-
-**Disclosure Position:** one job, or one seat on a board, whose holder files.
-
-| Column | Type | Notes |
-| --- | --- | --- |
-| Disclosure Report Type, R | Lookup | |
-| Position Number | Text | A board seat may not have one |
-| Position Title, R | Text | |
-| Organization Unit | Lookup | |
-| Requirement Reason, R | Long text | Copied to the person's Disclosure Requirement |
-| What To Report | Long text | California lists it for each position |
-| Decided By, P | Lookup to User | |
-| Effective Start Date, R | Date | |
-| Effective End Date | Date | |
-| Last Checked Date | Date | California's state agencies [check their list in odd-numbered years](https://www.fppc.ca.gov/filing-officers/conflict-of-interest-code-rules/state-agencies) |
-
-**Prohibited Holding:** one kind of interest that a law or the agency's own rule forbids.
-
-| Column | Type | Notes |
-| --- | --- | --- |
-| Holding Description, R | Long text | |
-| Legal Authority | Lookup | |
-| Who It Covers, R | Long text | |
-| Covers Family, R | Yes or no | A spouse and minor children |
-| Exceptions | Long text | |
-| Days To Report, Days To Give Up | Whole number | [30 and 90 at Housing and Urban Development](https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec7501-104.xml) |
-| Effective Start Date, R | Date | |
-| Effective End Date | Date | |
-
-**Ethics Reviewer Assignment:** one person's part for one office.
-
-| Column | Type | Notes |
-| --- | --- | --- |
-| Assigned User, R, P | Lookup to User | |
-| Organization Unit, R | Lookup | |
-| Disclosure Report Type | Lookup | Blank for all of them |
-| Ethics Reviewer Part, R | New choice | Reviews, Certifies, Helps People File |
-| Start Date, R | Date | |
-| End Date | Date | |
-
-A flow gives a filed report to the reviewer for that office. The person who helps people file gets a list by email of who still has to file. They get no access to the reports.
-
-**Disclosure Review Note:** a reviewer's note for whoever looks at the report next. It has the same owner as the report. The filer can read it, like everything else under their report.
-
-| Column | Type | Notes |
-| --- | --- | --- |
-| Disclosure Report, R | Lookup | |
-| Note Text, R | Long text | |
-| Written By, R, P | Lookup to User | |
-| Written Date, R | Date | |
+**Four new tables for the first round:** [Disclosure Position](#disclosure-position), [Prohibited Holding](#prohibited-holding), [Ethics Reviewer Assignment](#ethics-reviewer-assignment) and [Disclosure Review Note](#disclosure-review-note).
 
 **Ten columns on tables that are already approved:**
 
@@ -856,8 +873,6 @@ A flow gives a filed report to the reviewer for that office. The person who help
 | Disclosed Interest | Prohibited Holding, lookup | A reviewer decides that it matches |
 | Disclosed Interest | Is Publicly Traded, yes or no, and Fund Sector, text | Federal rules treat [each kind of fund](https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec2640-201.xml) and share differently |
 
-**That would make 36 tables and 485 columns.**
-
 **These can wait for Ethics' second round,** and I'd write their columns then:
 
 - **Outside Activity Report,** for each year of approved outside work. [Health and Human Services requires it](https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec5502-102.xml) by February 28. We haven't found another agency that does.
@@ -868,7 +883,7 @@ A flow gives a filed report to the reviewer for that office. The person who help
 
 ## Decisions
 
-Decisions 1 to 11 are approved. Decision 12 is waiting.
+Every decision is approved.
 
 1. **Build the foundation's tables with these columns.** *Approved.*
 2. **Add Recommendation Response,** so each answer is kept. *Approved.*
@@ -881,7 +896,7 @@ Decisions 1 to 11 are approved. Decision 12 is waiting.
 9. **Use the five longer names.** *Approved.*
 10. **Add the 28 new choices.** The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
 11. **Add eight columns and Ethics Referral,** [found while writing the library's Ethics domain](#what-writing-ethics-adds), and take two columns off Conflict Remedy. *Approved.*
-12. **Add four tables, ten columns on approved tables and one choice,** [found by testing Ethics against procurements](#what-testing-ethics-adds). Leave five other findings for the second round. *Waiting.*
+12. **Add four tables, ten columns on approved tables and one choice,** [found by testing Ethics against procurements](#what-testing-ethics-adds). Leave five other findings for the second round. *Approved.*
 
 ## What hasn't been checked
 
