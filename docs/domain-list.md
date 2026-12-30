@@ -48,6 +48,8 @@ All 21 are in the library. "Module" says where the app stands.
 
 ## Domains to add
 
+The 36 that aren't designed yet are [sketched and compared](proposals/remaining-domains.md), in a proposal waiting for the maintainer's review.
+
 ### Regulatory (new area)
 
 The biggest gap. Neither project covers how government licenses, permits, inspects and enforces, and all levels do it.
