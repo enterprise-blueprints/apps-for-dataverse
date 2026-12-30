@@ -108,9 +108,9 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | --- | --- |
 | Asset Management | Agency property. *Decided:* a Property foundation, plus requests, loss reports and rounds of offers before disposal. The [design](proposals/agency-property.md) is approved and not built. The [Facilities maintenance and Fleet design](proposals/facilities-maintenance-and-fleet.md) is approved too, and moves its service, inspection, cost and assignment records to the foundation. The module has no security roles yet. |
 | IT Service Management | System authorization, and IT services. The [System authorization design](proposals/system-authorization.md) splits it into a Technology foundation, a System Authorization module and what stays for IT services. It's approved and not built. The [IT services design](proposals/it-services.md) is approved too. |
-| Project Tracking | |
+| Project Tracking | Projects and portfolios. A [design](proposals/projects-and-benefits.md) is waiting for the maintainer. |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
-| Event Management | |
+| Event Management | No domain. *Decided December 30, 2026:* keep it for now. |
 | Executive Coordination | Executive correspondence and tasking. *Decided:* reworked as Correspondence and Tasking, to handle letters, clearance and signatures as well as assignments. The [design](proposals/correspondence-and-legal-matters.md) is approved and not built. |
 | Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |
 | Operational Excellence | Emergency management and continuity. *Decided:* a new module that takes this one's exercises. The [design](proposals/emergency-management.md) is approved and not built. The [Internal controls design](proposals/internal-controls.md) is approved. It gives the other seven tables a home or drops them, and retires the module. |
@@ -119,7 +119,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Knowledge Management | *Decided and done:* moved to `features/knowledge-management` as a Shared feature that Contact Center, Learning, IT Service Management and others can use. The flow its KM Catalog app uses moved in from Process Automation, so it depends only on Core. |
 | Shift Scheduling | Fits the contact center's agent schedules and forecasts. Not installed in the dev environments. |
 | Gamification | No domain. *Decided December 29, 2026:* keep it for now. |
-| HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. |
+| HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. A [design](proposals/projects-and-benefits.md) is waiting for the maintainer. |
 | Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. *Decided December 29, 2026:* [Legal Matters](proposals/correspondence-and-legal-matters.md#time-charged-to-a-case) needs them too, so design time charged to a case once, with Time, attendance and travel. *Decided December 30, 2026:* the [design](proposals/time-and-travel.md) puts hours in Core and splits the module in two. |
 | Process Automation | A Shared feature, not a domain module. |
 
@@ -148,6 +148,7 @@ What the designs say the public needs so far:
 | Human services | Report abuse at any hour, ask for help, see and sign a plan, check a place on a waiting list; providers answer referrals | [Human services](proposals/human-services.md) |
 | Workplace safety | Let contractors and visitors report an injury or a danger | [Workplace safety](proposals/workplace-safety.md) |
 | IT services | Publish the list of systems that use AI, where the law asks for it | [IT services](proposals/it-services.md) |
+| Benefits enrollment | Let employees, retirees and family members enroll, add dependents, send proof and pay | [Projects and benefits](proposals/projects-and-benefits.md) |
 | Staff, not the public | Let staff see their own requests, policies and access without a license for the apps | [Staff without a license](proposals/staff-without-a-license.md) |
 
 The [portals proposal](proposals/portals.md) answers these four questions, and the maintainer approved it on December 30, 2026:

@@ -345,7 +345,7 @@ The maintainer agreed to all 11 as recommended on December 30, 2026.
 6. **Design payments out as one record,** with group 2. *Approved.*
 7. **Plan on a Human services foundation,** and decide what it holds with group 4. *Approved.*
 8. **Don't share a household, a reservation, a bond or a report owed** for now, and write the outside party's commitment into the design conventions as a shape. *Approved.* A bond has since [moved to Core](places-and-public-comment.md#bonds-and-insurance-one-table-in-core).
-9. **Design 13 domains, check five and leave 18,** in the four groups above. *Approved.*
+9. **Design 13 domains, check five and leave 18,** in the four groups above. *Approved.* *Later the same day,* two of the 18, Projects and portfolios and Benefits enrollment, [got a design](projects-and-benefits.md).
 10. **Fold Claims against the government into Legal Matters,** so the list has 54 domains to add. *Approved.*
 11. **Choose one set of names for approvals,** and add it to the design conventions. *Approved.* I'd propose the names separately, after checking which choice each column uses.
 
