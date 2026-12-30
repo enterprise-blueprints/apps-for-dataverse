@@ -33,7 +33,7 @@ These come from scanning the library's records for all 21 domains, by name and f
 | Pattern | What it is | Where it shows up in the library | Question to settle |
 | --- | --- | --- | --- |
 | **Proposed action** | An official proposes something unfavorable, the person gets notice and time to answer, and someone else decides | Misconduct's disciplinary action, Performance's removal, Hiring's suitability decision and pass-over request, EEO's proposed dismissal, Contracts' disallowance | One shared record, or one set of columns and rules that each module repeats? |
-| **Decision by a group** | A board, panel or committee decides, and the record keeps who was there and why | The position management board, Hiring's selection review, Appeals' panels | Can Core's Formal Decision do this? Today it names one decision maker and one body, with no members. |
+| **Decision by a group** | A board, panel or committee decides, and the record keeps who was there and why | The position management board, Hiring's selection review, Appeals' panels | Can Core's Formal Decision do this? Today it names one decision maker and one body, with no members. The Member Organizations module already manages boards, committees and their members, so it may be part of the answer. |
 | **Request with items** | One request covers several things, each with its own details | Position requests, purchase requests | Is this a rule for how to design requests? |
 | **Funds confirmed** | A budget analyst confirms that the money is there before a decision | Positions' funding check, hiring requests, purchase requests, training requests | One funding check that every request can use, in Core or the Financial foundation? |
 | **Second look** | Another qualified person checks a decision before it stands | Classification evaluations, Hiring's priority claims, Misconduct's inquiry, Investigations' case review | Does the shared quality review cover it, or is that only for sampling finished work? |
@@ -49,13 +49,49 @@ These come from scanning the library's records for all 21 domains, by name and f
 - **When a requirement says "several", "each" or "in order", look for a missing record.** Both library gaps found in Positions and Hiring were rules that promised more than the record could hold.
 - **Keep what the law requires apart from what the work requires.** Most of a domain's records serve any government. Federal steps such as notices to OPM should be marked as federal, not built into the shape.
 
+## The full set, from the top down
+
+So far the list of domains has grown from the bottom up: from the modules the original project had, and from the domains the library happened to write. Nobody has started from what governments do and asked what's missing. That's the next step, so the patterns can be judged against the full set.
+
+**These gaps have already come up.** They're spread across both projects' backlogs, and none has been researched as a domain:
+
+| Candidate | Where it came up | In the modules today |
+| --- | --- | --- |
+| Regulatory inspections and enforcement | The library's backlog, as considered | Nothing. Operational Excellence has inspections, but of the agency's own work. |
+| Criminal case processing, jury management, court financials | The rest of a state court's work | Nothing. They would use the Adjudication foundation. |
+| Personnel vetting and background investigations | The library's backlog, as considered | Personnel Security. It overlaps with Hiring's suitability decision. |
+| Civil service exams and eligible lists | The [Positions and Hiring design](proposals/positions-and-hiring.md#state-and-local-hiring) | Nothing |
+| Grievances over pay, safety and working conditions | Left over when Dispute Resolution was removed | Nothing |
+| Benefits enrollment | A module without a domain | HR Benefits |
+| Time, attendance and travel | A module without a domain | Time, Travel & Expenses |
+| Agency property | A module without a domain | Asset Management |
+| IT operations and system authorization | A module without a domain | IT Service Management |
+| Executive correspondence and tasking | A module without a domain | Executive Coordination |
+| Boards, commissions and committees | A module without a domain | Member Organizations |
+| Readiness, incidents and exercises | A module without a domain | Operational Excellence |
+| Projects, events | Modules without a domain | Project Tracking, Event Management |
+
+**Some large areas of government don't appear in either project.** Examples are licensing and permits, tax and revenue, emergency management, public safety, public health, child and family services, public works, elections, and land and property records. This is a list to check, not a finding.
+
+**Questions for the top-down pass:**
+
+1. Which outside list of what governments do should the set be measured against? The federal Business Reference Model and the Census Bureau's categories of government spending are two to look at. The first is federal, and the second covers states, counties and cities.
+2. Which level of government does each domain serve: federal, state, county, city, or all of them?
+3. Which candidates are domains of their own, which are part of one that exists, and which are really a shared pattern?
+4. Which don't belong, because agencies buy a specialized system for them and wouldn't build an app?
+5. For each one that stays, what area and foundation would it sit on, and which [candidate patterns](#candidate-patterns) does it add evidence for?
+
+The result should be one table of every domain, built, designed or missing, with a suggested priority. It stays a list for now: no new modules, and no new library domains, until the maintainer has seen it.
+
 ## What's next
 
-One business area at a time, comparing the domains that haven't been compared and then designing the area as a set:
+**First, the top-down pass above.** It may change the areas and the order below.
+
+Then one business area at a time, comparing the domains that haven't been compared and then designing the area as a set:
 
 1. **The rest of Workforce:** design Personnel and Learning, then compare and design Performance, Separations and Retirement. It's the largest area, and most of the patterns above show up in it.
 2. **Financial:** Budget, Acquisition, Contract administration and Grants, with the Financial foundation.
 3. **Oversight:** Audits with Investigations, the Oversight foundation, and where personnel vetting belongs.
 4. **Public services:** Contact center, Benefit claims, Public records and Civil rights, with the shared Public Contact feature.
-5. **Modules without a domain:** which ones the library should gain a domain for.
+5. **The domains the top-down pass adds,** including any for the modules without one.
 6. **The patterns, across everything:** settle each question above, then choose what to build and in what order.
