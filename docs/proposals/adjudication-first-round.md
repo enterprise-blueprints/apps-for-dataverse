@@ -4,7 +4,7 @@
 
 **Proposed and built December 23, 2026.** What was built is in the design notes for the [Adjudication foundation](../../foundation/adjudication/DESIGN.md) and [Appeals](../../adjudication/appeals/DESIGN.md).
 
-This proposal turns the [Adjudication crosswalk's](../crosswalks/adjudication.md#decisions-this-crosswalk-raises) first round into tables, columns and choices. It follows the decided split. The records every forum shares go in a new **Adjudication foundation** solution. The current Adjudication module becomes **Appeals**, for agency appeals boards, ALJ hearing offices and appellate courts, and it adds what only appeals need. A Court Case Management module for trial courts will build on the same foundation later, so the foundation is designed for trial courts too.
+This proposal turns the [Adjudication crosswalk's](../crosswalks/adjudication.md#decisions-this-crosswalk-raised) first round into tables, columns and choices. It follows the decided split. The records every forum shares go in a new **Adjudication foundation** solution. The current Adjudication module becomes **Appeals**, for agency appeals boards, ALJ hearing offices and appellate courts, and it adds what only appeals need. A Court Case Management module for trial courts will build on the same foundation later, so the foundation is designed for trial courts too.
 
 No agency uses the module, so its ten Court Case tables are replaced rather than migrated. Where an old column carries over, its row says what it was.
 

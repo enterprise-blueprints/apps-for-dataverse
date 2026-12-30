@@ -11,7 +11,7 @@ Personnel handles what employees and supervisors ask of the HR office: accommoda
 - **One service agreement for both.** An employee who takes an incentive or costly training promises to stay for a time, and owes money for leaving early. Personnel, Learning and Separations all need that record, so it goes in the Workforce foundation.
 - **A detail isn't a new table.** The foundation's position assignment already has the types Detail, Acting and Temporary. It needs an end date, and its flow needs a fix.
 - **Personnel gains the records behind its decisions:** awards, incentives, step increases, donated leave cases, probation, and medical documents kept apart from everything else.
-- **Learning gets simpler, not bigger.** It gains assignments, requests and a way to say who a requirement covers. It drops the four academic tables and two certificate tables that repeat Core's, and goes from 21 tables to 18.
+- **Learning gets simpler, not bigger.** It gains assignments and requests, and uses a shared record to say who a requirement covers. It drops the four academic tables and two certificate tables that repeat Core's, and goes from 21 tables to 17.
 - **The library has gaps too.** It has no enrollment record, an award for a group has one amount, and probation isn't covered by any domain.
 
 ## The foundation
@@ -77,7 +77,7 @@ Core's Agreement table doesn't fit. It's between organizations and has nowhere t
 | --- | --- | --- |
 | Training Requirement | Qualification Requirement | What people must complete, and the law or policy behind it. Gains the days a new person has, how often it repeats and whether duty time is given. |
 | Training Requirement Item | Qualification Requirement Item | One way to meet it: a course, a path, a credential, or a number of hours. Equivalent courses are alternatives in the same group. The clearance type goes, because the position has the clearance. |
-| Training Audience | None | One group that a requirement or a path is for: everyone, an organization unit and those below it, a position, a job series or class, supervisors, or people who aren't employees |
+| Workforce Audience, in the foundation | None | *Moved to the foundation by the [Performance design](performance.md#workforce-audience-moved-from-learnings-design), which needs it too.* One group that a requirement or a path is for: everyone, an organization unit and those below it, a position, a job series or class, supervisors, or people who aren't employees |
 | Training Assignment | None | One person's copy of a requirement, or a course their supervisor gave them: due date, completion, and any exemption, pause or removal with its reason |
 | Training Request | Part of Training Enrollment | Asking for training: the purpose, the costs, the supervisor's decision, the training office's decision and whether a service agreement is needed. Uses the library's eight states. |
 | Training Enrollment | Training Enrollment | One person's place in one class. Keeps the waitlist, and gains any refund and any prerequisite waived. Loses the approval, costs, grades and certificate columns. |
@@ -144,4 +144,4 @@ These can wait until the rest of the domains are designed. Each has a recommenda
 5. **Move certificates to Core's credentials,** and remove Learning's two tables. *Recommended.*
 6. **Rename Qualification Requirement to Training Requirement.** *Recommended.* It says what the record is for. "Qualification" reads as what a job applicant needs, which Hiring and Positions hold.
 7. **Take FMLA out of the Leave Type choice.** *Recommended.* It's a right to be away, and the employee chooses which leave pays for it. Time off would mark the hours as family leave instead.
-8. **Decide where the rating of record lives.** Step increases, awards, incentives and layoffs all depend on it. *Undecided.* It's a question for the Performance design. Until then, each record holds the rating it used.
+8. **Decide where the rating of record lives.** Step increases, awards, incentives and layoffs all depend on it. *Recommended: the Workforce foundation.* The [Performance design](performance.md#performance-rating-and-rating-level-new) has the reasons.
