@@ -214,7 +214,7 @@ The order follows the [build order](patterns-and-build-order.md#a-build-order), 
 | 1, [done](time-and-travel.md) | Time and attendance, Travel and expenses | Court financials | Hours worked, and money owed to someone else | Step 2, Fees and Debts, for the check. Step 4, the Oversight foundation, for the rest. |
 | 2, [done](money-in-and-out.md) | Grants received, Interagency agreements, Disaster assistance | Victim services, for its payments | Payments out, outside money, agreements | Step 5, the Financial foundation |
 | 3, [done](places-and-public-comment.md) | Rulemaking, Planning and zoning, Real property, Capital projects | Environmental review, Public land leases, 311 | Sites, public notice and comments, projects | Step 6, the Regulatory foundation |
-| 4 | Service coordination, Adult protective services, Employment services, Housing | Victim services again, for its service plan | The service plan, and a Human services foundation | Nothing yet. Step 8, Public Benefits, should know where the household lands. |
+| 4, [done](human-services.md) | Service coordination, Adult protective services, Employment services, Housing | Victim services again, for its service plan | The service plan, and a Human services foundation | Nothing yet. Step 8, Public Benefits, should know where the household lands. |
 
 **Building doesn't have to wait for all four.** Once Court financials is checked, Fees and Debts and Public Records can go ahead.
 

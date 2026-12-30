@@ -349,7 +349,7 @@ Every decision is approved except 12, which is undecided. The columns still go t
 5. **Give the area no foundation.** *Approved.*
 6. **Aim Public Benefits at smaller programs,** and don't try to replace a state's food assistance or Medicaid system. *Approved.*
 7. **Record eligibility tests and let a person confirm them,** without a rules engine. *Approved.*
-8. **Keep Programs and Services' participation tables** until Service coordination is designed. *Approved.* The rest is replaced, as already decided.
+8. **Keep Programs and Services' participation tables** until Service coordination is designed. *Approved.* It's designed now, and they become part of the [Human Services foundation](human-services.md#the-human-services-foundation). The rest is replaced, as already decided.
 9. **Use Core's Agreement for a civil rights agreement,** with its terms in the module. *Approved.*
 10. **Keep call routing and phones out of Contact Center.** *Approved.*
 11. **Build Public Records first,** with Fees and Debts, then Public Contact and Contact Center, then Public Benefits, then Civil Rights. *Approved.*

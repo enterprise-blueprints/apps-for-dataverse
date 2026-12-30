@@ -227,7 +227,7 @@ Checked December 29, 2026 against the tables in all 24 domain modules, plus Core
 | Time, Travel & Expenses | Splits into Time and attendance, and Travel and expenses, as [designed](proposals/time-and-travel.md) |
 | IT Service Management | Splits into System authorization, and IT services |
 | Project Tracking | Projects and portfolios, and a start for Capital projects |
-| Programs and Services | Still replaced by Public Benefits. Its participation tables may suit Service coordination better, so check before deleting them. |
+| Programs and Services | Replaced by Public Benefits and the [Human Services foundation](proposals/human-services.md), and retired once both are built. |
 | Event Management | No domain. Keep it as a tool, or fold it into Recreation programs. |
 | Request Tracker, Gamification | No domain. The maintainer decided on December 29, 2026 to keep both for now. |
 

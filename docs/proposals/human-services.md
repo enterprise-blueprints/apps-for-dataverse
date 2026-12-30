@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [The remaining domains](remaining-domains.md) · [Public services](public-services.md) · [Money in and out](money-in-and-out.md) · [Places and public comment](places-and-public-comment.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Design conventions](../design-conventions.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. This is the last of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It also checks the services side of Victim services.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. This is the last of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It also checks the services side of Victim services.
 
 ## In short
 
@@ -165,17 +165,19 @@ They'd go in a new `human-services/` folder. The foundation does most of the wor
 
 ## Decisions
 
-1. **Add a Human Services foundation** of 11 tables. *Recommended.*
-2. **Give each program its own case,** and don't show one program that another has one. *Recommended.*
-3. **Add three columns to Core's Privacy Consent,** with one row for each recipient. *Recommended.*
-4. **Keep a safe address on the case,** never on the contact. *Recommended.*
-5. **Run services for survivors in their own environment.** *Recommended.*
-6. **Add a Service Coordination module** of three tables, first. *Recommended.*
-7. **Add an Adult Protective Services module** of five tables, apart from Investigations. *Recommended.*
-8. **Add an Employment Services module** of five tables, aimed at smaller programs. *Recommended.*
-9. **Add a Housing module** of six tables. *Recommended.*
-10. **Retire Programs and Services completely** once its replacements are built. *Recommended.*
-11. **Leave Victim services for later,** with compensation in Public Benefits and services on this foundation. *Recommended.*
+The maintainer agreed to all 11 as recommended on December 30, 2026.
+
+1. **Add a Human Services foundation** of 11 tables. *Approved.*
+2. **Give each program its own case,** and don't show one program that another has one. *Approved.*
+3. **Add three columns to Core's Privacy Consent,** with one row for each recipient. *Approved.*
+4. **Keep a safe address on the case,** never on the contact. *Approved.*
+5. **Run services for survivors in their own environment.** *Approved.*
+6. **Add a Service Coordination module** of three tables, first. *Approved.*
+7. **Add an Adult Protective Services module** of five tables, apart from Investigations. *Approved.*
+8. **Add an Employment Services module** of five tables, aimed at smaller programs. *Approved.*
+9. **Add a Housing module** of six tables. *Approved.*
+10. **Retire Programs and Services completely** once its replacements are built. *Approved.*
+11. **Leave Victim services for later,** with compensation in Public Benefits and services on this foundation. *Approved.*
 
 ## What hasn't been checked
 
