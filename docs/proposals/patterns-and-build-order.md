@@ -166,6 +166,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 8 | **Public Contact, Contact Center, Public Benefits, Civil Rights** | Fees and Debts, and Core's Quality Review for Contact Center | Public Benefits is the largest module, and has the most to learn from the others. |
 | 9 | **Correspondence and Tasking, then Legal Matters** | Review Request, and a Hold Notice in Records Management | *Changed December 29, 2026:* added with their [design](correspondence-and-legal-matters.md). Correspondence is small and tests Review Request the hardest. |
 | 10 | **Property foundation, then Asset Management** | Core's fund, Fees and Debts, and designs for Facilities maintenance and Fleet | *Changed December 29, 2026:* added with its [design](agency-property.md). All three modules work on the same asset, so its columns need all three designs. |
+| 11 | **Emergency Management** | Core's [Emergency](emergency-management.md#core-one-new-table), built with its first round | *Changed December 29, 2026:* added with its [design](emergency-management.md). The first round needs only Core, so it could go earlier. The response round needs a real test before anyone relies on it. |
 
 **Public Records tests the most for its size.** Its first round has eight tables, and Fees and Debts has six. Together they use Decision Appeal, fees, working days, a clock that stops, records searches, public release and retention.
 

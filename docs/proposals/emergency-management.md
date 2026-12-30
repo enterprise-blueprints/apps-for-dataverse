@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library. The apps have a start in the Operational Excellence module, which has exercises, and in Core, which has an after-action report. This page covers what the rules say, what goes wrong, what the library should cover and what the module would hold.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. Nothing here is built. The domain is new to the library. The apps have a start in the Operational Excellence module, which has exercises, and in Core, which has an after-action report. This page covers what the rules say, what goes wrong, what the library should cover and what the module would hold.
 
 The domain has three parts:
 
@@ -200,21 +200,21 @@ The module keeps those seven until then, and retires once they have homes.
 | Add an emergency to the shared records, and name it on contracts and grants | Costs have to be totaled by disaster |
 | Separations and Personnel: nothing | Staff check-ins only need the person |
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved except 12, which is undecided. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Build a new Emergency Management module** in a `safety/` folder, not a bigger Operational Excellence. *Recommended.*
-2. **Put Emergency in Core.** *Recommended.*
-3. **Move After Action Report out of Core** and into the module. *Recommended.*
-4. **Build plans, exercises and improvements first,** then continuity, then response. *Recommended.*
-5. **Give each plan a list of duties,** confirmed by the office that has them. *Recommended.*
-6. **Merge the exercise's outcomes into its objectives.** *Recommended.*
-7. **Include continuity here,** not as a domain of its own. *Recommended.*
-8. **Record public alerts without sending them.** *Recommended.*
-9. **Leave damage, aid and repayment to Disaster assistance.** *Recommended.*
-10. **Leave Operational Excellence's other seven tables alone** until Internal controls is designed. *Recommended.*
-11. **Add the module as step 11** of the build order. *Recommended.*
+1. **Build a new Emergency Management module** in a `safety/` folder, not a bigger Operational Excellence. *Approved.*
+2. **Put Emergency in Core.** *Approved.*
+3. **Move After Action Report out of Core** and into the module. *Approved.*
+4. **Build plans, exercises and improvements first,** then continuity, then response. *Approved.*
+5. **Give each plan a list of duties,** confirmed by the office that has them. *Approved.*
+6. **Merge the exercise's outcomes into its objectives.** *Approved.*
+7. **Include continuity here,** not as a domain of its own. *Approved.*
+8. **Record public alerts without sending them.** *Approved.*
+9. **Leave damage, aid and repayment to Disaster assistance.** *Approved.*
+10. **Leave Operational Excellence's other seven tables alone** until Internal controls is designed. *Approved.*
+11. **Add the module as step 11** of the build order. *Approved.*
 12. **Decide whether to share one record for fixing what was found.** *Undecided.* Internal controls should settle it.
 
 ## What hasn't been checked
