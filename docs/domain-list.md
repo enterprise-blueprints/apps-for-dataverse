@@ -54,10 +54,10 @@ The biggest gap. Neither project covers how government licenses, permits, inspec
 
 | Domain | What it covers | Level | Starts from | Home | Priority |
 | --- | --- | --- | --- | --- | --- |
-| Professional and business licensing | A person or business applies, proves they qualify, and is licensed, renewed, disciplined or refused | State, local | Nothing | Both | 1 |
+| Professional and business licensing | A person or business applies, proves they qualify, and is licensed, renewed, disciplined or refused | State, local | Core's credential types and assignments, which record a license someone holds but not the application or discipline | Both | 1 |
 | Permits and plan review | Someone asks to build, operate or use something at a place; reviewers check plans and set conditions | All | Nothing | Both | 1 |
-| Inspections and compliance enforcement | Inspectors check a regulated site, cite violations, follow the corrections and set penalties | All | Nothing. Operational Excellence inspects the agency's own work. | Both | 1 |
-| Rulemaking and public comment | An agency proposes a rule, takes comments, answers them and publishes the final rule | Federal, state | Nothing | Both | 2 |
+| Inspections and compliance enforcement | Inspectors check a regulated site, cite violations, follow the corrections and set penalties | All | Core's compliance requirements. Operational Excellence has inspections, but of the agency's own work, with no regulated party, violation or penalty. | Both | 1 |
+| Rulemaking and public comment | An agency proposes a rule, takes comments, answers them and publishes the final rule | Federal, state | Core's legal authorities and amendments | Both | 2 |
 | Consumer complaints and protection | The public complains about a business; the agency mediates, refers or investigates | All | Civil rights has a similar shape | Both | 2 |
 | Planning and zoning | Zoning changes, variances and land use cases go through staff review and a public hearing | Local | Nothing | Both | 2 |
 | Environmental and historic review | An agency studies a project's effects before approving it, with public input | Federal, state | Nothing | Both | 3 |
@@ -93,16 +93,16 @@ Most of these give an existing module a domain, so the app side has a head start
 
 | Domain | What it covers | Level | Starts from | Home | Priority |
 | --- | --- | --- | --- | --- | --- |
-| Ethics and financial disclosure | Yearly disclosure reports, reviews, advice, outside work requests, gifts and recusals | All | Nothing | Both | 1 |
-| Internal controls, risk and audit response | The agency's side of an audit: its risks, control tests, corrective actions and answers to auditors | All | Operational Excellence's findings and recommendations | Both | 2 |
-| Privacy program | Privacy assessments, notices, and breaches from report to notification | All | Nothing | Both | 3 |
+| Ethics and financial disclosure | Yearly disclosure reports, reviews, advice, outside work requests, gifts and recusals | All | Core's conflict declaration | Both | 1 |
+| Internal controls, risk and audit response | The agency's side of an audit: its risks, control tests, corrective actions and answers to auditors | All | Operational Excellence's findings and recommendations, and Core's risk items and compliance requirements | Both | 2 |
+| Privacy program | Privacy assessments, notices, and breaches from report to notification | All | Core's personal information and privacy consent records | Both | 3 |
 | Campaign finance and lobbying disclosure | Candidates and lobbyists register and file reports; staff review, publish and fine | All | Nothing | Both | 3 |
 
 ### Financial
 
 | Domain | What it covers | Level | Starts from | Home | Priority |
 | --- | --- | --- | --- | --- | --- |
-| Grants received | The other side of Grants: finding, applying for, spending and reporting on another government's money | State, local | Nothing | Both | 2 |
+| Grants received | The other side of Grants: finding, applying for, spending and reporting on another government's money | State, local | Financial Management's funding sources | Both | 2 |
 | Travel and expenses | Trip requests, approvals, expense reports and reimbursement | All | Time, Travel & Expenses | Both | 2 |
 | Interagency agreements | One agency does work or buys for another: terms, funding, billing and closeout | All | Core's Agreement | Both | 2 |
 | Loans and business incentives | Applications, underwriting or eligibility, terms, compliance and default, for loans, guarantees and tax incentives | All | Would draw on Grants | Both | 3 |
@@ -112,7 +112,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Domain | What it covers | Level | Starts from | Home | Priority |
 | --- | --- | --- | --- | --- | --- |
 | Agency property | Equipment is received, assigned, inventoried, moved, lost, and disposed of | All | Asset Management | Both | 1 |
-| Real property and space | Buildings, land, leases, space requests and disposal | All | Nothing | Both | 2 |
+| Real property and space | Buildings, land, leases, space requests and disposal | All | Core's locations | Both | 2 |
 | Facilities maintenance | Maintenance requests, work orders and preventive work | All | Asset Management's service records | Both | 2 |
 | Capital projects | Public works from plan and funding through construction, changes and acceptance | All | Project Tracking | Both | 2 |
 | Fleet | Vehicles, assignments, use, maintenance and replacement | All | Asset Management | Both | 3 |
@@ -196,7 +196,22 @@ Governments do all of this, but it runs mostly on specialized systems, machinery
 
 Child welfare is in the list as a library domain only, partly because [federal rules](https://www.law.cornell.edu/cfr/text/45/1355.52) set what a state's comprehensive child welfare system has to do.
 
-## What this means for the modules without a domain
+## How the apps line up today
+
+Checked December 29, 2026 against the tables in all 24 domain modules, plus Core, the foundations and the Shared features. For the 21 domains we have, the fit comes from the [backlog](backlog.md#domains). For the 54 new ones it's a judgment from table and column names, since there's no library domain to compare with yet.
+
+| Fit | Domains we have | Domains to add |
+| --- | --- | --- |
+| **Strong:** most of the main records have a table | **6:** Investigations, Appeals, Court case management, EEO complaints, Misconduct, Contract administration | **9:** Agency property; Boards, commissions and public meetings; Personnel vetting; Benefits enrollment; Time and attendance; Travel and expenses; System authorization; IT services; Projects and portfolios |
+| **Partial:** some do | **7:** Positions, Hiring, Personnel, Learning, Budget, Acquisition, Audits | **9:** Executive correspondence and tasking, Emergency management, Internal controls, Service coordination, Facilities maintenance, Fleet, Capital projects, Criminal case processing, Recreation programs |
+| **Thin:** a table or two to start from | **5:** Contact center, Benefit claims, Civil rights, Retirement, Separations | **15:** Professional and business licensing, Inspections, Ethics, Rulemaking, Policy and directives, Strategic planning, Privacy, Grants received, Interagency agreements, Real property, Employment services, Community service requests, Facility security, Jury management, Court financials |
+| **None** | **3:** Performance, Public records, Grants | **21:** the rest, including Permits and plan review, Legal matters, and Labor relations and grievances |
+
+**Of the 11 priority 1 domains,** three are strong (Agency property, Boards and Personnel vetting), two are partial (Executive correspondence and Emergency management), three are thin (Licensing, Inspections and Ethics) and three have nothing (Permits, Legal matters and Labor relations).
+
+**From the other side,** 12 of the 24 modules serve a domain we have, 9 would serve one of the new ones, and 3 serve none. The 9 have tables and an app, but no flows and no security roles, so a strong fit means the records are there, not that the app is finished.
+
+### Modules without a domain today
 
 | Module | Suggested domain |
 | --- | --- |
