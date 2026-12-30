@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Positions and Hiring design](positions-and-hiring.md) · [Personnel vetting design](personnel-vetting.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved its recommendations the same day,** except [what the procurement test adds](#what-the-procurement-test-adds), which came later and waits for review. Nothing here is built. It covers the first rounds in step 3 of the build order: 32 tables, changes to two more, and 416 columns in all.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day,** including [what the procurement test adds](#what-the-procurement-test-adds), which came later. Nothing here is built. It covers the first rounds in step 3 of the build order: 32 tables, changes to two more, and 416 columns in all.
 
 ## In short
 
@@ -670,7 +670,7 @@ This is the Personnel Security Eligibility table, with 49 columns today.
 
 ## What the procurement test adds
 
-**Written later on December 30, 2026, and waiting for review.** We tested the library's vetting domain against five procurements: two from the Defense Counterintelligence and Security Agency, and one each from the Consumer Financial Protection Bureau, HUD and Tennessee. The library's test changes aren't published yet. They suggest 15 columns on six of the tables above.
+**Written later on December 30, 2026, and approved the same day.** These columns come on top of the 416 counted above. We tested the library's vetting domain against five procurements: two from the Defense Counterintelligence and Security Agency, and one each from the Consumer Financial Protection Bureau, HUD and Tennessee. The library's test changes are published. They add 15 columns on six of the tables above.
 
 | Table | New columns | Why |
 | --- | --- | --- |
@@ -711,7 +711,7 @@ The library comes first, as in every step. Its Hiring and Positions changes are 
 
 ## Decisions
 
-The first eight decisions are approved. The ninth is waiting.
+Every decision is approved.
 
 1. **Add the three Position columns and Vetting Request** to the foundation. *Approved.*
 2. **Add Positions' five tables** and the columns on Position Description. *Approved.*
@@ -721,7 +721,7 @@ The first eight decisions are approved. The ninth is waiting.
 6. **Rebuild Personnel Vetting's first round as these ten tables,** with Vetting Standard Check and Vetting Factor added. *Approved.*
 7. **Leave out the three columns that could hold classified names.** *Approved.*
 8. **Add the new choices.** Risk Level, Position Sensitivity and Vetting Subject Type go in the foundation, and the rest stay in their module. *Approved.*
-9. **Add the 15 columns and two choices from the [procurement test](#what-the-procurement-test-adds)** to the first round, and leave its two tables for the second. *Waiting.*
+9. **Add the 15 columns and two choices from the [procurement test](#what-the-procurement-test-adds)** to the first round, and leave its two tables for the second. *Approved.*
 
 ## What hasn't been checked
 
