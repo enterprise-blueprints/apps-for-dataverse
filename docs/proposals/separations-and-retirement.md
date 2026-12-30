@@ -76,7 +76,7 @@ The [Performance design](performance.md) moves Misconduct's appeal table to the 
 | Clearance Item | One thing to return or end: what it is, who checks it in, when it was cleared, or that it's missing |
 | Handover Item | One piece of open work: who takes it over, where its files are, who the contacts are |
 | Exit Survey | Why they left and whether they'd come back, **with no link to the separation** |
-| Survivor Claim | One survivor's claim to a deceased employee's pay |
+| Survivor Claim | One survivor's claim to a deceased employee's pay *Changed December 30, 2026:* named [Survivor Pay Claim](table-review.md#names-used-twice). |
 
 **Keeping the survey anonymous takes more than hiding a name.** Dataverse records who created each row and when. So a flow creates the row under a service account, and copies in only the organization, the kind of departure and a range for length of service. The separation records that a survey was offered, not whether it was answered. *Changed December 30, 2026:* the survey is a [form with no sign-in](staff-without-a-license.md#what-id-recommend). Reports leave out any group with fewer than five answers.
 
@@ -109,7 +109,7 @@ The [Performance design](performance.md) moves Misconduct's appeal table to the 
 | Service Period | One stretch of work or military service, its evidence, and whether it counts |
 | Service Deposit | A payment to make a period count |
 | Retirement Election | One choice, such as a survivor benefit or insurance, with a spouse's consent |
-| Application Document | One document the application needs, who checked it and the result |
+| Application Document | One document the application needs, who checked it and the result *Changed December 30, 2026:* named [Retirement Document](table-review.md#names-used-twice). |
 | Final Pay Record | One payroll office's certified record of deductions, final pay and unused leave |
 | System Request | One question or error the retirement system sent back: what it wants, who owns it, when it's due and how it was fixed |
 

@@ -68,7 +68,7 @@ The library already says that the federal purchasing rules are being rewritten. 
 | Contract | Kept, reworked | Acquisition awards it and Contracts manages it. It covers contracts, orders and blanket agreements, and an order points to its parent. |
 | Contract Line | Kept, with quantities received | What was bought, at what price. It replaces Purchase Order Line. |
 | Eligibility Check | New | One look at whether a company or grantee is registered, or barred from awards: when, where and the result. All three award modules do this, and it goes out of date. |
-| Signing Authority | New | Who can sign what, up to how much, and until when. It's a federal contracting officer's warrant, or a city manager's limit. |
+| Signing Authority | New | Who can sign what, up to how much, and until when. It's a federal contracting officer's warrant, or a city manager's limit. *Changed December 30, 2026:* it goes to [Core](table-review.md#two-tables-for-core) instead, because Legal Matters needs it too. That leaves 11 tables here. |
 
 *Changed December 30, 2026:* [Award Received and Reimbursement Claim](money-in-and-out.md#two-tables-in-the-financial-foundation) join them, which makes 10 tables. [Contract Modification and Invoice](places-and-public-comment.md#the-module-2) make it 12. A payment to anyone is Core's [Disbursement](money-in-and-out.md#core-money-going-out).
 
@@ -117,7 +117,7 @@ The table above has eight, and there's one more in the second round: a **Contrac
 | Round | Record | What it holds |
 | --- | --- | --- |
 | 1 | Funding Opportunity, Award Criterion | The call, its dates, and what applications are scored on |
-| 1 | Grant Application, Application Document | The request, and each document it needs |
+| 1 | Grant Application, Application Document | The request, and each document it needs *Changed December 30, 2026:* the second is named [Grant Document](table-review.md#names-used-twice). |
 | 1 | Application Review, Criterion Score | One reviewer's work, and each score with its reason |
 | 1 | Applicant Risk Review | The risk level, and what it means for oversight. Its registration check is an Eligibility Check. |
 | 1 | Grant Award, Award Budget Line, Award Goal | What was given, how it can be spent, and what it should achieve |

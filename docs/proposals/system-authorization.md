@@ -124,7 +124,7 @@ Privacy could sit on it later. Emergency Management wouldn't need to, because it
 | --- | --- | --- | --- |
 | 1 | Security Weakness | One problem in one system: how it was found, how serious it is, when it's due, what protects the system meanwhile, and how it ended | POAM Item |
 | 1 | System Authorization | One decision to let a system run: who made it, how much risk they accepted, when it ends, and the earlier one it extends. It can rest on an outside certification, such as FedRAMP's. | System Accreditation |
-| 1 | Authorization Condition | One thing the official requires, by when, and whether it was done | New |
+| 1 | Authorization Condition | One thing the official requires, by when, and whether it was done *Changed December 30, 2026:* named [System Condition](table-review.md#names-used-twice). | New |
 | 2 | Control Baseline | A set of requirements for a level of protection, linked to Core's Compliance Requirements | New |
 | 2 | System Control | How one system meets one requirement: who's responsible, the other system that provides it, and when it was last tested | New |
 | 2 | System Information Type | A kind of information the system holds, and the harm if it leaked, changed or vanished | New |

@@ -162,7 +162,7 @@ A new module in `administrative/`. It needs Core and Records Management.
 | 1 | Matter Date | A deadline, hearing or deposition: the date, what set it, and who's responsible |
 | 1 | Legal Advice | The question, the answer, the law it rests on, and whether it can be shared |
 | 2 | Claim | A claim against the agency: what happened, the amount asked, the date to decide by, the decision, when it was mailed, and the last day to sue. *Changed December 30, 2026:* it looks up Core's [Safety Incident](workplace-safety.md#core-one-record-for-what-happened) when someone was hurt or lost something. |
-| 2 | Settlement Authority | Who can approve how much, and from when |
+| 2 | Settlement Authority | Who can approve how much, and from when *Changed December 30, 2026:* dropped. Core's [Signing Authority](table-review.md#two-tables-for-core) holds it. |
 | 2 | Settlement | The amount, the terms, the approval, the signed release, the payment and what should change *Changed December 30, 2026:* the payment is Core's [Disbursement](money-in-and-out.md#core-money-going-out). |
 | 2 | Legal Demand | A subpoena or request for records or testimony: who asked, for what, the dates to object and answer, and who approved |
 | 3 | Counsel Engagement | One outside firm on one matter: the scope, the budget and the contract |

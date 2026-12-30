@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Review of Core](core-review.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026,** for the maintainer to review. Nothing here is built. The designs were made one area at a time, and only [Core's tables](core-review.md) had been checked together. This compares all of them once more, before the columns are written.
+**Written December 30, 2026.** **The maintainer approved all ten decisions the same day.** Nothing here is built. The designs were made one area at a time, and only [Core's tables](core-review.md) had been checked together. This compares all of them once more, before the columns are written.
 
 ## In short
 
@@ -103,18 +103,20 @@ A shared table such as Corrective Action gets a lookup from each module that use
 
 Facilities Maintenance's Building Need names "the work order or project that fixed it". A project there belongs to Capital Projects, and modules can't point to each other. It should point to Core's Organization Initiative, which every capital project already has.
 
-## Decisions for the maintainer
+## Decisions
 
-1. **Move Signing Authority to Core,** and drop Settlement Authority. *Recommended.*
-2. **Add Required Report to Core,** in place of four module tables. *Recommended.*
-3. **Use Corrective Action** for Public Records' and Contact Center's improvements. *Recommended.*
-4. **Use Decision Appeal** for Public Benefits' reviews. *Recommended.*
-5. **Have Boards use Notice and Comment** for speakers and meeting notices. *Recommended.*
-6. **Fold Vehicle Class into Asset Type.** *Recommended.*
-7. **Remove Interactive Prompt and Interactive Response** when Staff Question is built. *Recommended.*
-8. **Give every table a unique name,** as listed, and make it a rule. *Recommended.*
-9. **Keep one lookup for each module,** and add Source Module. *Recommended.*
-10. **Point Building Need to the initiative.** *Recommended.*
+Every decision is approved. The columns still go to the maintainer for review before anything is built.
+
+1. **Move Signing Authority to Core,** and drop Settlement Authority. *Approved.*
+2. **Add Required Report to Core,** in place of four module tables. *Approved.*
+3. **Use Corrective Action** for Public Records' and Contact Center's improvements. *Approved.*
+4. **Use Decision Appeal** for Public Benefits' reviews. *Approved.*
+5. **Have Boards use Notice and Comment** for speakers and meeting notices. *Approved.*
+6. **Fold Vehicle Class into Asset Type.** *Approved.*
+7. **Remove Interactive Prompt and Interactive Response** when Staff Question is built. *Approved.*
+8. **Give every table a unique name,** as listed, and make it a rule. *Approved.*
+9. **Keep one lookup for each module,** and add Source Module. *Approved.*
+10. **Point Building Need to the initiative.** *Approved.*
 
 **What changes in the build order:** Required Report gets built with the first second round that needs it. Signing Authority is still built in step 5. Notice and Comment has to come before Boards, and both are already in step 6.
 

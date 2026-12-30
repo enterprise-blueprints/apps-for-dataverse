@@ -174,7 +174,7 @@ It needs the Property and Financial foundations.
 | 1 | Capital Project | One project: the initiative, the property, the phase, the manager, and why it was chosen |
 | 1 | Project Estimate | The cost and finish date as they stood on one day, and why they changed. **Never overwritten.** *Changed December 30, 2026:* it's Core's [Initiative Estimate](projects-and-benefits.md#core-one-table-for-estimates). |
 | 1 | Project Funding | One source's share, what it can be used for, and the last day to spend it |
-| 1 | Project Phase | Planning, design, bidding, building or closeout, with planned and real dates |
+| 1 | Project Phase | Planning, design, bidding, building or closeout, with planned and real dates *Changed December 30, 2026:* named [Capital Project Phase](table-review.md#names-used-twice). |
 | 2 | Site Daily Report | One day on the job: the weather, the crews, the work done and any problem |
 | 2 | Contractor Question | One question or drawing to approve, who has it, and when the answer is due |
 | 2 | Punch List Item | One thing to finish or fix before the agency accepts the work |

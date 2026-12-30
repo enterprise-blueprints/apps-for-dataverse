@@ -106,7 +106,7 @@ They can be combined. For example, Investigations could keep its own cascade, an
 | 2 | Management Challenge | One of the agency's most serious problems this year |
 | 2 | Named Organization | A company named in a report, and its 30 days to reply |
 | 2 | Quality Review, Quality Deficiency | A check of the office's own work, and each thing to fix *Changed December 30, 2026:* it's now [Audit Quality Check](core-review.md#three-names-clash), and each thing to fix is a Corrective Action in Core. |
-| 2 | Follow-up Report | What's still unresolved, sent to the agency head twice a year |
+| 2 | Follow-up Report | What's still unresolved, sent to the agency head twice a year *Changed December 30, 2026:* it goes to Core's [Required Report](table-review.md#two-tables-for-core). |
 
 **Reused, not rebuilt:** Core's Conflict Declaration for independence, Core's Credential Assignment for certifications, Learning for training hours, and [Records Management](../../features/records-management/DESIGN.md) for publishing, keeping and searching. Milestones are Action Items.
 
@@ -149,7 +149,7 @@ They can be combined. For example, Investigations could keep its own cascade, an
 | 1 | Advice Request | The question, the topic, the answer and who gave it |
 | 2 | Gift Report | What was offered, by whom, its value, and whether it was kept, returned or paid for |
 | 2 | Report Copy Request | Who asked to see a public report, and when they got it |
-| 2 | Program Report | The yearly numbers the ethics office owes |
+| 2 | Program Report | The yearly numbers the ethics office owes *Changed December 30, 2026:* it goes to Core's [Required Report](table-review.md#two-tables-for-core). |
 
 **It needs only Core and Records Management.** Learning tracks ethics training. A person who has to file might be a board member or an elected official with no position in the Workforce foundation, so a filing requirement doesn't need one.
 

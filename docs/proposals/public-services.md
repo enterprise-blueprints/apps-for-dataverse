@@ -135,7 +135,7 @@ Regulatory, Financial, Oversight and Workforce designs already plan to use this 
 | 1 | Release | One part of the answer: what was sent, when, and whether it was collected |
 | 2 | Appeal Point | Each thing the requester challenges, and the decision on it |
 | 2 | Exclusion | A federal exclusion, seen only by the people who decide it |
-| 2 | Annual Report, Program Improvement | The yearly numbers, and each change that follows |
+| 2 | Annual Report, Program Improvement | The yearly numbers, and each change that follows *Changed December 30, 2026:* both dropped, for Core's [Required Report](table-review.md#two-tables-for-core) and Corrective Action. |
 
 **Reused, not rebuilt:** the records search, public release and retention from [Records Management](../../features/records-management/DESIGN.md), plus the fee, the contact and the Decision Appeal.
 
@@ -222,18 +222,18 @@ People who sign in see all their requests in one place. An account is never requ
 | 1 | Household Member | Who lives together, how they're related, and who counts for each program |
 | 1 | Financial Item | One income, expense or asset: whose, how much and how often |
 | 1 | Verification Item | One fact to prove, the source, the due date, and whether it matched |
-| 1 | Evidence Item | A document, who sent it and what it supports |
-| 1 | Interview | When it was set, how, and whether the person came |
+| 1 | Evidence Item | A document, who sent it and what it supports *Changed December 30, 2026:* named [Benefit Evidence](table-review.md#names-used-twice). |
+| 1 | Interview | When it was set, how, and whether the person came *Changed December 30, 2026:* named Benefit Interview. |
 | 1 | Eligibility Rule | One test for a program, its limit, and its dates |
 | 1 | Eligibility Result | How one issue did on one test, and who confirmed it |
 | 1 | Benefit Decision | The decision, the reasons and the notice |
-| 1 | Award | The amount, the period, and when to renew |
+| 1 | Award | The amount, the period, and when to renew *Changed December 30, 2026:* named Benefit Award. |
 | 1 | Proposed Change | A plan to reduce or stop a benefit, the notice, and the date it takes effect |
 | 1 | Representative | Who can act for the person, from when to when |
 | 2 | Exam Request | A medical exam and its report |
-| 2 | Survivor Claim | A survivor taking over a pending claim |
+| 2 | Survivor Claim | A survivor taking over a pending claim *Changed December 30, 2026:* named Substitute Claimant. |
 | 2 | Payment Manager | Someone who manages the money for the person |
-| 2 | Decision Review | A second look by the same agency |
+| 2 | Decision Review | A second look by the same agency *Changed December 30, 2026:* dropped, for Core's [Decision Appeal](table-review.md#tables-a-shared-one-already-covers), with a column for the conference. |
 | 2 | Disqualification | Who can't take part, why, and until when |
 | 2 | Benefit Payment | Each payment's date and reference *Changed December 30, 2026:* Core's [Disbursement](money-in-and-out.md#core-money-going-out) replaces it. |
 
@@ -252,12 +252,12 @@ People who sign in see all their requests in one place. An account is never requ
 | 1 | Civil Rights Case | A complaint, review or investigation, its status and its dates |
 | 1 | Case Party | Each complainant, organization, representative and witness |
 | 1 | Allegation | The law, the basis, what happened, whether it's on time, and the result |
-| 1 | Mediation | The offer, the mediator and the outcome, closed to investigators |
+| 1 | Mediation | The offer, the mediator and the outcome, closed to investigators *Changed December 30, 2026:* named [Civil Rights Mediation](table-review.md#names-used-twice). |
 | 1 | Data Request | What was asked for, when it's due, and what's missing |
-| 1 | Evidence Item | An interview, visit or document, and what it supports |
+| 1 | Evidence Item | An interview, visit or document, and what it supports *Changed December 30, 2026:* named Civil Rights Evidence. |
 | 1 | Statement of the Case | The facts and conclusions, and the legal review. *Changed December 29, 2026:* the review is a [Review Request](correspondence-and-legal-matters.md#core-one-table-for-asking-another-office) in Core. |
 | 1 | Agreement Term | One thing the organization will do, by when, and the proof |
-| 1 | Monitoring Report | Each report it sends, and whether it's enough |
+| 1 | Monitoring Report | Each report it sends, and whether it's enough *Changed December 30, 2026:* named Agreement Report. |
 | 2 | Review Priority, Review Finding, Finding Comment | The year's reviews, each requirement checked, and each comment on the draft |
 | 2 | Enforcement Action | The warning, any funds held back, the hearing or referral |
 | 2 | Program Decision | The decision on a complaint about the agency's own program |
@@ -291,7 +291,7 @@ It rebuilds on Public Contact and keeps what only a contact center does.
 | 2 | Language Service | The languages a program offers, and why |
 | 2 | Survey Response | What people said |
 | 2 | Article Flag | A wrong or missing answer, and what was done |
-| 2 | Service Improvement | A cause of repeated contacts, its owner and a date |
+| 2 | Service Improvement | A cause of repeated contacts, its owner and a date *Changed December 30, 2026:* dropped, for Core's [Corrective Action](table-review.md#tables-a-shared-one-already-covers). |
 
 Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **Routing and phones stay with a product made for them.** The module records only the results.
 

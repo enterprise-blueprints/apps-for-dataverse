@@ -258,7 +258,7 @@ The maintainer agreed to all seven as recommended on December 30, 2026.
 
 ## What hasn't been checked
 
-- **The library** now has the estimated hours, the kind of requester and the details as typed. The change is written but not published yet, as of December 30, 2026.
+- **The library** now has the estimated hours, the kind of requester and the details as typed. The change is published, as of December 30, 2026.
 - **Tulsa is one city, in 2023.** Bellevue, Washington has a [newer request](https://app.govly.com/public/opportunities/17527529) open until February 2027, and I could only read a summary.
 - **Forms, views and roles.** Those come with the build.
 - **How large a request gets.** Some have thousands of records. A row for each may be too many, and a row for each batch may do.

@@ -129,7 +129,7 @@ The [test for a foundation](patterns-and-build-order.md#how-i-decided) is two mo
 | 1 | Maintenance Crew | One shop or crew: its trade, its lead, and the places it covers |
 | 1 | Response Target | How soon to respond and to finish, for each priority |
 | 2 | Building Assessment | One check of a building's condition: who did it, when, the cost to replace the building, and when the next is due |
-| 2 | Building Need | One thing it found: the estimate, how urgent, the year planned, and the work order or project that fixed it |
+| 2 | Building Need | One thing it found: the estimate, how urgent, the year planned, and the work order or project that fixed it *Changed December 30, 2026:* it points to Core's [Organization Initiative](table-review.md#one-link-to-fix), not to a project in another module. |
 
 The first round is mostly an app over the foundation: a form anyone can use, a board for the coordinator, and a short list for the technician.
 
@@ -138,7 +138,7 @@ The first round is mostly an app over the foundation: a form anyone can use, a b
 | Round | Record | What it holds |
 | --- | --- | --- |
 | 1 | Vehicle | What only a vehicle has: identification number, plate, make, fuel, seats and class. Each one has an asset. |
-| 1 | Vehicle Class | A size or kind: the least it should be used, and the age and miles for replacement |
+| 1 | Vehicle Class | A size or kind: the least it should be used, and the age and miles for replacement *Changed December 30, 2026:* dropped. Fleet adds these columns to the foundation's [Asset Type](table-review.md#tables-a-shared-one-already-covers). |
 | 1 | Authorized Driver | Who may drive, which classes, and when their license was last checked |
 | 1 | Take-Home Approval | Who may take one home, why, who approved it, and when it ends |
 | 1 | Vehicle Recall | One recall on one vehicle, and the work order that fixed it |

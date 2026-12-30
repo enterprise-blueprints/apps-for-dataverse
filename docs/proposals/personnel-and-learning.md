@@ -48,12 +48,12 @@ Core's Agreement table doesn't fit. It's between organizations and has nowhere t
 
 | Record | Change | What it holds |
 | --- | --- | --- |
-| Accommodation Request | Changed | The library's five states (Requested, In Discussion, Approved, In Place, Denied), plus Withdrawn. Gains the basis (disability, pregnancy or religion), who was asked first and when, the due date, interim help, the delay notice, the recommendation and who made it, and both confirmations: that it's in place and that it works. |
+| Accommodation Request | Changed | The library's five states (Requested, In Discussion, Approved, In Place, Denied), plus Withdrawn. Gains the basis (disability, pregnancy or religion), who was asked first and when, the due date, interim help, the delay notice, the recommendation and who made it, and both confirmations: that it's in place and that it works. *Changed December 30, 2026:* named [Employee Accommodation](table-review.md#names-used-twice). |
 | Medical Documentation, in the foundation | New | *Moved to the foundation by the [Separations and Retirement design](separations-and-retirement.md#medical-documentation-moved-from-personnels-design), because a disability retirement needs it too.* What was asked for and why, when it's due, when it came, who reviewed it, and whether it was enough. It serves accommodations, donated leave and family leave. |
 | Donated Leave Case | New | An employee's approved need: who it's for, how long, the decision and its reason, whether coworkers may be told, and how it ended |
 | Leave Donation | Changed | Points to a case instead of a person. Gains the donor's limit, any waiver and the hours given back. |
 | Step Increase | New | One increase that's due: the date the waiting period ends, the rating it rests on, the determination, the notice, any reconsideration and the outcome |
-| Award | New | The nomination: its kind, its basis, the justification, the funds check and the approval |
+| Award | New | The nomination: its kind, its basis, the justification, the funds check and the approval *Changed December 30, 2026:* named [Employee Award](table-review.md#names-used-twice). |
 | Award Recipient | New | One person on an award, with their own amount or hours and the personnel action that pays it |
 | Incentive | New | Recruitment, relocation or retention: the case for it, the rate and amount, the approval, the next yearly review, and how it ended. The service agreement holds the promise. |
 | Probationary Period | New | When it started and ends, when the supervisor met the employee, the decision, who made it and why |

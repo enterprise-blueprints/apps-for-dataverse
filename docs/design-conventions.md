@@ -61,6 +61,8 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Fixing what a review, audit, test or exercise found in this agency | Core's [Corrective Action](proposals/internal-controls.md#core-one-record-for-fixing-what-was-found). What an outside party has to fix stays in the module. |
 | A result the agency wants, that work, risks or ratings point to | Core's [Strategic Goal](proposals/strategic-planning.md#core-one-new-table) |
 | Citing a law, or one of the agency's own policies | Core's [Legal Authority](proposals/policy-and-directives.md#core-one-list-of-rules-to-cite). A text box holds only the section. |
+| Who can sign or approve what, up to how much | Core's [Signing Authority](proposals/table-review.md#two-tables-for-core) |
+| A report the agency owes someone, and when | Core's [Required Report](proposals/table-review.md#two-tables-for-core) |
 | An event in which a person or property was harmed, or nearly was | Core's [Safety Incident](proposals/workplace-safety.md#core-one-record-for-what-happened) |
 | A short question for staff who have no license | Process Automation's [Staff Question](proposals/staff-without-a-license.md#one-shared-table-staff-question). Their own reports come in through a form. |
 | Accepting a risk, or an exception to a rule or policy, until a set date | Core's [Risk Acceptance](proposals/system-authorization.md#core-move-risk-acceptance-there) |
@@ -69,6 +71,8 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Public contact | Public Contact, a Shared feature, moved down from Contact Center |
 | Fees and waivers, debts owed to the agency | Fees and Debts, a Shared feature |
 | Caseload | Views and dashboards in each module |
+
+Each module that uses a shared table adds its own lookup to it, so it can hide a sensitive case's name. A shared table that people read across modules also has a Source Module text column, [as approved](proposals/table-review.md#how-a-shared-record-says-what-its-about).
 
 These are built when their first domain needs them. [Records Management](../features/records-management/DESIGN.md) is built, and Investigations, the Adjudication foundation, EEO and Misconduct are connected to it. Core's Conflict Declaration is built, and Misconduct and EEO use it. The Adjudication foundation's and Investigations' own conflict declarations stay until they merge into it.
 
@@ -112,7 +116,7 @@ Before moving a choice out of Core, check that no other solution uses it. A choi
 
 ### Column types
 
-- **Names:** schema names use the `appbase_` prefix followed by PascalCase words, such as `appbase_ReferredToAccount`; logical names are the same in lower case. Display names are the schema name's words, each capitalized: "Referred To Account". Tables in a domain module start with the module's subject, such as `appbase_InvestigationReferral`, and every table's primary column is `appbase_Name`.
+- **Names:** schema names use the `appbase_` prefix followed by PascalCase words, such as `appbase_ReferredToAccount`; logical names are the same in lower case. Display names are the schema name's words, each capitalized: "Referred To Account". Tables in a domain module start with the module's subject, such as `appbase_InvestigationReferral`, and every table's primary column is `appbase_Name`. No two tables in the project share a display name, even in modules that may never be installed together.
 - **Dates:** use date only, unless the exact time could matter, such as when something was received. A date-only column uses Dataverse's Date Only behavior, which stores no time, so everyone sees the same date; `schema.date()` sets it. End the name with Date for a date-only column, such as `appbase_ResponseDueDate`, and with DateTime for one that keeps the time, such as `appbase_IntakeDateTime`.
 - **Long text:** use Description for what the record is, and Details for the narrative or working notes about it. When a long text column has one purpose, name it for that purpose, such as `appbase_DisclosureReason` or `appbase_DecisionRationale`. Long text is plain text with a 4,000-character limit, unless it's narrative people read and format, such as a summary or a section of a report, which uses rich text.
 - **Lookups to people:** name them for the role, such as Received By or Approved By. When a role can be a person or an organization, use a pair ending in Person and Account, such as Disclosed To Person and Disclosed To Account.

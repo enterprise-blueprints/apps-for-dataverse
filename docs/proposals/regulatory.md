@@ -172,7 +172,7 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 | 1 | Plan Review Comment | One comment, the applicant's answer, and whether it's settled |
 | 2 | Public Notice | How and when the public was told, and until when they can comment. *Changed December 30, 2026:* it's in [a shared feature](places-and-public-comment.md#public-notice-and-comments-a-shared-feature), with the comments, because rulemaking, zoning and environmental review need both. |
 | 2 | Permit Comment | One comment from the public, and the agency's answer. *Changed December 30, 2026:* it's Public Comment, in the same feature. |
-| 2 | Monitoring Report | What the holder of an operating permit measured and sent in, and whether it broke a limit |
+| 2 | Monitoring Report | What the holder of an operating permit measured and sent in, and whether it broke a limit *Changed December 30, 2026:* named [Permit Monitoring Report](table-review.md#names-used-twice). |
 
 ### Inspections: second
 

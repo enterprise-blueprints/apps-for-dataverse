@@ -63,7 +63,7 @@ An agency that installs Hiring without Positions sets the release date by hand, 
 | Priority Claim | None | A displaced employee's claim to be considered first, with a second reviewer when it's turned down |
 | Certificate | None | The list issued to the manager, when it was returned, and the certificate it amends |
 | Certificate Candidate | None | One application on one certificate: its order, its category and preference, and what the manager did with it |
-| Interview | HR Interview | Gains the question set, the scores and any accommodation. The panel becomes people instead of text. |
+| Interview | HR Interview | Gains the question set, the scores and any accommodation. The panel becomes people instead of text. *Changed December 30, 2026:* named [Applicant Interview](table-review.md#names-used-twice). |
 | Reference | None | What one reference said, and the finalist's consent to ask |
 | Selection | HR Selection Decision | One choice from one certificate. Its nine approval columns go. |
 | Selection Review | None | One review of a selection, by a committee or an executive. A selection that's returned can have more than one. |

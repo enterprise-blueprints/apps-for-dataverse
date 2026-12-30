@@ -51,7 +51,7 @@
 | Planned Service | One service for a goal: who provides it, how much, how often, and the most it can cost | New |
 | Service Referral | One request to a provider, the answer and the reason, and what came of it | New |
 | Service Delivered | One service on one date: how much, who gave it, and what it cost | Service Activity |
-| Case Contact | One visit or call: when it was due, when it happened, and whether the worker saw the person | New |
+| Case Contact | One visit or call: when it was due, when it happened, and whether the worker saw the person *Changed December 30, 2026:* named [Case Visit](table-review.md#names-used-twice), because a contact here is a person. | New |
 | Waiting List Entry | One person waiting for one program: the date and time, any preference, and why they were chosen or passed over | New |
 
 **Rules to build in:**
@@ -106,7 +106,7 @@ They'd go in a new `human-services/` folder. The foundation does most of the wor
 | Round | Table | What it holds |
 | --- | --- | --- |
 | 1 | Employment Eligibility | The decision, its due date, any extension the person agreed to, and the priority group |
-| 1 | Training Enrollment | One course or credential: the school, the dates and the result |
+| 1 | Training Enrollment | One course or credential: the school, the dates and the result *Changed December 30, 2026:* named [Client Training](table-review.md#names-used-twice). |
 | 1 | Job Placement | One job: the employer, the pay, the hours, and whether the person is still there at each check |
 | 2 | Skill Gain | One measured step forward, of the kind federal reports count |
 | 2 | Employer Account | One employer the agency works with, the contact, and the jobs it has |

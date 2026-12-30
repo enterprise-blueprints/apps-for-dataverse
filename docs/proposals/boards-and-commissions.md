@@ -161,17 +161,17 @@ It would replace Member Organizations, stay in `administrative/`, and need Core,
 | Board Meeting | One meeting: when, where, how to join, regular, special or emergency, its status, and when the minutes were drafted, approved and certified |
 | Agenda Item | One item on one agenda: its order, its section, the matter it's about, and what happened to it |
 | Meeting Attendance | One member at one meeting: present, absent or remote, with the times they came and left |
-| Motion | One motion on an item: its words, who made it, who seconded it, the votes it needs, and the result |
+| Motion | One motion on an item: its words, who made it, who seconded it, the votes it needs, and the result *Changed December 30, 2026:* named **Board Motion**, because the Adjudication foundation has a Motion. |
 | Member Vote | How one member voted, or that they stepped aside |
 | Closed Session | One closed part of a meeting: the legal reason for each item, the times, who was there, and when its record was last reviewed |
-| Public Speaker | One person's comment, spoken or written: the item, their name as given, and how they took part |
+| Public Speaker | One person's comment, spoken or written: the item, their name as given, and how they took part *Changed December 30, 2026:* replaced by the Public Comment in [Notice and Comment](places-and-public-comment.md#public-notice-and-comments-a-shared-feature), with a lookup to the agenda item. Meeting notices use that feature's Notice Delivery. |
 
 ### Third round
 
 | Record | What it holds |
 | --- | --- |
 | Adopted Measure | One ordinance or resolution: its number, its text, when it takes effect, and what it changes or repeals |
-| Required Report | One report a board owes, to whom, by when, and when it was delivered |
+| Required Report | One report a board owes, to whom, by when, and when it was delivered *Changed December 30, 2026:* it goes to [Core](table-review.md#two-tables-for-core), for every module that owes a report. |
 
 **That's 16 tables, and one in Core.**
 
