@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Design conventions](../design-conventions.md#people-are-contacts) · [Core review](core-review.md) · [Staff without a license](staff-without-a-license.md) · [Portals](portals.md) · [Columns for step 1 and Public Records](public-records-columns.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. The maintainer asked for a closer look at when to use a contact, a user or a table of our own.
+**Written December 30, 2026, for the maintainer to review.** Nothing here is built. The maintainer agreed with the general rule the same day, and raised two more needs: keeping facts as they were at the time, and forms that ask for a name without needing a contact. Both are covered below. The decisions still wait for approval.
 
 ## In short
 
@@ -10,6 +10,7 @@
 - **Use a User when the app has to do something with the account:** give access, assign work, or record who clicked.
 - **Use a table of our own for the part a person plays,** when that part has its own dates, status or facts. It points to the contact, and never repeats the name or phone number.
 - **Link each user to their contact,** so the app knows they're the same person.
+- **Let each record keep its own copy of the facts it relied on.** That covers what someone typed on a form, and what was true on the day of a decision. The contact is a separate link, and often an optional one.
 
 ## Three different things
 
@@ -57,6 +58,68 @@ Ask these in order, for each lookup:
 
 **Microsoft made a similar split.** Its scheduling product has one table for anyone who can be booked. It points to [a user when they need the system, and a contact when they don't](https://learn.microsoft.com/en-us/dynamics365/field-service/set-up-bookable-resources).
 
+## What the record keeps for itself
+
+The three questions say who a record points to. This says what it holds on its own. **A lookup always shows the person as they are now.** If they marry, move or get promoted, every old record changes with them.
+
+### What someone typed on a form
+
+**Store it on the form's own record,** in columns such as First Name, Last Name and Email. The contact lookup is optional, and staff fill it in when they match the person.
+
+**Make or match a contact only when one of these is true:**
+
+1. The agency will deal with them again, or on another matter.
+2. They sign in to a portal.
+3. They have rights or duties in the case, such as a party, a license holder or someone who owes money.
+4. Staff need to see everything about one person in one place.
+
+**Why this is better than a contact every time:**
+
+- **It keeps what they said,** in their words, even if the contact is corrected later.
+- **A web form can't change someone's record.** Staff see what was typed beside what's on file, and choose whether to update it.
+- **It makes fewer duplicates,** because nobody has to create a contact just to save a form.
+- **It keeps private people off the shared list.** Someone who reports abuse never becomes a contact unless there's a reason.
+
+**What it costs:** more columns, and the same person can appear on ten forms with nothing joining them until someone matches them.
+
+**Use the same names every time:** First Name, Middle Name, Last Name, Name Suffix, Organization Name, Email, Phone, Address Line 1, Address Line 2, City, State Or Province, Postal Code and Country. Put the role in front when a form has more than one person, such as Requester First Name. Ask only for what the form needs.
+
+**When a form lists several people,** the table for their part holds these columns, one row each. I wouldn't make one shared table of typed names. It would become a second contact list.
+
+### What was true at the time
+
+| What you need to know later | What to use |
+| --- | --- |
+| What a decision, signature or notice relied on | **A copy on the record,** made at that moment and then locked |
+| Who held a job, seat or site, and when | **A dated row** in the table for the part |
+| Exactly what the person was sent | **The document itself,** kept with the record |
+| Who changed a column, and when | [Dataverse's audit history](https://learn.microsoft.com/en-us/power-platform/admin/manage-dataverse-auditing). An agency can set it to expire, so don't rely on it for facts a case needs. |
+
+**Rules for a copy:**
+
+- **Copy at an event, not when the record is created.** Good moments are when it's submitted, signed, sent or decided.
+- **Copy only what mattered,** such as the job title on a personnel action or the address a notice went to.
+- **Copy the words, not a lookup.** Renaming an office changes every old record that looks it up.
+- **Let a flow write it, and nobody edit it.** Dataverse can [fill in a new row from its parent](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/map-entity-fields), but people can change those values before saving, and it doesn't work for rows a workflow makes.
+- **Keep the lookup too.** The copy says who they were then, and the lookup says who they are.
+- **Be careful with old names.** Someone may have changed theirs for safety or for private reasons. Show the current name on screen, and the old one only on the record as it was issued.
+
+**A form does both jobs.** If someone signs in, the form can start with what's on file. They correct it and submit, and those answers become the copy for that day.
+
+### Where each one fits
+
+| Record | Typed on the form | Contact | Copy at the time |
+| --- | --- | --- | --- |
+| Public records request | Name, email, address | When staff match it | The address each message went to |
+| Public comment | Name, if they give one | No | The comment is the copy |
+| Abuse report | The reporter's details, hidden | No, unless they take part in the case | |
+| Benefit application | Everyone in the household | The applicant | The income and address the decision used |
+| Permit application | The applicant and contractor | Yes, they have duties | Names as printed on the permit |
+| Personnel action | | Yes, the employee | Title, grade, office and pay, before and after |
+| Board member | | Yes | Dated rows |
+
+**Some modules do this already.** Hiring's candidates, Shift Scheduling's workers and Contact Center's interactions hold typed names beside a contact lookup. A personnel action keeps the salary and step from before. But its old position, office and pay grade are lookups, so they can change under it. That's worth fixing when Personnel's columns come for review.
+
 ## When a table of our own is right
 
 **All three have to be true:**
@@ -97,6 +160,7 @@ Case Party, Position Assignment, Investigation Party and the planned Board Membe
 A separate table for each kind of person wouldn't fix it, because the same person would then be in several. These would help:
 
 - Keep only what anyone may see on Contact. Everything else goes on the part.
+- Leave the details on the form's record, as above, so fewer private people become contacts at all.
 - Let the broad role read staff and businesses, and give members of the public to the office that works with them.
 
 **The cost is duplicates.** An office that can't see a contact will add the person again. So this needs a real test, along with the [access groups](core-review.md#who-sees-what).
@@ -109,8 +173,13 @@ A separate table for each kind of person wouldn't fix it, because the same perso
 4. **Put the link on User,** confirmed by an administrator. *Recommended.*
 5. **Fix the existing lookups** as each module is worked on. *Recommended.*
 6. **Test closing off contacts** before any module holds a client's or a victim's record. *Recommended.*
+7. **Keep what someone typed on the form's own record,** and make the contact optional unless one of the four reasons applies. *Recommended.*
+8. **Copy the facts a decision relied on** at the moment it's made, as locked text. *Recommended.*
+9. **Use one set of column names** for typed details. *Recommended.*
 
 ## What hasn't been checked
 
 - **The link in practice.** Nobody has tried a "my records" view, or a check for a recusal, that goes from a user to their contact.
+- **Locking a copy.** A read-only column on a form isn't enough, because a flow or an import can still change it. Column security may do it, and needs a try.
+- **Matching.** Dataverse can [spot and merge duplicate contacts](https://learn.microsoft.com/en-us/power-apps/user/merge-duplicate-records), but nobody has tried matching a typed name to one.
 - **The 116 lookups.** I counted them by name and didn't read each one.

@@ -6,6 +6,7 @@
 
 ## In short
 
+- **A request keeps what the requester typed.** *Changed December 30, 2026:* their name and address are on the request, and matching them to a contact is optional. It follows the [rule for people](people.md#what-the-record-keeps-for-itself).
 - **Step 1 needs two tables and one lookup.** Public Records needs nine tables.
 - **The rule for people is settled here first.** Everyone outside the agency is a contact, and everyone who acts in the app is a user. If the [rule](people.md) changes, only the columns marked **P** do.
 - **Tested against Washington's law and Tulsa's requirements.** It covers all six facts Washington wants in a request log, and 11 of its 15 yearly measures.
@@ -66,8 +67,13 @@ A user or team owns it. It starts from Misconduct's Discipline Appeal. Columns m
 | --- | --- | --- |
 | Received Date Time, R | Date and time | |
 | Received Method | Core's Method Of Contact | |
-| Requester Person, P | Lookup to Contact | Blank when someone asks without a name |
-| Requester Account | Lookup to Account | Can go with a person, such as a reporter and a newspaper |
+| Requester First Name, Requester Last Name, P | Text | As typed. Blank when someone asks without a name. |
+| Requester Organization Name | Text | As typed |
+| Requester Email, Requester Phone, P | Text | As typed |
+| Requester Address Line 1, Requester Address Line 2, Requester City, Requester Postal Code, P | Text | As typed, when they want paper |
+| Requester State Or Province | Lookup to State or Province | |
+| Requester Person, P | Lookup to Contact | Optional. Staff fill it in when they match the person, and a portal account fills it in by itself. |
+| Requester Account | Lookup to Account | Optional. Can go with a person, such as a reporter and a newspaper. |
 | Requester Type | New choice | Individual, News Media, Law Firm, Business, Insurer, Nonprofit, Government, Researcher, Incarcerated Person, Employee, Anonymous, Other |
 | Fee Category | New choice | Commercial, Educational Or Scientific, News Media, All Other |
 | Request Text, R | Long text, 10,000 characters | Exactly as sent |
@@ -127,6 +133,7 @@ The agency owns it.
 | Message Text, R | Rich text | Exactly as sent |
 | Sent Date Time | Date and time | |
 | Sent Method | Core's Method Of Contact | |
+| Sent To, P | Text | The email or mailing address used. A flow copies it, and it's locked. |
 | Reply Due Date | Date | |
 | Reply Text, Reply Date Time | Long text, date and time | |
 | New Finish Date, New Date Reason | Date, long text | |
@@ -180,6 +187,7 @@ The agency owns it.
 | Consultation Type, R | New choice | Another Agency's View, Sent To Another Agency, Notice To A Business Or Person |
 | Consulted Person, P | Lookup to Contact | At least one of these two |
 | Consulted Account | Lookup to Account | |
+| Sent To, P | Text | The address used, copied and locked |
 | Sent Date, Reply Due Date, Reply Date | Date | |
 | Consultation Reply | New choice | No Objection, Objects In Part, Objects, No Reply |
 | Objection Details | Long text | |
@@ -240,7 +248,7 @@ The agency owns it.
 2. **Add the nine Public Records tables** with these columns and names. *Recommended.*
 3. **Add the new choices.** The ones other domains need go in Core, and the rest stay in the module. *Recommended.*
 4. **Keep Result Reason in Misconduct,** not in Core. *Recommended.*
-5. **Let a request have no name.** *Recommended.*
+5. **Keep the requester's typed details on the request,** let the name be blank, and make the contact optional. *Recommended.*
 6. **Leave out a table for each item asked for,** until a second agency wants it. *Recommended.*
 7. **Type an estimate of staff hours** until Time Entry is built. *Recommended.*
 
