@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library. The apps have the Asset Management module, which was released before the library had anything to compare it with. This page covers what the rules say, what goes wrong, what the library should cover and how the module should change.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. The domain is new to the library. The apps have the Asset Management module, which was released before the library had anything to compare it with. This page covers what the rules say, what goes wrong, what the library should cover and how the module should change.
 
 **Agency property** means equipment and other things an agency can move: laptops, radios, lab instruments, weapons, furniture, vehicles. It follows each one from the day it arrives to the day it leaves. Land and buildings are a separate domain, Real property and space.
 
@@ -195,22 +195,22 @@ That's 14 tables in the module, two in the foundation and one in Core.
 | Separations: build the checklist from one shared list of what the employee holds | Today it comes from separate property, card and account records |
 | Contract administration: check that list when a contract closes | It says property and badges came back, but not how anyone knows |
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Put Item Held in Core,** so Separations learns what someone holds without depending on Asset Management. *Recommended.* It closes [decision 8](separations-and-retirement.md) of the Separations design.
-2. **Keep Asset Management off the Workforce foundation.** *Recommended.*
-3. **Create a Property foundation** for Asset and Asset Type. *Recommended.*
-4. **Design Facilities maintenance and Fleet before building,** and leave the four upkeep tables alone until then. *Recommended.*
-5. **Merge Asset Category into Asset Type.** *Recommended.*
-6. **Drop Asset Owner,** and keep title on the asset. *Recommended.*
-7. **Rename the audit tables** to Physical Inventory and Inventory Line. *Recommended.*
-8. **Add requests, custodians and funding shares** in round 1. *Recommended.*
-9. **Add the loss report** in round 2. *Recommended.*
-10. **Rework disposal as a group of items with rounds of offers** in round 3. *Recommended.*
-11. **Leave depreciation to the finance system.** *Recommended.* Three of the sources list it, so some agencies will ask.
-12. **Add the foundation and the module as step 10** of the build order. *Recommended.*
+1. **Put Item Held in Core,** so Separations learns what someone holds without depending on Asset Management. *Approved.* It closes [decision 8](separations-and-retirement.md) of the Separations design.
+2. **Keep Asset Management off the Workforce foundation.** *Approved.*
+3. **Create a Property foundation** for Asset and Asset Type. *Approved.*
+4. **Design Facilities maintenance and Fleet before building,** and leave the four upkeep tables alone until then. *Approved.*
+5. **Merge Asset Category into Asset Type.** *Approved.*
+6. **Drop Asset Owner,** and keep title on the asset. *Approved.*
+7. **Rename the audit tables** to Physical Inventory and Inventory Line. *Approved.*
+8. **Add requests, custodians and funding shares** in round 1. *Approved.*
+9. **Add the loss report** in round 2. *Approved.*
+10. **Rework disposal as a group of items with rounds of offers** in round 3. *Approved.*
+11. **Leave depreciation to the finance system.** *Approved.* Three of the sources list it, so some agencies will ask.
+12. **Add the foundation and the module as step 10** of the build order. *Approved.*
 
 ## What hasn't been checked
 

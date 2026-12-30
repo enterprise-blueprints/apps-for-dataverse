@@ -33,6 +33,7 @@ Each business area has at most one foundation, named for the area. The [domain a
 | Workforce (built) | `workforce/` | Position and the personnel action, which seven HR domains lead into. |
 | Oversight | `oversight/` | The Oversight File, one for each investigation or audit, and what they share: recommendations, corrective actions, recoveries, records requests, interference, serious problem reports, the office's report, peer reviews, time and referrals. |
 | Financial | `financial/` | Contract, purchase request, allotment, financial posting, eligibility check and signing authority. The funding source and financial classification go in Core. |
+| Property | A new area | Asset and Asset Type, for Asset Management and later Facilities maintenance and Fleet. Its [design](proposals/agency-property.md#a-property-foundation) is approved. |
 
 A domain module in another area may depend on a foundation when it needs that area's records, as Budget does on the Workforce foundation for positions.
 
@@ -75,10 +76,11 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | Scoring against criteria | A record for each criterion, and each reviewer's own score with a reason. The combined result is worked out, never typed. |
 | A decision by a group | The body, the date, the result and the reason, on the request. A board that votes in public gets a Formal Decision in Core, and its [votes stay in the Boards module](proposals/boards-and-commissions.md#core-one-new-table-and-a-wider-one). |
 | Another office's review of a draft | A [Review Request](proposals/correspondence-and-legal-matters.md#core-one-table-for-asking-another-office) in Core: who's asked, by when, the version reviewed, and whether they agree |
+| Something a person has to give back or have turned off | An [Item Held](proposals/agency-property.md#how-the-clearance-list-learns-what-someone-holds) in Core, written by the module that gave it to them |
 | A request for several things | Items from the start, if each can get its own answer |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
-The Holiday, Public Body and Review Request tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
+The Holiday, Public Body, Review Request and Item Held tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
 
 ### Choices
 

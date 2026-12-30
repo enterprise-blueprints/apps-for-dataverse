@@ -80,7 +80,7 @@ The [Performance design](performance.md) moves Misconduct's appeal table to the 
 
 **Keeping the survey anonymous takes more than hiding a name.** Dataverse records who created each row and when. So a flow creates the row under a service account, and copies in only the organization, the kind of departure and a range for length of service. The separation records that a survey was offered, not whether it was answered. Reports leave out any group with fewer than five answers.
 
-**The checklist needs a source.** The library builds it from the property and card records. Here those belong to Asset Management and Personnel Security, which Separations can't depend on. The first round builds it from a standard list by kind of departure, and each owner confirms their own item.
+**The checklist needs a source.** The library builds it from the property and card records. Here those belong to Asset Management and Personnel Security, which Separations can't depend on. The first round builds it from a standard list by kind of departure, and each owner confirms their own item. *Changed December 29, 2026:* it also adds an item for each [Item Held](agency-property.md#how-the-clearance-list-learns-what-someone-holds) in Core.
 
 **What's owed** waits for the shared Fees and Debts feature.
 
@@ -150,7 +150,7 @@ The [Performance design](performance.md) moves Misconduct's appeal table to the 
 
 ## Decisions
 
-Every decision is approved except 8, which is undecided. The columns still go to the maintainer for review before anything is built.
+Every decision is approved. The columns still go to the maintainer for review before anything is built.
 
 1. **Keep Separations and Retirement as two modules.** *Approved.*
 2. **Put placement priority in the foundation.** *Approved.*
@@ -159,4 +159,4 @@ Every decision is approved except 8, which is undecided. The columns still go to
 5. **Link each user to their contact in Core.** *Approved.* Learning, Performance and Retirement all need it.
 6. **Keep the exit survey apart from the separation,** even though nobody can then follow up on an answer. *Approved.* The promise matters more.
 7. **Use "Reduction In Force" for layoffs.** *Approved.* The library uses it. Washington says "layoff", so the description should too.
-8. **Decide how the clearance list learns what someone holds.** *Undecided.* It depends on whether Asset Management takes on the foundation, which is a question for the Property area.
+8. **Decide how the clearance list learns what someone holds.** *Settled December 29, 2026:* an [Item Held](agency-property.md#how-the-clearance-list-learns-what-someone-holds) record in Core. Asset Management stays off the foundation.
