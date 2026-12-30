@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Who owns a record](ownership.md) · [Build order](patterns-and-build-order.md#who-sees-shared-records) · [Oversight](oversight.md#who-sees-the-shared-records) · [The rule for people](people.md#a-bigger-question-who-can-read-contacts) · [Testing roles today](../building.md#testing-roles)
 
-**Written December 30, 2026,** and approved by the maintainer the same day. All 19 tests have run. The [results](#results) come first, and they leave [six new decisions](#decisions-from-the-results). The plan is below them.
+**Written December 30, 2026,** and approved by the maintainer the same day. All 19 tests have run. The [results](#results) come first, and the maintainer approved [six decisions from them](#decisions-from-the-results). The plan is below them.
 
 ## Results
 
@@ -64,12 +64,12 @@ Sharing a case back showed the requester every staff note under it, including no
 
 ## Decisions from the results
 
-1. **A flow adds each new owner to the case's team** and takes the last one off. We keep passing on the last owner's parts too. *Recommended.*
-2. **Create a team for each case that has records in another module,** such as an appeal. Other cases keep the automatic team, which has its list of people on the form. *Recommended.*
-3. **Share a request back only when it's safe:** the request is its own record, or the requester's role has no rights on the staff's tables. *Recommended.*
-4. **Let a record move to its new owner's office,** which is what Dataverse does unless it's changed. Follow-up across offices uses sharing. *Recommended.*
-5. **Leave contacts open to everyone for now,** and tell agencies how to split them. Two offices could still add the same person twice, and we haven't solved that. *Recommended.*
-6. **Fix the modules we've built** when building starts again. None of their flows adds a new owner to a case's team. *Recommended.*
+1. **A flow adds each new owner to the case's team** and takes the last one off. We keep passing on the last owner's parts too. *Approved.*
+2. **Create a team for each case that has records in another module,** such as an appeal. Other cases keep the automatic team, which has its list of people on the form. *Approved.*
+3. **Share a request back only when it's safe:** the request is its own record, or the requester's role has no rights on the staff's tables. *Approved.*
+4. **Let a record move to its new owner's office,** which is what Dataverse does unless it's changed. Follow-up across offices uses sharing. *Approved.*
+5. **Leave contacts open to everyone for now,** and tell agencies how to split them. Two offices could still add the same person twice, and we haven't solved that. *Approved.*
+6. **Fix the modules we've built** when building starts again. None of their flows adds a new owner to a case's team. *Approved.*
 
 ## The plan in short
 

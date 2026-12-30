@@ -71,7 +71,7 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 3. **A rule never checks the owner alone.** "Nobody approves their own" compares the approver with whoever did the work, since the owner can be changed first.
 4. **Every flow that creates a record sets its owner.** Otherwise the account the flow runs as owns it, and staff can't see it.
 5. **New work goes to a team, and a person picks it up.** A record is never left with someone who's gone.
-6. **When a case changes hands, the last owner's parts of it go too.** Parts other people own stay with them. Dataverse has [a setting for this](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/configure-entity-relationship-cascading-behavior), and 79 of our 85 sharing relationships don't pass on a new owner at all today.
+6. **When a case changes hands, the last owner's parts of it go too.** Parts other people own stay with them. A flow also adds the new owner to the case's team and takes the last one off, because otherwise [they can't open those parts](access-test.md#a-new-owner-cant-open-whats-already-in-the-case). Dataverse has [a setting for this](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/configure-entity-relationship-cascading-behavior), and 79 of our 85 sharing relationships don't pass on a new owner at all today.
 7. **Leave the setting that shares records with the last owner off.** It gives them every right, including delete.
 
 ## Every table that the agency should own
@@ -146,7 +146,7 @@ Every decision is approved.
 
 ## What hasn't been checked
 
-- **Handing over a case was tested on December 30, 2026.** Passing on the last owner's parts works, but the new owner still can't open parts that a colleague made. The [access test](access-test.md#a-new-owner-cant-open-whats-already-in-the-case) recommends adding them to the case's team too, which waits for the maintainer.
+- **Handing over a case was tested on December 30, 2026.** Passing on the last owner's parts works, but the new owner still can't open parts that a colleague made. The [access test](access-test.md#a-new-owner-cant-open-whats-already-in-the-case) shows that adding them to the case's team opens the rest, and that's approved.
 - **Teams.** A team needs a role of its own before it can own a record. Who sets up a team for each office, and how it matches our Organization Unit, isn't designed.
 - **Offices.** An agency with several business units has to decide whether a record's office follows its owner. That's the same open question as [Oversight's shared records](oversight.md#who-sees-the-shared-records).
 - **The lists.** I sorted them from what each design says a table holds. Each one gets a last look when its columns are written.
