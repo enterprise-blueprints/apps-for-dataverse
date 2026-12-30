@@ -1,0 +1,65 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.contact",
+  "module": "public-services/contact-center",
+  "entities": {
+    "Task": {
+      "tables": [
+        "appbase_actionitem"
+      ]
+    },
+    "Suggestion": {
+      "tables": []
+    },
+    "Retention": {
+      "tables": []
+    },
+    "Records search": {
+      "tables": []
+    },
+    "Public release": {
+      "tables": []
+    },
+    "Quality review": {
+      "tables": []
+    },
+    "Contact": {
+      "tables": [
+        "appbase_externalinteraction"
+      ],
+      "fields": {
+        "channel": "appbase_methodofcontact",
+        "receivedAt": "appbase_receiveddatetime"
+      }
+    },
+    "Queue": {
+      "tables": [
+        "queue"
+      ]
+    },
+    "Identity check": {
+      "tables": []
+    },
+    "Language service": {
+      "tables": []
+    },
+    "Callback": {
+      "tables": []
+    },
+    "Complaint": {
+      "tables": []
+    },
+    "Knowledge article": {
+      "tables": []
+    },
+    "Survey response": {
+      "tables": []
+    },
+    "Forecast": {
+      "tables": []
+    },
+    "Agent schedule": {
+      "tables": []
+    }
+  }
+}

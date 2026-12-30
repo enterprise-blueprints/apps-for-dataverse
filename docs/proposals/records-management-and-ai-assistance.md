@@ -2,7 +2,9 @@
 
 [Domain alignment](domain-alignment.md) · [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-**Proposed and approved December 29, 2026.** All eight decisions were approved as written. [Records Management](../../features/records-management/DESIGN.md) is built, with six flows instead of the five planned here, and its design notes describe it as it is now. Investigations, the Adjudication foundation, EEO and Misconduct are connected to it. AI Assistance isn't built yet.
+**Proposed and approved December 29, 2026.** All eight decisions were approved as written. [Records Management](../../features/records-management/DESIGN.md) is built, with six flows instead of the five planned here, and its design notes describe it as it is now. Investigations, the Adjudication foundation, EEO and Misconduct are connected to it. 
+
+**AI Assistance is on hold.** On December 29, 2026 the maintainer decided that Microsoft Agent 365 suits this kind of governance better. Agent 365 is a register and control plane for an organization's agents, including other vendors'. The AI Assistance design below stays for reference. If a module ever gets an agent of its own, come back to one question first: where to keep what a person decided about each suggestion on a case, which the library asks for.
 
 The [domain alignment](domain-alignment.md#3-shared-patterns) approved two new Shared features that every library domain uses: Records Management, for keeping, holding, searching and publishing records, and AI Assistance, for what AI agents suggest and what people decide about it. This proposal says what each one holds, column by column, how the modules connect to them, and what the library should change to match.
 

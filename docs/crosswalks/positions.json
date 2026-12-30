@@ -1,0 +1,110 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.positions",
+  "module": "workforce/positions",
+  "entities": {
+    "Task": {
+      "tables": [
+        "appbase_actionitem"
+      ]
+    },
+    "Message": {
+      "tables": []
+    },
+    "Suggestion": {
+      "tables": []
+    },
+    "Retention": {
+      "tables": []
+    },
+    "Records search": {
+      "tables": []
+    },
+    "Position": {
+      "tables": [
+        "appbase_position"
+      ],
+      "fields": {
+        "organization": "appbase_organizationunit",
+        "series": "appbase_jobseries",
+        "grade": "appbase_paygrade",
+        "releasedAt": "appbase_releasedforfillingdate",
+        "title": "appbase_name",
+        "descriptionId": null,
+        "payPlan": null,
+        "supervisorPositionId": "appbase_reportstoposition",
+        "fundingId": "appbase_fundingcode",
+        "fte": "appbase_fulltimeequivalent"
+      }
+    },
+    "Position description": {
+      "tables": [
+        "appbase_positiondescription"
+      ],
+      "fields": {
+        "supervisorCertifiedAt": null,
+        "classifierCertifiedAt": "appbase_approvaldate"
+      }
+    },
+    "Organization": {
+      "tables": [
+        "appbase_organizationunit"
+      ],
+      "fields": {
+        "parentId": "appbase_parentorganizationunit",
+        "effectiveAt": null,
+        "abolishedAt": null
+      }
+    },
+    "Employee": {
+      "tables": [
+        "contact"
+      ]
+    },
+    "Position request": {
+      "tables": []
+    },
+    "Structure review": {
+      "tables": []
+    },
+    "Funding check": {
+      "tables": []
+    },
+    "Staffing plan": {
+      "tables": []
+    },
+    "Plan line": {
+      "tables": []
+    },
+    "Vacancy review": {
+      "tables": []
+    },
+    "Position difference": {
+      "tables": []
+    },
+    "Quarterly report": {
+      "tables": []
+    },
+    "Classification action": {
+      "tables": []
+    },
+    "Duty statement": {
+      "tables": []
+    },
+    "Classification evaluation": {
+      "tables": []
+    },
+    "Risk designation": {
+      "tables": []
+    },
+    "Accuracy review": {
+      "tables": []
+    },
+    "Desk audit": {
+      "tables": []
+    },
+    "Classification appeal": {
+      "tables": []
+    }
+  }
+}

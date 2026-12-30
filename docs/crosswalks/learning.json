@@ -1,0 +1,115 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.learning",
+  "module": "workforce/learning",
+  "entities": {
+    "Message": {
+      "tables": []
+    },
+    "Suggestion": {
+      "tables": []
+    },
+    "Retention": {
+      "tables": []
+    },
+    "Records search": {
+      "tables": []
+    },
+    "Debt": {
+      "tables": []
+    },
+    "Course": {
+      "tables": [
+        "appbase_trainingcourse"
+      ],
+      "fields": {
+        "title": "appbase_name",
+        "hours": "appbase_durationhours",
+        "cost": "appbase_standardcost",
+        "deliveryType": "appbase_deliverymethod",
+        "trainingType": "appbase_coursetype",
+        "credits": "appbase_credithours",
+        "purpose": null
+      }
+    },
+    "Learning path": {
+      "tables": [
+        "appbase_learningpath",
+        "appbase_learningpathcourse"
+      ],
+      "fields": {
+        "title": "appbase_name",
+        "activities": "appbase_trainingcourse",
+        "order": "appbase_sequenceorder",
+        "required": "appbase_isrequired"
+      }
+    },
+    "Class session": {
+      "tables": [
+        "appbase_trainingsession"
+      ],
+      "fields": {
+        "seats": "appbase_maximumenrollment",
+        "registered": "appbase_currentenrollment",
+        "cancelledAt": "appbase_cancellationdate",
+        "waitlist": "appbase_waitlistcount"
+      }
+    },
+    "Training request": {
+      "tables": [
+        "appbase_trainingenrollment"
+      ],
+      "fields": {
+        "employee": "appbase_person",
+        "directCost": "appbase_tuitionamount",
+        "fundingSource": "appbase_fundingsource",
+        "supervisorDecision": "appbase_approvalstatus",
+        "supervisorDecidedAt": "appbase_approveddate",
+        "enrolledAt": "appbase_enrollmentdate",
+        "status": "appbase_enrollmentstatus",
+        "denialReason": null,
+        "purpose": null,
+        "travelCost": null
+      }
+    },
+    "Training completion": {
+      "tables": [
+        "appbase_trainingcompletion"
+      ],
+      "fields": {
+        "employee": "appbase_person",
+        "certificate": "appbase_certificatenumber",
+        "credits": "appbase_credithoursearned",
+        "actualCost": null
+      }
+    },
+    "Mandatory requirement": {
+      "tables": [
+        "appbase_qualificationrequirement",
+        "appbase_qualificationrequirementitem"
+      ],
+      "fields": {
+        "title": "appbase_name",
+        "authority": "appbase_legalauthority",
+        "courseId": "appbase_requiredtrainingcourse",
+        "interval": "appbase_validityperiodmonths",
+        "firstDueDays": "appbase_graceperioddays"
+      }
+    },
+    "Training needs assessment": {
+      "tables": []
+    },
+    "Development plan": {
+      "tables": []
+    },
+    "Training assignment": {
+      "tables": []
+    },
+    "Continued service agreement": {
+      "tables": []
+    },
+    "Program evaluation": {
+      "tables": []
+    }
+  }
+}

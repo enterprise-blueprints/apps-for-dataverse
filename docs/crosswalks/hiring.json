@@ -1,0 +1,186 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.hiring",
+  "module": "workforce/hiring",
+  "entities": {
+    "Task": {
+      "tables": [
+        "appbase_actionitem"
+      ]
+    },
+    "Message": {
+      "tables": []
+    },
+    "Suggestion": {
+      "tables": []
+    },
+    "Retention": {
+      "tables": []
+    },
+    "Records search": {
+      "tables": []
+    },
+    "Public release": {
+      "tables": []
+    },
+    "Contact": {
+      "tables": []
+    },
+    "Conflict declaration": {
+      "tables": []
+    },
+    "Position": {
+      "tables": [
+        "appbase_position"
+      ],
+      "fields": {
+        "grade": "appbase_paygrade",
+        "series": "appbase_jobseries",
+        "organization": "appbase_organizationunit",
+        "releasedAt": "appbase_releasedforfillingdate",
+        "payPlan": null,
+        "descriptionId": null,
+        "riskLevel": null
+      }
+    },
+    "Hiring request": {
+      "tables": [
+        "appbase_hrworkforcerequest"
+      ],
+      "fields": {
+        "office": "appbase_requestingorganizationunit",
+        "approvedAt": "appbase_approvaldate",
+        "fundingConfirmed": null
+      }
+    },
+    "Vacancy": {
+      "tables": [
+        "appbase_hrrequisition",
+        "appbase_hrrequisitionposting"
+      ],
+      "fields": {
+        "requestId": "appbase_workforcerequest",
+        "announcementNumber": "appbase_requisitionnumber",
+        "opensAt": "appbase_openingdate",
+        "closesAt": "appbase_closingdate",
+        "status": "appbase_stage",
+        "hiringPath": null
+      }
+    },
+    "Assessment plan": {
+      "tables": [
+        "appbase_hrrequisitionrequirement"
+      ],
+      "fields": {
+        "vacancyId": "appbase_hrrequisition",
+        "competencies": "appbase_competency"
+      }
+    },
+    "Applicant": {
+      "tables": [
+        "appbase_hrcandidate"
+      ],
+      "fields": {
+        "contact": "appbase_person",
+        "veteransPreference": "appbase_veteranstatus",
+        "name": "appbase_name"
+      }
+    },
+    "Application": {
+      "tables": [
+        "appbase_hrapplication"
+      ],
+      "fields": {
+        "vacancyId": "appbase_hrrequisition",
+        "applicantId": "appbase_hrcandidate",
+        "submittedAt": "appbase_applicationdate",
+        "documents": "appbase_resumedocument",
+        "status": "appbase_stage",
+        "reason": "appbase_disqualificationreason"
+      }
+    },
+    "Rating": {
+      "tables": [
+        "appbase_hrapplicationskillassessment",
+        "appbase_hrevaluation"
+      ],
+      "fields": {
+        "applicationId": "appbase_hrapplication",
+        "rater": "appbase_assessedby",
+        "ratedAt": "appbase_assessmentdate"
+      }
+    },
+    "Interview": {
+      "tables": [
+        "appbase_hrinterview"
+      ]
+    },
+    "Selection": {
+      "tables": [
+        "appbase_hrselectiondecision"
+      ],
+      "fields": {
+        "applicationId": "appbase_selectedapplication",
+        "decidedBy": "appbase_hiringmanager",
+        "decidedAt": "appbase_decisiondate"
+      }
+    },
+    "Offer": {
+      "tables": [
+        "appbase_hroffer"
+      ],
+      "fields": {
+        "acceptedAt": "appbase_finalacceptancedate",
+        "startDate": "appbase_actualstartdate",
+        "kind": null
+      }
+    },
+    "Pre-employment check": {
+      "tables": [
+        "appbase_hrprehirerequirement"
+      ],
+      "fields": {
+        "kind": "appbase_requirementtype",
+        "status": "appbase_completionstatus",
+        "startedAt": "appbase_initiateddate",
+        "clearedAt": "appbase_completeddate"
+      }
+    },
+    "Priority claim": {
+      "tables": []
+    },
+    "Certificate": {
+      "tables": []
+    },
+    "Certificate share": {
+      "tables": []
+    },
+    "Pass-over request": {
+      "tables": []
+    },
+    "Reference": {
+      "tables": []
+    },
+    "Selection review": {
+      "tables": []
+    },
+    "Suitability decision": {
+      "tables": []
+    },
+    "Onboarding": {
+      "tables": []
+    },
+    "Employment eligibility verification": {
+      "tables": []
+    },
+    "PIV credential": {
+      "tables": []
+    },
+    "Applicant flow request": {
+      "tables": []
+    },
+    "Demographic survey": {
+      "tables": []
+    }
+  }
+}

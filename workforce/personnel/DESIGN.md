@@ -27,4 +27,4 @@ The Personnel app shows personnel actions, assignments, accommodation requests, 
 
 ## Later rounds
 
-The library's incentive awards, within-grade increases and the personnel record come in the module's crosswalk round, each requesting personnel actions through the foundation.
+The library's incentive awards, within-grade increases and the personnel record come in later rounds, which the [crosswalk](../../docs/crosswalks/personnel.md) sets out, each requesting personnel actions through the foundation.

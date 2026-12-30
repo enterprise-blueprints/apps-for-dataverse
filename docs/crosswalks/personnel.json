@@ -1,0 +1,92 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.personnel",
+  "module": "workforce/personnel",
+  "entities": {
+    "Task": {
+      "tables": [
+        "appbase_actionitem"
+      ]
+    },
+    "Message": {
+      "tables": []
+    },
+    "Suggestion": {
+      "tables": []
+    },
+    "Retention": {
+      "tables": []
+    },
+    "Records search": {
+      "tables": []
+    },
+    "Debt": {
+      "tables": []
+    },
+    "Accommodation request": {
+      "tables": [
+        "appbase_personnelaccommodationrequest"
+      ],
+      "fields": {
+        "employee": "appbase_person",
+        "firstRequestedAt": "appbase_requestdate",
+        "decision": "appbase_approvalstatus",
+        "decidedAt": "appbase_approvaldate",
+        "providedAt": "appbase_implementationdate",
+        "accommodation": "appbase_approvedaccommodation"
+      }
+    },
+    "Telework agreement": {
+      "tables": [
+        "appbase_personnelteleworkagreement"
+      ],
+      "fields": {
+        "employee": "appbase_person",
+        "arrangement": "appbase_teleworktype",
+        "signedAt": "appbase_agreementdate",
+        "endedAt": "appbase_enddate"
+      }
+    },
+    "Leave donation": {
+      "tables": [
+        "appbase_personnelleavedonation"
+      ],
+      "fields": {
+        "requestedAt": "appbase_donationdate",
+        "transferredAt": "appbase_processeddate"
+      }
+    },
+    "Personnel action": {
+      "tables": [
+        "appbase_personnelaction"
+      ],
+      "fields": {
+        "natureOfAction": "appbase_actiontype",
+        "authority": "appbase_legalauthority",
+        "status": "appbase_actionstatus",
+        "source": "appbase_actionsource"
+      }
+    },
+    "Medical documentation": {
+      "tables": []
+    },
+    "Award": {
+      "tables": []
+    },
+    "Incentive": {
+      "tables": []
+    },
+    "Within-grade increase": {
+      "tables": []
+    },
+    "Temporary assignment": {
+      "tables": []
+    },
+    "Leave transfer case": {
+      "tables": []
+    },
+    "Family and medical leave case": {
+      "tables": []
+    }
+  }
+}

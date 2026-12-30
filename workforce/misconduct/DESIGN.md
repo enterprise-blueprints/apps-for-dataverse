@@ -73,4 +73,3 @@ A lookup shows a record's name even to people who can't open it. The lookups thi
 ## Later rounds
 
 - Leave placements, discipline settlements and resignation notes, which each have detailed legal limits of their own.
-- AI suggestions, with the Shared feature that will hold them.

@@ -1,0 +1,174 @@
+# Crosswalk: Federal hiring
+
+[Backlog](../backlog.md) · [Library domain](https://enterprise-blueprints.github.io/#hiring) · [Module](../../workforce/hiring)
+
+**December 29, 2026** · Library domain `us.federal.hiring`, release 0.19.0-draft.1 · Module `appbase_hiring` 1.2.1.0
+
+This crosswalk compares the data model in the library's Federal hiring domain with the tables in the Hiring module. The [generated comparison](#appendix-generated-comparison) at the end lists the facts; the sections above it record what they mean and what to do about them.
+
+Of the domain's 22 own records, 10 have a table. The module covers an ordinary hire from request to offer. It lacks what makes a hire a public sector one: categories and certificates, veterans' preference, conflict checks for raters, suitability and onboarding.
+
+## Records that match
+
+"Fit" says how closely the table covers the library's record. **Close** means the purpose and most fields match. **Partial** means the purpose matches but important fields or rules are missing.
+
+| Library entity | Table | Fit | Differences |
+| --- | --- | --- | --- |
+| Position | Position, in the Workforce foundation | Close | Pay plan and risk level have no columns. See the [Positions crosswalk](positions.md). |
+| Hiring request | HR Workforce Request | Close | Confirmation that funds are available has no column. Funding Source is free text. |
+| Vacancy | HR Requisition, HR Requisition Posting | Partial | The library has one record for the announcement. The module splits the job from each place it's posted. Neither says who may apply, such as the public, current employees or veterans. |
+| Assessment plan | HR Requisition Requirement | Partial | The module lists requirements and their weights. There's no plan as a whole, with its hurdles, quality categories, ranking method, cutoff and approval. |
+| Applicant | HR Candidate | Partial | Points to a contact, but also keeps its own name, email, phone and address. Veteran Status is yes or no, with no kind of preference and no proof. |
+| Application | HR Application | Partial | Qualified, referred and hired aren't states. Its two status columns, Stage and Decision Status, follow private sector steps. Quality category and consent to share aren't there. |
+| Rating | HR Application Skill Assessment, HR Evaluation | Partial | Two tables hold a score for one competency, and a third, HR Application Evaluation, holds the overall one. None requires the rater to declare conflicts first. |
+| Interview | HR Interview | Partial | The panel is free text. The question set, scores and accommodation have no columns. |
+| Selection | HR Selection Decision | Partial | Has approvals by the hiring manager, HR and an executive. It isn't tied to a certificate. |
+| Offer | HR Offer | Close | Tentative and final offers aren't told apart. The module adds expiry, declining and negotiation. |
+| Pre-employment check | HR Pre-Hire Requirement | Close | Every field matches. The module adds the vendor, the cost and whether the check blocks the start date. |
+
+## In the library, not in the module
+
+Nothing here is approved or built. The rounds are suggestions.
+
+| Library entity | What it is | Suggested round |
+| --- | --- | --- |
+| Certificate | The list of candidates referred to the hiring manager | First |
+| Conflict declaration | A rater's statement of any conflict, before rating. It's built in Core and needs a lookup from Hiring. | First |
+| Priority claim | A claim to be considered first, such as by a displaced employee | First |
+| Selection review | A committee's review of a selection before the offer | First |
+| Reference | What one reference said | First |
+| Suitability decision | Whether an applicant's conduct makes them fit for the job | Second |
+| Onboarding, Employment eligibility verification, PIV credential | The first day, the Form I-9 and the ID card | Second |
+| Pass-over request | The agency's request to pass over a veteran with preference | Second, for federal agencies and states with similar rules |
+| Certificate share | Letting another office hire from the same list | Second |
+| Demographic survey, Applicant flow request | Voluntary survey answers, kept away from the people who decide | Later. They need strict access rules of their own. |
+| Public release | The public copy of the announcement or its results | With Records Management's Public Release |
+| Retention, Records search | How long files are kept, and searches of them | Connect them to [Records Management](../../features/records-management/DESIGN.md), as Investigations, Adjudication, EEO and Misconduct already are. |
+| Task, Message | Staff tasks and letters | Core's Action Item, and Dataverse's Email and Letter activities. |
+| Contact | Questions from applicants | Waits for the shared Public Contact feature |
+| Suggestion | An AI agent's suggestion | On hold. Microsoft Agent 365 governs the agents, and no module has one of its own yet. |
+
+## In the module, not in the library
+
+- **Offer details:** when an offer expires, why it was declined, and what was negotiated. The library's offer has none of these, though a declined offer changes what happens next.
+- **A posting for each channel,** with its dates and address.
+- **What a job requires,** as records with a weight, a level and whether each is required or preferred.
+- **HR Application Evaluation** is a third place to score an application. It should be merged, not offered to the library.
+
+## Decisions this crosswalk raises
+
+New tables and columns come to the maintainer as a proposal before they're built.
+
+1. **Rework the applicant and the application.** Move HR Candidate's name, email, phone and address to Contact, and give the application one status with the library's states. *Recommended: yes, first, because later records build on it.*
+2. **Merge the three scoring tables into one rating,** for one rater, competency and application, that requires a conflict declaration. *Recommended: yes.*
+3. **Add certificates and quality categories,** named so state and local offices can use them too. Many call the same thing an eligible list. *Recommended: yes, in the first round.*
+4. **Keep the requisition and its postings as two tables.** *Recommended: yes, and offer the split to the library.*
+5. **Drop the "HR" from table names,** as Appeals and EEO did when they were rebuilt. *Recommended: yes, while nothing is in use.*
+
+## Not compared yet
+
+- The library's requirements and their acceptance criteria.
+- Choice values beyond the status fields.
+- The library's components and how the module's forms, views and app map to them.
+
+<!-- crosswalk:begin -->
+
+## Appendix: generated comparison
+
+Generated by `.scripts/crosswalk.py` from library domain `us.federal.hiring` release 0.19.0-draft.1 and module `appbase_hiring` 1.2.1.0. Don't edit this part: confirm or correct a match in [hiring.json](hiring.json) and run `python .scripts/crosswalk.py hiring` again.
+
+The library describes 31 entities, 9 of them from its shared patterns, with 2 lifecycles and 34 requirements. The module has 13 tables. 12 entities have a matching table: 12 confirmed in the .json file and 0 suggested from names and columns.
+
+A field is found by a pin in the .json file, by a lookup to the table that matches the entity it names, or by its name. "~" marks a name that is only similar.
+
+### Entities with a matching table
+
+| Library entity | Module table | Match | Fields found | Library fields not found |
+| --- | --- | --- | --- | --- |
+| Hiring request | HR Workforce Request | confirmed | office → Requesting Organization Unit; positionId → Position; fundingConfirmed → (no column, confirmed); requestedBy → Requested By; approvedAt → Approval Date | – |
+| Vacancy | HR Requisition, HR Requisition Posting | confirmed | requestId → Workforce Request; announcementNumber → Requisition Number; hiringPath → (no column, confirmed); opensAt → Opening Date; closesAt → Closing Date; status → Stage | historyException |
+| Assessment plan | HR Requisition Requirement | confirmed | vacancyId → HR Requisition; competencies → Competency | questions, categories, approvedBy, hurdles, rankingMethod, referralCutoff, questionnaireException |
+| Applicant | HR Candidate | confirmed | name → Name; contact → Person; veteransPreference → Veteran Status | loginRef, preferenceProof |
+| Application | HR Application | confirmed | vacancyId → HR Requisition; applicantId → HR Candidate; submittedAt → Application Date; documents → Resume Document; eligibility → Eligibility Status ~; reason → Disqualification Reason; status → Stage | answers, hurdleReached, category, certificateId, essayAnswers, shareConsent, heardFrom |
+| Rating | HR Application Skill Assessment, HR Evaluation | confirmed | applicationId → HR Application; competency → Competency; score → Score; rater → Assessed By; ratedAt → Assessment Date | declarationId |
+| Interview | HR Interview | confirmed | applicationId → HR Application; scheduledAt → Scheduled Date Time; panel → Interview Panel ~ | questionSet, scores, accommodation |
+| Selection | HR Selection Decision | confirmed | applicationId → Selected Application; decidedBy → Hiring Manager; decidedAt → Decision Date | certificateId, passoverId |
+| Offer | HR Offer | confirmed | applicationId → HR Application; kind → (no column, confirmed); grade → Pay Grade ~; salary → Offered Salary ~; startDate → Actual Start Date; sentAt → Offer Sent Date ~; acceptedAt → Final Acceptance Date | step, backgroundFormsOpenedAt |
+| Pre-employment check | HR Pre-Hire Requirement | confirmed | offerId → HR Offer; kind → Requirement Type; status → Completion Status; startedAt → Initiated Date; clearedAt → Completed Date | – |
+
+### Shared records
+
+These entities come from the library's shared patterns, which most domains use. They may belong in Core or a Shared feature rather than the module.
+
+| Library entity | Module table | Match | Fields found | Library fields not found |
+| --- | --- | --- | --- | --- |
+| Position | Position (Workforce Foundation) | confirmed | positionNumber → Position Number; organization → Organization Unit; series → Job Series; payPlan → (no column, confirmed); grade → Pay Grade; status → Position Status; descriptionId → (no column, confirmed); riskLevel → (no column, confirmed); releasedAt → Released For Filling Date | title |
+| Task | Action Item (Core) | confirmed | dueAt → Due Date | requestId, kind, ownerId, state, remindedAt, completedAt |
+
+No table: Public release (Public release); Conflict declaration (Conflicts of interest); Message (Letters); Contact (Public contact); Suggestion (AI assistance); Retention (Records retention); Records search (Records searches and holds).
+
+### Library entities with no table
+
+"Confirmed" means the .json file records that the module has no table for it; the others have no table the script could suggest.
+
+| Library entity | Fields | Note |
+| --- | --- | --- |
+| Priority claim | applicationId, program, proof, lastGrade, commutingArea, wellQualified, reason, secondReviewer, secondReviewedAt, result, noticeSentAt | confirmed |
+| Certificate | vacancyId, issuedAt, issuedTo, returnedAt, amends, auditResult | confirmed |
+| Certificate share | certificateId, direction, office, sharedAt, expiresAt, jobAnalysisChecked, candidatesNotifiedAt, employeesNotifiedAt, selections | confirmed |
+| Pass-over request | certificateId, applicationId, reasons, decidedBy, veteranNotifiedAt, responseDueAt, response, sentToOpmAt, decision, decidedAt | confirmed |
+| Reference | applicationId, name, relationship, consentAt, requestedAt, answers, recordedBy, recordedAt | confirmed |
+| Selection review | selectionId, sentAt, exception, decision, reason, decidedBy, decidedAt | confirmed |
+| Suitability decision | offerId, checkId, riskLevel, decision, basis, noticeSentAt, answeredAt, decidedAt, reportedAt, proposedBy, decidedBy, opmReferredAt, opmReferralReason, appealedAt, appealResponseDueAt, appealResult | confirmed |
+| Onboarding | offerId, formsComplete, sentToPayrollAt, enteredOnDutyAt, oathAt, affidavitsSignedAt, equipmentReadyAt, accountsReadyAt, workspaceReadyAt, readyOnFirstDay | confirmed |
+| Employment eligibility verification | onboardingId, section1At, documents, examinedBy, section2At, caseNumber, caseCreatedAt, delayReason, result, mismatchNoticeAt, employeeDecision, referredAt, closedAt, status | confirmed |
+| PIV credential | onboardingId, sponsoredAt, identityDocuments, enrolledAt, fingerprintsAdjudicatedAt, investigationStartedAt, authorizedAt, issuedAt, expiresAt, status | confirmed |
+| Applicant flow request | purpose, authority, scope, requestedBy, requestedAt, opmDecision, receivedAt, deleteAfter | confirmed |
+| Demographic survey | applicationId, sex, ethnicity, race, disability, flowRequestId, answeredAt | confirmed |
+
+### Module columns with no library field
+
+Columns of the matched tables that no library field found. Some are the module's additions, some hold a library field under a name too different to match, which a pin in the .json file fixes.
+
+| Module table | Columns |
+| --- | --- |
+| Position (Workforce Foundation) | Abolished Date, Bargaining Unit, Career Ladder Grade, Description, Employment Type, Established Date, Full Time Equivalent, Funding Code, Grade Rank, Job Classification, Location, Management, Personnel Type, Position Designation, Program, Reports To Position, Required Clearance Level, Requires Clearance, Supervisory |
+| HR Workforce Request | Approved By, Business Justification, Decision Status, Description, Employment Type, Estimated Annual Cost, Estimated Annual Cost (Base), Funding Source, Is New Position, Job Series, Pay Grade, Position Count, Position Title, Priority, Proposed Start Date, Related Requisition, Replaces Person, Request Number, Request Type, Requested Date, Stage |
+| HR Requisition | Approval Date, Approved By, Decision Status, Description, Employment Type, Funding Source, Hiring Manager, Hiring Organization Unit, Internal Only, Is Open Until Filled, Is Remote Eligible, Job Description, Job Series, Key Responsibilities, Legal Authority, Number of Openings, Pay Grade, Position, Position Designation, Position Title, Posting Required, Priority, Recruiter, Required Security Clearance, Salary Range Maximum, Salary Range Maximum (Base), Salary Range Minimum, Salary Range Minimum (Base), Target Start Date, Total Applications Received, Total Qualified Applications, Work Location |
+| HR Requisition Posting | Application Count, Application Instructions, External URL, HR Requisition, Job Description, Job Summary, Job Title, Posted By, Posted Date, Posting Channel, Posting End Date, Posting Start Date, Publication Status, Stage, View Count |
+| Action Item (Core) | (Deprecated) Process Stage, (Deprecated) Traversed Path, Activity Additional Parameters, Activity Type, Actual Duration, Actual End, Actual Start, BCC, Category, CC, Customers, Date Delivery Last Attempted, Date Sent, Delay activity processing until, Delivery Priority, Description, Exchange Item ID, Exchange WebLink, From, Is Billed, Is Private, Is Regular Activity, Is Workflow Created, Last On Hold Time, Last SLA applied, Left Voice Mail, On Hold Time (Minutes), Optional Attendees, Organizer, Outsource Vendors, Parent Action Item, Priority, Process, Recurring Instance Type, Regarding, Required Attendees, Resources, Scheduled Duration, Sender's Mailbox, Series Id, SLA, Social Channel, Sort Date, Start Date, To, Virtual Regarding ID, Virtual Regarding Type |
+| HR Requisition Requirement | Credential, Description, Evaluation Criteria, Is Preferred, Is Required, Minimum Years Experience, Required Proficiency Level, Requirement Category, Requirement Type, Weight |
+| HR Candidate | Address, Candidate Number, Candidate Source, City, Country, Current Employer, Current Job Title, Description, Email, Expected Salary, Expected Salary (Base), First Name, Highest Education Level, Is Internal, Last Name, LinkedIn Profile, Mobile Phone, Opt In Communications, Phone, Portfolio URL, Postal Code, Privacy Consent, Referral Source, Referred By, Requires Sponsorship, Resume Document, Stage, State or Province, Total Applications, Willing to Relocate, Years of Experience |
+| HR Application | Application Number, Application Source, Cover Letter, Decision Status, Description, HR Requisition Posting, Is Internal, Last Activity Date, Minimum Qualifications Met, Stage Updated Date, Total Interviews, Total Score, Veteran Preference Claimed |
+| HR Application Skill Assessment | Comments, Completion Status, Evidence, HR Requisition Requirement, Proficiency Level, Weight, Weighted Score |
+| HR Evaluation | Comments, Competency, Evaluation Category, Evaluation Date, Evaluator, HR Application, HR Interview, Rating, Score, Supporting Evidence |
+| HR Interview | Application Stage, Attendance Status, Concerns Raised, Conducted Date Time, Duration (Minutes), Follow Up Notes, Follow Up Required, HR Requisition, Interview Location, Interview Notes, Interview Type, Overall Impression, Primary Interviewer, Recommend for Hire, Stage, Strengths Observed, Virtual Meeting URL |
+| HR Selection Decision | Decision Number, Decision Status, Description, Executive Approval, Executive Approval Date, Executive Approval Required, Executive Approver, Formal Decision, Hiring Manager Approval, Hiring Manager Approval Date, HR Approval, HR Approval Date, HR Approver, HR Requisition, Legal Authority, Offer Date, Offer Extended, Related Offer, Selected Candidate, Selection Ranking, Selection Rationale, Stage |
+| HR Offer | Benefits Summary, Candidate Response, Contingencies, Decision Status, Decline Reason, Employment Terms, Employment Type, Extended By, HR Candidate, HR Selection Decision, Negotiation Notes, Negotiation Requested, Offer Date, Offer Document, Offer Expiration Date, Offer Number, Offered Salary (Base), Organization Unit, Other Compensation, Position Title, Proposed Start Date, Relocation Allowance, Relocation Allowance (Base), Response Received Date, Salary Frequency, Sign On Bonus, Sign On Bonus (Base), Stage, Work Location |
+| HR Pre-Hire Requirement | Assigned To, Cost, Cost (Base), Description, HR Candidate, Is Blocking, Required By Date, Result, Result Details, Supporting Document, Vendor |
+
+### Module tables with no library entity
+
+| Module table | Columns | Description |
+| --- | --- | --- |
+| HR Application Evaluation (`appbase_hrapplicationevaluation`) | 13 |  |
+
+### Relationships
+
+Of the library's 11 relationships between two matched entities, the module has 10 as lookups, 0 as lookups the other way round, and lacks 1.
+
+| Library relationship | In the module |
+| --- | --- |
+| Task → Hiring request (`requestId`) | missing: Action Item (Core) has no lookup to HR Workforce Request |
+
+### Lifecycles
+
+**Application**: Received, Qualified, Not qualified, Referred, Not referred, Selected, Not selected, Hired, Withdrawn.
+
+- HR Application, Decision Status: has Referred = Deferred; lacks Received, Qualified, Not qualified, Not referred, Selected, Not selected, Hired, Withdrawn; adds Pending, Approved, Rejected, Canceled.
+
+**Employment eligibility verification**: Started, Documents examined, Case created, Mismatch, Referred, Authorized, Final nonconfirmation.
+
+No table matches this lifecycle's entity.
+
+<!-- crosswalk:end -->

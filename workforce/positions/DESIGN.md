@@ -24,4 +24,4 @@ The Positions app shows positions, position descriptions, assignments and job cl
 
 ## Later rounds
 
-The library's position request, classification action, desk audit and classification appeal come in the module's crosswalk round. A processed classification action that changes a position's grade will request a personnel action, following the foundation's handoff.
+The library's position request, classification action, desk audit and classification appeal come in later rounds, which the [crosswalk](../../docs/crosswalks/positions.md) sets out. A processed classification action that changes a position's grade will request a personnel action, following the foundation's handoff.

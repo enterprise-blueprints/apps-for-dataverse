@@ -33,7 +33,7 @@ This crosswalk compares the data model in the library's Federal EEO complaints d
 | Conflict declaration | Built, in Core. The module adds a lookup to the complaint. |
 | Task, Message | Core's Action Item, and Dataverse's Email and Letter activities. |
 | Retention, Records search | Built, in [Records Management](../../features/records-management/DESIGN.md). The module adds lookups to a complaint or request, hidden from people who don't work these cases, and flows that start retention when one closes. |
-| Suggestion | AI Assistance, the Shared feature that will hold it. |
+| Suggestion | On hold. Microsoft Agent 365 governs the agents, and no module has one of its own yet. |
 
 ## In the module, not in the library
 

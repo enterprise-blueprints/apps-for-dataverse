@@ -104,7 +104,7 @@ The Workforce foundation unlocks 9 of the library's 21 domains, and most handoff
 1. **Conventions and folders.** Add the two handoff conventions, move the area folders and remove the five empty or broken solutions.
 2. **Workforce foundation,** with Position and the personnel action, then split HR Administration into Positions and Personnel.
 3. **EEO and Misconduct,** split from Dispute Resolution, on the Workforce foundation.
-4. **Records Management and AI Assistance,** which every domain uses. Investigations' retention and search items follow.
+4. **Records Management and AI Assistance,** which every domain uses. *Records Management is built. AI Assistance is on hold; see its [proposal](records-management-and-ai-assistance.md).* Investigations' retention and search items follow.
 5. **Oversight foundation,** moving Investigations' shared records down, then Audits.
 6. **Financial foundation** and the split of Financial Management, then Grants.
 7. **The rest:** Public Contact and Fees and Debts as their first users need them, then Public Records, Public Benefits, Civil Rights, Retirement, Separations, Performance and Learning's rework.
