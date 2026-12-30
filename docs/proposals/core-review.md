@@ -123,7 +123,7 @@ One piece of work can have several errors, and the library sends each one that a
 
 ## Decisions
 
-The maintainer agreed to all 11 as recommended on December 30, 2026, and asked for a closer look at the general rule for people.
+The maintainer agreed to all 11 as recommended on December 30, 2026, and asked for a closer look at the [general rule for people](people.md).
 
 1. **Keep the 22 approved tables in Core,** and don't split it. *Approved.*
 2. **Link users to contacts in step 1,** and build Emergency in step 4. *Approved.*
