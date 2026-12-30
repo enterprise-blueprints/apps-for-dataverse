@@ -21,7 +21,7 @@ The backlog has 15 rows. Sorted by what people do, they're four different jobs:
 | Job | Areas | Sign in? |
 | --- | --- | --- |
 | **Read** what's public | Boards' agendas and minutes, released records, goals and results, audit recommendations, policies, license lookup, surplus property, shelters, systems that use AI | No |
-| **Send** something once | A records request, a letter to an official, a claim, a report of damage or danger, an offer to volunteer | No, but give a number to check later |
+| **Send** something once | A records request, a letter to an official, a claim, a report of damage or danger, an offer to volunteer | No, but give a number, and email the status when asked |
 | **Follow** your own things | Permits and licenses, a records request, surplus you asked for, your own IT requests | Yes |
 | **Work** with the agency | Contractors updating security weaknesses or confirming equipment, representatives in an EEO complaint, board members, officials filing disclosures | Yes, by invitation |
 
@@ -104,7 +104,7 @@ The backlog has 15 rows. Sorted by what people do, they're four different jobs:
 | 5 | **The staff site:** your requests, policies and access | IT services. It's a second website, because staff and the public shouldn't share one. |
 | 6 | The rest, when an agency asks | Their modules |
 
-**The Public Records design has a gap.** It never says what the requester sees. Before step 2, it needs the number, the public wording for each status and the estimated date.
+**The Public Records design had a gap:** it never said what the requester sees. *Changed December 30, 2026:* a [proposal](public-services.md#what-the-requester-sees) covers it and waits for the maintainer.
 
 ## Rules to build in
 

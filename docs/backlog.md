@@ -135,7 +135,7 @@ What the designs say the public needs so far:
 | Boards | See agendas, minutes and members; apply for a seat; sign up to speak | [Boards](proposals/boards-and-commissions.md#what-agencies-ask-for) |
 | Ethics | File and publish reports, if it serves a statewide commission. That's still open. | [Oversight](proposals/oversight.md) |
 | EEO | Show representatives and responsible officials only what's sent to them | [EEO and Misconduct](proposals/eeo-and-misconduct.md) |
-| Public records | Ask for records, follow a request, read what's been released. The design doesn't cover this yet. | [Public services](proposals/public-services.md) |
+| Public records | Ask for records, follow a request, read what's been released. [What the requester sees](proposals/public-services.md#what-the-requester-sees) waits for the maintainer. | [Public services](proposals/public-services.md) |
 | Correspondence and Legal | Write to an official and follow the reply; file a claim against the agency | [Correspondence and Legal matters](proposals/correspondence-and-legal-matters.md) |
 | Agency property | Browse surplus and ask for items; let contractors confirm what they hold | [Agency property](proposals/agency-property.md) |
 | Emergency management | Report damage, find a shelter, offer to volunteer, follow what's been fixed since the last disaster | [Emergency management](proposals/emergency-management.md) |

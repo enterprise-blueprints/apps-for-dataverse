@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · [Contact center crosswalk](../crosswalks/contact-center.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. [What the requester sees](#what-the-requester-sees) was added on December 30, 2026, and its decisions, 13 to 18, wait for the maintainer. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
 
 ## In short
 
@@ -138,6 +138,76 @@ Regulatory, Financial, Oversight and Workforce designs already plan to use this 
 
 **It marks what to withhold, and doesn't black it out.** Redacting a file needs a specialized tool. The module keeps the list of what was withheld and the finished copy.
 
+### What the requester sees
+
+**Written December 30, 2026. The maintainer hasn't approved this part yet.** The [portals proposal](portals.md#what-order) starts with Public Records, and this design never said what the person asking would see. Most of it applies without a website too, because the same facts go out by email, by mail and over the phone.
+
+**What the rules ask for:**
+
+| Topic | Rule |
+| --- | --- |
+| A number | Federal agencies [give one](https://www.law.cornell.edu/uscode/text/5/552) to every request that will take over ten days. The Justice Department also [repeats what was asked for](https://www.law.cornell.edu/cfr/text/28/16.6), so people can tell their requests apart. |
+| Status | Federal agencies offer it by phone or online, with the date the request arrived and an estimated finish date |
+| The estimate | California gives [an estimated date](https://california.public.law/codes/government_code_section_7922.535) for the records. Washington's has to be reasonable, and [its guidance](https://app.leg.wa.gov/WAC/default.aspx?cite=44-14-04003) says not to send everyone the same one. |
+| A refusal | It says why, and how to challenge it |
+
+**The estimate is where agencies fall short.** The federal records ombudsman [checked 21 agency websites](https://www.archives.gov/files/ogis/documents/2026-website-assessment-report.pdf) in March 2026. Only nine clearly explained how to get both a status and an estimated date. Another eight sent people to portals the reviewers couldn't fully open, so the real number may be better.
+
+#### One status, in two wordings
+
+Staff and requesters share one status. The website and the letters hold the public words, so they can be translated without touching the module.
+
+| Staff see | The requester reads | What they can do |
+| --- | --- | --- |
+| Received | We have your request. | Add details, or withdraw it |
+| Waiting for Answer | We need your answer by this date. | Answer the question |
+| Waiting for Payment | We need a payment, or your OK on the cost, by this date. | Agree, pay, ask for a waiver, or ask for less |
+| Searching | We're looking for the records. | |
+| Reviewing | We're checking what we can release. | |
+| Answered | Here's our answer. | Collect the records, or challenge it by this date |
+| Under Appeal | Someone else is looking at our answer. | |
+| Closed | This request is closed, and here's why. | Ask us to reopen it |
+
+**Every status also shows** the number, what they asked for, the date it arrived, the legal due date, the estimated finish date, and who to ask. Records that are ready appear as a list of their own, because one part can be ready while the search goes on.
+
+**The legal due date and the estimate are different dates.** The estimate is a person's judgment. The module can suggest one from how long recent requests on the same track took. When it moves, staff give a reason and the requester is told.
+
+#### One more table: Request Message
+
+The design has nowhere to keep what was said to the requester. The library does: its Message, and the offer and new date on its Extension. One table here can do both jobs.
+
+| It holds | Details |
+| --- | --- |
+| What it is | Acknowledgment, question, cost estimate, new date, records ready, answer, or something the requester sent |
+| The words | Exactly as sent, with the date and how it went out |
+| A reply | When it's due, what the requester said, and when |
+| A new date | The new estimate and the reason for it |
+
+- **A question can open a pause.** The pause keeps the dates that count, and the message keeps the words. Washington's law asks for a new estimate instead, so not every question opens one.
+- **The requester reads the messages as a history.** Staff notes stay on the timeline, which the website never shows.
+- **It isn't Public Contact.** That feature logs calls and visits on any subject, and it comes later in the build order.
+
+The request itself gains an estimated finish date, a short public description, and how the person wants to be reached.
+
+#### Following a request without an account
+
+**This would clash with a rule for portals.** Nobody can read Dataverse without signing in, so a page can't look up a number and show the status.
+
+**So the answer goes by email.** Someone types their number and email address. If both match a request, the status goes to the address already on file. The page says the same thing either way, so nobody can use it to find out who asked for what. People without email can call.
+
+People who sign in see all their requests in one place. An account is never required to ask.
+
+#### What never shows
+
+1. **An exclusion.** Federal law lets an agency treat a few law enforcement records as if they don't exist. Nothing the requester sees can hint at one: not a status, a delay or a count. So the website never shows how many records were found. The answer still says how much was withheld under an exemption, as federal law asks. The Justice Department tells offices that hold criminal law enforcement records to put [the same notice](https://www.justice.gov/oip/blog/foia-guidance-6) in every answer.
+2. **Staff notes,** including the harm a specialist expects from a release. The requester sees the exemption and the reason written for them.
+3. **What another agency or a business said** when asked for its view.
+4. **Anyone else's request.** San Mateo County's transit district [shows requests to everyone](https://samtrans.nextrequest.com/faqs) and warns people to leave out birth dates. I'd keep each request private, and publish a list instead.
+
+**The list is a published copy,** approved like any other public release. The federal ombudsman suggests 13 facts for each request, and one is the requester's name, except when people ask for their own records. Leave names out unless the agency decides otherwise.
+
+**Don't collect identity documents through the website.** In 2024, a researcher found [flaws in GovQA](https://www.nextgov.com/cybersecurity/2024/03/flaws-public-records-management-tool-could-let-hackers-nab-sensitive-data-linked-requests/394755/), a widely used request tool, that could have exposed files people uploaded to prove who they were. Its owner said nobody broke in. Staff can check identity another way, then record only that they did.
+
 ## Public Benefits
 
 **The decision to decide each issue separately holds up.** For a veteran, an issue is a condition. For a family, it's a program: one application can ask for food and cash assistance, each with its own deadline and answer.
@@ -254,13 +324,14 @@ Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **
 | Civil rights | Let a case have several parties | A case has one field for each side. |
 | Public records | Use the records search for the locations, terms and result, and drop them from the task | Two records hold the same facts. |
 | Public records | Add the exemption list and release in parts | States have their own exemptions, and Washington ends a request when a part isn't collected. |
+| Public records | Put the estimated finish date on the request, and say how someone without an account follows one | The date is only on a contact and an extension. The library says nobody needs an account to ask, and not how they check. |
 | Public records | Remove a sentence that appears three times | "How it varies" repeats its last sentence on the public site. |
 | Every domain with an appeal | Share one appeal record | Workforce, Regulatory and Public services need the same facts. |
 | Fees and debts patterns | Join them, with entries, a repayment plan and a waiver request | Overpayments and records fees use the same ones. |
 
 ## Decisions
 
-Every decision is approved except 12, which is undecided. The columns still go to the maintainer for review before anything is built.
+Decisions 1 to 11 are approved, 12 is undecided, and 13 to 18 wait for the maintainer. The columns still go to the maintainer for review before anything is built.
 
 1. **Put one Decision Appeal in Core,** in place of the Workforce Appeal. *Approved.* It changes an approved design. Misconduct's built appeal table moves to Core instead of the Workforce foundation.
 2. **Use Core's Quality Review only for samples of finished work.** *Approved.*
@@ -274,10 +345,18 @@ Every decision is approved except 12, which is undecided. The columns still go t
 10. **Keep call routing and phones out of Contact Center.** *Approved.*
 11. **Build Public Records first,** with Fees and Debts, then Public Contact and Contact Center, then Public Benefits, then Civil Rights. *Approved.*
 12. **Decide whether Civil Rights should also serve a state human rights commission.** *Undecided.* Most of that work is about private employers and landlords. The library left it out on purpose. It would need the respondent's answer, conferences and a different kind of settlement.
+13. **Use one request status with eight values,** and keep the public wording in the website and the letters. *Recommended.*
+14. **Add a Request Message table to Public Records' first round,** which then has nine tables. *Recommended.*
+15. **Show an estimated finish date apart from the legal due date,** and tell the requester why when it moves. *Recommended.*
+16. **Email the status to the address on file** when someone has no account. *Recommended.*
+17. **Keep each request private, and publish a list without names** unless the agency decides otherwise. *Recommended.*
+18. **Never show an exclusion or a count of records found, and never collect identity documents on the website.** *Recommended.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.**
+- **How to send large files to someone with no account.** Email won't carry them, and a link anyone can open isn't safe enough for some records.
+- **What the requester sees hasn't been shown to anyone who makes requests.** The status words are mine.
 - **Public Records hasn't been tested against a state procurement.** I found one from Chula Vista, California, but couldn't read its requirements. The library tested its version against others.
 - **Alabama's [requirements](https://dhr.alabama.gov/wp-content/uploads/2022/04/Appendix-F-Functional-Requirements.pdf) weren't scored line by line.** I read the parts on eligibility, overpayments and hearings, and only some of case management. I didn't read those on employment and training or case sampling.
 - **New Jersey's rules have no date,** and mention the year 2000 problem. Its current process may differ.
