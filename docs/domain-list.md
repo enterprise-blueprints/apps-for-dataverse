@@ -226,7 +226,7 @@ Checked December 29, 2026 against the tables in all 24 domain modules, plus Core
 | Project Tracking | Projects and portfolios, and a start for Capital projects |
 | Programs and Services | Still replaced by Public Benefits. Its participation tables may suit Service coordination better, so check before deleting them. |
 | Event Management | No domain. Keep it as a tool, or fold it into Recreation programs. |
-| Request Tracker, Gamification | No domain. Consider removing both. |
+| Request Tracker, Gamification | No domain. The maintainer decided on December 29, 2026 to keep both for now. |
 
 ## How it was checked
 

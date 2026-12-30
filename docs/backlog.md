@@ -113,11 +113,11 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Executive Coordination | Close to executive correspondence and tasking. |
 | Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |
 | Operational Excellence | Its inspections, findings and improvement work could suggest a readiness or continuous improvement domain. The Audits module will start from some of its tables. |
-| Request Tracker | Too thin to serve public records requests or any other domain. |
+| Request Tracker | Too thin to serve public records requests or any other domain. *Decided December 29, 2026:* keep it for now. |
 | Member Organizations | No sample data yet. |
 | Knowledge Management | *Decided and done:* moved to `features/knowledge-management` as a Shared feature that Contact Center, Learning, IT Service Management and others can use. The flow its KM Catalog app uses moved in from Process Automation, so it depends only on Core. |
 | Shift Scheduling | Fits the contact center's agent schedules and forecasts. Not installed in the dev environments. |
-| Gamification | |
+| Gamification | No domain. *Decided December 29, 2026:* keep it for now. |
 | HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. |
 | Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. |
 | Process Automation | A Shared feature, not a domain module. |
