@@ -107,7 +107,7 @@ The [test for a foundation](patterns-and-build-order.md#how-i-decided) is two mo
 | Maintenance Request | What's wrong, where, who said so, and what they were told | New |
 | Work Order | One job, on an asset or at a place: the kind, priority, who does it, the due date, what it's waiting for, and who checked it | Asset Service Record, reworked |
 | Work Order Check | The result of one step | New |
-| Work Order Cost | One cost: labor, a part, an outside shop or a rental, with the invoice | Asset Cost Entry |
+| Work Order Cost | One cost: a part, an outside shop or a rental, with the invoice. *Changed December 30, 2026:* the agency's own labor comes from Core's [Time Entry](time-and-travel.md#core-hours-worked). | Asset Cost Entry |
 | Maintenance Deferral | One delay: the reason, who allowed it and the new date | New |
 | Meter Reading | Miles or hours on a date, where the number came from, and any correction | New |
 | Internal Charge | What one office owes another for work or a vehicle, its billing code, and when it was sent and settled | New |

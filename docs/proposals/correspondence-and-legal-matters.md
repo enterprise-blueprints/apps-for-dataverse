@@ -243,7 +243,7 @@ Every decision is approved. New tables, columns and choices still go to the main
 8. **Show a matter only to its team.** *Approved.*
 9. **Hold settlement approval levels as data,** and block payment without approval and a release. *Approved.*
 10. **Add Hold Notice to Records Management.** *Approved.*
-11. **Design time charged to a case once,** with Time, attendance and travel. *Approved.*
+11. **Design time charged to a case once,** with Time, attendance and travel. *Approved.* *Done December 30, 2026:* it's Core's [Time Entry](time-and-travel.md#core-hours-worked), and Legal Matters adds a lookup to the matter.
 12. **Add both modules as step 9 of the build order.** *Approved.*
 
 ## What hasn't been checked

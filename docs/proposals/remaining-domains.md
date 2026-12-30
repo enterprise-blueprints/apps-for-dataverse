@@ -211,7 +211,7 @@ The order follows the [build order](patterns-and-build-order.md#a-build-order), 
 
 | Group | Design | Check | Settles | Needed before |
 | --- | --- | --- | --- | --- |
-| 1 | Time and attendance, Travel and expenses | Court financials | Hours worked, and money owed to someone else | Step 2, Fees and Debts, for the check. Step 4, the Oversight foundation, for the rest. |
+| 1, [done](time-and-travel.md) | Time and attendance, Travel and expenses | Court financials | Hours worked, and money owed to someone else | Step 2, Fees and Debts, for the check. Step 4, the Oversight foundation, for the rest. |
 | 2 | Grants received, Interagency agreements, Disaster assistance | Victim services, for its payments | Payments out, outside money, agreements | Step 5, the Financial foundation |
 | 3 | Rulemaking, Planning and zoning, Real property, Capital projects | Environmental review, Public land leases, 311 | Sites, public notice and comments, projects | Step 6, the Regulatory foundation |
 | 4 | Service coordination, Adult protective services, Employment services, Housing | Victim services again, for its service plan | The service plan, and a Human services foundation | Nothing yet. Step 8, Public Benefits, should know where the household lands. |

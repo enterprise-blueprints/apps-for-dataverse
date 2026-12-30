@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [The remaining domains](remaining-domains.md) · [Public services](public-services.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Oversight](oversight.md) · [Shared patterns and build order](patterns-and-build-order.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. This is the first of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It checks the approved Fees and Debts feature against what courts do with money, then designs two domains that share one module today.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. This is the first of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It checks the approved Fees and Debts feature against what courts do with money, then designs two domains that share one module today.
 
 ## In short
 
@@ -190,17 +190,19 @@ It needs Core and the Fees and Debts feature. It doesn't need the Workforce foun
 
 ## Decisions
 
-1. **Add Payment, Owed To and Payment Order to Fees and Debts** before it's built. *Recommended.*
-2. **Add Debt Person before Public Benefits,** for debts that several people owe together. *Recommended.*
-3. **Leave bail and other money held in trust to Court financials.** *Recommended.*
-4. **Put Time Entry and Time Code in Core,** and let each module add its own lookup. *Recommended.*
-5. **Keep every kind of paid hour in Time Entry,** so Time Off Entry goes away and Overtime Entry becomes a request made beforehand. *Recommended.*
-6. **Add a Timesheet** that the person certifies and someone else approves. A correction is a new timesheet. *Recommended.*
-7. **Leave pay, overtime and leave earned to payroll.** *Recommended.*
-8. **Drop Time Commitment.** *Recommended.*
-9. **Split Time, Travel & Expenses into two modules:** Time and Attendance on the Workforce foundation, and Travel and Expenses on Core with Fees and Debts. *Recommended.*
-10. **Add Travel Rate and Travel Advance.** *Recommended.*
-11. **Start Time and Attendance with staff who already work in the apps.** *Recommended.*
+The maintainer agreed to all 11 as recommended on December 30, 2026.
+
+1. **Add Payment, Owed To and Payment Order to Fees and Debts** before it's built. *Approved.*
+2. **Add Debt Person before Public Benefits,** for debts that several people owe together. *Approved.*
+3. **Leave bail and other money held in trust to Court financials.** *Approved.*
+4. **Put Time Entry and Time Code in Core,** and let each module add its own lookup. *Approved.*
+5. **Keep every kind of paid hour in Time Entry,** so Time Off Entry goes away and Overtime Entry becomes a request made beforehand. *Approved.*
+6. **Add a Timesheet** that the person certifies and someone else approves. A correction is a new timesheet. *Approved.*
+7. **Leave pay, overtime and leave earned to payroll.** *Approved.*
+8. **Drop Time Commitment.** *Approved.*
+9. **Split Time, Travel & Expenses into two modules:** Time and Attendance on the Workforce foundation, and Travel and Expenses on Core with Fees and Debts. *Approved.*
+10. **Add Travel Rate and Travel Advance.** *Approved.*
+11. **Start Time and Attendance with staff who already work in the apps.** *Approved.*
 
 ## What hasn't been checked
 

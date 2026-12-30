@@ -68,7 +68,7 @@ Core's Agreement table doesn't fit. It's between organizations and has nowhere t
 
 **Later rounds:**
 
-- **Family and medical leave** comes second. The case belongs here, and the hours come from time records. How the two meet depends on Time and attendance, which isn't designed yet.
+- **Family and medical leave** comes second. The case belongs here, and the hours come from time records. *Settled December 30, 2026:* hours are [marked as family leave](time-and-travel.md#the-time-and-attendance-module) on the time entry, and Personnel counts them by person and date.
 - **Leave pools** come after that ([below](#state-and-local-agencies)).
 
 ## Learning, first round
