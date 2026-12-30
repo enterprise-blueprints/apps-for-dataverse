@@ -219,6 +219,37 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secPublicReleases" id="{2ACC5E2E-AA3A-4056-9114-9E37281199E1}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Public Releases" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{F5373B5B-051F-4D83-A9CA-4B553E725FD4}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Public Releases" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_publicrelease_InvestigationReport" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_publicrelease_InvestigationReport</RelationshipName>
+                            <TargetEntityType>appbase_publicrelease</TargetEntityType>
+                            <ViewId>{abf476bc-4f86-45d8-b79f-9bf27329c92c}</ViewId>
+                            <ViewIds>{abf476bc-4f86-45d8-b79f-9bf27329c92c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
                 <section name="secNotes" id="{2B14685A-7952-4E01-8CB2-DD6E4E7F774B}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
                   <labels>
                     <label description="Notes" languagecode="1033" />

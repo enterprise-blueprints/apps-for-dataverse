@@ -12,9 +12,15 @@
 - Sample data: six of Dispute Resolution's harassment, retaliation, nepotism and privacy disputes, re-created as reports, and a new case that runs from a report through a suspension to its personnel action.
 - The Misconduct app.
 - Security roles: Misconduct - Anti-Harassment Coordinator, Misconduct - Fact-Finder, Misconduct - Manager, Misconduct - Employee Relations Specialist.
+- Misconduct's records work with the Records Management Shared feature. It requires Records Management 1.0.0.2, so install that first.
+- Lookups: Misconduct Report and Disciplinary Action on Records Management's Retention Record and Records Search.
+- Column: Closed Date on Disciplinary Action, which starts its retention period.
+- A Records tab on the Misconduct Report and Disciplinary Action forms, with each one's retention records and records searches.
+- Flows, saved off: Misconduct - Start a Closed Report's Retention and Misconduct - Start a Closed Action's Retention. A report and a disciplinary action follow different schedule items.
 
 ### Changed
 - The 35 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
+- **Upgrade step:** The lookups to a report or disciplinary action on documents, conflict declarations, personnel actions, retention records and records searches are hidden from everyone without the new **Misconduct - Case Links** field security profile, because a lookup shows a case's name even to people who can't open the case. Add the users or teams who work these cases to the profile, or they can't add documents or conflict declarations to a case, and its lists of them look empty. Do the same for the account the flows run as, unless it's a system administrator. Without it, the flow that requests personnel actions can't find the ones it already made.
 
 ### Fixed
 - Misconduct - Request the Personnel Action for Discipline names the action after its type and employee.

@@ -26,7 +26,7 @@ There are two files, not one. The misconduct report holds the parties, allegatio
 
 Allegations and charges are records of their own, so each one gets its own finding or result. Allegations use Core's Finding Result, and statements use Core's Participation Mode.
 
-The module adds a Misconduct Report lookup to Core's Document and Conflict Declaration, and a Disciplinary Action lookup to the Workforce foundation's Personnel Action. Letters are emails and letters regarding the report or action, and tasks are Core's Action Items.
+The module adds a Misconduct Report lookup to Core's Document and Conflict Declaration, and a Disciplinary Action lookup to the Workforce foundation's Personnel Action. It adds Misconduct Report and Disciplinary Action lookups to [Records Management](../../features/records-management/DESIGN.md)'s Retention Record and Records Search. All of these lookups are [hidden](#hidden-links-to-cases) from people who don't work these cases. Letters are emails and letters regarding the report or action, and tasks are Core's Action Items.
 
 ## Flows
 
@@ -34,6 +34,7 @@ The module adds a Misconduct Report lookup to Core's Document and Conflict Decla
 - **Misconduct - Ask the Manager for a Decision** creates the corrective action decision, due in 60 days, when an inquiry's findings go to the manager. The proposal had this in the flow above, but it starts from a different record, and a flow has one trigger.
 - **Misconduct - Give Access to a Report** adds the user on an access grant to the report's access team, and takes them off when their last open grant ends. To move access to someone else, end the grant and add a new one.
 - **Misconduct - Request the Personnel Action for Discipline** requests the personnel action once an action is decided and has a personnel action type and an effective date. A reprimand has no type, so it requests nothing.
+- **Misconduct - Start a Closed Report's Retention** and **Misconduct - Start a Closed Action's Retention** start the retention period when Closed Date is set. See [Records Management](../../features/records-management/DESIGN.md#how-a-closed-case-starts-its-retention). They find the schedule items whose Default For is "Misconduct Report" and "Disciplinary Action".
 
 All of them are saved off. The maintainer picks a connection for Core's Dataverse connection reference and turns them on after import. Dates that land on a weekend move to Monday. Core has no holiday calendar, so staff move a date that lands on a holiday.
 
@@ -60,7 +61,16 @@ The Misconduct app is shown to people who hold one of these roles. Hold each one
 
 Employee relations specialists who also process the personnel action hold Workforce - HR Specialist too.
 
+## Hidden links to cases
+
+A lookup shows a record's name even to people who can't open it. The lookups this module adds to shared tables are secured columns, and only people with the **Misconduct - Case Links** field security profile read or set them.
+
+- **Add everyone who holds a Misconduct role to the profile,** or a team they're all in. Without it, they can't add a document or conflict declaration to a report, and its lists of those look empty.
+- **Add the account the flows run as,** unless it's a system administrator. Otherwise the personnel action flow can't see the actions it already requested.
+- **A personnel action's own name and type still say it's a suspension,** because HR has to process it. What's hidden is the link to the disciplinary action.
+- **The profile covers reports and disciplinary actions together.** Someone who works only one kind can see the names of the other through a shared record.
+
 ## Later rounds
 
 - Leave placements, discipline settlements and resignation notes, which each have detailed legal limits of their own.
-- Records retention, records searches and AI suggestions, with the Shared features that hold them.
+- AI suggestions, with the Shared feature that will hold them.

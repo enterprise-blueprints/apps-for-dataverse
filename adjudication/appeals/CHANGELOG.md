@@ -15,6 +15,7 @@
 - The Appeals app, which shows the foundation's tables next to Appeals' own, with an Appeal form for the case and an Appeal Decision form for decisions.
 - Sample data: a regional library's appeal of two disallowed grant charges, with its issues, findings and an instruction.
 - The foundation's Appearance, Interpreter Request, Accommodation Request, Access Restriction and Internal Note in the app, with an Access group in the site map. Appearances are under Hearings and Internal Notes under Record.
+- A Records tab on the Appeal form and public releases on the Appeal Decision form, from the foundation's link to Records Management, with its tables in the app. It requires Records Management 1.0.0.2, so install that first.
 
 ### Removed
 - **Breaking:** the ten Court Case tables (Court Case, Court Case Decision, Court Case Docket Entry, Court Case Filing, Court Case Hearing, Court Case Order, Court Case Party, Court Case Representation, Court Case Work Item and Court Session), their fourteen choices, the Court Case Management app and its sample data. The Adjudication Foundation's tables replace them, and work items become Core Action Items regarding the case. No agency used the module, so there's no migration; an installation that has court case records should export them before removing the old solution.

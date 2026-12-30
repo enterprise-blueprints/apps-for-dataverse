@@ -39,7 +39,7 @@ Each script's docstring has an example. Write a short script for each change tha
 Run every command from the module's folder, the one with the `.cdsproj`.
 
 1. **Change the schema in the dev environment.** Use `schema.py`, or the maker portal for a one-off. Every call goes into the module's solution. When the module has security roles, give each new table to the roles that need it; see [Security roles and access](#security-roles-and-access).
-2. **Remove shell tables.** A lookup to Account, Contact, SystemUser or a Core table adds that table to the module's solution as a shell. Run `schema.remove_shells()` after adding lookups.
+2. **Remove shell tables.** A lookup to Account, Contact, SystemUser or a Core table adds that table to the module's solution as a shell. Run `schema.remove_shells()` after adding lookups. It keeps a table that the module adds a lookup to.
 3. **Publish and sync.**
 
    ```
@@ -78,6 +78,15 @@ Roles follow the [security roles convention](design-conventions.md#security-role
 - **Sharing the records under it:** `schema.cascade_sharing(dv, relationship)` makes a relationship cascade Share, Unshare and Reparent, so people on the parent's team get the child records. Share reaches the children that exist when someone joins the team. Reparent reaches the ones added later, and without it a new record on a shared case stays private to its owner. Set it on each relationship from the parent, and on the relationships below those to reach grandchildren.
 
 Dataverse starts every new role with nine privileges of its own, such as reading plug-in steps and SharePoint documents. Leave them. The sync writes each role to `src/Roles/<name>.xml`, the template to `src/Other/Customizations.xml`, and the cascades to the relationship files.
+
+### Hiding links to sensitive cases
+
+A lookup on a shared table shows a case's name to people who can't open the case. When that name is sensitive:
+
+1. Add the lookup with `schema.lookup(..., secure=True)`, or secure one that's there with `schema.secure_column()`.
+2. Give the module a "<Module> - Case Links" profile that reads, creates and updates every such lookup, with `schema.security_profile()`.
+3. Add a changelog **Upgrade step**: an administrator adds the module's staff, and the account its flows run as, to the profile.
+4. Add the module to `case_links()` in `check_roles.py`.
 
 ### Testing roles
 

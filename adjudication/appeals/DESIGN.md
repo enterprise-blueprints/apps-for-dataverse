@@ -85,4 +85,4 @@ The sample appeal follows the library's example: Riverside Regional Library appe
 ## Later rounds
 
 - **Second round, the record:** record versions, index entries and citations to a page, receipts, issue history, which issues a representative covers, deadlines, exchange items and resolutions.
-- **Third round, hearings, groups and publication:** attendance, group proceedings, public releases, the public docket and precedential designations.
+- **Third round, hearings, groups and publication:** attendance, group proceedings, the public docket and precedential designations.

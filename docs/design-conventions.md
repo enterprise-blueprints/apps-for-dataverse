@@ -43,7 +43,7 @@ A foundation solution can point to Shared features, but each one it depends on b
 The library records where one domain's process leads into another's, such as Hiring's selection leading into Personnel's personnel action. Since domain modules never depend on each other, a handoff follows two rules:
 
 1. **The receiving module watches a shared record, and the sending module never writes the receiver's tables.** Hiring creates a personnel action in the Workforce foundation. Personnel works the action, and Learning assigns new-hire training when the action is an appointment. Neither needs to know the other is installed. Where no shared record fits, as when Investigations refers a matter to Misconduct, the handoff is a referral by flow or message that carries the other side's reference number.
-2. **A shared record points at a domain's case through a lookup the domain module adds.** A records search lives in a Shared feature, and Investigations adds an Investigation lookup to it. The same goes for Core tables, as modules already do with Contact.
+2. **A shared record points at a domain's case through a lookup the domain module adds.** A records search lives in a Shared feature, and Investigations adds an Investigation lookup to it. The same goes for Core tables, as modules already do with Contact. When the case's name is sensitive, secure the lookup with `secure=True` and give the module a "<Module> - Case Links" field security profile, because a lookup shows a record's name even to people who can't open it. [EEO](../workforce/eeo/DESIGN.md#hidden-links-to-cases) and Misconduct do this.
 
 ### Shared patterns
 
@@ -60,7 +60,7 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Fees and waivers, debts owed to the agency | Fees and Debts, a Shared feature |
 | Caseload | Views and dashboards in each module |
 
-These are built when their first domain needs them. [Records Management](../features/records-management/DESIGN.md) is built, and no module is connected to it yet. Core's Conflict Declaration is built, and Misconduct and EEO use it. The Adjudication foundation's and Investigations' own conflict declarations stay until they merge into it.
+These are built when their first domain needs them. [Records Management](../features/records-management/DESIGN.md) is built, and Investigations, the Adjudication foundation, EEO and Misconduct are connected to it. Core's Conflict Declaration is built, and Misconduct and EEO use it. The Adjudication foundation's and Investigations' own conflict declarations stay until they merge into it.
 
 ### Choices
 

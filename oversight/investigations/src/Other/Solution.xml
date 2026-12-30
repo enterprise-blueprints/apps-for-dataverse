@@ -125,12 +125,16 @@
       <RootComponent type="1" schemaName="appbase_investigativepartyrole" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigativereferraltype" behavior="0" />
       <RootComponent type="1" schemaName="appbase_investigativetype" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_publicrelease" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_recordssearch" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_retentionrecord" behavior="1" />
       <RootComponent type="20" id="{17b9fdcc-46fe-f111-a2ce-7ced8d6f5ebe}" behavior="0" />
       <RootComponent type="20" id="{2c04c3f9-46fe-f111-a2ce-7ced8d6f5ebe}" behavior="0" />
       <RootComponent type="20" id="{3fc847e5-46fe-f111-a2ce-7ced8d6f5ebe}" behavior="0" />
       <RootComponent type="20" id="{db5259c6-46fe-f111-a2ce-7ced8d6f5ebe}" behavior="0" />
       <RootComponent type="20" id="{e1b6fdcc-46fe-f111-a2ce-7ced8d6f5ebe}" behavior="0" />
       <RootComponent type="29" id="{6f1c2a7e-8d4b-4c1e-9a52-3b7d0e6f4a10}" behavior="0" />
+      <RootComponent type="29" id="{fafdf960-de03-f211-b015-70a8a5b12bf8}" behavior="0" />
       <RootComponent type="61" schemaName="appbase_evidenceaccesslogicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_evidencecustodyrecordicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_evidenceitemicon" behavior="0" />
@@ -220,6 +224,38 @@
       <MissingDependency>
         <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.4)" />
         <Dependent type="60" displayName="Information" parentDisplayName="Peer Review" id="{672d4e20-9752-49c8-b1b2-70ee1e7b764c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_document" displayName="Document" solution="appbase_core (1.5.0.4)" />
+        <Dependent type="80" schemaName="appbase_Investigations" displayName="Investigations" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_heldrecord" displayName="Held Record" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="80" schemaName="appbase_Investigations" displayName="Investigations" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_publicrelease" displayName="Public Release" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_publicrelease" displayName="Public Release" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordshold" displayName="Records Hold" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="80" schemaName="appbase_Investigations" displayName="Investigations" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordsscheduleitem" displayName="Records Schedule Item" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="29" displayName="Investigations - Start a Closed Case's Retention" id="{fafdf960-de03-f211-b015-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordsscheduleitem" displayName="Records Schedule Item" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="80" schemaName="appbase_Investigations" displayName="Investigations" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordssearch" displayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_recordssearch" displayName="Records Search" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_agreement" parentDisplayName="Agreement" solution="appbase_core (1.5.0.4)" />
@@ -364,6 +400,30 @@
       <MissingDependency>
         <Required type="26" schemaName="Action Item Associated View" displayName="Action Item Associated View" parentSchemaName="appbase_actionitem" parentDisplayName="Action Item" solution="appbase_core (1.5.0.4)" id="{42c8f53a-b724-4a26-9a4e-e5b76001d85e}" />
         <Dependent type="60" displayName="Information" parentDisplayName="Peer Review" id="{672d4e20-9752-49c8-b1b2-70ee1e7b764c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Public Release Associated View" displayName="Public Release Associated View" parentSchemaName="appbase_publicrelease" parentDisplayName="Public Release" solution="appbase_recordsmanagement (1.0.0.2)" id="{abf476bc-4f86-45d8-b79f-9bf27329c92c}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Investigation Report" id="{29a71f66-6364-4262-9e28-019bb729978c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Records Search Associated View" displayName="Records Search Associated View" parentSchemaName="appbase_recordssearch" parentDisplayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" id="{b08701b0-e6cd-4371-a040-0f5e66bf146a}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Investigation" id="{5cc3438f-c3b1-4338-a5c5-bb604252e69f}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Retention Record Associated View" displayName="Retention Record Associated View" parentSchemaName="appbase_retentionrecord" parentDisplayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" id="{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Investigation" id="{5cc3438f-c3b1-4338-a5c5-bb604252e69f}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_publicreleaseicon" displayName="appbase_publicreleaseicon" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_publicrelease" displayName="Public Release" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_recordssearchicon" displayName="appbase_recordssearchicon" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_recordssearch" displayName="Records Search" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_retentionrecordicon" displayName="appbase_retentionrecordicon" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" />
       </MissingDependency>
       <MissingDependency>
         <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
@@ -698,6 +758,10 @@
       <MissingDependency>
         <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Investigations - Add Assigned Agents to the Case Team" id="{6f1c2a7e-8d4b-4c1e-9a52-3b7d0e6f4a10}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Investigations - Start a Closed Case's Retention" id="{fafdf960-de03-f211-b015-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">

@@ -6,7 +6,7 @@
       <LocalizedName description="App Base - Adjudication Foundation" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.7</Version>
+    <Version>1.0.0.8</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>appbase</UniqueName>
@@ -101,10 +101,14 @@
       <RootComponent type="1" schemaName="appbase_adjudicationparty" behavior="0" />
       <RootComponent type="1" schemaName="appbase_adjudicationrepresentation" behavior="0" />
       <RootComponent type="1" schemaName="appbase_adjudicationsession" behavior="0" />
+      <RootComponent type="1" schemaName="appbase_publicrelease" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_recordssearch" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_retentionrecord" behavior="1" />
       <RootComponent type="20" id="{14497213-f2fe-f111-a2ce-000d3a343d3e}" behavior="0" />
       <RootComponent type="20" id="{2f4b7219-f2fe-f111-a2ce-000d3a343d3e}" behavior="0" />
       <RootComponent type="20" id="{393408d0-4fff-f111-a2ce-000d3a343d3e}" behavior="0" />
       <RootComponent type="20" id="{554b7219-f2fe-f111-a2ce-000d3a343d3e}" behavior="0" />
+      <RootComponent type="29" id="{3c8d2e61-de03-f211-b015-000d3a3430be}" behavior="0" />
       <RootComponent type="29" id="{6e008109-50ff-f111-a2ce-000d3a343d3e}" behavior="0" />
       <RootComponent type="29" id="{9fe30f22-50ff-f111-a2d0-000d3a3430be}" behavior="0" />
       <RootComponent type="29" id="{bbca820e-50ff-f111-a2d0-000d3a343f56}" behavior="0" />
@@ -174,6 +178,22 @@
       <RootComponent type="9" schemaName="appbase_adjudicationsessiontype" behavior="0" />
     </RootComponents>
     <MissingDependencies>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_publicrelease" displayName="Public Release" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_publicrelease" displayName="Public Release" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordsscheduleitem" displayName="Records Schedule Item" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="29" displayName="Adjudication - Start a Closed Case's Retention" id="{3c8d2e61-de03-f211-b015-000d3a3430be}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordssearch" displayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_recordssearch" displayName="Records Search" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" />
+      </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_adjudicationaccessrestriction_Document" displayName="appbase_adjudicationaccessrestriction_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
@@ -249,6 +269,34 @@
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Abbreviation" parentSchemaName="appbase_stateorprovince" parentDisplayName="State or Province" solution="appbase_core (1.5.0.4)" />
         <Dependent type="10" schemaName="appbase_adjudicationrepresentation_BarState" displayName="appbase_adjudicationrepresentation_BarState" parentSchemaName="appbase_stateorprovince" parentDisplayName="State or Province" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Public Release Associated View" displayName="Public Release Associated View" parentSchemaName="appbase_publicrelease" parentDisplayName="Public Release" solution="appbase_recordsmanagement (1.0.0.2)" id="{abf476bc-4f86-45d8-b79f-9bf27329c92c}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Decision" id="{c48dd35a-2fc8-41a5-8fdd-053ae3a5f566}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Public Release Associated View" displayName="Public Release Associated View" parentSchemaName="appbase_publicrelease" parentDisplayName="Public Release" solution="appbase_recordsmanagement (1.0.0.2)" id="{abf476bc-4f86-45d8-b79f-9bf27329c92c}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Case Order" id="{d5b667eb-3109-4bc1-84cb-d550d1d667f1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Records Search Associated View" displayName="Records Search Associated View" parentSchemaName="appbase_recordssearch" parentDisplayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" id="{b08701b0-e6cd-4371-a040-0f5e66bf146a}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Adjudication Case" id="{dfa4f1d3-8883-4314-836c-4a426f9e40c8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Retention Record Associated View" displayName="Retention Record Associated View" parentSchemaName="appbase_retentionrecord" parentDisplayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" id="{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Adjudication Case" id="{dfa4f1d3-8883-4314-836c-4a426f9e40c8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_publicreleaseicon" displayName="appbase_publicreleaseicon" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_publicrelease" displayName="Public Release" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_recordssearchicon" displayName="appbase_recordssearchicon" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_recordssearch" displayName="Records Search" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_retentionrecordicon" displayName="appbase_retentionrecordicon" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" />
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="appbase_caserelationshiptype" displayName="Case Relationship Type" solution="appbase_core (1.5.0.4)" />
@@ -357,6 +405,10 @@
       <MissingDependency>
         <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
         <Dependent type="2" schemaName="appbase_ispublicsession" displayName="Is Public Session" parentSchemaName="appbase_adjudicationsession" parentDisplayName="Calendar Session" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Adjudication - Start a Closed Case's Retention" id="{3c8d2e61-de03-f211-b015-000d3a3430be}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />

@@ -1143,6 +1143,79 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_records" id="{10F5BE27-3F74-4946-822A-83FA83FD2F6D}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Records" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secRecordsRetention" id="{CE6605B8-AA40-4387-8E80-BFC86773F65D}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Retention Records" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{C842B848-456E-44AC-86CD-533B69F8BA07}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Retention Records" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_retentionrecord_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_retentionrecord_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_retentionrecord</TargetEntityType>
+                            <ViewId>{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}</ViewId>
+                            <ViewIds>{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secRecordsSearches" id="{16859207-1015-4FFF-A62D-09DBBA6C08C8}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Records Searches" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{31886344-73B1-4735-94B5-B45B7E832009}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Records Searches" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_recordssearch_Investigation" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_recordssearch_Investigation</RelationshipName>
+                            <TargetEntityType>appbase_recordssearch</TargetEntityType>
+                            <ViewId>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</ViewId>
+                            <ViewIds>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_related" id="{2F0FF018-1CEF-4E76-918B-7BDC723FB2C2}" IsUserDefined="0" locklevel="0" showlabel="true">
           <labels>
             <label description="Related Records" languagecode="1033" />

@@ -125,6 +125,14 @@ A **Deadline** is different: it's a due date that a rule sets from an event in t
 
 A **Condition** is something an order requires one party to do, such as finish a parenting class, file a document before the next hearing or pay an amount. An order can set several, for different parties, so each is its own record with its order, responsible party, type, provider, due date and the proof that it was met. It stays Open until the court records it as Met, Excused or Not Met, and the **Conditions Past Due** view is the judge's list of open conditions whose due date has passed. Conditions replace the single compliance due date, status and responsible party Case Order had. They sit under the case, and the foundation's roles work on them as they do on deadlines.
 
+## Records and public copies
+
+A case's Records tab lists its retention records and records searches, and a decision or an order lists its public releases, all from [Records Management](../../features/records-management/DESIGN.md). **Adjudication - Start a Closed Case's Retention** starts the retention period when Closed Date is set. See [how that works](../../features/records-management/DESIGN.md#how-a-closed-case-starts-its-retention).
+
+- **The schedule item follows the case type.** The flow finds the item whose Default For is the case type's name, such as "Small Claims". A case type with no item gets a retention record with no item, and the Closed Files With No Schedule Item view lists it. The flow doesn't guess, because the wrong item could destroy a file too early.
+- **A judgment that's kept longer than its file** gets a retention record of its own, with the document in Document. The flow leaves that one alone.
+- **An access restriction doesn't reach these records.** A retention record or search shows a sealed case's name to anyone who can read it, such as a records officer.
+
 ## Participation and confidentiality
 
 An **Appearance** records one person at one hearing: a party, a representative, a witness or an interpreter, how they took part (in person, by video or by telephone), when they checked in, whether they appeared from custody, and whether they appeared. The flow **Adjudication - List Who's Expected at a New Hearing** adds an Expected appearance for each current party when a hearing is created, so the courtroom clerk checks them in, and the Did Not Appear view counts failures to appear.
@@ -142,5 +150,5 @@ A Case Party's **Notice Role** marks who the law requires to get notice, such as
 ## Later rounds
 
 - **The record:** record versions, index entries, document versions and citations to a page, record transfers, receipts, exchange items and resolutions.
-- **Hearings, groups and publication:** participation events (waiting and reconnecting), group proceedings, public releases, the public docket and precedential designations.
-- **Shared patterns:** letters, fees, quality reviews, public contacts, retention and records searches, as Shared features or Core records that every domain can use.
+- **Hearings, groups and publication:** participation events (waiting and reconnecting), group proceedings, the public docket and precedential designations.
+- **Shared patterns:** letters, fees, quality reviews and public contacts, as Shared features or Core records that every domain can use.

@@ -1,0 +1,294 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_report_is_closed_or_reopened": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when a report is added, or its closing date changes. One at a time, so two quick changes don't both make a retention record.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_misconductreport",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_closeddate"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_the_case": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_misconductreports",
+              "recordId": "@triggerOutputs()?['body/appbase_misconductreportid']",
+              "$select": "appbase_reportnumber,appbase_closeddate"
+            }
+          },
+          "description": "The trigger carries the case as it was, so read it again."
+        },
+        "Find_its_retention_record": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Get_the_case": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_retentionrecords",
+              "$select": "appbase_retentionrecordid,appbase_retentionstatus,appbase_cutoffdate,_appbase_scheduleitem_value",
+              "$top": 1,
+              "$orderby": "_appbase_misconductreport_value desc,createdon asc",
+              "$filter": "(_appbase_misconductreport_value eq @{triggerOutputs()?['body/appbase_misconductreportid']} or (_appbase_misconductreport_value eq null and appbase_name eq '@{replace(coalesce(outputs('Get_the_case')?['body/appbase_reportnumber'], ''), '''', '''''')}')) and _appbase_document_value eq null and appbase_retentionstatus ne 147130009 and statecode eq 0"
+            }
+          },
+          "description": "The one for the whole file. It may have been made early, for a hold, with only the file's number."
+        },
+        "Is_it_closed": {
+          "type": "If",
+          "runAfter": {
+            "Find_its_retention_record": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Get_the_case')?['body/appbase_closeddate']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "Find_its_default_schedule_item": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_recordsscheduleitems",
+                  "$select": "appbase_recordsscheduleitemid",
+                  "$top": 1,
+                  "$orderby": "createdon asc",
+                  "$filter": "appbase_defaultfor eq 'Misconduct Report' and statecode eq 0"
+                }
+              },
+              "description": "An agency marks its own item for each kind of file in the item's Default For."
+            },
+            "Is_there_one_already": {
+              "type": "If",
+              "runAfter": {
+                "Find_its_default_schedule_item": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@greater(length(outputs('Find_its_retention_record')?['body/value']), 0)",
+                      true
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Does_it_need_updating": {
+                  "type": "If",
+                  "runAfter": {},
+                  "expression": {
+                    "and": [
+                      {
+                        "or": [
+                          {
+                            "equals": [
+                              "@first(outputs('Find_its_retention_record')?['body/value'])?['appbase_retentionstatus']",
+                              147130006
+                            ]
+                          },
+                          {
+                            "equals": [
+                              "@or(equals(first(outputs('Find_its_retention_record')?['body/value'])?['appbase_cutoffdate'], null), less(coalesce(first(outputs('Find_its_retention_record')?['body/value'])?['appbase_cutoffdate'], '1900-01-01'), outputs('Get_the_case')?['body/appbase_closeddate']))",
+                              true
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Update_the_retention_record": {
+                      "type": "OpenApiConnection",
+                      "runAfter": {},
+                      "inputs": {
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord"
+                        },
+                        "authentication": "@parameters('$authentication')",
+                        "parameters": {
+                          "entityName": "appbase_retentionrecords",
+                          "recordId": "@first(outputs('Find_its_retention_record')?['body/value'])?['appbase_retentionrecordid']",
+                          "item/appbase_retentionstatus": 147130007,
+                          "item/appbase_cutoffdate": "@if(or(equals(first(outputs('Find_its_retention_record')?['body/value'])?['appbase_cutoffdate'], null), less(coalesce(first(outputs('Find_its_retention_record')?['body/value'])?['appbase_cutoffdate'], '1900-01-01'), outputs('Get_the_case')?['body/appbase_closeddate'])), outputs('Get_the_case')?['body/appbase_closeddate'], first(outputs('Find_its_retention_record')?['body/value'])?['appbase_cutoffdate'])",
+                          "item/appbase_MisconductReport@odata.bind": "/appbase_misconductreports(@{triggerOutputs()?['body/appbase_misconductreportid']})",
+                          "item/appbase_ScheduleItem@odata.bind": "@if(empty(first(outputs('Find_its_retention_record')?['body/value'])?['_appbase_scheduleitem_value']), if(empty(first(outputs('Find_its_default_schedule_item')?['body/value'])?['appbase_recordsscheduleitemid']), null, concat('/appbase_recordsscheduleitems(', first(outputs('Find_its_default_schedule_item')?['body/value'])?['appbase_recordsscheduleitemid'], ')')), concat('/appbase_recordsscheduleitems(', first(outputs('Find_its_retention_record')?['body/value'])?['_appbase_scheduleitem_value'], ')'))"
+                        }
+                      },
+                      "description": "Never moves a cutoff date earlier, and keeps a schedule item that someone picked."
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Make_the_retention_record": {
+                    "type": "OpenApiConnection",
+                    "runAfter": {},
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "CreateRecord"
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "parameters": {
+                        "entityName": "appbase_retentionrecords",
+                        "item/appbase_name": "@if(empty(outputs('Get_the_case')?['body/appbase_reportnumber']), concat('Report ', substring(triggerOutputs()?['body/appbase_misconductreportid'], 0, 8)), outputs('Get_the_case')?['body/appbase_reportnumber'])",
+                        "item/appbase_retentionstatus": 147130007,
+                        "item/appbase_cutoffdate": "@outputs('Get_the_case')?['body/appbase_closeddate']",
+                        "item/appbase_MisconductReport@odata.bind": "/appbase_misconductreports(@{triggerOutputs()?['body/appbase_misconductreportid']})",
+                        "item/appbase_ScheduleItem@odata.bind": "@if(empty(first(outputs('Find_its_default_schedule_item')?['body/value'])?['appbase_recordsscheduleitemid']), null, concat('/appbase_recordsscheduleitems(', first(outputs('Find_its_default_schedule_item')?['body/value'])?['appbase_recordsscheduleitemid'], ')'))"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Was_it_closed_before": {
+                "type": "If",
+                "runAfter": {},
+                "expression": {
+                  "and": [
+                    {
+                      "equals": [
+                        "@greater(length(outputs('Find_its_retention_record')?['body/value']), 0)",
+                        true
+                      ]
+                    },
+                    {
+                      "or": [
+                        {
+                          "equals": [
+                            "@first(outputs('Find_its_retention_record')?['body/value'])?['appbase_retentionstatus']",
+                            147130007
+                          ]
+                        },
+                        {
+                          "equals": [
+                            "@first(outputs('Find_its_retention_record')?['body/value'])?['appbase_retentionstatus']",
+                            147130008
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "actions": {
+                  "Open_the_file_again": {
+                    "type": "OpenApiConnection",
+                    "runAfter": {},
+                    "inputs": {
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord"
+                      },
+                      "authentication": "@parameters('$authentication')",
+                      "parameters": {
+                        "entityName": "appbase_retentionrecords",
+                        "recordId": "@first(outputs('Find_its_retention_record')?['body/value'])?['appbase_retentionrecordid']",
+                        "item/appbase_retentionstatus": 147130006,
+                        "item/appbase_cutoffdate": "@null"
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "actions": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

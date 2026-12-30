@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+- Investigations' records work with the Records Management Shared feature. It requires Records Management 1.0.0.2, so install that first.
+- Lookups: Investigation on Records Management's Retention Record and Records Search, and Investigation Report on its Public Release.
+- A Records tab on the Investigation form, with its retention records and records searches. The Investigation Report form lists its public releases.
+- Flow, saved off: Investigations - Start a Closed Case's Retention, which starts an investigation's retention period when it's closed and stops it when it's reopened.
+
 ### Changed
 - The 83 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 

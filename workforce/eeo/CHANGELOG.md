@@ -12,9 +12,14 @@
 - Sample data: Dispute Resolution's six age, disability, religion, pregnancy, race and sex discrimination disputes, re-created as requests and complaints. The age case runs from a request to a retroactive promotion. A seventh request follows the revised rule.
 - The EEO app.
 - Security roles: EEO - Specialist, EEO - Investigator, EEO - Decision Writer, EEO - Director.
+- EEO's records work with the Records Management Shared feature. It requires Records Management 1.0.0.2, so install that first.
+- Lookups: EEO Complaint and Request For Resolution on Records Management's Retention Record and Records Search.
+- A Records tab on the EEO Complaint and Request For Resolution forms, with each one's retention records and records searches.
+- Flows, saved off: EEO - Start a Closed Complaint's Retention and EEO - Start a Closed Request's Retention. A complaint and a request follow different schedule items.
 
 ### Changed
 - The 46 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
+- **Upgrade step:** The lookups to a complaint, request or relief item on documents, conflict declarations, personnel actions, retention records and records searches are hidden from everyone without the new **EEO - Case Links** field security profile, because a lookup shows a case's name even to people who can't open the case. Add the users or teams who work these cases to the profile, or they can't add documents or conflict declarations to a case, and its lists of them look empty. Do the same for the account the flows run as, unless it's a system administrator. Without it, the flow that requests personnel actions can't find the ones it already made.
 
 ### Fixed
 - EEO - Request the Personnel Action for Relief names the action after its type, and runs one at a time, so quick changes no longer request a second one.

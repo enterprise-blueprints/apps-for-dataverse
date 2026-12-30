@@ -150,20 +150,20 @@ def investigations():
 
     print("\nSpecial Agent, on no case team")
     user.set_roles(["Basic User", "Investigations - Special Agent"])
-    check("cases", seen("case"), 0)
-    check("findings", seen("finding"), 0)
-    check("intakes (business unit)", seen("intake"), total["intake"])
-    check("complainants", seen("complainant"), 0)
-    check("evidence types (organization)", seen("evidence type"), total["evidence type"])
+    check("cases", eventually(lambda: seen("case"), 0), 0)
+    check("findings", eventually(lambda: seen("finding"), 0), 0)
+    check("intakes (business unit)", eventually(lambda: seen("intake"), total["intake"]), total["intake"])
+    check("complainants", eventually(lambda: seen("complainant"), 0), 0)
+    check("evidence types (organization)", eventually(lambda: seen("evidence type"), total["evidence type"]), total["evidence type"])
     check("create a case", user.call("POST", "appbase_investigations", {"appbase_name": TEMP})[0], 403)
-    check("semiannual reports", seen("semiannual"), "denied")
+    check("semiannual reports", eventually(lambda: seen("semiannual"), "denied"), "denied")
 
     print("\nSpecial Agent on the sample case's Case Team")
     user.record_team("appbase_investigation", case, template)
-    check("cases", seen("case"), 1)
+    check("cases", eventually(lambda: seen("case"), 1), 1)
     for k in ("finding", "evidence", "interview", "subpoena", "case review", "serious problem"):
-        check(f"{k}s on the case", seen(k), under[k])
-    check("complainants (their own team)", seen("complainant"), 0)
+        check(f"{k}s on the case", eventually(lambda: seen(k), under[k]), under[k])
+    check("complainants (their own team)", eventually(lambda: seen("complainant"), 0), 0)
     check("update the case", user.call("PATCH", f"appbase_investigations({case})", {"appbase_name": "Procurement Fraud Investigation - IT Equipment"})[0], 204)
     check("delete the case", user.call("DELETE", f"appbase_investigations({case})")[0], 403)
     s, fid = created(user.call("POST", "appbase_investigationfindings?$select=appbase_investigationfindingid",
@@ -182,8 +182,8 @@ def investigations():
     check("add a subpoena", user.call("POST", "appbase_investigationsubpoenas", on_case)[0], 204)
     check("add a case review", user.call("POST", "appbase_investigationcasereviews", on_case)[0], 403)
     user.record_team("appbase_investigation", case, template, join=False)
-    check("cases after leaving the team", seen("case"), 0)
-    check("findings after leaving, only its own", seen("finding"), 1 if fid else 0)
+    check("cases after leaving the team", eventually(lambda: seen("case"), 0), 0)
+    check("findings after leaving, only its own", eventually(lambda: seen("finding"), 1 if fid else 0), 1 if fid else 0)
 
     print("\nSpecial Agent assigned to the sample case, through the assignment flow")
     flow = a.get("workflows?$select=statecode&$filter=name eq 'Investigations - Add Assigned Agents to the Case Team' and type eq 1")["value"]
@@ -204,14 +204,14 @@ def investigations():
 
     print("\nSpecial Agent in Charge")
     user.set_roles(["Basic User", "Investigations - Special Agent in Charge"])
-    check("cases (business unit)", seen("case"), total["case"])
-    check("findings (business unit), with the agent's", seen("finding"), total["finding"] + (1 if fid else 0))
-    check("agency referrals", seen("referral"), total["referral"])
-    check("complainants", seen("complainant"), 0)
-    check("reprisal complaints", seen("reprisal"), 0)
-    check("case reviews (business unit)", seen("case review"), total["case review"])
+    check("cases (business unit)", eventually(lambda: seen("case"), total["case"]), total["case"])
+    check("findings (business unit), with the agent's", eventually(lambda: seen("finding"), total["finding"] + (1 if fid else 0)), total["finding"] + (1 if fid else 0))
+    check("agency referrals", eventually(lambda: seen("referral"), total["referral"]), total["referral"])
+    check("complainants", eventually(lambda: seen("complainant"), 0), 0)
+    check("reprisal complaints", eventually(lambda: seen("reprisal"), 0), 0)
+    check("case reviews (business unit)", eventually(lambda: seen("case review"), total["case review"]), total["case review"])
     for k in ("semiannual", "serious problem", "peer review"):
-        check(f"{k}s (business unit)", seen(k), total[k])
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
     check("add a case review", user.call("POST", "appbase_investigationcasereviews",
                                          {"appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})"})[0], 204)
     if fid:
@@ -220,26 +220,26 @@ def investigations():
     print("\nHotline Analyst")
     user.set_roles(["Basic User", "Investigations - Hotline Analyst"])
     for k in ("intake", "complainant", "disclosure", "referral", "case"):
-        check(f"{k}s (business unit)", seen(k), total[k])
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
     for k in ("finding", "evidence", "reprisal"):
-        check(f"{k}s", seen(k), "denied")
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
 
     print("\nWhistleblower Protection Coordinator")
     user.set_roles(["Basic User", "Investigations - Whistleblower Protection Coordinator"])
     for k in ("reprisal", "complainant", "corrective"):
-        check(f"{k}s (business unit)", seen(k), total[k])
+        check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
     for k in ("disclosure", "finding"):
-        check(f"{k}s", seen(k), "denied")
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
 
     print("\nAgency Action Official")
     user.set_roles(["Basic User", "Investigations - Agency Action Official"])
-    check("agency referrals, none shared", seen("referral"), 0)
+    check("agency referrals, none shared", eventually(lambda: seen("referral"), 0), 0)
     ref = a.get("appbase_investigationreferrals?$select=appbase_investigationreferralid&$top=1")["value"][0]["appbase_investigationreferralid"]
     user.share("appbase_investigationreferral", ref)
-    check("agency referrals, one shared", seen("referral"), 1)
+    check("agency referrals, one shared", eventually(lambda: seen("referral"), 1), 1)
     user.share("appbase_investigationreferral", ref, grant=False)
     for k in ("case", "complainant", "intake"):
-        check(f"{k}s", seen(k), "denied")
+        check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
 
     cleanup(user, temp)
     user.set_roles(["Basic User"])
@@ -709,6 +709,35 @@ def option(a, choice, label):
     return next(o["Value"] for o in a.get(f"GlobalOptionSetDefinitions(Name='{choice}')")["Options"] if o["Label"]["UserLocalizedLabel"]["Label"] == label)
 
 
+def case_links(user, profile, role, case_set, case_id, lookup, action_lookup):
+    """The links from shared tables to a module's cases are secured, since a lookup shows a case's name to people who can't open
+    it. HR sees a blank link, and staff who work the cases need the module's field security profile to add or list documents."""
+    a = user.admin
+    temp = [("appbase_documents", "appbase_documentid")]
+    column = f"_{lookup.lower()}_value"
+    action = a.get(f"appbase_personnelactions?$select=appbase_personnelactionid&$filter=_{action_lookup}_value ne null&$top=1")["value"][0]["appbase_personnelactionid"]
+    document = {"appbase_name": TEMP, f"{lookup}@odata.bind": f"/{case_set}({case_id})"}
+    def read(path, value):  # an error isn't a hidden link, so it never passes for one
+        status, body = user.call("GET", path)
+        return value(body) if status == 200 else status
+    link = lambda: read(f"appbase_personnelactions({action})?$select=_{action_lookup}_value", lambda b: b.get(f"_{action_lookup}_value"))
+    found = lambda: read(f"appbase_personnelactions?$select=createdon&$filter=_{action_lookup}_value ne null", lambda b: len(b["value"]))
+    listed = lambda: read(f"appbase_documents?$select=createdon&$filter={column} eq {case_id} and appbase_name eq '{TEMP}'", lambda b: len(b["value"]))
+
+    print(f"\n{profile}")
+    user.set_profiles([])
+    user.set_roles(["Basic User", "Core - User", "Workforce - HR Specialist"], ["appbase_personnelactions"])
+    check("the case on a personnel action, for HR", eventually(link, None), None)
+    check("personnel actions found by their case, for HR", eventually(found, 0), 0)
+    user.set_roles(["Basic User", "Core - User", role], ["appbase_documents"])
+    check("add a document to a case, without the profile", eventually(lambda: user.call("POST", "appbase_documents", document)[0], 403), 403)
+    user.set_profiles([profile])
+    check("add a document to a case, with it", eventually(lambda: user.call("POST", "appbase_documents", document)[0], 204), 204)
+    check("the case's documents, with it", eventually(listed, 1), 1)
+    user.set_profiles([])
+    cleanup(user, temp)
+
+
 def misconduct():
     """Misconduct's roles, on its sample data: who sees a report, and that disciplinary actions stay with employee relations."""
     user = TestUser("DOMAINS")
@@ -812,6 +841,7 @@ def misconduct():
     user.record_team(M + "report", report, report_team, join=False)
 
     cleanup(user, temp)
+    case_links(user, "Misconduct - Case Links", "Misconduct - Anti-Harassment Coordinator", sets["report"], report, "appbase_MisconductReport", "appbase_disciplinaryaction")
     user.set_roles(["Basic User"])
 
 
@@ -898,6 +928,7 @@ def eeo():
     check("delete it", eventually(lambda: status("DELETE", f"{E}claims({one(a, sets['claim'], TEMP)})"), 204), 204)
 
     cleanup(user, temp)
+    case_links(user, "EEO - Case Links", "EEO - Director", E + "complaints", one(a, sets["complaint"], "Okafor - Age"), "appbase_EEOComplaint", "appbase_eeorelief")
     user.set_roles(["Basic User"])
 
 

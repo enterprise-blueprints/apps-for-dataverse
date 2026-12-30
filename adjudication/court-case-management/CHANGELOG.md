@@ -22,6 +22,7 @@
 - Participation and confidentiality. Columns on the foundation's Case Party: In Custody and Custody Facility, on the Court Party form with Notice Role and Address Confidential.
 - An Access tab on the Court Case form, with access restrictions, interpreter requests and internal notes, and an Access group in the site map, with interpreter requests, accommodation requests and access restrictions. Appearances are under Calendar and Internal Notes under Record.
 - Sample data: a sealed exhibit in the custody case and the order that seals it, the protection order case's confidential information form and Elena Varga's confidential address, the guardianship's confidential capacity declaration, an heir with a Required notice role in the estate, and the judge's note on the custody case.
+- A Records tab on the Court Case form and public releases on the Court Judgment form, from the foundation's link to Records Management, with its tables in the app. It requires Records Management 1.0.0.2, so install that first.
 
 ### Changed
 - The 34 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.

@@ -188,6 +188,19 @@
                         <control id="appbase_reprimandremovaldate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_reprimandremovaldate" disabled="false" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{AB48582C-D2F2-47CC-BC0D-18AD85E3BCFB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_closeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_closeddate" disabled="false" />
+                      </cell>
+                      <cell id="{DA236D2E-346F-472B-AA28-CBAD6169FD7A}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
                   </rows>
                 </section>
                 <section name="secDecisionReason" id="{4EA738D9-3FEE-4BA9-ABBF-5B6A519973FF}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
@@ -403,6 +416,79 @@
                             <TargetEntityType>appbase_disciplinaryappeal</TargetEntityType>
                             <ViewId>{53d1e4a6-f4f3-4ecb-b72e-822a65138cd0}</ViewId>
                             <ViewIds>{53d1e4a6-f4f3-4ecb-b72e-822a65138cd0}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_records" id="{E0BBAA73-536A-405D-AC0B-710DF0CAC5DD}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Records" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secRecordsRetention" id="{3BBB2461-13DB-4C93-B68B-10BF32718761}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Retention Records" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6DA59208-2612-4BBF-8E64-DD443427C356}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_retentionrecord_DisciplinaryAction" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_retentionrecord_DisciplinaryAction</RelationshipName>
+                            <TargetEntityType>appbase_retentionrecord</TargetEntityType>
+                            <ViewId>{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}</ViewId>
+                            <ViewIds>{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secRecordsSearches" id="{1D96B48F-B7A3-4FE6-8941-B3E845B02FED}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Records Searches" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{D348E6AC-F166-43CD-9233-E16AE53271B0}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_recordssearch_DisciplinaryAction" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_recordssearch_DisciplinaryAction</RelationshipName>
+                            <TargetEntityType>appbase_recordssearch</TargetEntityType>
+                            <ViewId>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</ViewId>
+                            <ViewIds>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</ViewIds>
                           </parameters>
                         </control>
                       </cell>

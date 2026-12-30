@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{fafdf960-de03-f211-b015-70a8a5b12bf8}" Name="Investigations - Start a Closed Case's Retention" Description="When a investigation is closed, starts its retention: makes its retention record, or updates the one a hold already made, with the closing date as the cutoff date and the schedule item whose Default For is &quot;Investigation&quot;. It never moves a cutoff date earlier. When the closing date is cleared, it opens the file again and clears the cutoff date. A retention record that names a document is for part of a file, so the flow leaves it alone." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Investigations-StartaClosedCasesRetention-FAFDF960-DE03-F211-B015-70A8A5B12BF8.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>3.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Investigations - Start a Closed Case's Retention" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="When a investigation is closed, starts its retention: makes its retention record, or updates the one a hold already made, with the closing date as the cutoff date and the schedule item whose Default For is &quot;Investigation&quot;. It never moves a cutoff date earlier. When the closing date is cleared, it opens the file again and clears the cutoff date. A retention record that names a document is for part of a file, so the flow leaves it alone." />
+  </Descriptions>
+</Workflow>

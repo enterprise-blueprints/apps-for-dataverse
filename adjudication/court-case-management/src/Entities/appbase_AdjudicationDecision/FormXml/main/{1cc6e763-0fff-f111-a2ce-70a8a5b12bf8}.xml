@@ -355,6 +355,37 @@
                     <row />
                   </rows>
                 </section>
+                <section name="secPublicReleases" id="{AAD6D794-C94D-4D7C-A951-55E0C9ED3A25}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Public Releases" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{573A2049-4E33-476C-8CD5-C35482CB08F1}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="Public Releases" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_publicrelease_AdjudicationDecision" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_publicrelease_AdjudicationDecision</RelationshipName>
+                            <TargetEntityType>appbase_publicrelease</TargetEntityType>
+                            <ViewId>{abf476bc-4f86-45d8-b79f-9bf27329c92c}</ViewId>
+                            <ViewIds>{abf476bc-4f86-45d8-b79f-9bf27329c92c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

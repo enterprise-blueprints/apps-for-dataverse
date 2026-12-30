@@ -718,6 +718,79 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_records" id="{F40B6982-E32E-4B76-949C-F628F120C2FA}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Records" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secRecordsRetention" id="{36378E9B-2647-4B3F-9C86-1A15B3EFBEF9}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Retention Records" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5D17755E-7305-4190-9534-8E92E13C2B53}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_retentionrecord_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_retentionrecord_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_retentionrecord</TargetEntityType>
+                            <ViewId>{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}</ViewId>
+                            <ViewIds>{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secRecordsSearches" id="{06B3D852-B162-4884-8DA3-927EE57D920C}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Records Searches" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{142AF734-971F-40B6-BD04-85CCB4B86C90}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_recordssearch_AdjudicationCase" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_recordssearch_AdjudicationCase</RelationshipName>
+                            <TargetEntityType>appbase_recordssearch</TargetEntityType>
+                            <ViewId>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</ViewId>
+                            <ViewIds>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
       <header id="{171E11C6-8AC2-4433-8D50-B608E619D3D8}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
         <rows>

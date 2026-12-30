@@ -203,5 +203,5 @@ The foundation's sample data adds Johnson v. Chen's trial: a certified Mandarin 
 ## Later rounds
 
 - **Fourth round, assignment and appointment:** standing recusals and the rule that made an assignment, case groups with a lead case, and panels for appointed counsel, guardians ad litem and mediators, with each member's bar status and conflicts. Mediation screenings stay with the case team until then.
-- **Shared patterns:** fees and fee waivers first, then letters (which bring reminders to parties and fiduciaries), retention, AI suggestions and quality reviews, as Shared features or Core records that every domain can use.
+- **Shared patterns:** fees and fee waivers first, then letters (which bring reminders to parties and fiduciaries), AI suggestions and quality reviews, as Shared features or Core records that every domain can use.
 - **Flows:** docket entries written by flows when service is recorded or a judgment is entered.

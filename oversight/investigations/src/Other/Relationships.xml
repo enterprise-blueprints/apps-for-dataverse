@@ -171,6 +171,9 @@
   <EntityRelationship Name="appbase_investigationsubpoena_SignedBy" />
   <EntityRelationship Name="appbase_investigativecategory_ParentCategory" />
   <EntityRelationship Name="appbase_investigativereferraltype_DefaultOrganizationUnit" />
+  <EntityRelationship Name="appbase_publicrelease_InvestigationReport" />
+  <EntityRelationship Name="appbase_recordssearch_Investigation" />
+  <EntityRelationship Name="appbase_retentionrecord_Investigation" />
   <EntityRelationship Name="business_unit_appbase_evidenceaccesslog" />
   <EntityRelationship Name="business_unit_appbase_evidencecustodyrecord" />
   <EntityRelationship Name="business_unit_appbase_evidenceitem" />

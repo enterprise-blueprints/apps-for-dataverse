@@ -26,6 +26,10 @@
 - Security role: Adjudication - Access Coordinator, the only role that sees accommodation requests across the business unit. The other foundation roles cover the new tables; Supervisor gets no accommodation requests, and every role reads only its own internal notes and the ones it's a reader of.
 - The Hearing form lists a hearing's appearances and interpreter requests, the Adjudication Case form its access restrictions and internal notes, the Calendar Session form its internal notes, and the Case Party form its notice role and confidential address.
 - Sample data: Johnson v. Chen's trial has a Mandarin interpreter for Chen's witness, four appearances, one by video, and Chen's request for a seat near the witness stand.
+- Cases work with the Records Management Shared feature. It requires Records Management 1.0.0.2, so install that first.
+- Lookups: Adjudication Case on Records Management's Retention Record and Records Search, and Decision and Case Order on its Public Release.
+- A Records tab on the Adjudication Case form, with its retention records and records searches. The Decision and Case Order forms list their public releases.
+- Flow, saved off: Adjudication - Start a Closed Case's Retention, which finds the schedule item by the case type's name.
 
 ### Changed
 - The 33 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.

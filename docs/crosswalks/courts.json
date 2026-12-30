@@ -341,6 +341,16 @@
         "text": "appbase_text",
         "createdAt": "createdon"
       }
+    },
+    "Retention": {
+      "tables": [
+        "appbase_retentionrecord"
+      ],
+      "fields": {
+        "item": "appbase_scheduleitem",
+        "disposeAfter": "appbase_disposeafterdate",
+        "action": "appbase_dispositioncompleted"
+      }
     }
   }
 }

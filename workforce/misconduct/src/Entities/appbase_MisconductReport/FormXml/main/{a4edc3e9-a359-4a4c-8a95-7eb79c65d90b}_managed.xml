@@ -386,6 +386,79 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_records" id="{8E2323C4-E26B-4A02-A170-2A862E0365ED}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Records" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="secRecordsRetention" id="{BC214C18-61B5-4E30-830C-9E249B36B2E4}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Retention Records" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2BBE40F1-9DD5-4AE3-8A68-D3E2CD02DE38}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_retentionrecord_MisconductReport" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_retentionrecord_MisconductReport</RelationshipName>
+                            <TargetEntityType>appbase_retentionrecord</TargetEntityType>
+                            <ViewId>{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}</ViewId>
+                            <ViewIds>{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="secRecordsSearches" id="{53DCAFF2-B714-4F3D-8DDA-02E69C852CA9}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Records Searches" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1ECB9B14-5BA7-4C75-90BA-AF43B93216EC}" locklevel="0" colspan="1" rowspan="4">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="subgrid_appbase_recordssearch_MisconductReport" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>appbase_recordssearch_MisconductReport</RelationshipName>
+                            <TargetEntityType>appbase_recordssearch</TargetEntityType>
+                            <ViewId>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</ViewId>
+                            <ViewIds>{b08701b0-e6cd-4371-a040-0f5e66bf146a}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
         <tab name="tab_access" id="{B9AF30FB-65FE-4661-BD1C-BF761C8AD317}" IsUserDefined="0" locklevel="0" showlabel="true">
           <labels>
             <label description="Access" languagecode="1033" />

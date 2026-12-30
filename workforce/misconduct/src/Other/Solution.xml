@@ -98,11 +98,15 @@
       <RootComponent type="1" schemaName="appbase_misconductreport" behavior="0" />
       <RootComponent type="1" schemaName="appbase_misconductstatement" behavior="0" />
       <RootComponent type="1" schemaName="appbase_personnelaction" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_recordssearch" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_retentionrecord" behavior="1" />
       <RootComponent type="20" id="{60d298b3-2003-f211-b015-70a8a5b12bf8}" behavior="0" />
       <RootComponent type="20" id="{8dbb9e74-2003-f211-b015-6045bd094974}" behavior="0" />
       <RootComponent type="20" id="{d71bd29c-2003-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="20" id="{ddbb9e74-2003-f211-b015-6045bd094974}" behavior="0" />
+      <RootComponent type="29" id="{72aad763-de03-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="29" id="{795a43f6-2003-f211-b015-000d3a3182d1}" behavior="0" />
+      <RootComponent type="29" id="{86aad763-de03-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="29" id="{96f9770f-2103-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="29" id="{c93be10c-2103-f211-b015-6045bd094974}" behavior="0" />
       <RootComponent type="29" id="{fc2e9cf3-2003-f211-b015-70a8a5b12bf8}" behavior="0" />
@@ -120,6 +124,7 @@
       <RootComponent type="61" schemaName="appbase_misconductreporticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_misconductstatementicon" behavior="0" />
       <RootComponent type="62" schemaName="appbase_Misconduct" behavior="0" />
+      <RootComponent type="70" id="{83ca99b1-dd03-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="80" schemaName="appbase_Misconduct" behavior="0" />
       <RootComponent type="9" schemaName="appbase_disciplinaryactionstatus" behavior="0" />
       <RootComponent type="9" schemaName="appbase_disciplinaryappealforum" behavior="0" />
@@ -154,6 +159,10 @@
         <Dependent type="1" schemaName="appbase_document" displayName="Document" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="1" schemaName="appbase_heldrecord" displayName="Held Record" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" />
       </MissingDependency>
@@ -168,6 +177,30 @@
       <MissingDependency>
         <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordshold" displayName="Records Hold" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordsscheduleitem" displayName="Records Schedule Item" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="29" displayName="Misconduct - Start a Closed Report's Retention" id="{72aad763-de03-f211-b015-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordsscheduleitem" displayName="Records Schedule Item" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="29" displayName="Misconduct - Start a Closed Action's Retention" id="{86aad763-de03-f211-b015-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordsscheduleitem" displayName="Records Schedule Item" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_recordssearch" displayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_recordssearch" displayName="Records Search" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" />
@@ -222,6 +255,22 @@
         <Dependent type="60" displayName="Information" parentDisplayName="Disciplinary Action" id="{0f47e0f7-1220-4f5d-9eb5-9f41e17ae3aa}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="26" schemaName="Records Search Associated View" displayName="Records Search Associated View" parentSchemaName="appbase_recordssearch" parentDisplayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" id="{b08701b0-e6cd-4371-a040-0f5e66bf146a}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Disciplinary Action" id="{0f47e0f7-1220-4f5d-9eb5-9f41e17ae3aa}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Records Search Associated View" displayName="Records Search Associated View" parentSchemaName="appbase_recordssearch" parentDisplayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" id="{b08701b0-e6cd-4371-a040-0f5e66bf146a}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Misconduct Report" id="{a4edc3e9-a359-4a4c-8a95-7eb79c65d90b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Retention Record Associated View" displayName="Retention Record Associated View" parentSchemaName="appbase_retentionrecord" parentDisplayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" id="{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Disciplinary Action" id="{0f47e0f7-1220-4f5d-9eb5-9f41e17ae3aa}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Retention Record Associated View" displayName="Retention Record Associated View" parentSchemaName="appbase_retentionrecord" parentDisplayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" id="{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Misconduct Report" id="{a4edc3e9-a359-4a4c-8a95-7eb79c65d90b}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="61" schemaName="appbase_conflictdeclarationicon" displayName="appbase_conflictdeclarationicon" solution="appbase_core (1.5.0.4)" />
         <Dependent type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" />
       </MissingDependency>
@@ -232,6 +281,14 @@
       <MissingDependency>
         <Required type="61" schemaName="appbase_personnelactionicon" displayName="appbase_personnelactionicon" solution="appbase_workforcefoundation (1.0.0.4)" />
         <Dependent type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_recordssearchicon" displayName="appbase_recordssearchicon" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_recordssearch" displayName="Records Search" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_retentionrecordicon" displayName="appbase_retentionrecordicon" solution="appbase_recordsmanagement (1.0.0.2)" />
+        <Dependent type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" />
       </MissingDependency>
       <MissingDependency>
         <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
@@ -269,7 +326,15 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Misconduct - Start a Closed Report's Retention" id="{72aad763-de03-f211-b015-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Ask the Manager for a Decision" id="{795a43f6-2003-f211-b015-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Dependent type="29" displayName="Misconduct - Start a Closed Action's Retention" id="{86aad763-de03-f211-b015-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />

@@ -12,6 +12,7 @@
 Every function checks first and skips what already exists, so a script can be rerun after a failure.
 Afterwards, publish and run `pac solution sync` from the module folder. See docs/building.md.
 """
+import time
 import urllib.error
 
 from dv import error_text
@@ -155,6 +156,55 @@ def secured(body):
     return body
 
 
+def secure_column(dv, table_name, column_name):
+    """Secure a column that already exists. Works on a lookup too."""
+    path = f"EntityDefinitions(LogicalName='{table_name.lower()}')/Attributes(LogicalName='{column_name.lower()}')"
+    for wait in (5, 10, 20, 30, 0):  # some servers answer 404 for a new column for a while, even after others know it
+        try:
+            md = dv.get(path)
+            if md["IsSecured"]:
+                print(f"  already secured: {table_name.lower()}.{column_name.lower()}")
+                return
+            kind = md["@odata.type"].lstrip("#")
+            md = {k: v for k, v in dv.get(f"{path}/{kind}").items() if not k.startswith("@odata")}
+            dv.call("PUT", path, {**md, "@odata.type": kind, "IsSecured": True}, {"MSCRM.MergeLabels": "true"})
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 404 or not wait:
+                raise
+            time.sleep(wait)
+    print(f"  secured: {table_name.lower()}.{column_name.lower()}")
+
+
+def security_profile(dv, name, description, columns):
+    """A field security profile in the solution that lets its members read, set and change the secured columns, given as
+    (table, column) pairs. An administrator adds the users or teams. System administrators read every secured column."""
+    found = dv.get(f"fieldsecurityprofiles?$select=fieldsecurityprofileid&$filter=name eq '{name}'")["value"]
+    if not found:
+        dv.post("fieldsecurityprofiles", {"name": name, "description": description})
+        found = dv.get(f"fieldsecurityprofiles?$select=fieldsecurityprofileid&$filter=name eq '{name}'")["value"]
+        print(f"created: field security profile {name}")
+    pid = found[0]["fieldsecurityprofileid"]
+    have = {(p["entityname"], p["attributelogicalname"]) for p in dv.get(
+        f"fieldpermissions?$select=entityname,attributelogicalname&$filter=_fieldsecurityprofileid_value eq {pid}")["value"]}
+    for table_name, column_name in columns:
+        pair = (table_name.lower(), column_name.lower())
+        if pair not in have:
+            for wait in (10, 20, 30, 0):  # a column that was just secured is refused as "NOT secured" for a while
+                try:
+                    dv.post("fieldpermissions", {"entityname": pair[0], "attributelogicalname": pair[1], "canread": 4, "cancreate": 4,
+                                                 "canupdate": 4, "fieldsecurityprofileid@odata.bind": f"/fieldsecurityprofiles({pid})"})
+                    break
+                except urllib.error.HTTPError as e:
+                    message = error_text(e)
+                    if not wait or "NOT secured" not in message:
+                        raise SystemExit(f"{pair}: {message}")
+                    time.sleep(wait)
+            print(f"  allows: {pair[0]}.{pair[1]}")
+    add_to_solution(dv, pid, 70)
+    return pid
+
+
 def column(dv, table_name, body):
     tl, ln = table_name.lower(), body["SchemaName"].lower()
     if dv.exists(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')?$select=LogicalName"):
@@ -172,15 +222,20 @@ REFERENTIAL = {"Assign": "NoCascade", "Delete": "RemoveLink", "Merge": "NoCascad
                "Share": "NoCascade", "Unshare": "NoCascade", "RollupView": "NoCascade", "Archive": "RemoveLink"}
 
 
-def lookup(dv, table_name, schema_name, display, target, required=False, parental=False, description=""):
+def lookup(dv, table_name, schema_name, display, target, required=False, parental=False, description="", secure=False):
     """A lookup and its relationship, named <table>_<Column> without the prefix, such as
     appbase_investigationjudicialaction_ProsecutiveReferral. Deleting the parent clears the lookup.
 
     parental=True makes the parent own the record: assigning, sharing or deleting the parent does the same to
-    it, so it's visible to exactly the people who can see the parent. A table can have one parental lookup."""
+    it, so it's visible to exactly the people who can see the parent. A table can have one parental lookup.
+
+    secure=True hides the lookup from everyone without a field security profile. Use it when a shared table points
+    at a sensitive case, because a lookup shows the case's name to people who can't open the case."""
     tl, ln = table_name.lower(), schema_name.lower()
     if dv.exists(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')?$select=LogicalName"):
         print(f"  exists: {ln}")
+        if secure:
+            secure_column(dv, table_name, schema_name)
         return
     name = f"{tl}_{schema_name.replace('appbase_', '')}"
     dv.post("RelationshipDefinitions", {
@@ -190,6 +245,8 @@ def lookup(dv, table_name, schema_name, display, target, required=False, parenta
         "Lookup": {"@odata.type": "Microsoft.Dynamics.CRM.LookupAttributeMetadata", "SchemaName": schema_name,
                    "DisplayName": label(display), "Description": label(description), "RequiredLevel": required_level(required)}})
     print(f"  created: lookup {ln} to {target}, relationship {name}")
+    if secure:  # Dataverse ignores IsSecured on a lookup that's created with its relationship
+        secure_column(dv, table_name, schema_name)
 
 
 def delete_column(dv, table_name, column_name):
@@ -359,12 +416,21 @@ def remove_shells(dv):
     Creating a lookup to Account, Contact, SystemUser or a Core table with the solution header adds the target
     table to the solution as a shell. The module would then claim those tables. Run this after adding lookups,
     then sync again.
+
+    It keeps a table that holds one of the solution's own columns, such as a module's lookup on Core's Document.
+    That lookup ships only while its table is in the solution.
     """
     sol = dv.get(f"solutions?$select=solutionid&$filter=uniquename eq '{dv.solution}'")["value"][0]["solutionid"]
     shells = dv.all(f"solutioncomponents?$select=objectid&$filter=_solutionid_value eq {sol} "
                     f"and componenttype eq 1 and rootcomponentbehavior eq 1")
+    columns = {c["objectid"] for c in dv.all(f"solutioncomponents?$select=objectid&$filter=_solutionid_value eq {sol} and componenttype eq 2")}
     for shell in shells:
         name = dv.get(f"EntityDefinitions({shell['objectid']})?$select=LogicalName")["LogicalName"]
+        own = [a["LogicalName"] for a in dv.get(f"EntityDefinitions({shell['objectid']})/Attributes?$select=LogicalName,MetadataId")["value"]
+               if a["MetadataId"] in columns]
+        if own:
+            print(f"kept {name}, which holds {', '.join(own)}")
+            continue
         # RemoveSolutionComponent wants the table's MetadataId, not the solution component's ID.
         dv.call("POST", "RemoveSolutionComponent", {
             "SolutionComponent": {"@odata.type": "Microsoft.Dynamics.CRM.solutioncomponent", "solutioncomponentid": shell["objectid"]},
@@ -372,6 +438,18 @@ def remove_shells(dv):
         print(f"removed shell: {name}")
     if not shells:
         print("no shell tables in the solution")
+
+
+def add_lookup_to_solution(dv, table_name, column_name):
+    """Put a lookup on another solution's table, its relationship and just enough of that table back in the solution."""
+    tl, ln = table_name.lower(), column_name.lower()
+    table_id = dv.get(f"EntityDefinitions(LogicalName='{tl}')?$select=MetadataId")["MetadataId"]
+    column_id = dv.get(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')?$select=MetadataId")["MetadataId"]
+    rel = dv.get(f"EntityDefinitions(LogicalName='{tl}')/ManyToOneRelationships?$select=MetadataId&$filter=ReferencingAttribute eq '{ln}'")["value"][0]["MetadataId"]
+    for component_id, kind in ((table_id, 1), (column_id, 2), (rel, 10)):
+        dv.call("POST", "AddSolutionComponent", {"ComponentId": component_id, "ComponentType": kind, "SolutionUniqueName": dv.solution,
+                "AddRequiredComponents": False, "DoNotIncludeSubcomponents": kind == 1}, in_solution=False)
+    print(f"  in solution: {tl}.{ln}")
 
 
 def run(steps):

@@ -77,6 +77,17 @@ class TestUser:
             return len(r["value"])
         return "denied" if status == 403 else f"error {status}: {str(r)[:200]}"
 
+    def set_profiles(self, names):
+        """Give the user exactly these field security profiles, which show secured columns."""
+        now = {p["name"]: p["fieldsecurityprofileid"] for p in self.admin.get(
+            f"systemusers({self.id})/systemuserprofiles_association?$select=name,fieldsecurityprofileid")["value"]}
+        for name in set(names) - set(now):
+            pid = self.admin.get(f"fieldsecurityprofiles?$select=fieldsecurityprofileid&$filter=name eq '{name}'")["value"][0]["fieldsecurityprofileid"]
+            self.admin.call("POST", f"fieldsecurityprofiles({pid})/systemuserprofiles_association/$ref",
+                            {"@odata.id": f"{self.url}api/data/v9.2/systemusers({self.id})"}, in_solution=False)
+        for name in set(now) - set(names):
+            self.admin.call("DELETE", f"fieldsecurityprofiles({now[name]})/systemuserprofiles_association({self.id})/$ref", in_solution=False)
+
     def set_roles(self, names, readable=()):
         """Give the test user exactly these roles, by name, from the root business unit. readable names entity sets the new
         roles let the user read: it waits until none is denied any more, for up to two minutes, because Dataverse keeps

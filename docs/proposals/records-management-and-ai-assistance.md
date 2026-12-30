@@ -2,7 +2,7 @@
 
 [Domain alignment](domain-alignment.md) · [Backlog](../backlog.md) · [Design conventions](../design-conventions.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-**Proposed and approved December 29, 2026.** All eight decisions were approved as written. [Records Management](../../features/records-management/DESIGN.md) is built, with six flows instead of the five planned here, and its design notes describe it as it is now.
+**Proposed and approved December 29, 2026.** All eight decisions were approved as written. [Records Management](../../features/records-management/DESIGN.md) is built, with six flows instead of the five planned here, and its design notes describe it as it is now. Investigations, the Adjudication foundation, EEO and Misconduct are connected to it. AI Assistance isn't built yet.
 
 The [domain alignment](domain-alignment.md#3-shared-patterns) approved two new Shared features that every library domain uses: Records Management, for keeping, holding, searching and publishing records, and AI Assistance, for what AI agents suggest and what people decide about it. This proposal says what each one holds, column by column, how the modules connect to them, and what the library should change to match.
 
@@ -299,7 +299,7 @@ Following the [handoff convention](../design-conventions.md#handoffs-between-dom
 - **Hiring, Personnel, Positions, Learning and Contact Center** connect in their own crosswalk rounds. Personnel's accommodation files, for one, start their period when the employee leaves, which needs its own design.
 - **AI suggestions connect one module at a time,** when that module's first agent is built. That keeps AI Assistance out of agencies that don't use it.
 
-**Names can reveal a sensitive case.** Records officers see retention records across the business unit, and EEO complaints are named for people. Before connecting EEO and Misconduct, test whether a case lookup shows the case's name to someone who can't open the case. If it does, secure those lookups with column security. *Tested December 29, 2026: it does, so those lookups get column security.*
+**Names can reveal a sensitive case.** Records officers see retention records across the business unit, and EEO complaints are named for people. Before connecting EEO and Misconduct, test whether a case lookup shows the case's name to someone who can't open the case. If it does, secure those lookups with column security. *Tested December 29, 2026: it does, so those lookups have column security, and so do the ones EEO and Misconduct already had on documents, conflict declarations and personnel actions.*
 
 ## Sample data
 

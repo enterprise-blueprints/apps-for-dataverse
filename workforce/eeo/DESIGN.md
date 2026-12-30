@@ -22,7 +22,7 @@ EEO handles equal employment opportunity matters, from a request for resolution 
 
 Proposed Dismissal and EEO Claim have a many-to-many relationship, since one notice can cover several claims.
 
-The module adds an EEO Complaint lookup to Core's Document and Conflict Declaration, and an EEO Relief lookup to the Workforce foundation's Personnel Action. Letters are emails and letters regarding the request or complaint, and tasks are Core's Action Items.
+The module adds an EEO Complaint lookup to Core's Document and Conflict Declaration, and an EEO Relief lookup to the Workforce foundation's Personnel Action. It adds EEO Complaint and Request For Resolution lookups to [Records Management](../../features/records-management/DESIGN.md)'s Retention Record and Records Search. All of these lookups are [hidden](#hidden-links-to-cases) from people who don't work EEO cases. Letters are emails and letters regarding the request or complaint, and tasks are Core's Action Items.
 
 ## Which rules a matter follows
 
@@ -33,6 +33,7 @@ The module is built for the EEOC's final rule of December 9, 2026, which applies
 - **EEO - Set a Request's Resolution Date** sets the resolution due date to 45 days after receipt.
 - **EEO - Set a Complaint's Deadlines** sets the investigation due date to 180 days after filing, with 30 more once a dismissal is proposed. It sets the decision due date to 60 days after the investigation file is sent, or 120 days after filing for a mixed case. It runs when a complaint is filed and each time its status changes, so record the proposed dismissal or the file's sent date before changing the status. It never replaces a date staff changed.
 - **EEO - Request the Personnel Action for Relief** requests the personnel action when a relief item has a personnel action type and an effective date.
+- **EEO - Start a Closed Complaint's Retention** and **EEO - Start a Closed Request's Retention** start the retention period when Closed Date is set. See [Records Management](../../features/records-management/DESIGN.md#how-a-closed-case-starts-its-retention). A complaint finds the schedule item whose Default For is "EEO Complaint", and a request the one for "EEO Request".
 
 All of them are saved off. The maintainer picks a connection for Core's Dataverse connection reference and turns them on after import. Dates that land on a weekend move to Monday. Core has no holiday calendar, so staff move a date that lands on a holiday.
 
@@ -56,6 +57,15 @@ The EEO app is shown to people who hold one of these roles. Hold each one with C
 - **An ADR session has no notes column,** on purpose.
 - **Documents and conflict declarations** don't come with the team. Share a document with the people who need it.
 - **Agency representatives and responsible officials** get no role. They see only what they're sent.
+
+## Hidden links to cases
+
+A lookup shows a record's name even to people who can't open it, so a personnel action that pointed to "Retroactive promotion" told HR staff that the promotion came from an EEO case. The lookups this module adds to shared tables are secured columns, and only people with the **EEO - Case Links** field security profile read or set them.
+
+- **Add everyone who holds an EEO role to the profile,** or a team they're all in. Without it, they can't add a document or conflict declaration to a complaint, and its lists of those look empty.
+- **Add the account the flows run as,** unless it's a system administrator. Otherwise the personnel action flow can't see the actions it already requested.
+- **Don't add HR staff** who only process personnel actions.
+- **A retention record's name is still visible** to records officers. The flows name it with the case number, never a person's name.
 
 ## Later rounds
 

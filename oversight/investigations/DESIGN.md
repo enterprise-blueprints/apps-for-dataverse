@@ -131,6 +131,16 @@ The case management records cover the work an office does around a case, as the 
 - **Conflict Declaration.** Each agent declares any conflict with the case's people before working it. Has Conflict and Recused let a supervisor list the conflicts and see what was done.
 - **Law Enforcement Notice.** The library's FBI notice under a general name, because state and local offices notify a state police agency or an attorney general. An office with law enforcement authority tells the FBI within 30 days of opening a criminal case both could investigate. Direction records whether the office sent the notice or received one, and an incoming notice can be recorded before there's a case.
 
+### Records
+
+An investigation's Records tab lists its retention records and its records searches, both from [Records Management](../../features/records-management/DESIGN.md). **Investigations - Start a Closed Case's Retention** starts the retention period when Closure Date is set, with the schedule item whose Default For is "Investigation". See [how that works](../../features/records-management/DESIGN.md#how-a-closed-case-starts-its-retention). For a significant case that follows a longer item, pick that item by hand; the flow keeps it.
+
+A **Records Search** is this office looking through its own files for someone else's request. A **Records Request** goes the other way: this office asks an agency for records.
+
+An investigation report's public copies are Public Releases, listed on the report. The report's own Is Public and External Release Authorized columns stay for now.
+
+A retention record or search shows the investigation's name to anyone who can read it, so don't name an investigation after its subject.
+
 ### The assignment flow
 
 The cloud flow **Investigations - Add Assigned Agents to the Case Team** keeps the Case Team in step with the assignments. It runs when an assignment is added, or its case, agent, end date or status changes. It then looks for any open assignment for that agent on that case: active, with no End Date.

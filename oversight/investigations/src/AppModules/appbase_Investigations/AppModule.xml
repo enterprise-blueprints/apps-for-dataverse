@@ -10,12 +10,14 @@
   <ClientType>4</ClientType>
   <NavigationType>0</NavigationType>
   <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="appbase_document" />
     <AppModuleComponent type="1" schemaName="appbase_evidenceaccesslog" />
     <AppModuleComponent type="1" schemaName="appbase_evidencecustodyrecord" />
     <AppModuleComponent type="1" schemaName="appbase_evidenceitem" />
     <AppModuleComponent type="1" schemaName="appbase_evidencelink" />
     <AppModuleComponent type="1" schemaName="appbase_evidencestoragelocation" />
     <AppModuleComponent type="1" schemaName="appbase_evidencetype" />
+    <AppModuleComponent type="1" schemaName="appbase_heldrecord" />
     <AppModuleComponent type="1" schemaName="appbase_investigation" />
     <AppModuleComponent type="1" schemaName="appbase_investigationallegation" />
     <AppModuleComponent type="1" schemaName="appbase_investigationassignment" />
@@ -54,6 +56,11 @@
     <AppModuleComponent type="1" schemaName="appbase_investigativepartyrole" />
     <AppModuleComponent type="1" schemaName="appbase_investigativereferraltype" />
     <AppModuleComponent type="1" schemaName="appbase_investigativetype" />
+    <AppModuleComponent type="1" schemaName="appbase_publicrelease" />
+    <AppModuleComponent type="1" schemaName="appbase_recordshold" />
+    <AppModuleComponent type="1" schemaName="appbase_recordsscheduleitem" />
+    <AppModuleComponent type="1" schemaName="appbase_recordssearch" />
+    <AppModuleComponent type="1" schemaName="appbase_retentionrecord" />
     <AppModuleComponent type="62" schemaName="appbase_Investigations" />
   </AppModuleComponents>
   <AppModuleRoleMaps>

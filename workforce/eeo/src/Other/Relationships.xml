@@ -46,6 +46,10 @@
   <EntityRelationship Name="appbase_eeoswornstatement_ReplacesStatement" />
   <EntityRelationship Name="appbase_eeoswornstatement_WitnessPerson" />
   <EntityRelationship Name="appbase_personnelaction_EEORelief" />
+  <EntityRelationship Name="appbase_recordssearch_EEOComplaint" />
+  <EntityRelationship Name="appbase_recordssearch_EEORequest" />
+  <EntityRelationship Name="appbase_retentionrecord_EEOComplaint" />
+  <EntityRelationship Name="appbase_retentionrecord_EEORequest" />
   <EntityRelationship Name="business_unit_appbase_eeoadrsession" />
   <EntityRelationship Name="business_unit_appbase_eeoappeal" />
   <EntityRelationship Name="business_unit_appbase_eeoclaim" />

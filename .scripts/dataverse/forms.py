@@ -232,6 +232,37 @@ def add_section_after(src, table, after, block):
             print(f"  added: {name} to {path.name}")
 
 
+def add_tab(src, table, block, before=None):
+    """Add a tab to the table's main forms, before the named tab or at the end."""
+    name = re.search(r'<tab name="([^"]+)"', block).group(1)
+    for form in _forms(src, table, "main"):
+        for path in _pair(form):
+            text, bom, crlf = _read(path)
+            if f'name="{name}"' in text:
+                print(f"  already there: {name} in {path.name}")
+                continue
+            at = next((m.start() for m in re.finditer(r"[ \t]*<tab [^>]*>", text) if before and f'name="{before}"' in m[0]), None)
+            if at is None:
+                at = text.rindex("\n", 0, text.rindex("</tabs>")) + 1
+            _write(path, text[:at] + block + text[at:], bom, crlf)
+            print(f"  added: {name} to {path.name}")
+
+
+def add_row(src, table, section_name, fields):
+    """Add a row of fields (None for an empty cell) at the end of a section on the table's main forms."""
+    for form in _forms(src, table, "main"):
+        for path in _pair(form):
+            text, bom, crlf = _read(path)
+            if any(f and f'datafieldname="{f[0]}"' in text for f in fields):
+                print(f"  already there: {fields[0][0]} in {path.name}")
+                continue
+            at = text.index("</rows>", text.index(f'name="{section_name}"'))
+            at = text.rindex("\n", 0, at) + 1
+            ind = " " * 20
+            _write(path, text[:at] + f"{ind}<row>\n" + "".join(cell(f, ind + "  ") for f in fields) + f"{ind}</row>\n" + text[at:], bom, crlf)
+            print(f"  added: {fields[0][0]} to {path.name}")
+
+
 def remove_field(src, table, name):
     """Take a column off the table's forms (leaving an empty cell) and views. Do this, build and import
     before deleting the column."""

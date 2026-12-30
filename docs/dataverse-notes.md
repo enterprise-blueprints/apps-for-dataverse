@@ -11,6 +11,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **Binding a global choice by name fails** with "Guid should contain 32 digits". Bind it by its MetadataId, which `schema.choice()` does.
 - **A table's name in a web address is its logical name plus an "s",** unless something else was set when it was created. `appbase_recordssearch` became `appbase_recordssearchs`, not "searches". A flow saved with the wrong name gives no error until it runs. Look the name up with `EntityDefinitions(LogicalName='...')?$select=EntitySetName`.
 - **`RemoveSolutionComponent` needs the table's MetadataId,** not the solution component's ID. `schema.remove_shells()` handles this.
+- **Removing a table from a solution takes the solution's own columns on it out too.** The columns stay in the environment, but the next sync drops them from the source. `schema.remove_shells()` keeps a table that holds one of the solution's own lookups, and `schema.add_lookup_to_solution()` puts one back.
 - **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.
 - **A script that runs longer than an hour outlives its token,** and Dataverse answers 401. `dv.py` gets a new token after 45 minutes, and once more on a 401.
 - **A new choice value doesn't show in reads until it's published.** `GlobalOptionSetDefinitions` returns the published values, so a script that adds values with `schema.add_option()` and then orders them with `schema.order_options()` has to order them from the values it added, not from a fresh read.
@@ -79,6 +80,9 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 
 ## Roles and access teams
 
+- **`IsSecured` is ignored when a lookup is created with its relationship.** The call succeeds and the column is open to everyone. Secure it afterwards, and read `IsSecured` back. `schema.lookup(..., secure=True)` does both.
+- **A new or newly secured column takes a while to reach every server.** Until then an update gives 404, or a field security profile refuses the column as "NOT secured". `schema.secure_column()` and `schema.security_profile()` retry both.
+- **A secured lookup gives no error to someone without the profile.** They read a blank, a filter on it finds nothing, and a list built on it is empty. Setting it does fail, with 403. A flow whose account lacks the profile can therefore miss a record that exists and make a second one. System administrators read every secured column, so test with an ordinary user: `TestUser.set_profiles()` in `test_user.py`.
 - **Access team templates are solution components.** They land in `src/Other/Customizations.xml`, and a form's access team grid refers to the template by ID. Removing a record's last team member deletes that record's team.
 - **Cascaded access doesn't show in the Share dialog.** Dataverse records it as inherited access, which neither the dialog nor `RetrieveSharedPrincipalsAndAccess` lists. Query `principalobjectaccessset` for the record and look at `inheritedaccessrightsmask` to see it.
 - **`AddPrivilegesRole` never removes a privilege.** `schema.set_privileges()` uses it, so rerunning it with fewer rights leaves the old ones. Take a privilege away in the role editor or with `RemovePrivilegeRole`.

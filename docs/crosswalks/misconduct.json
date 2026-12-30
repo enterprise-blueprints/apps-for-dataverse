@@ -77,6 +77,24 @@
       "tables": [
         "appbase_disciplinaryappeal"
       ]
+    },
+    "Retention": {
+      "tables": [
+        "appbase_retentionrecord"
+      ],
+      "fields": {
+        "item": "appbase_scheduleitem",
+        "disposeAfter": "appbase_disposeafterdate",
+        "action": "appbase_dispositioncompleted"
+      }
+    },
+    "Records search": {
+      "tables": [
+        "appbase_recordssearch"
+      ],
+      "fields": {
+        "kind": "appbase_recordssearchtype"
+      }
     }
   }
 }

@@ -4,7 +4,16 @@
 
 Notes for anyone implementing or extending this solution. Records Management keeps, holds, searches and publishes records for any module. It's a [Shared feature](../../docs/design-conventions.md#small-modules-in-layers), so it depends only on Core, and it follows the library's shared patterns for records retention, records searches and holds, and public release.
 
-A domain module connects its cases by adding a lookup from these tables to its own, as the [handoff convention](../../docs/design-conventions.md#handoffs-between-domains) says. No module is connected yet.
+A domain module connects its cases by adding a lookup from these tables to its own, as the [handoff convention](../../docs/design-conventions.md#handoffs-between-domains) says.
+
+| Module | Retention records and searches point to | Public releases point to | Default For |
+| --- | --- | --- | --- |
+| [Investigations](../../oversight/investigations/DESIGN.md#records) | Investigation | Investigation Report | Investigation |
+| [Adjudication foundation](../../foundation/adjudication/DESIGN.md#records-and-public-copies), for Appeals and Court Case Management | Adjudication Case | Decision, Case Order | The case type's name, such as Small Claims |
+| [EEO](../../workforce/eeo/DESIGN.md#hidden-links-to-cases) | EEO Complaint, Request For Resolution | None | EEO Complaint, EEO Request |
+| [Misconduct](../../workforce/misconduct/DESIGN.md#hidden-links-to-cases) | Misconduct Report, Disciplinary Action | None | Misconduct Report, Disciplinary Action |
+
+**A lookup shows a case's name to people who can't open the case.** EEO and Misconduct hide theirs with column security. Do the same in any other module whose case names are sensitive.
 
 ## Tables
 
@@ -48,6 +57,19 @@ A hold and a held record have no status. Each is open while its Released DateTim
 **A schedule item's Default For** names the kind of file it covers. When a module's flow closes a file, it finds the item by that name, so an agency can use its own schedule without changing a flow. Give each name to one item only.
 
 **Changing an item's period doesn't change the files already on it.** To recalculate a file, set its cutoff date or its schedule item again.
+
+### How a closed case starts its retention
+
+Each connected module has one flow for each kind of file, which watches the case's closing date.
+
+- **When a case closes,** the flow makes its retention record, named with the case number, or updates the one a hold already made. It sets the status to Retained, the cutoff date to the closing date, and the schedule item to the one whose Default For matches.
+- **It finds a record made early** by its link to the case, or by its name when the link is blank. So when you add a file for a hold, name it with exactly the case number, and give no two cases the same number.
+- **It never moves a cutoff date earlier,** and it keeps a schedule item that someone picked. To shorten a period, change the cutoff date by hand.
+- **When a closing date is cleared,** the file goes back to Open File, with no cutoff date.
+- **It leaves two kinds alone:** a record that names a document, which is for part of a file, and one that's already disposed of. A case closed again after disposal gets a new record.
+- **The account the flows run as owns the records it makes.** Records officers in its business unit see them. Assign one to a person who should see it too.
+
+People who work cases need a Records Management role as well as their own module's to use the Records tab: Custodian to work searches and place holds, or Records Officer to run the whole program.
 
 ## Holds and searches
 
