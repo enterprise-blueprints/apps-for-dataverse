@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · [Investigations crosswalk](../crosswalks/investigations.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. Investigations is built. Audits is in the library and has no module. Ethics and financial disclosure is new to both. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decisions 11 and 12 are still open. Nothing new here is built. Investigations is built. Audits is in the library and has no module. Ethics and financial disclosure is new to both. Table names are working names.
 
 ## In short
 
@@ -201,18 +201,20 @@ They can be combined. For example, Investigations could keep its own cascade, an
 | Checklist from a standard list | An engagement's steps |
 | **Access to shared records** (new) | When modules share a table and only some people may see each row, choose how access works for that table: cascading, business units, team ownership or a flow. |
 
-## Decisions to make before building
+## Decisions
 
-1. **Add an Oversight File to the foundation,** as the one place shared records point to. *Recommended.*
-2. **Hold 12 tables in the foundation.** *Recommended.* The first plan had five. This adds the file, corrective actions, interference, serious problem reports, peer reviews with their cases, and referrals.
-3. **Let auditors and investigators refer matters to each other,** with an answer that gives no details. *Recommended.*
-4. **Rename the Semiannual Report to Office Report,** with its period as data. *Recommended.*
-5. **Build Audits from the library,** not from Operational Excellence. *Recommended.* It changes an earlier decision.
-6. **Put a standing Recusal in Core.** *Recommended.*
-7. **Keep Ethics off the Oversight foundation.** *Recommended.*
-8. **Only track the federal reports filed in Integrity,** and hold the others in full. *Recommended.*
-9. **Build the foundation with Investigations' move, then Audits, then Ethics.** *Recommended.*
-10. **Leave Internal controls at priority 2.** *Recommended.* It can use the foundation's recommendations and corrective actions when its turn comes.
+Every decision is approved except 11 and 12, which are undecided. The columns still go to the maintainer for review before anything is built.
+
+1. **Add an Oversight File to the foundation,** as the one place shared records point to. *Approved.*
+2. **Hold 12 tables in the foundation.** *Approved.* The first plan had five. This adds the file, corrective actions, interference, serious problem reports, peer reviews with their cases, and referrals.
+3. **Let auditors and investigators refer matters to each other,** with an answer that gives no details. *Approved.*
+4. **Rename the Semiannual Report to Office Report,** with its period as data. *Approved.*
+5. **Build Audits from the library,** not from Operational Excellence. *Approved.* It changes an earlier decision.
+6. **Put a standing Recusal in Core.** *Approved.*
+7. **Keep Ethics off the Oversight foundation.** *Approved.*
+8. **Only track the federal reports filed in Integrity,** and hold the others in full. *Approved.*
+9. **Build the foundation with Investigations' move, then Audits, then Ethics.** *Approved.*
+10. **Leave Internal controls at priority 2.** *Approved.* It can use the foundation's recommendations and corrective actions when its turn comes.
 11. **Decide whether Ethics should also serve a statewide ethics commission.** *Undecided.* A commission takes reports from thousands of officials outside its own staff and publishes them, which needs a public website.
 12. **Choose how people get access to the shared records.** *Undecided.* It can wait until the foundation is built. I'd try cascading from the file first, because Investigations and Adjudication already work with case teams.
 

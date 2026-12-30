@@ -13,8 +13,8 @@ A domain is **compared** when it has a crosswalk, and **designed** when a page s
 | Business area | Domains | Where they stand |
 | --- | --- | --- |
 | Oversight | Investigations | Compared, and largely built |
-| | Audits | Compared in its [design](proposals/oversight.md), waiting for approval. No module, so there's no crosswalk. |
-| | Ethics and financial disclosure | New to the library, and [designed](proposals/oversight.md), waiting for approval. No module. |
+| | Audits | Compared in its [design](proposals/oversight.md). No module, so there's no crosswalk. |
+| | Ethics and financial disclosure | New to the library, and [designed](proposals/oversight.md). No module. |
 | Adjudication | Appeals, Court case management | Compared, and built through their first rounds |
 | Workforce | EEO, Misconduct | Compared, and first rounds built |
 | | Positions, Hiring | Compared and [designed](proposals/positions-and-hiring.md) |
@@ -50,7 +50,7 @@ These come from scanning the library's records for all 21 domains, by name and f
 | **Checklist from a standard list** | A case starts with a set of things to finish, each with an owner, and shows what's missing | Separations' clearance items, Retirement's application documents, Hiring's onboarding | One checklist feature, or a table in each module? Regulatory has it twice, for what an application needs and what an inspector checks. Financial adds a contract's closeout and a grant application's documents. |
 | **Review again each year** | An approval stands only if someone looks at it again by a date | Telework agreements, retention incentives, development plans | Is a next review date with an Action Item enough, or does each review need a record? |
 | **Rules held as data** | The steps, checks or deadlines differ by contract, state or level, so they're reference records rather than choices | Labor relations' grievance steps, Personnel vetting's standards, Performance's rating levels, Retirement's plans | Is there one shape for "a set of steps with days to finish" that the Process Automation feature could hold? Financial adds approval limits and the deadlines for closeout and protests. Oversight adds filing dates, late fees and reporting periods. |
-| **Status without the reasons** | One team needs to know the result, and mustn't see why | Hiring and Personnel vetting, Misconduct and grievances, supervisors and medical documents | A record in the layer below, holding only the status. Does the same work outside Workforce? Regulatory's hold on a person or a site works the same way. The [Oversight design](proposals/oversight.md#core-one-new-record) proposes a standing recusal in Core, which gives no reason. |
+| **Status without the reasons** | One team needs to know the result, and mustn't see why | Hiring and Personnel vetting, Misconduct and grievances, supervisors and medical documents | A record in the layer below, holding only the status. Does the same work outside Workforce? Regulatory's hold on a person or a site works the same way. *Decided:* a standing [recusal](proposals/oversight.md#core-one-new-record) in Core, which gives no reason. |
 | **Who it applies to** | A rule or offer covers a group of people, and the system works out who's in it | Learning's requirements and paths, Performance's programs and standard elements, group incentives | Within Workforce, one [audience](proposals/performance.md#workforce-audience-moved-from-learnings-design) in the foundation. Do other areas need it? |
 | **Scoring against criteria** | Reviewers score each candidate or offer against published criteria, and explain each score | Hiring's evaluations, Acquisition's evaluation findings, Grants' reviews | The shape is common, but nobody needs to see another module's scores. Is it a shared feature, or a rule for how to design one? |
 | **Access to shared records** | Records that several modules share, whose rows only some people may see | Oversight's recommendations and records requests, the Adjudication foundation's case | Which way suits each table: cascading, business units, team ownership or a flow? The [Oversight design](proposals/oversight.md#who-sees-the-shared-records) compares them. |
@@ -110,7 +110,7 @@ The [full list of domains](domain-list.md) is settled. Next, take one business a
 1. *Done:* **the rest of Workforce.** All nine HR domains without a first round are designed, including the new [Labor relations](proposals/labor-relations.md) and [Personnel vetting](proposals/personnel-vetting.md), and EEO and Misconduct have their first rounds built.
 2. *Done:* **Regulatory.** Licensing, Permits and Inspections are [designed](proposals/regulatory.md) with a Regulatory foundation. Rulemaking, priority 2, comes later.
 3. *Done:* **Financial.** Budget, Acquisition, Contract administration and Grants are [designed](proposals/financial.md) with the Financial foundation.
-4. **Oversight:** Audits, Ethics and the Oversight foundation are [designed](proposals/oversight.md), and wait for the maintainer.
+4. *Done:* **Oversight.** Audits, Ethics and the Oversight foundation are [designed](proposals/oversight.md).
 5. **Public services:** Contact center, Benefit claims, Public records and Civil rights, with the shared Public Contact feature.
 6. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority.
 7. **The patterns, across everything:** settle each question above, then choose what to build and in what order.
