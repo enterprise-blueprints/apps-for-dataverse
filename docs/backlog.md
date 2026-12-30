@@ -150,6 +150,7 @@ What the designs say the public needs so far:
 | Human services | Report abuse at any hour, ask for help, see and sign a plan, check a place on a waiting list; providers answer referrals | [Human services](proposals/human-services.md) |
 | Workplace safety | Let contractors and visitors report an injury or a danger | [Workplace safety](proposals/workplace-safety.md) |
 | IT services | Publish the list of systems that use AI, where the law asks for it | [IT services](proposals/it-services.md) |
+| Hiring and Personnel vetting | Let applicants follow their application and offer. Let the person being vetted complete forms, see and answer a proposed denial, and report travel or a change | [Personnel vetting](proposals/personnel-vetting.md) |
 | Benefits enrollment | Let employees, retirees and family members enroll, add dependents, send proof and pay | [Projects and benefits](proposals/projects-and-benefits.md) |
 | Staff, not the public | Let staff see their own requests, policies and access without a license for the apps | [Staff without a license](proposals/staff-without-a-license.md) |
 

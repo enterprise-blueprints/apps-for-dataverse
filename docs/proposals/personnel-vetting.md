@@ -121,6 +121,10 @@ The module takes the domain's name, **Personnel Vetting**, moves to `workforce/`
 | Misconduct, Performance | Tell OPM when disciplining an employee for conduct that could make them unsuitable | The July 2026 rule requires it. |
 | Separations | Lead to the new domain to end a person's eligibility | It leaves debriefing a clearance to the security office, which had no domain until now. |
 
+*Changed December 30, 2026:* the library's Personnel vetting domain is written, and so are these changes, except for Performance. It isn't published yet. The rule covers discipline for conduct, and Performance removes people only for poor work, under a different law. So only Misconduct changed.
+
+The library's domain covers both rounds of the module. It adds a process for overseeing the program. It also says that it isn't designed to hold classified information, though the wording in decision 9 is still open.
+
 ## Decisions
 
 Every decision is approved except 9, which is undecided. The [columns](positions-hiring-vetting-columns.md#personnel-vetting) were approved on December 30, 2026.

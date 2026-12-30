@@ -21,7 +21,7 @@ A domain is **compared** when it has a crosswalk, and **designed** when a page s
 | | Personnel, Learning | Compared and [designed](proposals/personnel-and-learning.md) |
 | | Performance | [Designed](proposals/performance.md). No module, so there's no crosswalk. |
 | | Separations, Retirement | [Designed](proposals/separations-and-retirement.md). No modules, so there are no crosswalks. |
-| | Labor relations, Personnel vetting | New to the library, and [both](proposals/labor-relations.md) [designed](proposals/personnel-vetting.md). Personnel Security holds vetting today. |
+| | Labor relations, Personnel vetting | New to the library, and [both](proposals/labor-relations.md) [designed](proposals/personnel-vetting.md). Personnel Security holds vetting today. *Changed December 30, 2026:* the library's vetting domain is written. |
 | Regulatory | Licensing, Permits, Inspections | New to the library, and [designed together](proposals/regulatory.md) with a foundation. No modules. |
 | Financial | Budget, Acquisition, Contract administration | Compared and [designed](proposals/financial.md). Financial Management splits into three modules. |
 | | Grants | [Designed](proposals/financial.md). No module, so there's no crosswalk. |
