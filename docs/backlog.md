@@ -142,6 +142,7 @@ What the designs say the public needs so far:
 | Internal controls | See which audit recommendations have been carried out | [Internal controls](proposals/internal-controls.md) |
 | System authorization | Let contractors that run a system update its weaknesses and upload proof | [System authorization](proposals/system-authorization.md) |
 | Strategic planning | Show goals, measures and results to the public, in more than one language | [Strategic planning](proposals/strategic-planning.md) |
+| Policy and directives | Read the policies in force, such as those police have to post in California | [Policy and directives](proposals/policy-and-directives.md) |
 
 Settle these before the first one:
 

@@ -99,7 +99,7 @@ Yes. I tested the [record approved for Core](internal-controls.md#core-one-recor
 
 The [Internal controls design](internal-controls.md#internal-controls-in-three-rounds) put Risk Acceptance in its own module. This domain needs the same record, and modules can't share each other's tables.
 
-It nearly passes the [test for Core](patterns-and-build-order.md#how-i-decided). Only two designed domains need it so far. Policy and directives is a likely third, since New York's form is an exception to a policy. But Core already holds the risks that three modules use, and "accept" is one of the four answers to a risk. Its record belongs beside them.
+It nearly passes the [test for Core](patterns-and-build-order.md#how-i-decided). Only two designed domains need it so far. Policy and directives is a likely third, since New York's form is an exception to a policy. *Checked December 30, 2026:* [it fits](policy-and-directives.md#exceptions-fit-risk-acceptance), with one more lookup. But Core already holds the risks that three modules use, and "accept" is one of the four answers to a risk. Its record belongs beside them.
 
 **Risk Acceptance holds:** what isn't being fixed or followed, why, what protects the agency meanwhile, the risk that's left, who asked, who decided, when it ends, and the acceptance it extends. An exception to a security rule is the same record with a different type.
 

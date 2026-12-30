@@ -71,7 +71,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Executive correspondence and tasking | Letters and assignments to leaders are logged, assigned, drafted, cleared and answered on time | All | Executive Coordination, which has the tasking but no correspondence | Both | 1 |
 | Boards, commissions and public meetings | Members are appointed and serve terms; meetings are noticed, held, voted on and recorded | All | Member Organizations | Both | 1 |
 | Legal matters | The agency's lawyers handle advice requests, lawsuits, subpoenas and settlements | All | Nothing | Both | 1 |
-| Policy and directives | Internal policies are drafted, cleared, issued, reviewed on schedule and retired | All | Knowledge Management | Both | 2 |
+| Policy and directives | Internal policies are drafted, cleared, issued, reviewed on schedule and retired | All | Core's legal authorities | Both | 2 |
 | Strategic planning and performance reporting | Goals, measures and progress reviews, reported to leaders and the public | All | Core's organization initiatives | Both | 2 |
 | System authorization and security compliance | Each system is assessed, authorized, monitored and has its weaknesses fixed | All | IT Service Management's accreditations and POA&Ms | Both | 2 |
 | Claims against the government | People claim for damage or injury; the agency investigates, settles or denies | All | Nothing | Both | 3 |
