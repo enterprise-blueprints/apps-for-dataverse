@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Public Records design](public-services.md#public-records-requests) · [Core review](core-review.md) · [The rule for people](people.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. It covers the new Core columns in step 1, and the nine tables in Public Records' first round. Fees and Debts, also in step 2, comes next.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. It covers the new Core columns in step 1, and the nine tables in Public Records' first round. Fees and Debts, also in step 2, comes next.
 
 ## In short
 
@@ -244,13 +244,15 @@ The agency owns it.
 
 ## Decisions
 
-1. **Add the step 1 columns** as listed. *Recommended.*
-2. **Add the nine Public Records tables** with these columns and names. *Recommended.*
-3. **Add the new choices.** The ones other domains need go in Core, and the rest stay in the module. *Recommended.*
-4. **Keep Result Reason in Misconduct,** not in Core. *Recommended.*
-5. **Keep the requester's typed details on the request,** let the name be blank, and make the contact optional. *Recommended.*
-6. **Leave out a table for each item asked for,** until a second agency wants it. *Recommended.*
-7. **Type an estimate of staff hours** until Time Entry is built. *Recommended.*
+The maintainer agreed to all seven as recommended on December 30, 2026.
+
+1. **Add the step 1 columns** as listed. *Approved.*
+2. **Add the nine Public Records tables** with these columns and names. *Approved.*
+3. **Add the new choices.** The ones other domains need go in Core, and the rest stay in the module. *Approved.*
+4. **Keep Result Reason in Misconduct,** not in Core. *Approved.*
+5. **Keep the requester's typed details on the request,** let the name be blank, and make the contact optional. *Approved.*
+6. **Leave out a table for each item asked for,** until a second agency wants it. *Approved.*
+7. **Type an estimate of staff hours** until Time Entry is built. *Approved.*
 
 ## What hasn't been checked
 

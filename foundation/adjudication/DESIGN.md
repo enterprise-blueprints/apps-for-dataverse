@@ -78,9 +78,9 @@ Received Date Time on the case and on each filing records when it arrived, and n
 
 ## People
 
-Following the [people convention](../../docs/design-conventions.md#people-are-contacts), the parties, representatives, filers, court reporters, bailiffs and delivery recipients are contacts or accounts.
+Following the [people convention](../../docs/design-conventions.md#people), the parties, representatives, filers, court reporters, bailiffs and delivery recipients are contacts or accounts.
 
-These lookups point to users on purpose, because they record an app user's own action or the official who rules and signs in the app ([the convention's exception](../../docs/design-conventions.md#the-exception-users-acting-in-the-app)):
+These lookups point to users on purpose, because they record an app user's own action or the official who rules and signs in the app ([the convention's exception](../../docs/design-conventions.md#people)):
 
 | Table | User lookups |
 | --- | --- |

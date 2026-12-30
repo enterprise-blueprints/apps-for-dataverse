@@ -38,7 +38,7 @@ In short, the library's central idea is now in place. A case is a set of issues,
 | Case type | Case Type | Close | The code, name, time standard, permitted results, required decision sections, effective date and filing fee match. It adds the forum type, so a board and a hearing office can share one installation. |
 | Task (shared) | Core's Action Item | Partial | The owner and due date match. An action item points to the instruction or case it's about through Regarding, which the generated comparison doesn't count as a lookup. It lacks the queue, the deadline, reminder and review dates, and the priority basis. |
 | Source document | Core's Document | Partial | The tables link to Core's shared document. It lacks the repository key, custody and language, and the library's document versions. |
-| Person | Contact | Close | Parties, representatives and recipients are contacts, under this project's [convention](../design-conventions.md#people-are-contacts). Adjudicators and the officials who sign are users, under its [exception](../design-conventions.md#the-exception-users-acting-in-the-app). |
+| Person | Contact | Close | Parties, representatives and recipients are contacts, under this project's [convention](../design-conventions.md#people). Adjudicators and the officials who sign are users, under its [exception](../design-conventions.md#people). |
 
 ## In the library, not in the module
 

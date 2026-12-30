@@ -121,7 +121,7 @@ Values run in one series from 147130000. The module also uses Core's Yes or No a
 
 ## People
 
-Parties, creditors, debtors and fiduciaries are the foundation's Case Party records, so every person behind them is a contact or account. A service's Server, a mediation's Mediator and an estate's Decedent are contacts, and a writ's Levying Officer and a bond's Surety are accounts. Three lookups point to a user, because they record an app user's own action ([the convention's exception](../../docs/design-conventions.md#the-exception-users-acting-in-the-app)): a default request's Ruled By, the clerk or judge who acted; a protection order's Entry Checked By, the second person who checked the registry entry; and a fiduciary report's Examined By, the probate examiner.
+Parties, creditors, debtors and fiduciaries are the foundation's Case Party records, so every person behind them is a contact or account. A service's Server, a mediation's Mediator and an estate's Decedent are contacts, and a writ's Levying Officer and a bond's Surety are accounts. Three lookups point to a user, because they record an app user's own action ([the convention's exception](../../docs/design-conventions.md#people)): a default request's Ruled By, the clerk or judge who acted; a protection order's Entry Checked By, the second person who checked the registry entry; and a fiduciary report's Examined By, the probate examiner.
 
 ## Who sees a case
 

@@ -1,8 +1,8 @@
 # Proposal: a general rule for people
 
-[Backlog](../backlog.md) · [Design conventions](../design-conventions.md#people-are-contacts) · [Core review](core-review.md) · [Staff without a license](staff-without-a-license.md) · [Portals](portals.md) · [Columns for step 1 and Public Records](public-records-columns.md)
+[Backlog](../backlog.md) · [Design conventions](../design-conventions.md#people) · [Core review](core-review.md) · [Staff without a license](staff-without-a-license.md) · [Portals](portals.md) · [Columns for step 1 and Public Records](public-records-columns.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is built. The maintainer agreed with the general rule the same day, and raised two more needs: keeping facts as they were at the time, and forms that ask for a name without needing a contact. Both are covered below. The decisions still wait for approval.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day,** after raising two more needs: keeping facts as they were at the time, and forms that ask for a name without needing a contact. Nothing here is built. The rule is now in the [design conventions](../design-conventions.md#people).
 
 ## In short
 
@@ -167,15 +167,17 @@ A separate table for each kind of person wouldn't fix it, because the same perso
 
 ## Decisions
 
-1. **Keep Contact as the record of a person,** and never copy it. *Recommended.*
-2. **Use the three questions** to choose between a user, a table and a contact. *Recommended.*
-3. **Use two lookups only when both cases really happen,** with one filled in. *Recommended.*
-4. **Put the link on User,** confirmed by an administrator. *Recommended.*
-5. **Fix the existing lookups** as each module is worked on. *Recommended.*
-6. **Test closing off contacts** before any module holds a client's or a victim's record. *Recommended.*
-7. **Keep what someone typed on the form's own record,** and make the contact optional unless one of the four reasons applies. *Recommended.*
-8. **Copy the facts a decision relied on** at the moment it's made, as locked text. *Recommended.*
-9. **Use one set of column names** for typed details. *Recommended.*
+The maintainer agreed to all nine as recommended on December 30, 2026.
+
+1. **Keep Contact as the record of a person,** and never copy it. *Approved.*
+2. **Use the three questions** to choose between a user, a table and a contact. *Approved.*
+3. **Use two lookups only when both cases really happen,** with one filled in. *Approved.*
+4. **Put the link on User,** confirmed by an administrator. *Approved.*
+5. **Fix the existing lookups** as each module is worked on. *Approved.*
+6. **Test closing off contacts** before any module holds a client's or a victim's record. *Approved.*
+7. **Keep what someone typed on the form's own record,** and make the contact optional unless one of the four reasons applies. *Approved.*
+8. **Copy the facts a decision relied on** at the moment it's made, as locked text. *Approved.*
+9. **Use one set of column names** for typed details. *Approved.*
 
 ## What hasn't been checked
 

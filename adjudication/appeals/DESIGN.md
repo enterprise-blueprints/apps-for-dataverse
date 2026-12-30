@@ -54,7 +54,7 @@ Values run in one series from 147130000. Splitting and combining issues needs a 
 
 ## People
 
-Parties and petitioners are the foundation's Case Party records, so every person behind them is a contact or account. Two lookups point to users, because they record an app user's own action ([the convention's exception](../../docs/design-conventions.md#the-exception-users-acting-in-the-app)): a preliminary question's Raised By and Ruled By.
+Parties and petitioners are the foundation's Case Party records, so every person behind them is a contact or account. Two lookups point to users, because they record an app user's own action ([the convention's exception](../../docs/design-conventions.md#people)): a preliminary question's Raised By and Ruled By.
 
 ## Who sees an appeal
 

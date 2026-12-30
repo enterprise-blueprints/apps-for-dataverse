@@ -125,23 +125,32 @@ Versions, changelogs and releases follow [Versions and releases](releasing.md).
 
 Each solution stays small, and installation stays one step: a package built with `pac package` bundles a domain module with everything below it that it needs, such as Core, any Shared features and the foundation solutions it uses, and imports them in order. Dataverse also refuses to import a solution whose dependencies are missing and names them, so a wrong order fails loudly. Dataverse can't install a solution until its dependencies are installed, so this keeps every module installable on top of the layers below it alone.
 
-## People are contacts
+## People
 
-Every person is a Contact, whatever their role: staff, investigators, complainants, applicants, subjects or witnesses. There's one exception, for app users recording their own actions, [described below](#the-exception-users-acting-in-the-app). Modules don't add role-specific person tables, such as an Agent, Complainant or Employee table. Separate tables for each role would add dozens of tables across the modules, and the same person would end up in several of them.
+*Changed December 30, 2026.* The [rule for people](proposals/people.md) has the reasons and more examples.
+
+A person, their account and the part they play are three different things. For each lookup, ask in order:
+
+1. **Does the app act on the account?** It gives access, assigns work, checks who signed in or records who clicked, as with Approved By or an assigned agent. Point to a **User**.
+2. **Does the part have facts of its own, or can several people play it?** Use **a table for the part**, such as Investigation Party or Position Assignment. It points to the contact and never copies them. Add a User lookup when the part gives access.
+3. **Anything else** points to a **Contact**, which works whether or not the person signs in.
 
 - **A person's role in a record** goes on the lookup's name, such as Lead Agent, Subject Person or Reporter Person.
-- **Data that belongs to a person's part in a case or process** goes on a relationship record, such as Investigation Party, which records one person's role in one investigation.
-- **Protections for sensitive people**, such as a complainant's identity, come from Dataverse security, not from splitting tables. Column-level security on a lookup limits who can see which contact it points to.
+- **When both cases really happen, use two lookups** with only one filled in: Investigator for the user and Investigator Person for the contact.
+- **Don't add a table for a kind of person,** such as Complainant or Employee, that only repeats their name and details. There would be dozens, with the same person in several.
+- **Protect sensitive people with Dataverse security.** Column-level security on a lookup limits who can see which contact it points to.
 
-### The exception: users acting in the app
+Each module's `DESIGN.md` lists its user lookups, so implementors know which ones are deliberate. When a library domain describes a person entity, its crosswalk maps it to Contact and records where any role-specific fields went.
 
-A lookup that records **which app user performed an action**, such as Approved By, Prepared By or Recorded By, points to the User table instead. These people are signed in and doing the work themselves, so the lookup names the account that took the action. The test is whether the person acts in the app or is someone the record is about. A person the record is about stays a contact.
+### Details typed on a form
 
-The same goes for **staff who do the work in the app**, such as an agent assigned to a case or declaring a conflict on it. They sign in and need access to the record, and a user lookup lets an automation give it to them, such as adding the assigned agent to the case's access team. A staff member named in a role who may not use the app, such as the counsel who reviewed a subpoena, stays a contact.
+Store what someone typed on the form's own record. The contact lookup is optional, and staff fill it in when they match the person. Make or match a contact only when the agency will deal with them again, they sign in to a portal, they have rights or duties in the case, or staff need to see everything about them in one place. A web form never changes a contact.
 
-Each module's `DESIGN.md` lists its user lookups, so implementors know which ones are deliberate.
+Use these names: First Name, Middle Name, Last Name, Name Suffix, Organization Name, Email, Phone, Address Line 1, Address Line 2, City, State Or Province, Postal Code and Country. Put the role in front when there's more than one person, such as Requester First Name. Ask only for what the form needs.
 
-When a library domain describes a person entity, its crosswalk maps it to Contact and records where any role-specific fields went.
+### Facts as they were
+
+A lookup shows how things are now. When a decision, signature or notice relied on a fact, copy it onto the record as text at that moment, and lock it. Keep the lookup too. Use dated rows for who held a job or seat and when, and keep the document for exactly what someone was sent.
 
 ## Security roles
 

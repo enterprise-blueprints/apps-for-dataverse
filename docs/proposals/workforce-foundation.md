@@ -98,7 +98,7 @@ A change to an employee's appointment, position or pay, from the request through
 | From FTE, To FTE | Decimal | |
 | From Location, To Location | Lookups to Location | |
 | From Employment Type, To Employment Type | Choice | Core's `appbase_employmenttype` |
-| Requested By, Prepared By, Approved By | Lookups to User | Staff acting in the app, under the [user exception](../design-conventions.md#the-exception-users-acting-in-the-app). HR Administration's pointed to contacts. |
+| Requested By, Prepared By, Approved By | Lookups to User | Staff acting in the app, under the [user exception](../design-conventions.md#people). HR Administration's pointed to contacts. |
 | Requested On, Prepared On, Approved On | Date | |
 | Notified On, Filed On, Reported On | Date | New, from the library: the employee was notified, the action was filed, and it was reported to the payroll or central personnel system |
 | Corrects Action | Lookup to Personnel Action | New. A correction or cancellation points to the action it corrects. |

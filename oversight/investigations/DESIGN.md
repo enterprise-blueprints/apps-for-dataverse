@@ -6,7 +6,7 @@ Notes for anyone implementing or extending this module. The module serves the En
 
 ## People
 
-Following the project's [people convention](../../docs/design-conventions.md#people-are-contacts), every person lookup in this module points to Contact.
+Following the project's [people convention](../../docs/design-conventions.md#people), every person lookup in this module points to Contact.
 
 | Role | Where it's recorded |
 | --- | --- |
@@ -16,7 +16,7 @@ Following the project's [people convention](../../docs/design-conventions.md#peo
 | People in interviews | Investigation Interview Participant |
 | Evidence custodians and witnesses | Evidence Item, Evidence Custody Record, Evidence Storage Location |
 
-These lookups point to users on purpose, because they record the app user who performed the action or the agent who works the case in the app ([the convention's exception](../../docs/design-conventions.md#the-exception-users-acting-in-the-app)):
+These lookups point to users on purpose, because they record the app user who performed the action or the agent who works the case in the app ([the convention's exception](../../docs/design-conventions.md#people)):
 
 | Table | User lookups |
 | --- | --- |

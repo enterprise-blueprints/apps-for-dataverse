@@ -135,7 +135,7 @@ Order matters, and getting it wrong either fails or loses data.
 
 - Sample records are fictional. Agencies, vendors and people use made-up names, and records use stable IDs (`SampleData.stable_id`) so imports can be rerun.
 - A module's sample data may refer to Core's records, such as contacts, accounts, locations and judicial districts. Add what's missing to Core's sample data, not to the module's.
-- A record about a person in a role refers to a Contact. See [People are contacts](design-conventions.md#people-are-contacts).
+- A record about a person in a role refers to a Contact. See [People are contacts](design-conventions.md#people).
 
 ## Crosswalks
 
