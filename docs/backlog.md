@@ -108,7 +108,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | --- | --- |
 | Asset Management | Agency property. *Decided:* a Property foundation, plus requests, loss reports and rounds of offers before disposal. The [design](proposals/agency-property.md) is approved and not built. The [Facilities maintenance and Fleet design](proposals/facilities-maintenance-and-fleet.md) is approved too, and moves its service, inspection, cost and assignment records to the foundation. The module has no security roles yet. |
 | IT Service Management | System authorization, and IT services. The [System authorization design](proposals/system-authorization.md) splits it into a Technology foundation, a System Authorization module and what stays for IT services. It's approved and not built. The [IT services design](proposals/it-services.md) is approved too. |
-| Project Tracking | Projects and portfolios. A [design](proposals/projects-and-benefits.md) is waiting for the maintainer. |
+| Project Tracking | Projects and portfolios. The [design](proposals/projects-and-benefits.md) is approved and not built. |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
 | Event Management | No domain. *Decided December 30, 2026:* keep it for now. |
 | Executive Coordination | Executive correspondence and tasking. *Decided:* reworked as Correspondence and Tasking, to handle letters, clearance and signatures as well as assignments. The [design](proposals/correspondence-and-legal-matters.md) is approved and not built. |
@@ -119,7 +119,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Knowledge Management | *Decided and done:* moved to `features/knowledge-management` as a Shared feature that Contact Center, Learning, IT Service Management and others can use. The flow its KM Catalog app uses moved in from Process Automation, so it depends only on Core. |
 | Shift Scheduling | Fits the contact center's agent schedules and forecasts. Not installed in the dev environments. |
 | Gamification | No domain. *Decided December 29, 2026:* keep it for now. |
-| HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. A [design](proposals/projects-and-benefits.md) is waiting for the maintainer. |
+| HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. The [design](proposals/projects-and-benefits.md) is approved and not built. |
 | Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. *Decided December 29, 2026:* [Legal Matters](proposals/correspondence-and-legal-matters.md#time-charged-to-a-case) needs them too, so design time charged to a case once, with Time, attendance and travel. *Decided December 30, 2026:* the [design](proposals/time-and-travel.md) puts hours in Core and splits the module in two. |
 | Process Automation | A Shared feature, not a domain module. |
 

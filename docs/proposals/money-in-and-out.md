@@ -157,7 +157,7 @@ It goes in `safety/`, next to Emergency Management, and needs the Financial foun
 | 1 | Recovery Project | One worksheet: its scope, category, estimate, size, the share that's paid, the deadline and its status |
 | 1 | Recovery Cost | One cost: the agency's own labor or equipment, supplies, a contractor, mutual aid or donated work, with the proof |
 | 1 | Insurance Recovery | One policy's payment for one loss: expected, received, and applied to which project |
-| 2 | Project Change | A new scope, a cost overrun or more time, with the reason and the answer |
+| 2 | Project Change | A new scope, a cost overrun or more time, with the reason and the answer. *Changed December 30, 2026:* an approved one adds an [Initiative Estimate](projects-and-benefits.md#core-one-table-for-estimates) in Core. |
 
 **Rules to build in:**
 

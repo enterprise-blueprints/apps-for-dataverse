@@ -6,7 +6,7 @@
 
 ## In short
 
-- **Core would go from 39 tables to 56.** The designs add 22 and remove three. This review adds one more and removes three others.
+- **Core would go from 39 tables to 56.** The designs add 22 and remove three. This review adds one more and removes three others. *Changed December 30, 2026:* it's 57, with [Initiative Estimate](projects-and-benefits.md#core-one-table-for-estimates) in step 10.
 - **The 22 hold up.** Each has at least three domains behind it, or supports a table that does. I found no two that do the same job.
 - **Two things have to be built earlier than planned:** the link from a user to their contact, and Emergency.
 - **Who can see each table has to be settled first,** because Dataverse [can't change how a table is owned](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/types-of-entities) after it's created.

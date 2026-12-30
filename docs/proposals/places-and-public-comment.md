@@ -172,7 +172,7 @@ It needs the Property and Financial foundations.
 | Round | Table | What it holds |
 | --- | --- | --- |
 | 1 | Capital Project | One project: the initiative, the property, the phase, the manager, and why it was chosen |
-| 1 | Project Estimate | The cost and finish date as they stood on one day, and why they changed. **Never overwritten.** |
+| 1 | Project Estimate | The cost and finish date as they stood on one day, and why they changed. **Never overwritten.** *Changed December 30, 2026:* it's Core's [Initiative Estimate](projects-and-benefits.md#core-one-table-for-estimates). |
 | 1 | Project Funding | One source's share, what it can be used for, and the last day to spend it |
 | 1 | Project Phase | Planning, design, bidding, building or closeout, with planned and real dates |
 | 2 | Site Daily Report | One day on the job: the weather, the crews, the work done and any problem |
@@ -232,7 +232,7 @@ The maintainer agreed to all 11 as recommended on December 30, 2026.
 6. **Add a Rulemaking module** of five tables, in a new `regulatory/` folder with the other Regulatory modules. *Approved.*
 7. **Add a Planning and Zoning module** of five tables, and four columns to Authorization Condition. *Approved.*
 8. **Add Real Property to the Property foundation, and a module of six tables.** Leases stay in Core's Agreement, and public land leases come later. *Approved.*
-9. **Add a Capital Projects module** of seven tables. *Approved.*
+9. **Add a Capital Projects module** of seven tables. *Approved.* *Changed December 30, 2026:* six, because the estimate is in Core.
 10. **Never overwrite an estimate.** *Approved.*
 11. **Move Contract Modification and Invoice to the Financial foundation.** *Approved.*
 

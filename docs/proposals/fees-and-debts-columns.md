@@ -76,7 +76,7 @@ A user or team owns it. Someone who owes money has rights and duties, so this on
 | --- | --- | --- |
 | Debtor Person, P | Lookup to Contact | One of these two is filled in |
 | Debtor Account | Lookup to Account | |
-| Debt Type, R | New choice | Benefit Overpayment, Salary Overpayment, Disallowed Cost, Fine Or Penalty, Lost Or Damaged Property, Unpaid Advance, Unpaid Fee, Rent, Services Billed, Restitution, Other |
+| Debt Type, R | New choice | Benefit Overpayment, Salary Overpayment, Disallowed Cost, Fine Or Penalty, Lost Or Damaged Property, Unpaid Advance, Unpaid Fee, Unpaid Premium, Rent, Services Billed, Restitution, Other |
 | Debt Cause | New choice | Debtor's Mistake, Agency's Mistake, Intentional, Not Applicable |
 | Debt Reason, R | Long text | Why it's owed, in words the debtor reads |
 | Period Start Date, Period End Date | Date | The months it covers |

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [The remaining domains](remaining-domains.md) · [Capital projects](places-and-public-comment.md#capital-projects) · [Fees and Debts columns](fees-and-debts-columns.md) · [Rule for people](people.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. Both domains were [set to wait](remaining-domains.md#decisions). They move up because each already has a module that no design has looked at.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. Both domains were [set to wait](remaining-domains.md#decisions). They move up because each already has a module that no design has looked at.
 
 ## In short
 
@@ -169,15 +169,17 @@ It needs the Workforce foundation. The tables keep the HR Benefit prefix, becaus
 
 ## Decisions
 
-1. **Add Initiative Estimate to Core,** in place of Capital Projects' own table. *Recommended.*
-2. **Rework Project Tracking as Projects and Portfolios,** with 13 tables in three rounds. *Recommended.*
-3. **Build oversight first,** and daily tasks last. *Recommended.*
-4. **Don't add a portfolio table.** Use a parent initiative. *Recommended.*
-5. **Rework HR Benefits as Benefits Enrollment,** with 13 tables in two rounds. *Recommended.*
-6. **Record each dependent and who's covered,** with a contact only when one is needed. *Recommended.*
-7. **Stop holding medical claims,** and drop beneficiaries' Social Security numbers. *Recommended.*
-8. **Add Unpaid Premium to Debt Type** in Fees and Debts. *Recommended.*
-9. **Build both late,** as steps 19 and 20. *Recommended.*
+The maintainer agreed to all nine as recommended on December 30, 2026.
+
+1. **Add Initiative Estimate to Core,** in place of Capital Projects' own table. *Approved.*
+2. **Rework Project Tracking as Projects and Portfolios,** with 13 tables in three rounds. *Approved.*
+3. **Build oversight first,** and daily tasks last. *Approved.*
+4. **Don't add a portfolio table.** Use a parent initiative. *Approved.*
+5. **Rework HR Benefits as Benefits Enrollment,** with 13 tables in two rounds. *Approved.*
+6. **Record each dependent and who's covered,** with a contact only when one is needed. *Approved.*
+7. **Stop holding medical claims,** and drop beneficiaries' Social Security numbers. *Approved.*
+8. **Add Unpaid Premium to Debt Type** in Fees and Debts. *Approved.*
+9. **Build both late,** as steps 19 and 20. *Approved.*
 
 ## What hasn't been checked
 
