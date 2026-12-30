@@ -2,9 +2,9 @@
 
 [Backlog](backlog.md) · [Patterns across domains](patterns.md) · [Domain alignment](proposals/domain-alignment.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-**Draft for the maintainer's review, December 29, 2026.** This is one list for both projects: the library and these modules. It's a backlog, not a commitment. Nothing new here is approved, and nothing gets designed or built because it's on the list.
+**Approved by the maintainer December 29, 2026.** This is one list for both projects: the library and these modules. It's a backlog, not a commitment: nothing gets designed or built because it's on the list. The library's backlog has the same domains under "Domains to add". Change both when a domain is added, dropped or renamed.
 
-The levels, priorities and suggested homes are judgments to react to, not findings. None of the new domains has been researched or tested against a procurement yet.
+The levels, priorities and suggested homes are judgments, not findings, and can change. None of the new domains has been researched or tested against a procurement yet.
 
 **In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only.
 
@@ -239,17 +239,19 @@ The list was compared with four others:
 
 The comparison was by reading, not by a line by line crosswalk, so a small gap could remain.
 
-## Decisions for the maintainer
+## Decisions
 
-1. **Is anything missing, or on the list that shouldn't be?** The [Left out](#left-out) table matters most here.
-2. **Add four areas:** Regulatory, Property and infrastructure, Safety and emergency management, and Human services and health? The `operations/` folder would then empty out, with its modules moving to `administrative/` and the new areas.
-3. **Keep licensing and permits as two domains?** *Recommended.* A license is about a person or business being qualified. A permit is about an activity at a place. They'd share a Regulatory foundation for the regulated party, site, inspection and violation.
-4. **Allow library domains with no planned app?** *Recommended,* for the five marked Library.
-5. **Are the priority 1 domains the right ones?**
+The maintainer agreed to all five as recommended on December 29, 2026.
 
-## Suggested order after that
+1. **The list stands,** including what's [left out](#left-out).
+2. **Four areas are added:** Regulatory, Property and infrastructure, Safety and emergency management, and Human services and health. The `operations/` folder will empty out, with its modules moving to `administrative/` and the new areas. The folders move when building starts again, not now.
+3. **Licensing and permits are two domains.** A license is about a person or business being qualified. A permit is about an activity at a place. They'd share a Regulatory foundation for the regulated party, site, inspection and violation.
+4. **The library can have domains with no planned app:** the five marked Library.
+5. **The 11 priority 1 domains are the right ones.**
 
-This changes the order in [Patterns across domains](patterns.md#whats-next) in one way: Regulatory comes second.
+## Order of work
+
+[Patterns across domains](patterns.md#whats-next) has the steps for each area.
 
 1. **The rest of Workforce,** with Labor relations and Personnel vetting added.
 2. **Regulatory.** It's the biggest gap, it brings in state and local work, and its shapes (applications, conditions, violations, penalties) will test the candidate patterns early.

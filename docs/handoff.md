@@ -46,9 +46,9 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 The main goal is to align the modules and the library with each other. Improvements to one module's app wait for later rounds, in the backlog's [open items](backlog.md#open-items). The maintainer picks. This is the suggested order:
 
-1. **Start here: settle the full list of domains.** The [list](domain-list.md) is drafted and ends with five decisions for the maintainer. Once they're made, add the agreed domains to the library's backlog too, and update the areas and order in [Patterns across domains](patterns.md#whats-next).
-2. Design the rest of Workforce: Personnel and Learning, then Performance, Separations and Retirement. [Positions and Hiring](proposals/positions-and-hiring.md) are designed. [Patterns across domains](patterns.md#whats-next) has the areas after that, and the [candidate patterns](patterns.md#candidate-patterns) so far.
-3. Do the same for the Financial, Oversight and Public services areas, then for the domains the first step adds.
+1. *Done:* the [full list of domains](domain-list.md) is approved, and in the library's backlog too. It has 54 domains to add.
+2. **Start here: design the rest of Workforce.** Take Personnel and Learning, then Performance, Separations and Retirement, then the new Labor relations and Personnel vetting. [Positions and Hiring](proposals/positions-and-hiring.md) are designed. [Patterns across domains](patterns.md#whats-next) has the areas after that, and the [candidate patterns](patterns.md#candidate-patterns) so far.
+3. Do the same for the new Regulatory area, then Financial, Oversight and Public services, then the rest of the list.
 4. Settle the patterns, then choose what to build. What was next to build, such as the Oversight foundation in the [order of work](proposals/domain-alignment.md#6-order-of-work) and merging the older conflict declarations into Core's, waits for that.
 5. Change the library. Its own backlog lists the changes by domain, on its `main` branch.
 6. Release, in the order above, whenever the maintainer wants to.
@@ -58,7 +58,7 @@ Later: Court Case Management's [fourth round](proposals/court-case-management-th
 ## Loose ends
 
 - Three examples in `ui-tools` still name Dispute Resolution: two in `backend/services/simulation_hydrator.py` and one in `QUICK_CREATE_IMPLEMENTATION.md`.
-- Wage, safety and general grievances, which Dispute Resolution also took, have no module, and the library has no domain for them.
+- Wage, safety and general grievances, which Dispute Resolution also took, have no module. The full list plans a Labor relations and grievances domain for them.
 - EEO is built for a federal rule that applies to matters started on or after April 8, 2027. [Its design notes](../workforce/eeo/DESIGN.md) say how it handles earlier ones. Check the rule again before that date.
 
 ## Working notes

@@ -10,7 +10,7 @@ Work happens at the table level first: which records each module has, compared w
 
 ## Next
 
-**Design first, for both projects.** Since December 29, 2026 the work is comparing and designing every domain, on both sides, before building or changing any app. The [full list of public sector domains](domain-list.md), for both projects, is drafted and waiting for the maintainer's review. [Patterns across domains](patterns.md) tracks how far the design has got and has the order. Items 1, 2 and 5 below mostly build, so they wait. Design goes on in items 3, 4 and 6.
+**Design first, for both projects.** Since December 29, 2026 the work is comparing and designing every domain, on both sides, before building or changing any app. The [full list of public sector domains](domain-list.md), for both projects, is approved, and the library's backlog has it too. [Patterns across domains](patterns.md) tracks how far the design has got and has the order. Items 1, 2 and 5 below mostly build, so they wait. Design goes on in items 3, 4 and 6.
 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 
@@ -101,7 +101,7 @@ The records nearly every domain shares (task, message, suggestion, conflict decl
 
 ## Modules without a domain
 
-These modules don't match a library domain yet. Some may serve another domain as a component, some may suggest new domains, and some may not belong in a public sector reference.
+The [full list of domains](domain-list.md#modules-without-a-domain-today) suggests a domain for nine of these. These modules don't match a library domain yet. Some may serve another domain as a component, some may suggest new domains, and some may not belong in a public sector reference.
 
 | Module | Notes |
 | --- | --- |
@@ -138,4 +138,4 @@ Changes to propose in the library, so its domains and the modules stay matched. 
 | *On hold with AI Assistance:* add the suggested and final values to the AI suggestion, and a record for the agent and its tested versions. Count the high-impact agents again in `docs/ai-agents.md`: the data marks six and the page says five. | A suggestion can be changed, but the record doesn't keep what from or to, and the control asks for a test of every version. See the [proposal](proposals/records-management-and-ai-assistance.md#library-changes). |
 | Add to the workforce domains: an offer's expiry and why it was declined (hiring); the history of who held a position, a reusable job class for state and local governments, and a frozen status (positions); the end of probation (personnel); and certificates, with their requirements, holders and renewals (learning). Add parent topics and response due dates to the public contact pattern. | The modules have them and the library doesn't. The [Hiring](crosswalks/hiring.md#in-the-module-not-in-the-library), [Positions](crosswalks/positions.md#in-the-module-not-in-the-library), [Personnel](crosswalks/personnel.md#in-the-module-not-in-the-library), [Learning](crosswalks/learning.md#in-the-module-not-in-the-library) and [Contact Center](crosswalks/contact-center.md#in-the-module-not-in-the-library) crosswalks give the reasons. |
 | Let a position request cover several positions, and give a certificate a record for each candidate on it. Separate a vacancy from each place it's announced. Test a state or local civil service procurement, then design eligible lists, exams and pass points. | The library's own rules promise the first two, but no record holds them. The [design](proposals/positions-and-hiring.md#library-changes) has the reasons. |
-| Consider new domains for modules without one, such as agency property management, IT operations, personnel vetting and benefits enrollment. | See [Modules without a domain](#modules-without-a-domain). |
+| Add 54 domains over time, 11 of them first. *In the library's backlog* since December 29, 2026. | See the [full list of domains](domain-list.md). |

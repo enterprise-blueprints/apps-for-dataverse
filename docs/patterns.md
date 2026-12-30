@@ -51,7 +51,7 @@ These come from scanning the library's records for all 21 domains, by name and f
 
 ## The full set, from the top down
 
-**Drafted December 29, 2026, and waiting for the maintainer's review:** the [full list of public sector domains](domain-list.md) answers the questions below. The rest of this section is what it started from.
+**Done December 29, 2026, and approved:** the [full list of public sector domains](domain-list.md) answers the questions below. The rest of this section is what it started from.
 
 So far the list of domains has grown from the bottom up: from the modules the original project had, and from the domains the library happened to write. Nobody has started from what governments do and asked what's missing. That's the next step, so the patterns can be judged against the full set.
 
@@ -87,13 +87,12 @@ The result should be one table of every domain, built, designed or missing, with
 
 ## What's next
 
-**First, the maintainer's review of the [full list](domain-list.md).** It suggests new areas, and moving Regulatory up to second in the order below.
+The [full list of domains](domain-list.md) is settled. Next, take one business area at a time, comparing the domains that haven't been compared and then designing the area as a set. New domains have no library content to compare yet, so designing one starts with research for the library.
 
-Then one business area at a time, comparing the domains that haven't been compared and then designing the area as a set:
-
-1. **The rest of Workforce:** design Personnel and Learning, then compare and design Performance, Separations and Retirement. It's the largest area, and most of the patterns above show up in it.
-2. **Financial:** Budget, Acquisition, Contract administration and Grants, with the Financial foundation.
-3. **Oversight:** Audits with Investigations, the Oversight foundation, and where personnel vetting belongs.
-4. **Public services:** Contact center, Benefit claims, Public records and Civil rights, with the shared Public Contact feature.
-5. **The domains the top-down pass adds,** including any for the modules without one.
-6. **The patterns, across everything:** settle each question above, then choose what to build and in what order.
+1. **The rest of Workforce:** design Personnel and Learning, then compare and design Performance, Separations and Retirement, with Labor relations and Personnel vetting added. It's the largest area, and most of the patterns above show up in it.
+2. **Regulatory:** Licensing, Permits and Inspections, with a Regulatory foundation. It's the biggest gap, and brings in state and local work.
+3. **Financial:** Budget, Acquisition, Contract administration and Grants, with the Financial foundation.
+4. **Oversight:** Audits with Investigations, the Oversight foundation, and Ethics.
+5. **Public services:** Contact center, Benefit claims, Public records and Civil rights, with the shared Public Contact feature.
+6. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority.
+7. **The patterns, across everything:** settle each question above, then choose what to build and in what order.
