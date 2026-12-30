@@ -118,6 +118,8 @@ Fleet and Facilities maintenance are on the list as their own domains. A vehicle
 | Asset | One item: its number, tag, type, serial number, condition, status, location, custodian, who holds it now, cost, who has title, and the larger item it belongs to | Asset, without its duplicate columns |
 | Asset Type | A kind of item, with parent types: whether to track it below the dollar limit, how often to count it, how long it lasts, and whether it can store data | Asset Type and Asset Category, merged |
 
+*Changed December 30, 2026:* the [Facilities maintenance and Fleet design](facilities-maintenance-and-fleet.md#the-property-foundation-grows) is approved. It adds ten tables here, for 12 in all. One is Asset Assignment, which moves from Asset Management. It also adds a few columns to the asset, and settles the four tables below.
+
 **Four tables wait:** Asset Service Record, Asset Service Type, Asset Inspection Requirement and Asset Cost Entry. They're about upkeep, so the Facilities maintenance and Fleet designs should decide where they go.
 
 **That's why I'd design those two before building this.** Otherwise the asset gets built once and reworked twice.
@@ -143,7 +145,7 @@ IT Service Management could use the foundation later, to tie a system to the ser
 | 3 | Disposal Item | One item in it: its value, how its data was wiped and by whom, whether the tag came off, and any share owed on a grant | New |
 | 3 | Disposal Offer | One round of offering it: to whom, from when to when, and who asked for it | New |
 
-That's 14 tables in the module, two in the foundation and one in Core.
+That's 14 tables in the module, two in the foundation and one in Core. *Changed December 30, 2026:* 13 in the module, because Asset Assignment [moves to the foundation](facilities-maintenance-and-fleet.md#the-property-foundation-grows).
 
 **One table goes.** Asset Owner keeps a dated history of who owns an item. Nearly everything belongs to the agency, so title becomes columns on the asset, with a return date for leases and loans.
 
@@ -185,7 +187,7 @@ That's 14 tables in the module, two in the foundation and one in Core.
 - **Request with items** gets two more cases, the asset request and the loss report. It stays a rule.
 - **Build Item Held in [step 7](patterns-and-build-order.md#a-build-order), with Separations.** Accounts and badges can fill it before equipment does.
 - **Add step 10: the Property foundation, then Asset Management.** It needs the fund, which arrives in step 3, and Fees and Debts, from step 2.
-- **Design Facilities maintenance and Fleet before step 10.** They're priority 2 and 3, so this moves them up a little.
+- **Design Facilities maintenance and Fleet before step 10.** They're priority 2 and 3, so this moves them up a little. *Changed December 30, 2026:* [done](facilities-maintenance-and-fleet.md), and step 10 now has three parts.
 
 ## Library changes
 

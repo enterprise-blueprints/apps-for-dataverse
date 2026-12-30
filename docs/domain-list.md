@@ -2,11 +2,11 @@
 
 [Backlog](backlog.md) · [Patterns across domains](patterns.md) · [Domain alignment](proposals/domain-alignment.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-**Approved by the maintainer December 29, 2026.** This is one list for both projects: the library and these modules. It's a backlog, not a commitment: nothing gets designed or built because it's on the list. The library's backlog has the same domains under "Domains to add". Change both when a domain is added, dropped or renamed.
+**Approved by the maintainer December 29, 2026.** Supplies and stockrooms joined the list on December 30. This is one list for both projects: the library and these modules. It's a backlog, not a commitment: nothing gets designed or built because it's on the list. The library's backlog has the same domains under "Domains to add". Change both when a domain is added, dropped or renamed.
 
 The levels, priorities and suggested homes are judgments, not findings, and can change. None of the new domains has been researched or tested against a procurement yet.
 
-**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only.
+**In short:** 21 domains we have and 55 to add, for 76 in all. Of the 55, 11 are priority 1, 23 are priority 2 and 21 are priority 3. Five of the 55 would be in the library only.
 
 ## How to read it
 
@@ -116,6 +116,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Facilities maintenance | Maintenance requests, work orders and preventive work | All | Asset Management's service records | Both | 2 |
 | Capital projects | Public works from plan and funding through construction, changes and acceptance | All | Project Tracking | Both | 2 |
 | Fleet | Vehicles, assignments, use, maintenance and replacement | All | Asset Management | Both | 3 |
+| Supplies and stockrooms | Things counted by quantity: stock levels, reorder points, parts issued to a job, and counts | All | Nothing | Both | 3 |
 | Public land and resource leases | Grazing, timber, mineral, farm and concession leases on public land: applications, bids, terms, payments and checks | Federal, state | Would draw on Real property | Both | 3 |
 
 ### Safety and emergency management (new area)
@@ -198,14 +199,14 @@ Child welfare is in the list as a library domain only, partly because [federal r
 
 ## How the apps line up today
 
-Checked December 29, 2026 against the tables in all 24 domain modules, plus Core, the foundations and the Shared features. For the 21 domains we have, the fit comes from the [backlog](backlog.md#domains). For the 54 new ones it's a judgment from table and column names, since there's no library domain to compare with yet.
+Checked December 29, 2026 against the tables in all 24 domain modules, plus Core, the foundations and the Shared features. For the 21 domains we have, the fit comes from the [backlog](backlog.md#domains). For the 55 new ones it's a judgment from table and column names, since there's no library domain to compare with yet.
 
 | Fit | Domains we have | Domains to add |
 | --- | --- | --- |
 | **Strong:** most of the main records have a table | **6:** Investigations, Appeals, Court case management, EEO complaints, Misconduct, Contract administration | **9:** Agency property; Boards, commissions and public meetings; Personnel vetting; Benefits enrollment; Time and attendance; Travel and expenses; System authorization; IT services; Projects and portfolios |
 | **Partial:** some do | **7:** Positions, Hiring, Personnel, Learning, Budget, Acquisition, Audits | **9:** Executive correspondence and tasking, Emergency management, Internal controls, Service coordination, Facilities maintenance, Fleet, Capital projects, Criminal case processing, Recreation programs |
 | **Thin:** a table or two to start from | **5:** Contact center, Benefit claims, Civil rights, Retirement, Separations | **15:** Professional and business licensing, Inspections, Ethics, Rulemaking, Policy and directives, Strategic planning, Privacy, Grants received, Interagency agreements, Real property, Employment services, Community service requests, Facility security, Jury management, Court financials |
-| **None** | **3:** Performance, Public records, Grants | **21:** the rest, including Permits and plan review, Legal matters, and Labor relations and grievances |
+| **None** | **3:** Performance, Public records, Grants | **22:** the rest, including Permits and plan review, Legal matters, and Labor relations and grievances |
 
 **Of the 11 priority 1 domains,** three are strong (Agency property, Boards and Personnel vetting), two are partial (Executive correspondence and Emergency management), three are thin (Licensing, Inspections and Ethics) and three have nothing (Permits, Legal matters and Labor relations).
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Agency property](agency-property.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. Both domains are new to the library. The apps have a start in Asset Management, which has service records, inspection requirements and costs. The [Agency property design](agency-property.md) said to design these two before building the asset, and this page does that.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. Both domains are new to the library. The apps have a start in Asset Management, which has service records, inspection requirements and costs. The [Agency property design](agency-property.md) said to design these two before building the asset, and this page does that.
 
 - **Facilities maintenance** keeps buildings and their equipment working: requests, repairs and planned upkeep.
 - **Fleet** looks after vehicles: who drives them, how much they're used, their upkeep and when to replace them.
@@ -199,20 +199,20 @@ The first round is mostly an app over the foundation: a form anyone can use, a b
 | Share the asset, the work order and the maintenance plan between them and Agency property | One record, three domains |
 | Add Supplies and stockrooms to the backlog | Two designs have now left it out |
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Put work orders, plans, requests and readings in the Property foundation.** *Recommended.* The other choice is a copy in each module.
-2. **Move Asset Assignment there too.** *Recommended.* This changes the approved Agency property design.
-3. **Merge the four waiting tables into the foundation's.** *Recommended.*
-4. **Build two modules,** Facilities Maintenance and Fleet, not one. *Recommended.*
-5. **Make Vehicle its own table in Fleet,** tied to an asset. *Recommended.*
-6. **Keep a record for every deferral,** and make it a rule for other designs. *Recommended.*
-7. **Put Internal Charge in the foundation.** *Recommended.*
-8. **Leave stockrooms out,** and add Supplies and stockrooms to both lists of domains at priority 3. *Recommended.*
-9. **Leave maps, satellite tracking and sensors out.** *Recommended.*
-10. **Split step 10 of the build order** into Asset Management, Facilities Maintenance and Fleet, in that order. *Recommended.*
+1. **Put work orders, plans, requests and readings in the Property foundation.** *Approved.* The other choice is a copy in each module.
+2. **Move Asset Assignment there too.** *Approved.* This changes the approved Agency property design.
+3. **Merge the four waiting tables into the foundation's.** *Approved.*
+4. **Build two modules,** Facilities Maintenance and Fleet, not one. *Approved.*
+5. **Make Vehicle its own table in Fleet,** tied to an asset. *Approved.*
+6. **Keep a record for every deferral,** and make it a rule for other designs. *Approved.*
+7. **Put Internal Charge in the foundation.** *Approved.*
+8. **Leave stockrooms out,** and add Supplies and stockrooms to both lists of domains at priority 3. *Approved.*
+9. **Leave maps, satellite tracking and sensors out.** *Approved.*
+10. **Split step 10 of the build order** into Asset Management, Facilities Maintenance and Fleet, in that order. *Approved.*
 
 ## What hasn't been checked
 

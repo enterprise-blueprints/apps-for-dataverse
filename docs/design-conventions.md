@@ -33,7 +33,7 @@ Each business area has at most one foundation, named for the area. The [domain a
 | Workforce (built) | `workforce/` | Position and the personnel action, which seven HR domains lead into. |
 | Oversight | `oversight/` | The Oversight File, one for each investigation or audit, and what they share: recommendations, corrective actions, recoveries, records requests, interference, serious problem reports, the office's report, peer reviews, time and referrals. |
 | Financial | `financial/` | Contract, purchase request, allotment, financial posting, eligibility check and signing authority. The funding source and financial classification go in Core. |
-| Property | A new area | Asset and Asset Type, for Asset Management and later Facilities maintenance and Fleet. Its [design](proposals/agency-property.md#a-property-foundation) is approved. |
+| Property | A new area | Assets and who has them, and work orders with their plans, requests, deferrals, costs and meter readings, for Asset Management, Facilities Maintenance and Fleet. [Its first two tables](proposals/agency-property.md#a-property-foundation) and [the other ten](proposals/facilities-maintenance-and-fleet.md#the-property-foundation-grows) are approved. |
 
 A domain module in another area may depend on a foundation when it needs that area's records, as Budget does on the Workforce foundation for positions.
 
@@ -72,6 +72,7 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | A list of things to prove | A table in the module: what's needed, whether it's required, when it came, who checked it, the result, and why it was waived |
 | A deadline set by a rule | The number of days, calendar or working days, what starts the clock, and the dates the rule is in force |
 | A deadline that moves once | The first date, the new date, the reason and who allowed it, on the record |
+| A deadline that can move many times | A record for each move: the reason, who allowed it and the new date |
 | A clock that stops several times | A record for each stop, with the due date worked out from them |
 | Scoring against criteria | A record for each criterion, and each reviewer's own score with a reason. The combined result is worked out, never typed. |
 | A decision by a group | The body, the date, the result and the reason, on the request. A board that votes in public gets a Formal Decision in Core, and its [votes stay in the Boards module](proposals/boards-and-commissions.md#core-one-new-table-and-a-wider-one). |

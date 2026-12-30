@@ -106,7 +106,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 
 | Module | Notes |
 | --- | --- |
-| Asset Management | Agency property. *Decided:* a Property foundation, plus requests, loss reports and rounds of offers before disposal. The [design](proposals/agency-property.md) is approved and not built. The [Facilities maintenance and Fleet design](proposals/facilities-maintenance-and-fleet.md) waits for the maintainer, and would move its service, inspection, cost and assignment records to the foundation. The module has no security roles yet. |
+| Asset Management | Agency property. *Decided:* a Property foundation, plus requests, loss reports and rounds of offers before disposal. The [design](proposals/agency-property.md) is approved and not built. The [Facilities maintenance and Fleet design](proposals/facilities-maintenance-and-fleet.md) is approved too, and moves its service, inspection, cost and assignment records to the foundation. The module has no security roles yet. |
 | IT Service Management | Could suggest an agency IT operations domain. |
 | Project Tracking | |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
@@ -168,4 +168,4 @@ Changes to propose in the library, so its domains and the modules stay matched. 
 | Give Learning an enrollment, a record of who each requirement covers, and planned activities. Give Personnel award recipients and a probationary period. Share one service agreement between Personnel, Learning and Separations. | The library's rules promise most of these, but no record holds them. The [design](proposals/personnel-and-learning.md#library-changes) has the full list and the reasons. |
 | Give Performance its appraisal program and cycle, and more than one rating for each element. Share one adverse action between Performance and Misconduct, and one rating record between Performance, Personnel and Separations. | The library's rules need them, but no record holds them, or several domains copy them. The [design](proposals/performance.md#library-changes) has the full list and the reasons. |
 | Make Separations' exit survey anonymous, give a handover and a reduction in force their own items, and join placement eligibility to Hiring's priority claim. | The library promises the first two, and nothing links the third. The [design](proposals/separations-and-retirement.md#library-changes) has the full list and the reasons. |
-| Add 54 domains over time, 11 of them first. *In the library's backlog* since December 29, 2026. | See the [full list of domains](domain-list.md). |
+| Add 55 domains over time, 11 of them first. *In the library's backlog* since December 29, 2026. | See the [full list of domains](domain-list.md). |
