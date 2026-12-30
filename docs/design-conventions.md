@@ -53,7 +53,8 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | --- | --- |
 | Staff tasks | Core's Action Item |
 | Letters | Dataverse's Letter and Email activities, with Core's Content Template |
-| Conflicts of interest, quality review | Core |
+| Conflicts of interest, quality review (samples of finished work only) | Core |
+| The appeal of a decision, whoever decides it | Core's [Decision Appeal](proposals/public-services.md#decision-appeal) |
 | AI assistance (the suggestion) | None for now. Microsoft Agent 365 governs the agents; see the [proposal](proposals/records-management-and-ai-assistance.md). |
 | Records retention, records searches and holds, public release | Records Management, a Shared feature |
 | Public contact | Public Contact, a Shared feature, moved down from Contact Center |

@@ -64,10 +64,10 @@ The library's shared patterns are records that nearly every domain uses. Today t
 | Records retention | 21 | Nothing | **Records Management** Shared feature: retention schedules, a retention record per closed file, and holds. Investigations' backlog item for retention waits on this. |
 | Records searches and holds | 20 | Nothing | In Records Management. |
 | Public release | 8 | Nothing | In Records Management, since a release is an approved public copy of a record. |
-| Public contact | 9 | Contact Center's `ExternalInteraction` tables | **Public Contact** Shared feature: the contact and its handoff to a program, moved down from Contact Center. Contact Center keeps queues, callbacks, identity checks, forecasts and schedules. |
+| Public contact | 9 | Contact Center's `ExternalInteraction` tables | **Public Contact** Shared feature: the contact and its handoff to a program, moved down from Contact Center. Contact Center keeps queues, callbacks, identity checks, forecasts and schedules. *Changed December 29, 2026:* [three tables](public-services.md#public-contact). |
 | Conflicts of interest | 10 | Adjudication and Investigations each have one | Core: one conflict declaration that any case can use. The two existing tables merge into it later. |
-| Quality review | 5 | Nothing | Core, beside tasks. |
-| Fees and waivers | 3 | Nothing | **Fees and Debts** Shared feature. |
+| Quality review | 5 | Nothing | Core, beside tasks. *Changed December 29, 2026:* it holds only [samples of finished work](public-services.md#quality-review). |
+| Fees and waivers | 3 | Nothing | **Fees and Debts** Shared feature. *Changed December 29, 2026:* [six tables](public-services.md#fees-and-debts). |
 | Debts owed to the agency | 6 | Nothing | In Fees and Debts. Audits' disallowed costs, Grants' and Contracts' disallowances, Benefit claims' overpayments and Learning's service agreement debts all end here. |
 | Caseload | 0 (a view, not a record) | Views in each module | Keep as views and dashboards in each module. |
 
@@ -107,7 +107,7 @@ The Workforce foundation unlocks 9 of the library's 21 domains, and most handoff
 4. **Records Management and AI Assistance,** which every domain uses. *Records Management is built. AI Assistance is on hold; see its [proposal](records-management-and-ai-assistance.md).* Investigations' retention and search items follow.
 5. **Oversight foundation,** moving Investigations' shared records down, then Audits.
 6. **Financial foundation** and the split of Financial Management, then Grants.
-7. **The rest:** Public Contact and Fees and Debts as their first users need them, then Public Records, Public Benefits, Civil Rights, Retirement, Separations, Performance and Learning's rework.
+7. **The rest:** Public Contact and Fees and Debts as their first users need them, then Public Records, Contact Center, Public Benefits, Civil Rights, Retirement, Separations, Performance and Learning's rework.
 
 Court Case Management's fourth round, assignment and appointment, can fit anywhere in this order, since the Adjudication foundation is already built.
 

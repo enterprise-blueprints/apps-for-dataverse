@@ -62,7 +62,7 @@ So the five tables move to the Workforce foundation, under names that suit both 
 | Disciplinary Charge | Adverse Action Ground |
 | Disciplinary Material | Adverse Action Material |
 | Disciplinary Reply | Adverse Action Reply |
-| Disciplinary Appeal | Workforce Appeal, which also covers [appeals of other decisions](separations-and-retirement.md#workforce-appeal-wider-than-performances-design) |
+| Disciplinary Appeal | Workforce Appeal, which also covers [appeals of other decisions](separations-and-retirement.md#workforce-appeal-wider-than-performances-design). *Changed December 29, 2026:* it's Core's [Decision Appeal](public-services.md#decision-appeal). |
 
 Each module adds its own lookups. Misconduct adds its corrective action decision, and its allegation on a ground. Performance adds its improvement opportunity, and its element on a ground. Those lookups stay hidden from people who don't work the case, as Misconduct's are now. The access team moves with the tables, and so does the employee relations role, which becomes Workforce - Employee Relations Specialist.
 

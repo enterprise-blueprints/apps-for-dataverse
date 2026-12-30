@@ -55,6 +55,8 @@ Retirement needs medical evidence too, for a disability retirement, and the libr
 
 The [Performance design](performance.md) moves Misconduct's appeal table to the foundation as Adverse Action Appeal. A layoff can be appealed too, and so can a denied step increase, a classification and a decision about a retirement plan. The facts are the same each time: where it was filed, when, its number there, the result and the reason. So the table gets a wider name and a lookup to each thing that can be appealed. It adds no table.
 
+*Changed December 29, 2026:* one [Decision Appeal](public-services.md#decision-appeal) in Core replaces it, for every area.
+
 ### What stays out
 
 | Record | Why it stays in its module |
@@ -64,7 +66,7 @@ The [Performance design](performance.md) moves Misconduct's appeal table to the 
 | Layoff notice | It isn't an adverse action. Nobody proposes it, and the employee doesn't reply. |
 | Requests to reconsider | Neither domain has one, so the question from the last design closes: leave them where they are. |
 
-**The foundation ends at 16 tables,** two more than the Performance design counted. With every existing Workforce domain now designed, that should be close to its final size. *Later the same day, the designs for two new domains proposed one more each: a [bargaining unit](labor-relations.md#bargaining-unit-new) and a [vetting request](personnel-vetting.md#the-foundation-vetting-request-new).*
+**The foundation ends at 16 tables,** two more than the Performance design counted. With every existing Workforce domain now designed, that should be close to its final size. *Later the same day, the designs for two new domains proposed one more each: a [bargaining unit](labor-relations.md#bargaining-unit-new) and a [vetting request](personnel-vetting.md#the-foundation-vetting-request-new). Then the appeal moved to Core, which leaves 17.*
 
 ## Separations, first round: everyone who leaves
 

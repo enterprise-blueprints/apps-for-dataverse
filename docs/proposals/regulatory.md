@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Full list of domains](../domain-list.md) · [Patterns across domains](../patterns.md) · [Personnel vetting design](personnel-vetting.md) · [Workforce foundation](workforce-foundation.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 9 is still open. Nothing here is built. All three domains are new to the library, and the apps have no module for any of them. This page covers what the library should say, and what a foundation and three modules would hold. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 9 was settled later that day. Nothing here is built. All three domains are new to the library, and the apps have no module for any of them. This page covers what the library should say, and what a foundation and three modules would hold. Table names are working names.
 
 - **Licensing** decides whether a person or business is qualified to do something, and keeps that decision up to date.
 - **Permits** decides whether something can be built, run or released at a place, and on what terms.
@@ -231,7 +231,7 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 
 ## Decisions
 
-Every decision is approved except 9, which is undecided. The columns still go to the maintainer for review before anything is built.
+Every decision is approved, and 9 was settled by the Public services design. The columns still go to the maintainer for review before anything is built.
 
 1. **Build one Regulatory foundation that holds applications, authorizations, inspections and enforcement.** *Approved.* The alternative is a thin foundation with only sites and violations, but then Licensing and Permits would each carry their own copy of the application.
 2. **Use one Authorization record for licenses and permits.** *Approved.* The two stay separate domains and modules.
@@ -241,7 +241,7 @@ Every decision is approved except 9, which is undecided. The columns still go to
 6. **Leave Core's credentials as they are,** and don't connect them to authorizations yet. *Approved.*
 7. **Reuse Core's Compliance Requirement for the rules inspectors cite.** *Approved.* Check its status column first, since that describes how well the agency itself complies.
 8. **Build Permits, then Inspections, then Licensing.** *Approved.*
-9. **Decide whether one appeal record in Core should serve every area.** *Undecided.* Workforce and Regulatory now need the same one. Financial's bid protests [aren't a third case](financial.md#what-it-does-to-the-patterns), so this waits for Public services.
+9. **Use one appeal record in Core for every area.** *Approved,* as the [Decision Appeal](public-services.md#decision-appeal). Financial's bid protests [stay apart](financial.md#what-it-does-to-the-patterns).
 
 ## What hasn't been checked
 

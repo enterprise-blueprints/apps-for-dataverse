@@ -99,7 +99,7 @@ The module takes the domain's name, **Personnel Vetting**, moves to `workforce/`
 
 **Why Proposed Denial isn't an Adverse Action.** They look alike. But an adverse action disciplines an employee, and people being vetted may be applicants or contractors. The suitability rule also says its removals aren't that kind of action. Most of all, HR staff can open an adverse action, and they mustn't see what a check found.
 
-**Appeals** use the foundation's Workforce Appeal, with the reasons kept in the module. Before building, check that a shared record owned by the vetting team stays hidden from other HR staff.
+**Appeals** use Core's [Decision Appeal](public-services.md#decision-appeal), which replaced the foundation's Workforce Appeal, with the reasons kept in the module. Before building, check that a shared record owned by the vetting team stays hidden from other HR staff.
 
 ## The module, second round
 

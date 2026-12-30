@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · [Contact center crosswalk](../crosswalks/contact-center.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
 
 ## In short
 
@@ -81,7 +81,7 @@ Each module adds its own lookup to the decision being appealed. [Records searche
 | Regulatory | A refused license, a penalty |
 | Public services | A denied benefit, withheld records, a civil rights decision on the agency's own program |
 
-It takes the place of the Workforce Appeal, which is designed and not built. So nothing has to be moved, but it changes an approved design. EEO's own appeal table is built and holds more, so it stays for now.
+It takes the place of the Workforce Appeal, which was designed and not built. That one would have started from Misconduct's Disciplinary Appeal, which is built. So Misconduct's table moves to Core instead of the Workforce foundation. EEO's own appeal table is built and holds more, so it stays for now.
 
 **It connects to Appeals without a dependency.** When the same government runs the hearing, the Appeals case can point to the Decision Appeal. Both sides then see the dates and the result, and neither module needs the other.
 
@@ -258,19 +258,21 @@ Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **
 | Every domain with an appeal | Share one appeal record | Workforce, Regulatory and Public services need the same facts. |
 | Fees and debts patterns | Join them, with entries, a repayment plan and a waiver request | Overpayments and records fees use the same ones. |
 
-## Decisions to make before building
+## Decisions
 
-1. **Put one Decision Appeal in Core,** in place of the Workforce Appeal. *Recommended.* It changes an approved design, and nothing is built yet.
-2. **Use Core's Quality Review only for samples of finished work.** *Recommended.*
-3. **Build Public Contact with three tables,** two of them moved from Contact Center. *Recommended.*
-4. **Build Fees and Debts with six tables,** which record money and don't take payments. *Recommended.*
-5. **Give the area no foundation.** *Recommended.*
-6. **Aim Public Benefits at smaller programs,** and don't try to replace a state's food assistance or Medicaid system. *Recommended.*
-7. **Record eligibility tests and let a person confirm them,** without a rules engine. *Recommended.*
-8. **Keep Programs and Services' participation tables** until Service coordination is designed. *Recommended.* The rest is replaced, as already decided.
-9. **Use Core's Agreement for a civil rights agreement,** with its terms in the module. *Recommended.*
-10. **Keep call routing and phones out of Contact Center.** *Recommended.*
-11. **Build Public Records first,** with Fees and Debts, then Public Contact and Contact Center, then Public Benefits, then Civil Rights. *Recommended.*
+Every decision is approved except 12, which is undecided. The columns still go to the maintainer for review before anything is built.
+
+1. **Put one Decision Appeal in Core,** in place of the Workforce Appeal. *Approved.* It changes an approved design. Misconduct's built appeal table moves to Core instead of the Workforce foundation.
+2. **Use Core's Quality Review only for samples of finished work.** *Approved.*
+3. **Build Public Contact with three tables,** two of them moved from Contact Center. *Approved.*
+4. **Build Fees and Debts with six tables,** which record money and don't take payments. *Approved.*
+5. **Give the area no foundation.** *Approved.*
+6. **Aim Public Benefits at smaller programs,** and don't try to replace a state's food assistance or Medicaid system. *Approved.*
+7. **Record eligibility tests and let a person confirm them,** without a rules engine. *Approved.*
+8. **Keep Programs and Services' participation tables** until Service coordination is designed. *Approved.* The rest is replaced, as already decided.
+9. **Use Core's Agreement for a civil rights agreement,** with its terms in the module. *Approved.*
+10. **Keep call routing and phones out of Contact Center.** *Approved.*
+11. **Build Public Records first,** with Fees and Debts, then Public Contact and Contact Center, then Public Benefits, then Civil Rights. *Approved.*
 12. **Decide whether Civil Rights should also serve a state human rights commission.** *Undecided.* Most of that work is about private employers and landlords. The library left it out on purpose. It would need the respondent's answer, conferences and a different kind of settlement.
 
 ## What hasn't been checked

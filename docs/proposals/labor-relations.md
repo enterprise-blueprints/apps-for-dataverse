@@ -73,7 +73,9 @@ It has to sit in the foundation because Position does. Position's Bargaining Uni
 
 When a grievance challenges a removal, the module adds a Workforce Appeal with the forum Negotiated Grievance. Misconduct then sees which route was filed first and how it ended, and the steps stay in Labor Relations.
 
-This takes the foundation to 17 tables. [Personnel vetting](personnel-vetting.md) adds one more, for 18.
+*Changed December 29, 2026:* the record is now the [Decision Appeal](public-services.md#decision-appeal) in Core, and works the same way.
+
+This takes the foundation to 17 tables. [Personnel vetting](personnel-vetting.md) adds one more, for 18. With the appeal in Core, it's 17.
 
 ## The module, first round: contracts and grievances
 
