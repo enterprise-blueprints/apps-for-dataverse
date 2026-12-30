@@ -169,6 +169,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 11 | **Emergency Management** | Core's [Emergency](emergency-management.md#core-one-new-table), built with its first round | *Changed December 29, 2026:* added with its [design](emergency-management.md). The first round needs only Core, so it could go earlier. The response round needs a real test before anyone relies on it. |
 | 12 | **Internal Controls** | Core's Corrective Action and [Risk Acceptance](system-authorization.md#core-move-risk-acceptance-there), and the Oversight foundation | *Changed December 30, 2026:* added with its [design](internal-controls.md). The first round answers audits and could follow step 4. |
 | 13 | **Technology foundation and System Authorization** | Core's Corrective Action and Risk Acceptance | *Changed December 30, 2026:* added with its [design](system-authorization.md). The first round could follow step 4. |
+| 14 | **Strategic Planning** | Core's [Goal](strategic-planning.md#core-one-new-table) | *Changed December 30, 2026:* added with its [design](strategic-planning.md). Goal gets built before Performance and Internal Controls. The module's first round could go any time after that. |
 
 **Public Records tests the most for its size.** Its first round has eight tables, and Fees and Debts has six. Together they use Decision Appeal, fees, working days, a clock that stops, records searches, public release and retention.
 

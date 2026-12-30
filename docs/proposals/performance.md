@@ -85,7 +85,7 @@ The foundation would grow from 5 tables to 14, counting the service agreement. E
 | Appraisal Program | The rules for a group of employees: the rating scale, the least time someone must work under a plan before they're rated, and how long they have to ask for a change |
 | Appraisal Cycle | One period of a program, with the due dates for plans, reviews and ratings. Can set different dates for one organization. |
 | Appraisal | One employee's appraisal in one position: its kind, its period, the supervisor, the reviewing official, when the plan was issued and acknowledged, what the employee says they achieved, and its status. Uses the library's six states. |
-| Performance Element | One thing the employee is rated on: its kind, its standard and the goal it supports |
+| Performance Element | One thing the employee is rated on: its kind, its standard and the [goal](strategic-planning.md#core-one-new-table) it supports |
 | Element Rating | One rating of one element: who gave it, when, the level, the reason, and whether it's a rating before a change or the final one |
 | Progress Review | One conversation during the year, with the employee's comments and acknowledgment |
 | Performance Note | An accomplishment, feedback, a shortfall or input from someone else, about one element. Shows when the employee saw it and how they answered. |
@@ -146,5 +146,5 @@ Every decision is approved except 6, which is undecided. The columns still go to
 3. **Call the shared record Adverse Action.** *Approved.* HR offices know the term, though strictly it doesn't cover a reprimand. "Proposed Action" is plainer, but reads oddly once the action is decided.
 4. **Put the audience record in the foundation** instead of Learning. *Approved.*
 5. **Keep every rating of an element,** not only the last. *Approved.*
-6. **Decide what a goal is.** An element supports a goal, and Core has only organization initiatives, which are closer to projects. *Undecided.* It's a question for Strategic planning. Until then, the goal is text.
+6. **Decide what a goal is.** An element supports a goal, and Core has only organization initiatives, which are closer to projects. *Settled December 30, 2026:* a goal is a record in [Core](strategic-planning.md#core-one-new-table), and an element looks it up.
 7. **Decide whether requests to reconsider share a record.** A rating change, a denied step increase and a waiver of what's owed all have much the same fields. *Approved: no.* Separations and Retirement turned out to have none, so each stays where it is.

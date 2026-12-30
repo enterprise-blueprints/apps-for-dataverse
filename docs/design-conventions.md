@@ -58,6 +58,7 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Conflicts of interest, quality review (samples of finished work only) | Core |
 | The appeal of a decision, whoever decides it | Core's [Decision Appeal](proposals/public-services.md#decision-appeal) |
 | Fixing what a review, audit, test or exercise found in this agency | Core's [Corrective Action](proposals/internal-controls.md#core-one-record-for-fixing-what-was-found). What an outside party has to fix stays in the module. |
+| A result the agency wants, that work, risks or ratings point to | Core's [Goal](proposals/strategic-planning.md#core-one-new-table) |
 | Accepting a risk, or an exception to a rule or policy, until a set date | Core's [Risk Acceptance](proposals/system-authorization.md#core-move-risk-acceptance-there) |
 | AI assistance (the suggestion) | None for now. Microsoft Agent 365 governs the agents; see the [proposal](proposals/records-management-and-ai-assistance.md). |
 | Records retention, records searches and holds, public release | Records Management, a Shared feature |
@@ -85,7 +86,7 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | A request for several things | Items from the start, if each can get its own answer |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
-The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action and Risk Acceptance tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
+The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance and Goal tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
 
 ### Choices
 

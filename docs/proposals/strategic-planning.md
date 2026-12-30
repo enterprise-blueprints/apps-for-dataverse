@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Performance](performance.md) · [Internal controls](internal-controls.md) · [Financial](financial.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library, and no module covers it. Core has organization initiatives, which are closer to projects. This page also answers a question that the Performance and Internal controls designs left open: what a goal is.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. Core has organization initiatives, which are closer to projects. This page also answers a question that the Performance and Internal controls designs left open: what a goal is.
 
 **Strategic planning** is how an agency says what it wants to achieve, picks numbers that show whether it's getting there, and reports the results. It's about the agency. Rating an employee's work is [Performance](performance.md).
 
@@ -185,7 +185,7 @@ The module goes in `administrative/`, next to Executive Coordination.
 
 ## What it does to the patterns and the build order
 
-- **"What a goal is" would be settled:** Goal, in Core.
+- **"What a goal is" is settled:** Goal, in Core.
 - **"The leader's word and someone else's check"** gets another case, with results, updates and reviews.
 - **Build Goal before Performance and Internal Controls,** so neither starts with a text box that has to be replaced.
 - **Add step 14: Strategic Planning.** Its first round needs only Core, so it could go any time after Goal is built.
@@ -197,20 +197,20 @@ The module goes in `administrative/`, next to Executive Coordination.
 | Add the domain, as outlined above | It doesn't exist |
 | Add a shared goal, and use it in Performance management | Performance has a requirement to tie standard elements to goals, and no goal to tie them to |
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Put Goal in Core,** as a tree with a leader and dates. *Recommended.*
-2. **Treat a federal performance goal as a measure with a target,** not as a goal. *Recommended.*
-3. **Keep Organization Initiative as the work, and link it and Program to goals.** Program's Strategic Goals text box goes. *Recommended.*
-4. **Point performance elements and risks at Goal** instead of text. *Recommended.* This changes two approved designs, and settles [decision 6](performance.md) of the Performance design.
-5. **Keep measures in the module.** *Recommended.* The other choice is Core, if you expect more modules to report results.
-6. **Build Strategic Planning as a new module** in `administrative/`, with 10 tables. *Recommended.*
-7. **Start with the plan, measures, results and updates,** then reviews and checks, then published reports. *Recommended.*
-8. **Leave grant goals, learning objectives and emergency objectives where they are.** *Recommended.*
-9. **Leave out the federal evidence plan and resident surveys** for now. *Recommended.*
-10. **Add Strategic Planning as step 14,** and build Goal before Performance and Internal Controls. *Recommended.*
+1. **Put Goal in Core,** as a tree with a leader and dates. *Approved.*
+2. **Treat a federal performance goal as a measure with a target,** not as a goal. *Approved.*
+3. **Keep Organization Initiative as the work, and link it and Program to goals.** Program's Strategic Goals text box goes. *Approved.*
+4. **Point performance elements and risks at Goal** instead of text. *Approved.* This changes two approved designs, and settles [decision 6](performance.md) of the Performance design.
+5. **Keep measures in the module.** *Approved.* The other choice is Core, if you expect more modules to report results.
+6. **Build Strategic Planning as a new module** in `administrative/`, with 10 tables. *Approved.*
+7. **Start with the plan, measures, results and updates,** then reviews and checks, then published reports. *Approved.*
+8. **Leave grant goals, learning objectives and emergency objectives where they are.** *Approved.*
+9. **Leave out the federal evidence plan and resident surveys** for now. *Approved.*
+10. **Add Strategic Planning as step 14,** and build Goal before Performance and Internal Controls. *Approved.*
 
 ## What hasn't been checked
 

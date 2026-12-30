@@ -154,7 +154,7 @@ The module goes in `oversight/` and needs the Oversight foundation.
 
 **A control can cover several risks,** and a risk can need several controls. A plain many-to-many link is enough.
 
-**Objectives are text for now.** Each risk threatens a goal, and [what a goal is](../handoff.md) is still open until Strategic planning is designed.
+**A risk points to the goal it threatens.** *Changed December 30, 2026:* the goal is a record in [Core](strategic-planning.md#core-one-new-table). It was going to be text.
 
 ## What happens to Operational Excellence
 
