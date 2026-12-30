@@ -113,7 +113,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Event Management | |
 | Executive Coordination | Executive correspondence and tasking. *Decided:* reworked as Correspondence and Tasking, to handle letters, clearance and signatures as well as assignments. The [design](proposals/correspondence-and-legal-matters.md) is approved and not built. |
 | Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |
-| Operational Excellence | Emergency management and continuity. *Decided:* a new module that takes this one's exercises. The [design](proposals/emergency-management.md) is approved and not built. Its findings, recommendations and inspections suit Internal controls, the agency's side of an audit, and stay here until that's designed. |
+| Operational Excellence | Emergency management and continuity. *Decided:* a new module that takes this one's exercises. The [design](proposals/emergency-management.md) is approved and not built. The [Internal controls design](proposals/internal-controls.md) gives the other seven tables a home or drops them, and retires the module. It waits for the maintainer. |
 | Request Tracker | Too thin to serve public records requests or any other domain. *Decided December 29, 2026:* keep it for now. |
 | Member Organizations | Boards, commissions and public meetings. *Decided:* reworked as Boards and Commissions, for public bodies only, with seats, meetings and votes. The [design](proposals/boards-and-commissions.md) is approved and not built. No sample data or security roles yet. |
 | Knowledge Management | *Decided and done:* moved to `features/knowledge-management` as a Shared feature that Contact Center, Learning, IT Service Management and others can use. The flow its KM Catalog app uses moved in from Process Automation, so it depends only on Core. |
@@ -139,6 +139,7 @@ What the designs say the public needs so far:
 | Correspondence and Legal | Write to an official and follow the reply; file a claim against the agency | [Correspondence and Legal matters](proposals/correspondence-and-legal-matters.md) |
 | Agency property | Browse surplus and ask for items; let contractors confirm what they hold | [Agency property](proposals/agency-property.md) |
 | Emergency management | Report damage, find a shelter, offer to volunteer, follow what's been fixed since the last disaster | [Emergency management](proposals/emergency-management.md) |
+| Internal controls | See which audit recommendations have been carried out | [Internal controls](proposals/internal-controls.md) |
 
 Settle these before the first one:
 
