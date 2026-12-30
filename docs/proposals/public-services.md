@@ -1,0 +1,283 @@
+# Design: Public services
+
+[Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · [Contact center crosswalk](../crosswalks/contact-center.md) · [List of domains](../domain-list.md)
+
+**Written December 29, 2026, for the backlog.** Nothing here is approved or built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
+
+## In short
+
+- **The four domains need no foundation.** They share records with every area, not only with each other, so those records go in Core or in shared features.
+- **One appeal record in Core can serve every area.** That answers the question Workforce and Regulatory left open.
+- **Benefit claims fits a veteran's disability claim, and not a family applying for food assistance.** Its library content never mentions a household, income, an interview or a renewal. That's the largest gap here.
+- **Public Records is the best one to build first.** It's the smallest, every government has the work, and it reuses the most.
+- **Fees and Debts gets its design here,** because records fees and benefit overpayments ask the most of it.
+
+## What exists today
+
+| Domain | In the library | In the apps |
+| --- | --- | --- |
+| Contact center | Yes, tested against five buyers | [Compared](../crosswalks/contact-center.md). One of its 9 own records has a table, besides the contact. |
+| Benefit claims | Yes, tested against New Jersey, Hawaii, Social Security and Tennessee, all on disability benefits | Programs and Services has rules, participation and results, but no claim, evidence or decision on each issue |
+| Public records | Yes | Only the shared records search, public release and retention. Request Tracker is a general request form. |
+| Civil rights | Yes, tested against six procurements | Nothing. EEO's complaint and settlement look similar, but they're for an agency's own employees. |
+
+**Benefit claims, Public records and Civil rights have no module of their own to compare,** so this page is their comparison.
+
+## What the rules say
+
+### Public records
+
+| Topic | Federal | States |
+| --- | --- | --- |
+| First answer due | [20 working days](https://www.law.cornell.edu/uscode/text/5/552), and 10 more in unusual circumstances | [5 business days](https://app.leg.wa.gov/RCW/default.aspx?cite=42.56.520) in Washington. [10 working days](https://www.scstatehouse.gov/code/t30c004.php) in South Carolina, or 20 if the record is over two years old. |
+| Stopping the clock | Once to ask for information, and as needed to settle fees | Washington's agency can ask what an unclear request means, and gives a new estimate |
+| Missing the deadline | The agency usually loses its search fees | In South Carolina, the request counts as approved, except for exempt records |
+| Deposit | | Up to [10%](https://app.leg.wa.gov/RCW/default.aspx?cite=42.56.120) in Washington and 25% in South Carolina |
+| Releasing in parts | Commonly done | In Washington, the agency can stop if nobody collects a part |
+| Challenge | An appeal within at least 90 days, then court | In Washington, [court](https://app.leg.wa.gov/RCW/default.aspx?cite=42.56.550) within a year, with up to $100 a day |
+
+**The work is growing.** Federal agencies received [1,707,197 requests](https://www.justice.gov/oip/blog/summary-fiscal-year-2025-annual-foia-reports-published) in fiscal year 2025, up 13.7%. The [full summary](https://www.justice.gov/oip/media/1450791/dl) shows a backlog of 339,671, up 27%. About 30% of the requests closed because no records were found. Of those decided on their contents, 75% were released in part, so marking what to withhold is the everyday case. Fees covered 0.38% of the cost.
+
+### Benefits
+
+| Program | Decision due | What happens next |
+| --- | --- | --- |
+| Food assistance | [30 days](https://www.law.cornell.edu/cfr/text/7/273.2), or 7 in an emergency | A hearing if asked for [within 90 days](https://www.law.cornell.edu/cfr/text/7/273.15), and a decision within 60. Benefits can continue meanwhile. |
+| Medicaid | [45 days](https://www.govinfo.gov/link/cfr/42/435?link-type=pdf&sectionnum=912&year=mostrecent), or 90 for a disability | Renewed every 12 months. Adults in the expansion group move to [every six months](https://www.naco.org/news/cms-issues-guidance-six-month-medicaid-renewals) in January 2027. |
+| Unemployment | 87% of first payments on in-state claims [within 14 or 21 days](https://www.law.cornell.edu/cfr/text/20/640.5), depending on the state | A hearing for anyone denied |
+
+A food assistance overpayment has one of [three causes](https://www.law.cornell.edu/cfr/text/7/273.18): the household's mistake, the agency's mistake, or fraud. The cause sets how much the agency can hold back each month. It's the greater of 20% or $20 for fraud, and of 10% or $10 for the rest.
+
+### Civil rights
+
+| Topic | Federal | States |
+| --- | --- | --- |
+| Time to file | [180 days](https://www.law.cornell.edu/cfr/text/28/42.107) for most complaints about funded programs, and [one year](https://www.law.cornell.edu/uscode/text/42/3610) for housing | [Six months](https://app.leg.wa.gov/RCW/default.aspx?cite=49.60.230) in Washington, and one year for housing |
+| Who it covers | Organizations the agency funds, and its own programs | Often private employers, landlords and businesses too |
+| Two agencies at once | An agency without authority sends the complaint on | [Hawaii's commission](https://labor.hawaii.gov/wp-content/uploads/2025/12/2024-2025-HCRC-Annual-Report-FINAL.pdf) took 379 complaints in its 2025 fiscal year. 188 came from the EEOC or HUD and were filed under state law too. |
+
+**The federal rules changed recently.** The Justice Department [removed](https://www.govinfo.gov/content/pkg/FR-2025-12-10/html/2025-22448.htm) the parts of its Title VI rules about unintended effects on December 10, 2025, and other agencies have followed. So the law, the basis and the legal standard have to be data, each with its dates.
+
+## Core: two records
+
+### Decision Appeal
+
+**One record for a decision someone challenges, whoever decides the challenge.**
+
+| It holds | Details |
+| --- | --- |
+| Who and where | The person or organization appealing, the forum, and its number for the case |
+| The dates | When notice went out, the last day to file, when it was filed, and any reason for lateness |
+| Meanwhile | Whether the decision waits, or the benefits continue |
+| The result | The outcome, its date, what the agency has to do, and when it was done |
+
+Each module adds its own lookup to the decision being appealed. [Records searches](../design-conventions.md#handoffs-between-domains) already work this way.
+
+**Every area with this question needs the same facts:**
+
+| Area | What gets appealed |
+| --- | --- |
+| Workforce | A removal, a layoff, a denied step increase, a classification |
+| Regulatory | A refused license, a penalty |
+| Public services | A denied benefit, withheld records, a civil rights decision on the agency's own program |
+
+It takes the place of the Workforce Appeal, which is designed and not built. So nothing has to be moved, but it changes an approved design. EEO's own appeal table is built and holds more, so it stays for now.
+
+**It connects to Appeals without a dependency.** When the same government runs the hearing, the Appeals case can point to the Decision Appeal. Both sides then see the dates and the result, and neither module needs the other.
+
+**What to watch:** an employee's appeal and a stranger's appeal would sit in one table. Who can see which rows is [a separate choice](oversight.md#who-sees-the-shared-records), and it has to be made before the first area uses it. The reasons for a decision stay in each module.
+
+### Quality Review
+
+This was already planned for Core. Contact center, Benefit claims, Appeals and Audits all sample finished work, score it and record errors. It should hold **only samples of finished work**. A second person's check before a decision stands is a step in that case, and stays in its module. That settles the "[second look](../patterns.md#candidate-patterns)" question.
+
+## Two shared features
+
+### Public Contact
+
+| Record | What it holds |
+| --- | --- |
+| Public Contact | One call, letter, email, chat or visit: who, how, the topic, the program, how far their identity was checked, and how it ended. It comes from Contact Center's External Interaction table. |
+| Contact Topic | The topics, with parent topics. It moves from Contact Center. |
+| Contact Handoff | What a program office has to answer, by when, and the answer. Each module adds a lookup to its own case. |
+
+An office with no contact center can use this alone, to log questions about a case.
+
+### Fees and Debts
+
+| Record | What it holds |
+| --- | --- |
+| Fee Schedule Item | What's charged, per what, how much is free, and from when |
+| Fee | One charge: the estimate, the amount, any deposit, its status, and why it was dropped |
+| Debt | What someone owes and why, the months it covers, the notices, the balance, and any referral for collection |
+| Account Entry | A payment, refund, offset, interest or write-off, on a fee or a debt |
+| Repayment Plan | Equal payments, or an amount held back from benefits |
+| Waiver Request | A request to waive a fee or a debt, the decision and the reason |
+
+**It records money. It doesn't take it.** A payment service takes the card, and the feature keeps its reference. Alabama's requirements for its food assistance system ask for all of this: causes, balances, plans, late notices, referral to the Treasury and write-offs. They also ask for what the agency owes the household, which an account entry can hold.
+
+Regulatory, Financial, Oversight and Workforce designs already plan to use this feature.
+
+## Public Records Requests
+
+| Round | Record | What it holds |
+| --- | --- | --- |
+| 1 | Public Records Request | The request, who asked, the track, the due date and the status |
+| 1 | Request Track | A kind of request and its days: working or calendar, and what starts the clock |
+| 1 | Request Pause | Why the clock stopped, when, and when it started again |
+| 1 | Responsive Record | One record found, where it came from, and what was decided |
+| 1 | Withholding | One thing held back, the exemption, and the harm or reason |
+| 1 | Exemption | The list of exemptions, for each law |
+| 1 | Consultation or Notice | Another agency or a business asked for its view, and the answer |
+| 1 | Release | One part of the answer: what was sent, when, and whether it was collected |
+| 2 | Appeal Point | Each thing the requester challenges, and the decision on it |
+| 2 | Exclusion | A federal exclusion, seen only by the people who decide it |
+| 2 | Annual Report, Program Improvement | The yearly numbers, and each change that follows |
+
+**Reused, not rebuilt:** the records search, public release and retention from [Records Management](../../features/records-management/DESIGN.md), plus the fee, the contact and the Decision Appeal.
+
+**It marks what to withhold, and doesn't black it out.** Redacting a file needs a specialized tool. The module keeps the list of what was withheld and the finished copy.
+
+## Public Benefits
+
+**The decision to decide each issue separately holds up.** For a veteran, an issue is a condition. For a family, it's a program: one application can ask for food and cash assistance, each with its own deadline and answer.
+
+| Round | Record | What it holds |
+| --- | --- | --- |
+| 1 | Benefit Filing | An application, claim, renewal, reported change or statement that someone plans to file |
+| 1 | Benefit Issue | One program or condition to decide, its due date and its status |
+| 1 | Household Member | Who lives together, how they're related, and who counts for each program |
+| 1 | Financial Item | One income, expense or asset: whose, how much and how often |
+| 1 | Verification Item | One fact to prove, the source, the due date, and whether it matched |
+| 1 | Evidence Item | A document, who sent it and what it supports |
+| 1 | Interview | When it was set, how, and whether the person came |
+| 1 | Eligibility Rule | One test for a program, its limit, and its dates |
+| 1 | Eligibility Result | How one issue did on one test, and who confirmed it |
+| 1 | Benefit Decision | The decision, the reasons and the notice |
+| 1 | Award | The amount, the period, and when to renew |
+| 1 | Proposed Change | A plan to reduce or stop a benefit, the notice, and the date it takes effect |
+| 1 | Representative | Who can act for the person, from when to when |
+| 2 | Exam Request | A medical exam and its report |
+| 2 | Survivor Claim | A survivor taking over a pending claim |
+| 2 | Payment Manager | Someone who manages the money for the person |
+| 2 | Decision Review | A second look by the same agency |
+| 2 | Disqualification | Who can't take part, why, and until when |
+| 2 | Benefit Payment | Each payment's date and reference |
+
+**It isn't a rules engine.** It records each test, the numbers used and the result, and a person confirms it. Alabama's system works out food assistance amounts, issues them to benefit cards and matches data with other agencies. This module shouldn't try to replace that. It suits **smaller programs**: rent, energy or emergency help, property tax relief, or a state's own payments.
+
+**Fair hearings go to Appeals.** Alabama lists about 150 requirements for hearings, orders and petitions. Appeals and the Adjudication foundation are the place for them.
+
+**Programs and Services:** its eligibility rules and results give ideas for two tables here. Its participation and activity tables fit [Service coordination](../domain-list.md) better, so keep them until that domain is designed.
+
+## Civil Rights
+
+| Round | Record | What it holds |
+| --- | --- | --- |
+| 1 | Civil Rights Case | A complaint, review or investigation, its status and its dates |
+| 1 | Case Party | Each complainant, organization, representative and witness |
+| 1 | Allegation | The law, the basis, what happened, whether it's on time, and the result |
+| 1 | Mediation | The offer, the mediator and the outcome, closed to investigators |
+| 1 | Data Request | What was asked for, when it's due, and what's missing |
+| 1 | Evidence Item | An interview, visit or document, and what it supports |
+| 1 | Statement of the Case | The facts and conclusions, and the legal review |
+| 1 | Agreement Term | One thing the organization will do, by when, and the proof |
+| 1 | Monitoring Report | Each report it sends, and whether it's enough |
+| 2 | Review Priority, Review Finding, Finding Comment | The year's reviews, each requirement checked, and each comment on the draft |
+| 2 | Enforcement Action | The warning, any funds held back, the hearing or referral |
+| 2 | Program Decision | The decision on a complaint about the agency's own program |
+| 2 | Other Agency Filing | The same complaint at another agency: its number, who investigates, and notices sent |
+
+**The agreement itself fits Core's Agreement table,** because it's between the agency and another organization. Only the terms need a table. EEO's settlement is with an employee, so it stays where it is. That settles the "[agreement to keep](../patterns.md#candidate-patterns)" question: there's no shared one.
+
+**A review checks Core's Compliance Requirements,** so the review guide is data.
+
+**Human rights commissions are the open question.** New Jersey's Division on Civil Rights published its [business rules](https://www.nj.gov/treasury/purchase/noa/attachments/a2251-g.pdf) for a case system. It's an old document, but it shows how a state commission differs:
+
+| New Jersey needs | Does the design have it? |
+| --- | --- |
+| Several complainants and respondents in one case | Yes, with Case Party |
+| Filing with a federal agency too | Yes, in round 2 |
+| The respondent's answer, admitting or denying each claim | No |
+| A fact-finding conference, and subpoenas | No |
+| A settlement within 45 days of finding probable cause, between the two sides | Partly. A mediation comes earlier. |
+| Motions, and a hearing before a judge | Through Appeals |
+| The complainant taking the case to a hearing after 180 days | No |
+
+## Contact Center
+
+It rebuilds on Public Contact and keeps what only a contact center does.
+
+| Round | Record | What it holds |
+| --- | --- | --- |
+| 1 | Callback | The promise, the attempts and the result |
+| 1 | Service Complaint | A complaint about the service, who answers it and the cause |
+| 1 | Identity Check | How the caller was checked, and the result |
+| 2 | Language Service | The languages a program offers, and why |
+| 2 | Survey Response | What people said |
+| 2 | Article Flag | A wrong or missing answer, and what was done |
+| 2 | Service Improvement | A cause of repeated contacts, its owner and a date |
+
+Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **Routing and phones stay with a product made for them.** The module records only the results.
+
+## Rules to build in
+
+1. **Hide a complainant's name.** A lookup shows it even to people who can't open the record, so cases are named by number.
+2. **Keep mediation apart from the investigation.** Investigators can't open it.
+3. **Check who's calling before showing a case.**
+4. **Send the notice before the change.** A benefit doesn't drop until the notice period ends.
+5. **Say when a search found nothing.** It's still an answer, with where people looked.
+6. **Count the reports from the records.**
+7. **Keep deadlines, fees, exemptions and laws as data,** each with its dates.
+
+## Library changes
+
+**Benefit claims needs the most.** Add the household member, the income, expense or asset, the verification item, the interview and the disqualification, and a state example such as food assistance. The backlog already asks for applications as well as claims.
+
+**Eight times, the domain needs a record it doesn't have:**
+
+| Domain | Add | Why |
+| --- | --- | --- |
+| Benefit claims | A proposed change | The agency proposes it, says why and allows time to answer (`req.continue`). |
+| Public records | A pause | The clock can stop more than once, and the request has one count of paused days. |
+| Public records | An appeal point | The officer decides each point appealed, and the appeal has one decision (`req.appeal`). |
+| Civil rights | An agreement term | The agreement lists each step and its date (`req.agreement`). |
+| Civil rights | A review requirement | The guide lists each one, its standard and its evidence (`req.review`). |
+| Civil rights | A comment on a finding | The investigator answers each one (`req.reviewcomment`). |
+| Contact center | An article flag | The agent sees when the article changes (`req.flag`). |
+| Contact center | A cause to fix | Each one gets an owner and a date (`req.causes`). |
+
+**Other changes:**
+
+| Domain | Change | Why |
+| --- | --- | --- |
+| Civil rights | Let a case have several parties | A case has one field for each side. |
+| Public records | Use the records search for the locations, terms and result, and drop them from the task | Two records hold the same facts. |
+| Public records | Add the exemption list and release in parts | States have their own exemptions, and Washington ends a request when a part isn't collected. |
+| Public records | Remove a sentence that appears three times | "How it varies" repeats its last sentence on the public site. |
+| Every domain with an appeal | Share one appeal record | Workforce, Regulatory and Public services need the same facts. |
+| Fees and debts patterns | Join them, with entries, a repayment plan and a waiver request | Overpayments and records fees use the same ones. |
+
+## Decisions to make before building
+
+1. **Put one Decision Appeal in Core,** in place of the Workforce Appeal. *Recommended.* It changes an approved design, and nothing is built yet.
+2. **Use Core's Quality Review only for samples of finished work.** *Recommended.*
+3. **Build Public Contact with three tables,** two of them moved from Contact Center. *Recommended.*
+4. **Build Fees and Debts with six tables,** which record money and don't take payments. *Recommended.*
+5. **Give the area no foundation.** *Recommended.*
+6. **Aim Public Benefits at smaller programs,** and don't try to replace a state's food assistance or Medicaid system. *Recommended.*
+7. **Record eligibility tests and let a person confirm them,** without a rules engine. *Recommended.*
+8. **Keep Programs and Services' participation tables** until Service coordination is designed. *Recommended.* The rest is replaced, as already decided.
+9. **Use Core's Agreement for a civil rights agreement,** with its terms in the module. *Recommended.*
+10. **Keep call routing and phones out of Contact Center.** *Recommended.*
+11. **Build Public Records first,** with Fees and Debts, then Public Contact and Contact Center, then Public Benefits, then Civil Rights. *Recommended.*
+12. **Decide whether Civil Rights should also serve a state human rights commission.** *Undecided.* Most of that work is about private employers and landlords. The library left it out on purpose. It would need the respondent's answer, conferences and a different kind of settlement.
+
+## What hasn't been checked
+
+- **Nothing was tried in Dataverse.**
+- **Public Records hasn't been tested against a state procurement.** I found one from Chula Vista, California, but couldn't read its requirements. The library tested its version against others.
+- **Alabama's [requirements](https://dhr.alabama.gov/wp-content/uploads/2022/04/Appendix-F-Functional-Requirements.pdf) weren't scored line by line.** I read the parts on eligibility, overpayments and hearings, and only some of case management. I didn't read those on employment and training or case sampling.
+- **New Jersey's rules have no date,** and mention the year 2000 problem. Its current process may differ.
+- **The six-month Medicaid renewal comes from the counties' association.** The federal site refused the download.
+- **Privacy rules for benefit data weren't studied.** Tax, health and immigration data each have their own.
