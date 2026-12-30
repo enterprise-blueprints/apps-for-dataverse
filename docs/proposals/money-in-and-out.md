@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [The remaining domains](remaining-domains.md) · [Financial](financial.md) · [Time and travel](time-and-travel.md) · [Public services](public-services.md) · [Emergency management](emergency-management.md) · [Shared patterns and build order](patterns-and-build-order.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. This is the second of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It also settles how the modules ask for money to be paid out, and checks victim compensation against that.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. This is the second of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It also settles how the modules ask for money to be paid out, and checks victim compensation against that.
 
 ## In short
 
@@ -208,17 +208,19 @@ The rest is there already: the application, the household, the proof, the decisi
 
 ## Decisions
 
-1. **Add Disbursement to Core,** and use it in all five designs. *Recommended.*
-2. **Never store bank account numbers.** *Recommended.*
-3. **Put Award Received and Reimbursement Claim in the Financial foundation.** *Recommended.*
-4. **Add a Grants Received module** of five tables, in two rounds. *Recommended.*
-5. **Take grant spending from hours and postings,** and don't let anyone type it. *Recommended.*
-6. **Add the columns and types to Core's Agreement.** Orders and amendments are agreements with a parent. *Recommended.*
-7. **Add an Interagency Agreements module** of two tables. *Recommended.*
-8. **Split disaster assistance in two:** a Disaster Recovery module of five tables, and aid to people in Public Benefits. *Recommended.*
-9. **Add Loss Item and Other Help to Public Benefits.** *Recommended.*
-10. **Keep the household in Public Benefits.** *Recommended.*
-11. **Send payments out as one file and take the results back as another.** How that works with a real finance system stays open until someone tries it. *Recommended.*
+The maintainer agreed to all 11 as recommended on December 30, 2026.
+
+1. **Add Disbursement to Core,** and use it in all five designs. *Approved.*
+2. **Never store bank account numbers.** *Approved.*
+3. **Put Award Received and Reimbursement Claim in the Financial foundation.** *Approved.*
+4. **Add a Grants Received module** of five tables, in two rounds. *Approved.*
+5. **Take grant spending from hours and postings,** and don't let anyone type it. *Approved.*
+6. **Add the columns and types to Core's Agreement.** Orders and amendments are agreements with a parent. *Approved.*
+7. **Add an Interagency Agreements module** of two tables. *Approved.*
+8. **Split disaster assistance in two:** a Disaster Recovery module of five tables, and aid to people in Public Benefits. *Approved.*
+9. **Add Loss Item and Other Help to Public Benefits.** *Approved.*
+10. **Keep the household in Public Benefits.** *Approved.*
+11. **Send payments out as one file and take the results back as another.** How that works with a real finance system stays open until someone tries it. *Approved.*
 
 ## What hasn't been checked
 

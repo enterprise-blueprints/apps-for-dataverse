@@ -49,7 +49,7 @@ The library already says that the federal purchasing rules are being rewritten. 
 
 | Record | Change | What it holds |
 | --- | --- | --- |
-| Funding Source | Moved from Financial Management | A fund or appropriation: its code, the years it can be used, who provided it and any limits. A federal grant the agency receives is one too. |
+| Funding Source | Moved from Financial Management | A fund or appropriation: its code, the years it can be used, who provided it and any limits. A federal grant the agency receives is one too. *Changed December 30, 2026:* the details of a grant received go in [Award Received](money-in-and-out.md#two-tables-in-the-financial-foundation), which points to its fund. |
 | Financial Classification | Moved from Financial Management | A code for what the money is spent on, such as an object class or an account |
 | Funding Confirmation | New | One answer to "is the money there?": the program, the fund, the amount this year and next, who answered, and whether it's confirmed, confirmed from a date, or declined |
 
@@ -70,7 +70,9 @@ The library already says that the federal purchasing rules are being rewritten. 
 | Eligibility Check | New | One look at whether a company or grantee is registered, or barred from awards: when, where and the result. All three award modules do this, and it goes out of date. |
 | Signing Authority | New | Who can sign what, up to how much, and until when. It's a federal contracting officer's warrant, or a city manager's limit. |
 
-That's eight tables, and a ninth in the second round: a **Contractor Rating** that shares the final result of an evaluation, so Acquisition can read it without seeing the comments behind it.
+*Changed December 30, 2026:* [Award Received and Reimbursement Claim](money-in-and-out.md#two-tables-in-the-financial-foundation) join them, which makes 10 tables. A payment to anyone is Core's [Disbursement](money-in-and-out.md#core-money-going-out).
+
+The table above has eight, and there's one more in the second round: a **Contractor Rating** that shares the final result of an evaluation, so Acquisition can read it without seeing the comments behind it.
 
 **The company itself is an Account.** The foundation adds its federal identifier and whether it's a small business.
 

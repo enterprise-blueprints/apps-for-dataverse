@@ -235,7 +235,9 @@ People who sign in see all their requests in one place. An account is never requ
 | 2 | Payment Manager | Someone who manages the money for the person |
 | 2 | Decision Review | A second look by the same agency |
 | 2 | Disqualification | Who can't take part, why, and until when |
-| 2 | Benefit Payment | Each payment's date and reference |
+| 2 | Benefit Payment | Each payment's date and reference *Changed December 30, 2026:* Core's [Disbursement](money-in-and-out.md#core-money-going-out) replaces it. |
+
+*Changed December 30, 2026:* a disaster program adds [Loss Item and Other Help](money-in-and-out.md#helping-people-two-more-tables-in-public-benefits).
 
 **It isn't a rules engine.** It records each test, the numbers used and the result, and a person confirms it. Alabama's system works out food assistance amounts, issues them to benefit cards and matches data with other agencies. This module shouldn't try to replace that. It suits **smaller programs**: rent, energy or emergency help, property tax relief, or a state's own payments.
 

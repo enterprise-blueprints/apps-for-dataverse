@@ -154,7 +154,7 @@ A new module in a new `safety/` folder.
 
 **Reused, not rebuilt:**
 
-- **Mutual aid agreements:** Core's Agreement.
+- **Mutual aid agreements:** Core's Agreement, with the [columns added December 30, 2026](money-in-and-out.md#what-changes-in-cores-agreement).
 - **Training and qualifications:** Core's Credential Assignment.
 - **Work to do on an improvement:** Core's Action Item.
 - **Equipment the agency owns:** Asset Management.

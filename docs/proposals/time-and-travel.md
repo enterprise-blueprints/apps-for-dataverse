@@ -160,6 +160,8 @@ It needs Core and the Fees and Debts feature. It doesn't need the Workforce foun
 
 **An advance nobody accounts for becomes a debt.** Washington says the unpaid amount is due at once. The module opens a Debt in Fees and Debts, and Separations can see that when someone leaves.
 
+*Changed December 30, 2026:* an expense report is paid with Core's [Disbursement](money-in-and-out.md#core-money-going-out).
+
 **Core's records do the rest.** A Funding Confirmation says the money is there before the trip. The funding source and the emergency become lookups instead of typed text.
 
 **What it wouldn't do:** book travel, or read card statements. Agencies use a travel agency and a card company for those.
