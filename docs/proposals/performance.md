@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Personnel and Learning design](personnel-and-learning.md) · [Misconduct](../../workforce/misconduct/DESIGN.md) · [Workforce foundation](workforce-foundation.md) · [Library domain](https://enterprise-blueprints.github.io/#performance)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 6 is still open. Nothing here is built. It says what each side should become, and the build waits until the rest of the domains are designed.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 6 was settled a day later. Nothing here is built. It says what each side should become, and the build waits until the rest of the domains are designed.
 
 Performance covers the yearly cycle between an employee and a supervisor: the plan, the reviews through the year, the rating, and what happens when the work isn't good enough. No module has any tables for it, so there's no crosswalk to generate. This page compares the library's domain with the modules around it instead.
 
@@ -139,7 +139,7 @@ The library tested this domain against Delaware and the Illinois State Treasurer
 
 ## Decisions
 
-Every decision is approved except 6, which is undecided. The columns still go to the maintainer for review before anything is built.
+Every decision is approved. The columns still go to the maintainer for review before anything is built.
 
 1. **Put the final rating in the Workforce foundation,** with its levels as reference data. *Approved.*
 2. **Move Misconduct's five disciplinary tables to the foundation** and use them for performance too. *Approved, before Misconduct is first released.*
