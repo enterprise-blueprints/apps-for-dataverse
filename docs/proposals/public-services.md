@@ -303,6 +303,8 @@ Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **
 
 ## Library changes
 
+**The Public records changes are written.** *December 30, 2026:* the library's copy has all six, and isn't published yet. It also gained the date an answer is due, the date records are collected, and a page for checking a request without an account. Publishing a list of requests is still on its backlog.
+
 **Benefit claims needs the most.** Add the household member, the income, expense or asset, the verification item, the interview and the disqualification, and a state example such as food assistance. The backlog already asks for applications as well as claims.
 
 **Eight times, the domain needs a record it doesn't have:**
