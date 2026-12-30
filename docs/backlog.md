@@ -115,13 +115,36 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |
 | Operational Excellence | Its inspections, findings and improvement work could suggest a readiness or continuous improvement domain. Its findings and recommendations suit Internal controls, the agency's side of an audit. |
 | Request Tracker | Too thin to serve public records requests or any other domain. *Decided December 29, 2026:* keep it for now. |
-| Member Organizations | Boards, commissions and public meetings. The [design](proposals/boards-and-commissions.md) proposes reworking it for public bodies, with seats, meetings and votes. No sample data or security roles yet. |
+| Member Organizations | Boards, commissions and public meetings. *Decided:* reworked as Boards and Commissions, for public bodies only, with seats, meetings and votes. The [design](proposals/boards-and-commissions.md) is approved and not built. No sample data or security roles yet. |
 | Knowledge Management | *Decided and done:* moved to `features/knowledge-management` as a Shared feature that Contact Center, Learning, IT Service Management and others can use. The flow its KM Catalog app uses moved in from Process Automation, so it depends only on Core. |
 | Shift Scheduling | Fits the contact center's agent schedules and forecasts. Not installed in the dev environments. |
 | Gamification | No domain. *Decided December 29, 2026:* keep it for now. |
 | HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. |
 | Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. |
 | Process Automation | A Shared feature, not a domain module. |
+
+## Portals
+
+*Decided December 29, 2026:* public websites are a separate kind of app that the maintainer wants to build, possibly in a repository of their own named `portals-for-dataverse`. The repository doesn't exist yet, and nothing is designed. The modules here serve an agency's staff.
+
+What the designs say the public needs so far:
+
+| Area | What a portal would do | Where it comes from |
+| --- | --- | --- |
+| Regulatory | Apply, pay, book an inspection, look up a license | [Regulatory](proposals/regulatory.md#what-these-modules-wouldnt-do) |
+| Boards | See agendas, minutes and members; apply for a seat; sign up to speak | [Boards](proposals/boards-and-commissions.md#what-agencies-ask-for) |
+| Ethics | File and publish reports, if it serves a statewide commission. That's still open. | [Oversight](proposals/oversight.md) |
+| EEO | Show representatives and responsible officials only what's sent to them | [EEO and Misconduct](proposals/eeo-and-misconduct.md) |
+| Public records | Ask for records, follow a request, read what's been released. The design doesn't cover this yet. | [Public services](proposals/public-services.md) |
+
+Settle these before the first one:
+
+- Whether portals get their own repository, and how a portal says which module versions it needs.
+- What they're built with. Power Pages is the obvious candidate, and nobody has compared it with anything else.
+- How a member of the public signs in, and how that ties to their Contact.
+- What the public can read, since a portal needs its own access rules on the modules' tables.
+
+From now on, each design lists what the public would need online, and this table keeps the list.
 
 ## Library changes
 

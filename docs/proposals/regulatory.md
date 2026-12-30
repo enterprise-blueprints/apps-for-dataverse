@@ -15,7 +15,7 @@
 - **The clock on an application is the hardest part.** The law says how long an agency has, when the clock stops, and what a late decision costs. Those differ by state, so they have to be data.
 - **Enforcement is one shape too.** Disciplining a nurse and fining a landlord both go from violation to notice, answer, decision and penalty.
 - **Complaints are where agencies struggle.** Arizona's auditors found that its nursing and medical boards issued licenses on time, but not that they resolved complaints on time.
-- **A public website is needed, and this project doesn't have one.** The modules would serve an agency's staff.
+- **A public website is needed, and this project doesn't have one.** The modules would serve an agency's staff. *Changed December 29, 2026:* [portals](../backlog.md#portals) are planned separately.
 
 ## What the rules say
 
@@ -223,7 +223,7 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 
 ## What these modules wouldn't do
 
-- **Give the public a website** to apply, pay, book an inspection or look up a license. Every procurement asks for one, and the project has no public site. An agency could add one with Power Pages.
+- **Give the public a website** to apply, pay, book an inspection or look up a license. Every procurement asks for one, and the project has no public site. An agency could add one with Power Pages. *Changed December 29, 2026:* portals are planned as a [separate kind of app](../backlog.md#portals).
 - **Show maps.** All three local governments want parcels on their own mapping system. The site record keeps the parcel number so an agency can connect one.
 - **Mark up drawings.** Gorham uses a separate product, Bluebeam, for this. The module would keep each version and the comments.
 - **Work without a signal,** until someone tests it. All three local governments ask for it, and nobody has tried it with these modules.

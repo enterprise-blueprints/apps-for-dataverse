@@ -122,6 +122,8 @@ This doesn't settle Oversight's own choice, which still waits until its foundati
 
 **Votes and attendance are a different job.** Member Organizations holds members, terms, motions and votes, but it's a domain module, so nothing else can point to it. When the Boards domain is designed, ask whether the body and its members should move to a lower layer. Licensing boards are the strongest reason, because they vote in public on named people.
 
+*Changed December 29, 2026:* the [Boards design](boards-and-commissions.md#core-one-new-table-and-a-wider-one) settles this. The board and the result go in Core, and members, meetings and votes stay in the module.
+
 ### Scoring and ranking
 
 **Scoring:** Hiring, Acquisition and Grants each score against published criteria. Keep the tables apart, and follow one shape:
@@ -159,7 +161,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 3 | **Positions, Hiring and Personnel Vetting,** first rounds | The Workforce foundation, which is built, and its Vetting Request | They hand work to each other. Personnel Security has no roles today, so its roles come first. |
 | 4 | **Oversight foundation, Audits, then Ethics** | Core's Recusal, for Ethics | Investigations is built and supplies nine of the 12 tables. |
 | 5 | **Financial foundation, Contract Administration, Acquisition, Grants, Budget** | Core's fund, classification and funding confirmation | A new foundation, but Financial Management has much of it. |
-| 6 | **Regulatory foundation, Permits, Inspections, Licensing** | Fees and Debts | A new foundation, and nothing to start from. |
+| 6 | **Regulatory foundation, Permits, Inspections, Licensing** | Fees and Debts. *Changed December 29, 2026:* the first two rounds of [Boards and Commissions](boards-and-commissions.md) come before Licensing. | A new foundation, and nothing to start from. |
 | 7 | **The rest of Workforce:** Personnel, Learning, Performance, Separations, Retirement, Labor Relations | The other Workforce foundation tables | Mostly improvements to modules that exist, then new ones. |
 | 8 | **Public Contact, Contact Center, Public Benefits, Civil Rights** | Fees and Debts, and Core's Quality Review for Contact Center | Public Benefits is the largest module, and has the most to learn from the others. |
 

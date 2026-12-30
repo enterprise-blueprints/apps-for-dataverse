@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library, and the apps have the Member Organizations module. This page covers what the rules say, what agencies ask for, what the library should cover and what each side should become.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. The domain is new to the library, and the apps have the Member Organizations module. This page covers what the rules say, what agencies ask for, what the library should cover and what each side should become.
 
 It covers city councils, licensing boards, advisory committees, planning commissions and every other group that a law or an official sets up to decide or advise.
 
@@ -113,7 +113,7 @@ Process Automation also has Meeting Agenda and Meeting Agenda Item tables. Each 
 | Only the board's name, as text, as now | Nothing to build | Nobody can list what's waiting for a board, and results get typed twice |
 | **The board and the decision go in Core, and the votes stay here** | Works with or without the Boards module | One new table in Core, and a change to one that five modules use |
 
-**I recommend the third.**
+**The third is approved.**
 
 **Public Body** holds the name, the kind (decides, advises or both), the law behind it, the parent board, the organization unit that supports it, the dates it began and ends, and its status. Core's Organization Unit doesn't fit, because it's the agency's own structure, with a manager and a unit code.
 
@@ -196,7 +196,7 @@ It would replace Member Organizations, stay in `administrative/`, and need Core,
 
 - **Stream or edit video.** It keeps a link.
 - **Write long documents.** Staff reports stay in Word, linked to the item. Building one packet from many files needs a tool or a flow that nobody has tried here.
-- **Be the public website.** Residents need to see agendas and apply for seats. Regulatory, Public records and Ethics have the same gap.
+- **Be the public website.** Residents need to see agendas and apply for seats. That's a job for a [portal](../backlog.md#portals).
 - **Keep demographics on the application.** Worcester reports on them. If an agency needs that, the answers should be voluntary and kept apart, as Hiring's survey will be.
 - **Pay members.** Stipends and travel go through payroll and expenses.
 
@@ -207,20 +207,22 @@ It would replace Member Organizations, stay in `administrative/`, and need Core,
 - **Appeals keeps its own panels,** because a panel decides one case.
 - **Build the first two rounds before Licensing,** in [step 6](patterns-and-build-order.md#a-build-order). Licensing works without them, but licensing boards are the best test. Public Body and the wider Formal Decision come with the first round.
 
-## Decisions to make before building
+## Decisions
 
-1. **Put Public Body in Core, and widen Formal Decision** so any module can ask a board for a decision. *Recommended.*
-2. **Keep meetings, motions and votes in the module.** *Recommended.*
-3. **Rework Member Organizations as Boards and Commissions,** for public bodies only, and drop dues and terms for the whole board. *Recommended.*
-4. **Give each seat its own record.** *Recommended.*
-5. **Let one application name several boards.** *Recommended.*
-6. **Merge the vote into the motion,** and count the members' votes. *Recommended.*
-7. **Keep each kind of board's meeting rules as data.** *Recommended.*
-8. **Use Records Management's Public Release for agendas, minutes and recordings.** *Recommended.*
-9. **Have the clerk record votes,** instead of giving every member a login. *Recommended.* Members are often volunteers from outside the agency. Santa Fe County does ask for members to vote on screen.
-10. **Remove Process Automation's two empty meeting tables.** *Recommended.*
-11. **Build seats first, then meetings,** both before Licensing. *Recommended.*
-12. **Decide whether this project should offer a public website.** *Undecided.* Four areas now need one: Regulatory, Ethics, Public records and Boards. It's a question for the whole project.
+Every decision is settled. New tables, columns and choices still go to the maintainer for review before anything is built.
+
+1. **Put Public Body in Core, and widen Formal Decision** so any module can ask a board for a decision. *Approved.*
+2. **Keep meetings, motions and votes in the module.** *Approved.*
+3. **Rework Member Organizations as Boards and Commissions,** for public bodies only, and drop dues and terms for the whole board. *Approved.*
+4. **Give each seat its own record.** *Approved.*
+5. **Let one application name several boards.** *Approved.*
+6. **Merge the vote into the motion,** and count the members' votes. *Approved.*
+7. **Keep each kind of board's meeting rules as data.** *Approved.*
+8. **Use Records Management's Public Release for agendas, minutes and recordings.** *Approved.*
+9. **Have the clerk record votes,** instead of giving every member a login. *Approved.* Members are often volunteers from outside the agency. Santa Fe County does ask for members to vote on screen.
+10. **Remove Process Automation's two empty meeting tables.** *Approved.*
+11. **Build seats first, then meetings,** both before Licensing. *Approved.*
+12. **Treat public websites as a separate kind of app.** *Decided.* The maintainer wants to build portals, possibly in a repository of their own. The [backlog](../backlog.md#portals) keeps what each one needs.
 
 ## What hasn't been checked
 
