@@ -114,7 +114,7 @@ The [Core review](proposals/core-review.md) set these rules, approved December 3
 - **The owner never proves who did something.** An administrator can reassign closed records too. Add a column when someone will ask later, when a rule compares the person, or when they can differ from the owner.
 - **The agency owns a list or rule** when everyone may read every row, nobody works on a row, a few people keep it and no row will ever be sensitive. If any of those is in doubt, choose user or team.
 - **Something that lasts, such as an agreement or an asset,** belongs to the team that keeps it up to date. A part of something bigger belongs to whoever owns the parent.
-- **When the app reassigns a request, it shares the request back** with the person who asked, to read only.
+- **When the app reassigns a request, it shares the request back** with the person who asked, to read only. If the request is also the case, that could share everything under it, so wait for the [access test](proposals/access-test.md).
 - **A rule compares named people,** never only the owner.
 - **A flow that creates a record sets its owner.**
 

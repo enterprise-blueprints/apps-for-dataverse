@@ -104,7 +104,7 @@ The [Oversight design](oversight.md#who-sees-the-shared-records) compares four w
 
 **One limit comes from the layers.** A table can have only one relationship that cascades sharing. If two modules each added a cascading lookup to the same Core table, they couldn't both be installed. So **a module's lookup to a table in a lower layer shouldn't cascade.** No module does this today with Records Management's tables, Core's Conflict Declaration or the personnel action.
 
-**Decision Appeal is the first real test.** In Misconduct today, access to an appeal cascades from the disciplinary action. Once the table is in Core, it can't. I'd start with a flow that shares the appeal with the action's team, because those teams already exist and change from case to case. Team ownership is the fallback. Test it with two people on different cases before any other area uses the table.
+**Decision Appeal is the first real test.** In Misconduct today, access to an appeal cascades from the disciplinary action. Once the table is in Core, it can't. I'd start with a flow that shares the appeal with the action's team, because those teams already exist and change from case to case. Team ownership is the fallback. Test it with two people on different cases before any other area uses the table. *Found December 30, 2026:* Microsoft says a case's automatic team can't be shared with another record, so the [access test](access-test.md) compares three other ways.
 
 This doesn't settle Oversight's own choice, which still waits until its foundation is built.
 
