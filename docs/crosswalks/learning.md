@@ -46,6 +46,8 @@ Nothing here is approved or built. The rounds are suggestions.
 
 ## Decisions this crosswalk raises
 
+The [Personnel and Learning design](../proposals/personnel-and-learning.md) takes these further, and replaces the suggestions here where the two differ. Nothing is built until the maintainer has seen the patterns across every domain.
+
 New tables and columns come to the maintainer as a proposal before they're built.
 
 1. **Add the training assignment, and say who a requirement applies to.** *Recommended: yes, first. It's the domain's most common question: who's overdue?*
