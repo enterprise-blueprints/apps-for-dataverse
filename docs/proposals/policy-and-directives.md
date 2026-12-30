@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [System authorization](system-authorization.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library, and no module covers it. This page also checks something the System authorization design assumed: that an exception to a policy fits Core's Risk Acceptance.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. This page also checks something the System authorization design assumed: that an exception to a policy fits Core's Risk Acceptance.
 
 **A directive** is a written rule an agency sets for itself: a policy, an order, a manual or a procedure. The domain covers writing it, clearing it, issuing it, making sure people have read it, looking at it again on time, and ending it.
 
@@ -178,20 +178,20 @@ The module goes in `administrative/`.
 | Add the domain, as outlined above | It doesn't exist |
 | Add an exception to a policy as a use of the shared risk acceptance | The System authorization design adds that record. This shows it's wider than security. |
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Keep Core's Legal Authority as the one list of rules to cite,** for laws and for the agency's own policies. *Recommended.* The other choice is a separate Policy table in Core, which would need a second lookup everywhere.
-2. **Fill it in when a directive is issued,** with a Legal Amendment for each new version. *Recommended.*
-3. **Use lookups for the rule and text only for the section** in Investigations, Personnel Security and Service. *Recommended.*
-4. **Use Risk Acceptance for exceptions,** and add a lookup to the rule. *Recommended.*
-5. **Build Policy and Directives as a new module** in `administrative/`, with seven tables. *Recommended.*
-6. **Start with directives, versions and reviews,** then comments and acknowledgments. *Recommended.*
-7. **Let each type say what happens when a review is missed.** *Recommended.*
-8. **Keep acknowledgments in the module,** apart from Hold Notice. *Recommended.*
-9. **Leave out rules that bind the public,** and design them with Rulemaking. *Recommended.*
-10. **Add it as step 15.** *Recommended.*
+1. **Keep Core's Legal Authority as the one list of rules to cite,** for laws and for the agency's own policies. *Approved.* The other choice is a separate Policy table in Core, which would need a second lookup everywhere.
+2. **Fill it in when a directive is issued,** with a Legal Amendment for each new version. *Approved.*
+3. **Use lookups for the rule and text only for the section** in Investigations, Personnel Security and Service. *Approved.*
+4. **Use Risk Acceptance for exceptions,** and add a lookup to the rule. *Approved.*
+5. **Build Policy and Directives as a new module** in `administrative/`, with seven tables. *Approved.*
+6. **Start with directives, versions and reviews,** then comments and acknowledgments. *Approved.*
+7. **Let each type say what happens when a review is missed.** *Approved.*
+8. **Keep acknowledgments in the module,** apart from Hold Notice. *Approved.*
+9. **Leave out rules that bind the public,** and design them with Rulemaking. *Approved.*
+10. **Add it as step 15.** *Approved.*
 
 ## What hasn't been checked
 

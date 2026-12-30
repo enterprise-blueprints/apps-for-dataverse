@@ -101,7 +101,7 @@ The [Internal controls design](internal-controls.md#internal-controls-in-three-r
 
 It nearly passes the [test for Core](patterns-and-build-order.md#how-i-decided). Only two designed domains need it so far. Policy and directives is a likely third, since New York's form is an exception to a policy. *Checked December 30, 2026:* [it fits](policy-and-directives.md#exceptions-fit-risk-acceptance), with one more lookup. But Core already holds the risks that three modules use, and "accept" is one of the four answers to a risk. Its record belongs beside them.
 
-**Risk Acceptance holds:** what isn't being fixed or followed, why, what protects the agency meanwhile, the risk that's left, who asked, who decided, when it ends, and the acceptance it extends. An exception to a security rule is the same record with a different type.
+**Risk Acceptance holds:** what isn't being fixed or followed, why, what protects the agency meanwhile, the risk that's left, who asked, who decided, when it ends, and the acceptance it extends. An exception to a security rule is the same record with a different type. *Changed December 30, 2026:* it also looks up [the rule that isn't being followed](policy-and-directives.md#exceptions-fit-risk-acceptance).
 
 **Compliance Requirement loses its status.** It says whether a rule is met, but that's different for every system and office. This answers the question the [Regulatory design](regulatory.md#decisions) left.
 

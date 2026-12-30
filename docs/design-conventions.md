@@ -59,6 +59,7 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | The appeal of a decision, whoever decides it | Core's [Decision Appeal](proposals/public-services.md#decision-appeal) |
 | Fixing what a review, audit, test or exercise found in this agency | Core's [Corrective Action](proposals/internal-controls.md#core-one-record-for-fixing-what-was-found). What an outside party has to fix stays in the module. |
 | A result the agency wants, that work, risks or ratings point to | Core's [Goal](proposals/strategic-planning.md#core-one-new-table) |
+| Citing a law, or one of the agency's own policies | Core's [Legal Authority](proposals/policy-and-directives.md#core-one-list-of-rules-to-cite). A text box holds only the section. |
 | Accepting a risk, or an exception to a rule or policy, until a set date | Core's [Risk Acceptance](proposals/system-authorization.md#core-move-risk-acceptance-there) |
 | AI assistance (the suggestion) | None for now. Microsoft Agent 365 governs the agents; see the [proposal](proposals/records-management-and-ai-assistance.md). |
 | Records retention, records searches and holds, public release | Records Management, a Shared feature |
