@@ -205,7 +205,7 @@ A user or team owns it. A row is never changed once it's saved.
 | For money owed | Debt, Repayment Plan | Step 2 too, without the flows for interest and overdue dates |
 | Collecting | Interest, penalties, overdue dates, referral | When the first module that needs them is built |
 
-**The tables come together because Balance Entry points to both.** The harder part is the timing, and no module in steps 2 to 4 needs it.
+**The tables come together because Balance Entry points to both.** The harder part is the timing, and it can probably wait for Contract Administration and Grants in step 5. The one to watch is step 4, where Investigations can send a [recovery](oversight.md) here to be collected.
 
 **Public Records needs three more columns** on its Records Request Track, because the floor and the deposit differ by law:
 
