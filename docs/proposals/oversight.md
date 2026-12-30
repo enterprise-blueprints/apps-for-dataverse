@@ -7,7 +7,7 @@
 ## In short
 
 - **Audits and Investigations share an office, so they need shared records.** Both make recommendations, recover money and feed one report. That was already decided.
-- **The shared records need a shared parent.** Dataverse lets a table inherit its access from only one other table. Today that's the investigation. So the foundation gets an **Oversight File**, and each investigation and each audit has one.
+- **An Oversight File ties the shared records together.** Each investigation and each audit has one, so a recommendation or a records request points to one place, whichever module it came from. Who can see them is [a separate choice](#who-sees-the-shared-records).
 - **Investigators and auditors mustn't see each other's files by accident.** Sharing tables makes that easier to get wrong, so the roles come first.
 - **Audits is a new module.** Its center is the engagement: one audit, inspection or evaluation, from planning to the last recommendation closed.
 - **Ethics stands alone.** It belongs to a different office, and doesn't need the foundation.
@@ -70,7 +70,20 @@ It answers the "[status without the reasons](../patterns.md#candidate-patterns)"
 
 That's 12 tables: nine moved from Investigations and three new.
 
-**Why the file is needed.** In Investigations, six of these tables get their access from the investigation: recommendations, corrective actions, recoveries, records requests, interference and serious problem reports. An agent who joins the case team sees all of them. With the file, they'd get it from the file instead. The office report and peer reviews cover the whole office, so they don't hang from one file. [Microsoft's rules](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entity-relationships) say a table that already inherits this way from one table can't inherit from a second. Without a shared parent, an audit team would never see its own recommendations unless someone shared each one by hand. The Adjudication foundation solves it the same way, with one case that every forum uses.
+**Why have a file.** Recommendations, corrective actions, recoveries, records requests, interference, time charges, referrals and sampled cases all need to say which piece of work they belong to. With the file, each has one lookup, whichever module the work is in. Without it, each module adds its own lookup to every table, which also works. The office report and peer reviews cover the whole office, so they don't belong to one file.
+
+### Who sees the shared records
+
+In Investigations today, six of these tables get their access from the investigation, because its relationships cascade sharing. [Dataverse allows that](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entity-relationships) from only one parent table, so Investigations and Audits can't both do it directly. Cascading is only one of the ways to do it:
+
+| Way | How it works | Suits | Cost |
+| --- | --- | --- | --- |
+| Cascade from the file | The team is on the file, and everything under it follows | Teams that change often, in one business unit | One more record for each case, and Investigations' case team moves to it |
+| Business units | Auditors and investigators are in separate units, and roles reach only their own | Offices where all auditors can see all audits | It separates the two sides, not one case from another |
+| Team ownership | A team for each case or office owns its records | Agencies that already manage teams | Someone has to make and maintain the teams |
+| A flow or plug-in | It shares each new record with the right team | Rules the others can't express | Code to maintain, and a gap in access if it fails |
+
+They can be combined. For example, Investigations could keep its own cascade, and Audits could use a business unit. So the file doesn't depend on cascading, and the choice can wait until the foundation is built and tried.
 
 **How a referral works.** An auditor who suspects fraud sends it to investigators. An investigator who finds a weak control sends it to auditors. While planning, an audit manager can also ask whether an investigation is under way. The answer says only **proceed**, **wait** or **talk to us**. The library already says those details stay with two people.
 
@@ -101,7 +114,7 @@ That's 12 tables: nine moved from Investigations and three new.
 
 - **Nine tables move down** to the foundation. That breaks existing data, but there are no installs to protect.
 - **Its conflict declaration merges into Core's.** That was already planned, and this is the time to do it.
-- **Each investigation gets an Oversight File,** which takes over the case team.
+- **Each investigation gets an Oversight File.** Its case team moves there only if access cascades from the file.
 - **Its findings and allegations stay.** They don't match an audit's.
 
 ## Ethics and financial disclosure
@@ -186,11 +199,11 @@ That's 12 tables: nine moved from Investigations and three new.
 | Second look | Three more: the review of work papers, the fact check of a report, and an ethics review |
 | Rules held as data | Filing dates, late fees and reporting periods |
 | Checklist from a standard list | An engagement's steps |
-| **One parent for shared access** (new) | A shared record can inherit access from only one table. When its rows need protecting, the foundation has to hold the parent too. The Workforce, Regulatory and Financial designs should be checked for this before they're built. |
+| **Access to shared records** (new) | When modules share a table and only some people may see each row, choose how access works for that table: cascading, business units, team ownership or a flow. |
 
 ## Decisions to make before building
 
-1. **Add an Oversight File to the foundation,** as the parent of every shared record. *Recommended.*
+1. **Add an Oversight File to the foundation,** as the one place shared records point to. *Recommended.*
 2. **Hold 12 tables in the foundation.** *Recommended.* The first plan had five. This adds the file, corrective actions, interference, serious problem reports, peer reviews with their cases, and referrals.
 3. **Let auditors and investigators refer matters to each other,** with an answer that gives no details. *Recommended.*
 4. **Rename the Semiannual Report to Office Report,** with its period as data. *Recommended.*
@@ -201,10 +214,11 @@ That's 12 tables: nine moved from Investigations and three new.
 9. **Build the foundation with Investigations' move, then Audits, then Ethics.** *Recommended.*
 10. **Leave Internal controls at priority 2.** *Recommended.* It can use the foundation's recommendations and corrective actions when its turn comes.
 11. **Decide whether Ethics should also serve a statewide ethics commission.** *Undecided.* A commission takes reports from thousands of officials outside its own staff and publishes them, which needs a public website.
+12. **Choose how people get access to the shared records.** *Undecided.* It can wait until the foundation is built. I'd try cascading from the file first, because Investigations and Adjudication already work with case teams.
 
 ## What hasn't been checked
 
-- **Nothing was tried in Dataverse.** The limit on inherited access comes from Microsoft's documentation and from how Investigations is set up. Try the Oversight File in a development environment before moving any tables.
+- **Nothing was tried in Dataverse.** The limit on inherited access comes from Microsoft's documentation and from how Investigations is set up. Try the ways to give access in a development environment before moving any tables.
 - **Ethics hasn't been tested against a procurement.** The Maryland courts published one for a disclosure system in 2021, but their site refused the download. The Government Accountability Office's reports on ethics programs were refused too.
 - **State rules come from Florida, Washington and South Carolina.** Washington's own financial disclosure rules weren't read closely enough to use.
 - **OGE raised its reporting limits for gifts and travel** in [October 2026](https://www.federalregister.gov/documents/2026/10/28/2026-21997/executive-branch-financial-disclosure-and-standards-of-ethical-conduct-regulations). Amounts like that should be data.
