@@ -106,7 +106,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 
 | Module | Notes |
 | --- | --- |
-| Asset Management | Agency property. *Decided:* a Property foundation, plus requests, loss reports and rounds of offers before disposal. The [design](proposals/agency-property.md) is approved and not built. The module has no security roles yet. |
+| Asset Management | Agency property. *Decided:* a Property foundation, plus requests, loss reports and rounds of offers before disposal. The [design](proposals/agency-property.md) is approved and not built. The [Facilities maintenance and Fleet design](proposals/facilities-maintenance-and-fleet.md) waits for the maintainer, and would move its service, inspection, cost and assignment records to the foundation. The module has no security roles yet. |
 | IT Service Management | Could suggest an agency IT operations domain. |
 | Project Tracking | |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
