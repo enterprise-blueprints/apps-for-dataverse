@@ -4,7 +4,7 @@
 
 **Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 11 is still open. Nothing here is built. The library already covers all four domains and has tested each one against procurements. The apps have one module, Financial Management, for the first three and nothing for Grants. So this page is mostly about the apps. Table names are working names.
 
-*Added December 30, 2026:* the columns are written and waiting for approval, in two parts: the [foundation, Contract Administration and Acquisition](financial-columns.md), and [Grants and Budget](grants-and-budget-columns.md). They'd add five tables to this design.
+*Added December 30, 2026:* the columns are approved, in two parts: the [foundation, Contract Administration and Acquisition](financial-columns.md), and [Grants and Budget](grants-and-budget-columns.md). They add five tables to this design.
 
 ## In short
 

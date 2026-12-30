@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Financial design](financial.md) · [Money in and out](money-in-and-out.md) · [Grants and Budget columns](grants-and-budget-columns.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026, for review. Nothing here is approved or built.** It covers the first half of step 5 in the build order: the Financial foundation, and the first rounds of Contract Administration and Acquisition. That's 34 tables and 475 columns. [Grants and Budget](grants-and-budget-columns.md) have their own page.
+**Written December 30, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the first half of step 5 in the build order: the Financial foundation, and the first rounds of Contract Administration and Acquisition. That's 34 tables and 475 columns. [Grants and Budget](grants-and-budget-columns.md) have their own page.
 
 ## In short
 
@@ -777,16 +777,16 @@ The [design's list](financial.md#library-changes) still stands, except the signi
 
 ## Decisions
 
-None is approved yet.
+Every decision is approved.
 
-1. **Build the foundation's tables with these columns.** *Waiting.*
-2. **Add Invoice Line and Contract Receipt** to the foundation. *Waiting.*
-3. **Keep every change to an allotment as its own row.** *Waiting.*
-4. **Work out every total,** and never let anyone type one. *Waiting.* It follows the [approved rule](financial.md#rules-to-build-in).
-5. **Build Contract Administration's eight tables** with these columns and names. *Waiting.*
-6. **Build Acquisition's tables, and add Proposal Price and Evaluation Team Member.** *Waiting.*
-7. **Give each acquisition one team,** and share prices separately. *Waiting.*
-8. **Add the 29 new choices.** The foundation gets the ones its tables use, and the rest stay in their module. *Waiting.*
+1. **Build the foundation's tables with these columns.** *Approved.*
+2. **Add Invoice Line and Contract Receipt** to the foundation. *Approved.*
+3. **Keep every change to an allotment as its own row.** *Approved.*
+4. **Work out every total,** and never let anyone type one. *Approved.* It follows the [approved rule](financial.md#rules-to-build-in).
+5. **Build Contract Administration's eight tables** with these columns and names. *Approved.*
+6. **Build Acquisition's tables, and add Proposal Price and Evaluation Team Member.** *Approved.*
+7. **Give each acquisition one team,** and share prices separately. *Approved.*
+8. **Add the 29 new choices.** The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
 
 ## What hasn't been checked
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Financial design](financial.md) · [Foundation, Contracts and Acquisition columns](financial-columns.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026, for review. Nothing here is approved or built.** It covers the second half of step 5 in the build order: the first rounds of Grants and Budget. That's 20 tables and 283 columns. Both modules sit on the [Financial foundation](financial-columns.md#the-financial-foundation), which comes first.
+**Written December 30, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the second half of step 5 in the build order: the first rounds of Grants and Budget. That's 20 tables and 283 columns. Both modules sit on the [Financial foundation](financial-columns.md#the-financial-foundation), which comes first.
 
 ## In short
 
@@ -483,15 +483,15 @@ The [design's list](financial.md#library-changes) still stands. These columns ad
 
 ## Decisions
 
-None is approved yet.
+Every decision is approved.
 
-1. **Build Grants' tables with these columns,** and start their names with Grant. *Waiting.*
-2. **Add Grant Document Requirement.** *Waiting.*
-3. **Let an outside reviewer be a contact,** and have staff enter their scores until there's a portal. *Waiting.*
-4. **Build Budget's seven tables** with these columns. *Waiting.*
-5. **Give each cost line its own year.** *Waiting.*
-6. **Add Budget Revenue Estimate in Budget's second round.** *Waiting.*
-7. **Add the 16 new choices,** each in its own module. *Waiting.*
+1. **Build Grants' tables with these columns,** and start their names with Grant. *Approved.*
+2. **Add Grant Document Requirement.** *Approved.*
+3. **Let an outside reviewer be a contact,** and have staff enter their scores until there's a portal. *Approved.*
+4. **Build Budget's seven tables** with these columns. *Approved.*
+5. **Give each cost line its own year.** *Approved.*
+6. **Add Budget Revenue Estimate in Budget's second round.** *Approved.*
+7. **Add the 16 new choices,** each in its own module. *Approved.*
 
 ## What hasn't been checked
 
