@@ -175,7 +175,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 17 | **IT services** | The Technology foundation, with its [System Change](it-services.md#the-technology-foundation-gains-one-table), and Core's Item Held and Review Request | *Changed December 30, 2026:* added with its [design](it-services.md). It reworks IT Service Management in three rounds. |
 | 18 | **Human Services foundation and Service Coordination,** then Adult Protective Services, Employment Services and Housing | Public Benefits, and Core's wider [Privacy Consent](human-services.md#privacy) | *Changed December 30, 2026:* added with its [design](human-services.md). Test how to keep programs apart before any of these holds a real person's record. |
 
-**Public Records tests the most for its size.** Its first round has nine tables, and Fees and Debts has six. Together they use Decision Appeal, fees, working days, a clock that stops, records searches, public release and retention.
+**Public Records tests the most for its size.** Its first round has nine tables, and Fees and Debts has [seven](fees-and-debts-columns.md). Together they use Decision Appeal, fees, working days, a clock that stops, records searches, public release and retention.
 
 **What changes from the [earlier order](domain-alignment.md#6-order-of-work):** it put Oversight and then Financial next, with Public Records after them. Oversight can wait, because there are no installs to protect when Investigations' tables move. If audits matter more to you than public records, steps 2 and 4 can swap.
 

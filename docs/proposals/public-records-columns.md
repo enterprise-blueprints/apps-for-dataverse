@@ -244,6 +244,8 @@ The agency owns it.
 
 ## Decisions
 
+*Changed December 30, 2026:* the Records Request Track gains [three more columns](fees-and-debts-columns.md#what-to-build-first), for fees and deposits.
+
 The maintainer agreed to all seven as recommended on December 30, 2026.
 
 1. **Add the step 1 columns** as listed. *Approved.*

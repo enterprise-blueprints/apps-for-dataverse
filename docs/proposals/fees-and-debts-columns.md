@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The approved design](public-services.md#fees-and-debts) · [What courts added](time-and-travel.md#what-changes-in-fees-and-debts) · [Columns for step 1 and Public Records](public-records-columns.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. With the [Public Records columns](public-records-columns.md), it completes step 2 of the build order.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. With the [Public Records columns](public-records-columns.md), it completes step 2 of the build order.
 
 ## In short
 
@@ -235,13 +235,15 @@ It also adds a lookup to the request on Fee.
 
 ## Decisions
 
-1. **Add the seven tables** with these columns. *Recommended.*
-2. **Rename Account Entry to Balance Entry, and Payment to Payment Received.** *Recommended.*
-3. **Never change or delete an entry.** Reverse it. *Recommended.*
-4. **Record which part of a debt each entry changes.** *Recommended.*
-5. **Keep a bill's charges as entries,** with no separate table. *Recommended.*
-6. **Add three columns to the Records Request Track.** *Recommended.*
-7. **Leave interest, penalties and overdue dates for later,** with the columns ready. *Recommended.*
+The maintainer agreed to all seven as recommended on December 30, 2026.
+
+1. **Add the seven tables** with these columns. *Approved.*
+2. **Rename Account Entry to Balance Entry, and Payment to Payment Received.** *Approved.*
+3. **Never change or delete an entry.** Reverse it. *Approved.*
+4. **Record which part of a debt each entry changes.** *Approved.*
+5. **Keep a bill's charges as entries,** with no separate table. *Approved.*
+6. **Add three columns to the Records Request Track.** *Approved.*
+7. **Leave interest, penalties and overdue dates for later,** with the columns ready. *Approved.*
 
 ## What hasn't been checked
 
