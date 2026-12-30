@@ -40,8 +40,8 @@ has no table for it, and stops the script from suggesting one. "fields" pins a
 library field to a column when their names differ too much to match on their
 own; null means the module deliberately has no column for it.
 
-The library's data is read from ../public-sector-blueprints/data, or from the
-folder in --library or the BLUEPRINTS_DATA environment variable.
+The library's data is read from ../enterprise-blueprints.github.io/data, or from
+the folder in --library or the BLUEPRINTS_DATA environment variable.
 """
 import argparse
 import difflib
@@ -73,7 +73,7 @@ STATUS_WORDS = ("status", "stage", "state", "disposition", "decision", "result",
 # ---------- Reading the library ----------
 
 def library_folder(arg):
-    folder = Path(arg or os.environ.get("BLUEPRINTS_DATA") or ROOT.parent / "public-sector-blueprints" / "data")
+    folder = Path(arg or os.environ.get("BLUEPRINTS_DATA") or ROOT.parent / "enterprise-blueprints.github.io" / "data")
     if not folder.is_dir():
         raise SystemExit(f"Can't find the library's data folder at {folder}. Pass --library or set BLUEPRINTS_DATA.")
     return folder

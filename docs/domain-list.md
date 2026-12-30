@@ -20,7 +20,7 @@ The levels, priorities and suggested homes are judgments, not findings, and can 
 
 ## Domains we have
 
-All 21 are in the library, though Court case management is still only in the private copy. "Module" says where the app stands.
+All 21 are in the library. "Module" says where the app stands.
 
 | Area | Domain | Level | Module |
 | --- | --- | --- | --- |
