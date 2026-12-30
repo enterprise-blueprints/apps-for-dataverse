@@ -2,11 +2,11 @@
 
 [Backlog](backlog.md) · [Patterns across domains](patterns.md) · [Domain alignment](proposals/domain-alignment.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-**Approved by the maintainer December 29, 2026.** Supplies and stockrooms joined the list on December 30. This is one list for both projects: the library and these modules. It's a backlog, not a commitment: nothing gets designed or built because it's on the list. The library's backlog has the same domains under "Domains to add". Change both when a domain is added, dropped or renamed.
+**Approved by the maintainer December 29, 2026.** Supplies and stockrooms joined the list on December 30, and Claims against the government folded into Legal matters. This is one list for both projects: the library and these modules. It's a backlog, not a commitment: nothing gets designed or built because it's on the list. The library's backlog has the same domains under "Domains to add". Change both when a domain is added, dropped or renamed.
 
 The levels, priorities and suggested homes are judgments, not findings, and can change. None of the new domains has been researched or tested against a procurement yet.
 
-**In short:** 21 domains we have and 55 to add, for 76 in all. Of the 55, 11 are priority 1, 23 are priority 2 and 21 are priority 3. Five of the 55 would be in the library only.
+**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only.
 
 ## How to read it
 
@@ -48,7 +48,7 @@ All 21 are in the library. "Module" says where the app stands.
 
 ## Domains to add
 
-The 36 that aren't designed yet are [sketched and compared](proposals/remaining-domains.md), in a proposal waiting for the maintainer's review.
+The ones that weren't designed by December 30, 2026 are [sketched and compared](proposals/remaining-domains.md), with an approved order for designing them.
 
 ### Regulatory (new area)
 
@@ -76,7 +76,6 @@ Most of these give an existing module a domain, so the app side has a head start
 | Policy and directives | Internal policies are drafted, cleared, issued, reviewed on schedule and retired | All | Core's legal authorities | Both | 2 |
 | Strategic planning and performance reporting | Goals, measures and progress reviews, reported to leaders and the public | All | Core's organization initiatives | Both | 2 |
 | System authorization and security compliance | Each system is assessed, authorized, monitored and has its weaknesses fixed | All | IT Service Management's accreditations and POA&Ms | Both | 2 |
-| Claims against the government | People claim for damage or injury; the agency investigates, settles or denies | All | Nothing | Both | 3 |
 | Legislative affairs | Tracking bills, preparing testimony and answering legislators' requests | All | Nothing | Both | 3 |
 | IT services | Requests, access, the service catalog and the technology inventory | All | IT Service Management | Both | 3 |
 | Projects and portfolios | Choosing, planning and tracking an agency's projects | All | Project Tracking | Both | 3 |
@@ -169,6 +168,7 @@ These came up in the outside lists, but they fit inside a domain or a shared fea
 | Onboarding; workforce planning | Hiring; Positions |
 | Unemployment insurance, food assistance, Medicaid eligibility, veterans' benefits, student aid | Benefit claims, as variations |
 | Administrative hearings, such as license or tax appeals | Appeals |
+| Claims against the government | Legal matters, which already has a [claim and a settlement](proposals/correspondence-and-legal-matters.md#legal-matters) |
 | Bid protests; vendor performance and closeout | Acquisition; Contract administration |
 | Code enforcement, environmental cleanup orders, and food, farm, fire and workplace safety inspections | Inspections and compliance enforcement, as variations |
 | Child care, health facility, alcohol, cannabis, gaming, hunting and fishing licenses | Professional and business licensing, as variations |
@@ -201,14 +201,14 @@ Child welfare is in the list as a library domain only, partly because [federal r
 
 ## How the apps line up today
 
-Checked December 29, 2026 against the tables in all 24 domain modules, plus Core, the foundations and the Shared features. For the 21 domains we have, the fit comes from the [backlog](backlog.md#domains). For the 55 new ones it's a judgment from table and column names, since there's no library domain to compare with yet.
+Checked December 29, 2026 against the tables in all 24 domain modules, plus Core, the foundations and the Shared features. For the 21 domains we have, the fit comes from the [backlog](backlog.md#domains). For the new ones it's a judgment from table and column names, since there's no library domain to compare with yet.
 
 | Fit | Domains we have | Domains to add |
 | --- | --- | --- |
 | **Strong:** most of the main records have a table | **6:** Investigations, Appeals, Court case management, EEO complaints, Misconduct, Contract administration | **9:** Agency property; Boards, commissions and public meetings; Personnel vetting; Benefits enrollment; Time and attendance; Travel and expenses; System authorization; IT services; Projects and portfolios |
 | **Partial:** some do | **7:** Positions, Hiring, Personnel, Learning, Budget, Acquisition, Audits | **9:** Executive correspondence and tasking, Emergency management, Internal controls, Service coordination, Facilities maintenance, Fleet, Capital projects, Criminal case processing, Recreation programs |
 | **Thin:** a table or two to start from | **5:** Contact center, Benefit claims, Civil rights, Retirement, Separations | **15:** Professional and business licensing, Inspections, Ethics, Rulemaking, Policy and directives, Strategic planning, Privacy, Grants received, Interagency agreements, Real property, Employment services, Community service requests, Facility security, Jury management, Court financials |
-| **None** | **3:** Performance, Public records, Grants | **22:** the rest, including Permits and plan review, Legal matters, and Labor relations and grievances |
+| **None** | **3:** Performance, Public records, Grants | **21:** the rest, including Permits and plan review, Legal matters, and Labor relations and grievances |
 
 **Of the 11 priority 1 domains,** three are strong (Agency property, Boards and Personnel vetting), two are partial (Executive correspondence and Emergency management), three are thin (Licensing, Inspections and Ethics) and three have nothing (Permits, Legal matters and Labor relations).
 

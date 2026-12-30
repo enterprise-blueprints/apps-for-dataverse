@@ -87,6 +87,7 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | Something a person has to give back or have turned off | An [Item Held](proposals/agency-property.md#how-the-clearance-list-learns-what-someone-holds) in Core, written by the module that gave it to them |
 | The disaster or emergency a cost belongs to | An [Emergency](proposals/emergency-management.md#core-one-new-table) in Core, with a lookup from each module's cost records |
 | A request for several things | Items from the start, if each can get its own answer |
+| Something an outside party has to do, such as a condition on a permit, a grant or a sentence | A table in the module: what's promised, by when or how often, the proof, who checked it, and what happened if it wasn't kept. Core's Corrective Action is only for what this agency has to fix. |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
 The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance, Goal and Safety Incident tables, the wider Formal Decision, and Staff Question and the other changes to Process Automation that these need are approved in principle and not built.

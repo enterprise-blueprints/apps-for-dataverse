@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [List of domains](../domain-list.md) · [Patterns across domains](../patterns.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. Of the 55 domains on the [list](../domain-list.md) to add, 19 are designed. This page sketches the other 36, compares all 76 domains against the records they could share, and says which ones to design next.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. Of the 55 domains on the [list](../domain-list.md) to add, 19 are designed. This page sketches the other 36, compares all 76 domains against the records they could share, and says which ones to design next.
 
 **These are sketches, not designs.** Each one rests on one or two rules and on judgment about the rest. A sketch can show that a shared record might be needed. It can't settle its columns.
 
@@ -335,19 +335,19 @@ Emergency and Goal are Core records with those names.
 
 ## Decisions
 
-Each one has a recommendation, and none is approved.
+The maintainer agreed to all 11 as recommended on December 30, 2026.
 
-1. **Check Fees and Debts against Court financials** before its columns come for review, and add who a debt is owed to and one payment across several debts. *Recommended.*
-2. **Make the same change in the library's** debt and account entry afterward. *Recommended.*
-3. **Design hours worked once, with Time and attendance,** and take Time Charge out of the Oversight foundation until then. *Recommended.*
-4. **Move Public Notice and the public's comments from Permits to the Regulatory foundation.** *Recommended.*
-5. **Reopen where a regulated site lives,** and settle it with Planning and zoning and Real property. *Recommended.*
-6. **Design payments out as one record,** with group 2. *Recommended.*
-7. **Plan on a Human services foundation,** and decide what it holds with group 4. *Recommended.*
-8. **Don't share a household, a reservation, a bond or a report owed** for now, and write the outside party's commitment into the design conventions as a shape. *Recommended.*
-9. **Design 13 domains, check five and leave 18,** in the four groups above. *Recommended.*
-10. **Fold Claims against the government into Legal Matters,** so the list has 54 domains to add. *Recommended.*
-11. **Choose one set of names for approvals,** and add it to the design conventions. *Recommended.* I'd propose the names separately, after checking which choice each column uses.
+1. **Check Fees and Debts against Court financials** before its columns come for review, and add who a debt is owed to and one payment across several debts. *Approved.*
+2. **Make the same change in the library's** debt and account entry afterward. *Approved.*
+3. **Design hours worked once, with Time and attendance,** and take Time Charge out of the Oversight foundation until then. *Approved.*
+4. **Move Public Notice and the public's comments from Permits to the Regulatory foundation.** *Approved.*
+5. **Reopen where a regulated site lives,** and settle it with Planning and zoning and Real property. *Approved.*
+6. **Design payments out as one record,** with group 2. *Approved.*
+7. **Plan on a Human services foundation,** and decide what it holds with group 4. *Approved.*
+8. **Don't share a household, a reservation, a bond or a report owed** for now, and write the outside party's commitment into the design conventions as a shape. *Approved.*
+9. **Design 13 domains, check five and leave 18,** in the four groups above. *Approved.*
+10. **Fold Claims against the government into Legal Matters,** so the list has 54 domains to add. *Approved.*
+11. **Choose one set of names for approvals,** and add it to the design conventions. *Approved.* I'd propose the names separately, after checking which choice each column uses.
 
 ## What hasn't been checked
 

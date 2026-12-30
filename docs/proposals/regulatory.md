@@ -115,7 +115,7 @@
 
 ## The Regulatory foundation
 
-**A domain module can't see another domain module's records.** So whatever two of the three need has to sit below them. That puts 17 tables in the foundation, the same number as Workforce. (It was 18 until the appeal moved to Core.)
+**A domain module can't see another domain module's records.** So whatever two of the three need has to sit below them. That puts 17 tables in the foundation, the same number as Workforce. (It was 18 until the appeal moved to Core.) *Changed December 30, 2026:* it's 19 with public notices and comments, and [where the regulated site lives](remaining-domains.md#a-site) is open again.
 
 People are Contacts and businesses are Accounts, as everywhere else, so there's no "regulated party" table.
 
@@ -170,8 +170,8 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 | 1 | Plan Submission | One round of plans, with its version and date |
 | 1 | Plan Review | One reviewer's or department's part of a round, whether it waits for another, and the result |
 | 1 | Plan Review Comment | One comment, the applicant's answer, and whether it's settled |
-| 2 | Public Notice | How and when the public was told, and until when they can comment |
-| 2 | Permit Comment | One comment from the public, and the agency's answer |
+| 2 | Public Notice | How and when the public was told, and until when they can comment. *Changed December 30, 2026:* it goes in the [foundation](remaining-domains.md#public-notice-and-comments), with the comments, because rulemaking, zoning and environmental review need both. |
+| 2 | Permit Comment | One comment from the public, and the agency's answer. *Changed December 30, 2026:* it goes in the foundation too, and needs a name that isn't about permits. |
 | 2 | Monitoring Report | What the holder of an operating permit measured and sent in, and whether it broke a limit |
 
 ### Inspections: second

@@ -114,6 +114,8 @@ An office with no contact center can use this alone, to log questions about a ca
 | Repayment Plan | Equal payments, or an amount held back from benefits |
 | Waiver Request | A request to waive a fee or a debt, the decision and the reason |
 
+*Changed December 30, 2026:* the feature also has to say [who a debt is owed to](remaining-domains.md#money-owed-to-someone-else), and let one payment cover several debts.
+
 **It records money. It doesn't take it.** A payment service takes the card, and the feature keeps its reference. Alabama's requirements for its food assistance system ask for all of this: causes, balances, plans, late notices, referral to the Treasury and write-offs. They also ask for what the agency owes the household, which an account entry can hold.
 
 Regulatory, Financial, Oversight and Workforce designs already plan to use this feature.

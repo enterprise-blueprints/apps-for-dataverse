@@ -65,7 +65,7 @@ It answers the "[status without the reasons](../patterns.md#candidate-patterns)"
 | Serious Problem Report | Moved | A problem the agency head has to hear about at once |
 | Office Report | Semiannual Report, moved and renamed | The office's results for a period, which can be six months or a year |
 | Peer Review, Peer Review Case | Moved | Another office's review, and each file it sampled |
-| Time Charge | New | One person's hours on a file, or on training or leave |
+| Time Charge | New | One person's hours on a file, or on training or leave. *Changed December 30, 2026:* taken out, because [nine domains need to record hours](remaining-domains.md#hours-worked) and one design should serve them. |
 | Oversight Referral | New | A matter one side sends the other, and the answer |
 
 That's 12 tables: nine moved from Investigations and three new. *Changed December 30, 2026:* 11, with eight moved, because Corrective Action goes to Core.
