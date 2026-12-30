@@ -34,7 +34,7 @@ Each business area has at most one foundation, named for the area. The [domain a
 | Oversight | `oversight/` | The Oversight File, one for each investigation or audit, and what they share: recommendations, recoveries, records requests, interference, serious problem reports, the office's report, peer reviews, time and referrals. |
 | Financial | `financial/` | Contract, purchase request, allotment, financial posting, eligibility check and signing authority. The funding source and financial classification go in Core. |
 | Property | A new area | Assets and who has them, and work orders with their plans, requests, deferrals, costs and meter readings, for Asset Management, Facilities Maintenance and Fleet. [Its first two tables](proposals/agency-property.md#a-property-foundation) and [the other ten](proposals/facilities-maintenance-and-fleet.md#the-property-foundation-grows) are approved. |
-| Technology | A new area | Systems, their components and technologies, and where they're hosted, for System Authorization and IT services. [Its seven tables](proposals/system-authorization.md#a-technology-foundation) come from IT Service Management and are approved. |
+| Technology | A new area | Systems, their components and technologies, and where they're hosted, for System Authorization and IT services. [Seven tables](proposals/system-authorization.md#a-technology-foundation) come from IT Service Management, and [System Change](proposals/it-services.md#the-technology-foundation-gains-one-table) is new. All eight are approved. |
 
 A domain module in another area may depend on a foundation when it needs that area's records, as Budget does on the Workforce foundation for positions.
 

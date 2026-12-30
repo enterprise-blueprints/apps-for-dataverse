@@ -114,6 +114,8 @@ IT services and System Authorization both work on the same systems, so the list 
 - **Technology,** its type, and which systems use it.
 - **Hosting Location.**
 
+*Changed December 30, 2026:* the [IT services design](it-services.md#the-technology-foundation-gains-one-table) adds an eighth, System Change, and a few columns on IT System.
+
 Privacy could sit on it later. Emergency Management wouldn't need to, because its Function Need can name a system in words.
 
 ## System Authorization, in three rounds
@@ -129,13 +131,13 @@ Privacy could sit on it later. Emergency Management wouldn't need to, because it
 | 2 | System Connection | A link to another system, the agreement behind it, and when that ends | New |
 | 3 | Security Assessment | One round of testing: the scope, the assessor and the report | Compliance Assessment |
 | 3 | Control Assessment Result | One control tested: how, the evidence, and the result | New |
-| 3 | System Change Review | One planned change, whether it's big enough to need a new approval, and who said so | New |
+| 3 | System Change Review | *Changed December 30, 2026:* not built. The foundation's [System Change](it-services.md#the-technology-foundation-gains-one-table) replaces it, which leaves nine tables here. | New |
 
 **The security plan is a document made from these records,** not something typed twice.
 
 **Security controls stay apart from Internal Controls' controls.** One is a rule applied to a system, often hundreds for each. The other is a step someone does in a program. They share the fix and the acceptance, and that's enough.
 
-**IT services keeps eight tables:** the catalog, service requests, access requests and entitlements. It's priority 3, and gets its own design later.
+**IT services keeps eight tables:** the catalog, service requests, access requests and entitlements. It's priority 3. *Changed December 30, 2026:* its [design](it-services.md) keeps five of the eight.
 
 ## Rules to build in
 

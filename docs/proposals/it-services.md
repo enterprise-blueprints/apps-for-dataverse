@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [System authorization](system-authorization.md) · [Agency property](agency-property.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library. The apps have a start in IT Service Management. The System authorization design split that module and left eight tables for this page.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in IT Service Management. The System authorization design split that module and left eight tables for this page.
 
 **IT services** is the work an IT office does for the agency's own staff. It covers asking for equipment, software or help, giving and removing access to systems, counting software licenses, and dealing with outages.
 
@@ -176,20 +176,20 @@ The module stays in `operations/it-service-management`.
 | Add the domain, as outlined above | It doesn't exist |
 | Share the system and the change with System authorization | Both domains work on them, and neither is in the library yet |
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Put System Change in the Technology foundation,** in place of System Authorization's System Change Review. *Recommended.* This changes an approved design.
-2. **Merge access requests into IT requests,** and drop three tables. *Recommended.*
-3. **Add access reviews, with a record for each person reviewed.** *Recommended.*
-4. **Add Software License.** *Recommended.* The other choice is to count licenses in Asset Management, which the property design left out.
-5. **Add outages, known problems, targets and pauses, last.** *Recommended.*
-6. **Record on IT System whether it uses AI,** and leave the rest of AI governance on hold. *Recommended.*
-7. **Keep IT requests apart** from Facilities, HR and Request Tracker. *Recommended.*
-8. **Keep Internal Charge in the Property foundation.** *Recommended.*
-9. **Aim it at small IT offices,** and don't try to match the finished products. *Recommended.*
-10. **Add it as step 17** of the build order. *Recommended.*
+1. **Put System Change in the Technology foundation,** in place of System Authorization's System Change Review. *Approved.* This changes an approved design.
+2. **Merge access requests into IT requests,** and drop three tables. *Approved.*
+3. **Add access reviews, with a record for each person reviewed.** *Approved.*
+4. **Add Software License.** *Approved.* The other choice is to count licenses in Asset Management, which the property design left out.
+5. **Add outages, known problems, targets and pauses, last.** *Approved.*
+6. **Record on IT System whether it uses AI,** and leave the rest of AI governance on hold. *Approved.*
+7. **Keep IT requests apart** from Facilities, HR and Request Tracker. *Approved.*
+8. **Keep Internal Charge in the Property foundation.** *Approved.*
+9. **Aim it at small IT offices,** and don't try to match the finished products. *Approved.*
+10. **Add it as step 17** of the build order. *Approved.*
 
 ## What hasn't been checked
 

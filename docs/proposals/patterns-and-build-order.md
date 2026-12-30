@@ -172,6 +172,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 14 | **Strategic Planning** | Core's [Goal](strategic-planning.md#core-one-new-table) | *Changed December 30, 2026:* added with its [design](strategic-planning.md). Goal gets built before Performance and Internal Controls. The module's first round could go any time after that. |
 | 15 | **Policy and Directives** | Core's Review Request and Risk Acceptance | *Changed December 30, 2026:* added with its [design](policy-and-directives.md). Nothing waits for it, so it comes late. |
 | 16 | **Workplace Safety** | Core's [Safety Incident](workplace-safety.md#core-one-record-for-what-happened) and Corrective Action | *Changed December 30, 2026:* added with its [design](workplace-safety.md). Safety Incident gets built before Legal Matters and Fleet. The module can come any time after that. |
+| 17 | **IT services** | The Technology foundation, with its [System Change](it-services.md#the-technology-foundation-gains-one-table), and Core's Item Held and Review Request | *Changed December 30, 2026:* added with its [design](it-services.md). It reworks IT Service Management in three rounds. |
 
 **Public Records tests the most for its size.** Its first round has eight tables, and Fees and Debts has six. Together they use Decision Appeal, fees, working days, a clock that stops, records searches, public release and retention.
 

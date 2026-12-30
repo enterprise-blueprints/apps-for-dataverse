@@ -187,7 +187,7 @@ The first round is mostly an app over the foundation: a form anyone can use, a b
 ## What it does to the patterns and the build order
 
 - **A third shape for deadlines: one that moves many times.** Keep a record for each move, with the reason. Today's rule covers a date that moves once and a clock that stops.
-- **Work done for another office** might come up again in IT services. Internal Charge stays in the Property foundation until then.
+- **Work done for another office** might come up again in IT services. Internal Charge stays in the Property foundation until then. *Changed December 30, 2026:* [IT services](it-services.md) doesn't need it, so it stays.
 - **Step 10 gets three parts:** the asset tables with Asset Management, the work order tables with Facilities Maintenance, then Fleet.
 - **Asset Management drops to 13 tables,** because Asset Assignment moves down.
 
