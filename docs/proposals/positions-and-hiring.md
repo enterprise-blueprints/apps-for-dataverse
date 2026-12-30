@@ -102,7 +102,7 @@ The library's own tests point the same way. California's courts asked for writte
 
 ## Decisions
 
-Every decision is approved. The [columns](positions-hiring-vetting-columns.md) were proposed on December 30, 2026, and wait for the maintainer.
+Every decision is approved. The [columns](positions-hiring-vetting-columns.md) were approved on December 30, 2026, with [five changes](positions-hiring-vetting-columns.md#where-this-differs-from-the-designs) to this design and Personnel vetting's.
 
 1. **Use the position as the only handoff,** with no link between the two modules. *Approved.*
 2. **Give a position request its own items.** *Approved,* on both sides.

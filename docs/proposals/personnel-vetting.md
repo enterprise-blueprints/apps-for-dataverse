@@ -123,7 +123,7 @@ The module takes the domain's name, **Personnel Vetting**, moves to `workforce/`
 
 ## Decisions
 
-Every decision is approved except 9, which is undecided. The [columns](positions-hiring-vetting-columns.md#personnel-vetting) were proposed on December 30, 2026, and wait for the maintainer.
+Every decision is approved except 9, which is undecided. The [columns](positions-hiring-vetting-columns.md#personnel-vetting) were approved on December 30, 2026.
 
 1. **Move suitability from Hiring to Personnel vetting.** *Approved.* It settles decision 6 in the Positions and Hiring design.
 2. **Put a vetting request in the foundation,** with a status and no reasons. *Approved.*

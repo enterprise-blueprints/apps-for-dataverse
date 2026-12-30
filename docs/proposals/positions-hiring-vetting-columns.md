@@ -2,11 +2,11 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Positions and Hiring design](positions-and-hiring.md) · [Personnel vetting design](personnel-vetting.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026,** for the maintainer to review. Nothing here is built. It covers the first rounds in step 3 of the build order: 32 tables, changes to two more, and 416 columns in all.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. It covers the first rounds in step 3 of the build order: 32 tables, changes to two more, and 416 columns in all.
 
 ## In short
 
-- **The approved designs mostly hold.** I'd change five things, and they're [listed together](#where-this-differs-from-the-designs).
+- **The approved designs mostly hold.** Five things change, and they're [listed together](#where-this-differs-from-the-designs).
 - **An applicant isn't a contact right away.** Everyone who uses a module can read every contact, so an application keeps what the person typed. They usually become a contact when they're offered the job.
 - **One vacancy can fill several positions.** The design allowed one, and agencies often announce five of the same job at once.
 - **Vetting needs two more small lists:** the checks each level needs, and the factors a decision can rest on.
@@ -694,14 +694,16 @@ The library comes first, as in every step. Its Hiring and Positions changes can 
 
 ## Decisions
 
-1. **Add the three Position columns and Vetting Request** to the foundation. *Recommended.*
-2. **Add Positions' five tables** and the columns on Position Description. *Recommended.*
-3. **Rebuild Hiring as these 16 tables.** *Recommended.*
-4. **Keep an applicant's details on the application** until the first offer. *Recommended.*
-5. **Let one vacancy fill several positions.** *Recommended.*
-6. **Rebuild Personnel Vetting's first round as these ten tables,** with Vetting Standard Check and Vetting Factor added. *Recommended.*
-7. **Leave out the three columns that could hold classified names.** *Recommended.*
-8. **Add the new choices.** Risk Level, Position Sensitivity and Vetting Subject Type go in the foundation, and the rest stay in their module. *Recommended.*
+Every decision is approved.
+
+1. **Add the three Position columns and Vetting Request** to the foundation. *Approved.*
+2. **Add Positions' five tables** and the columns on Position Description. *Approved.*
+3. **Rebuild Hiring as these 16 tables.** *Approved.*
+4. **Keep an applicant's details on the application** until the first offer. *Approved.*
+5. **Let one vacancy fill several positions.** *Approved.*
+6. **Rebuild Personnel Vetting's first round as these ten tables,** with Vetting Standard Check and Vetting Factor added. *Approved.*
+7. **Leave out the three columns that could hold classified names.** *Approved.*
+8. **Add the new choices.** Risk Level, Position Sensitivity and Vetting Subject Type go in the foundation, and the rest stay in their module. *Approved.*
 
 ## What hasn't been checked
 
