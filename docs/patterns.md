@@ -19,7 +19,7 @@ A domain is **compared** when it has a crosswalk, and **designed** when a page s
 | | Positions, Hiring | Compared and [designed](proposals/positions-and-hiring.md) |
 | | Personnel, Learning | Compared and [designed](proposals/personnel-and-learning.md) |
 | | Performance | [Designed](proposals/performance.md). No module, so there's no crosswalk. |
-| | Separations, Retirement | Not compared. No modules. |
+| | Separations, Retirement | [Designed](proposals/separations-and-retirement.md). No modules, so there are no crosswalks. |
 | Financial | Budget, Acquisition, Contract administration | Not compared. Financial Management has tables for all three. |
 | | Grants | Not compared. No module. |
 | Public services | Contact center | Compared |
@@ -29,7 +29,7 @@ Ten of the 21 domains are compared and eleven aren't. The other direction needs 
 
 ## Candidate patterns
 
-These come from scanning the library's records for all 21 domains, by name and field, and from designing five Workforce domains in detail: Positions, Hiring, Personnel, Learning and Performance. They're leads, not decisions. A lead becomes a pattern when at least three designed domains need the same record with the same fields.
+These come from scanning the library's records for all 21 domains, by name and field, and from designing seven Workforce domains in detail: Positions, Hiring, Personnel, Learning, Performance, Separations and Retirement. They're leads, not decisions. A lead becomes a pattern when at least three designed domains need the same record with the same fields.
 
 | Pattern | What it is | Where it shows up in the library | Question to settle |
 | --- | --- | --- | --- |
@@ -37,13 +37,14 @@ These come from scanning the library's records for all 21 domains, by name and f
 | **Decision by a group** | A board, panel or committee decides, and the record keeps who was there and why | The position management board, Hiring's selection review, Appeals' panels | Can Core's Formal Decision do this? Today it names one decision maker and one body, with no members. The Member Organizations module already manages boards, committees and their members, so it may be part of the answer. |
 | **Request with items** | One request covers several things, each with its own details | Position requests, purchase requests, awards for a group | Is this a rule for how to design requests? |
 | **Funds confirmed** | A budget analyst confirms that the money is there before a decision | Positions' funding check, hiring requests, purchase requests, training requests, awards, incentives | One funding check that every request can use, in Core or the Financial foundation? |
-| **Second look** | Another qualified person checks a decision before it stands | Classification evaluations, Hiring's priority claims, Misconduct's inquiry, Investigations' case review, Performance's unit review of ratings | Does the shared quality review cover it, or is that only for sampling finished work? |
-| **Challenge outside the domain** | A person appeals to another body, and the domain tracks the outcome and carries it out | Classification appeals, reduction in force appeals, suitability appeals, EEO appeals, Misconduct's appeal or grievance, a denied step increase | One record of an outside appeal, for every domain that can be appealed? |
-| **Ranked list** | People are put in order by set rules, and the order has to be explained later | Hiring's certificate, Separations' retention register, and state eligible lists, which no domain has yet | Is a list with one entry per person the common shape? |
+| **Second look** | Another qualified person checks a decision before it stands | Classification evaluations, Hiring's priority claims, Misconduct's inquiry, Investigations' case review, Performance's unit review of ratings, Retirement's second review of a package | Does the shared quality review cover it, or is that only for sampling finished work? |
+| **Challenge outside the domain** | A person appeals to another body, and the domain tracks the outcome and carries it out | Classification appeals, reduction in force appeals, suitability appeals, EEO appeals, Misconduct's appeal or grievance, a denied step increase | Within Workforce, one [appeal](proposals/separations-and-retirement.md#workforce-appeal-wider-than-performances-design) in the foundation. Do other areas need the same, and should it be in Core? |
+| **Ranked list** | People are put in order by set rules, and the order has to be explained later | Hiring's certificate, Separations' retention register, and state eligible lists, which no domain has yet | The shape is common, but not the table. Each entry holds the facts used, the date they were true, the rank and any exception. Keep the agency's ranking rule out of the shape: [Washington](https://app.leg.wa.gov/WAC/default.aspx?cite=357-46-050) ranks by seniority alone. |
 | **Extended deadline** | A due date moves, with a reason and someone who allowed it | Misconduct's inquiry and reply, EEO's complaint and investigation, Courts' deadline, Performance's opportunity to improve | Use the Adjudication foundation's deadline as the model? |
 | **Agreement to keep** | Two sides agree to terms, and someone checks they're met | Civil rights' resolution agreement, EEO's settlement, Learning's service agreement, Personnel's telework agreement | Core's Agreement is between organizations, so it doesn't fit an agreement with an employee. Promises to stay in a job get a [service agreement](proposals/personnel-and-learning.md#service-agreement-new) in the Workforce foundation. Do the settlements need one of their own? |
-| **Report to a central body** | The agency tells OPM, OMB or a state office what it did, by a date | Positions' notices, Hiring's suitability decision, EEO's annual report, Personnel's actions, Learning's monthly training data | One submission record, or a date on each record? Retirement raises the same question. |
-| **Reconsideration** | A person asks the same agency to look again, and someone else decides, before any outside appeal | A rating change, a denied step increase, a denied accommodation, a waiver of what's owed under a service agreement | Columns on the decision, or one shared record? All but the accommodation have much the same fields. |
+| **Report to a central body** | The agency tells OPM, OMB or a state office what it did, by a date | Positions' notices, Hiring's suitability decision, EEO's annual report, Personnel's actions, Learning's monthly training data | A date is enough when nothing comes back. When the outside body answers with questions or errors, as a retirement system does, each one needs a record with an owner and a due date. |
+| **Reconsideration** | A person asks the same agency to look again, and someone else decides, before any outside appeal | A rating change, a denied step increase, a denied accommodation, a waiver of what's owed under a service agreement | Settled for Workforce: leave each where it is. Separations and Retirement have none, so sharing would save little. |
+| **Checklist from a standard list** | A case starts with a set of things to finish, each with an owner, and shows what's missing | Separations' clearance items, Retirement's application documents, Hiring's onboarding | One checklist feature, or a table in each module? |
 | **Review again each year** | An approval stands only if someone looks at it again by a date | Telework agreements, retention incentives, development plans | Is a next review date with an Action Item enough, or does each review need a record? |
 | **Who it applies to** | A rule or offer covers a group of people, and the system works out who's in it | Learning's requirements and paths, Performance's programs and standard elements, group incentives | Within Workforce, one [audience](proposals/performance.md#workforce-audience-moved-from-learnings-design) in the foundation. Do other areas need it? |
 
@@ -54,6 +55,8 @@ These come from scanning the library's records for all 21 domains, by name and f
 - **When the same facts turn up in two modules, look for a foundation record.** Incentives, training agreements and paid parental leave each described the same promise to stay.
 - **Share the result, and keep the reasons private.** The final rating goes in the foundation, and the appraisal behind it doesn't.
 - **Make a scale reference data.** Its levels change from one agency to the next, but whether a level is acceptable is a question every module can ask.
+- **Let a request be the signal, not only the result.** Clearing out someone who's leaving has to start before the action takes effect.
+- **Check that a promise about privacy survives the links.** An exit survey isn't anonymous if it points to the person's separation.
 - **Watch for one table doing several jobs.** Several status columns on one table are the sign. Training Enrollment has five, because it's a request, a seat and a completion at once.
 - **Keep what the law requires apart from what the work requires.** Most of a domain's records serve any government. Federal steps such as notices to OPM should be marked as federal, not built into the shape.
 
@@ -97,7 +100,7 @@ The result should be one table of every domain, built, designed or missing, with
 
 The [full list of domains](domain-list.md) is settled. Next, take one business area at a time, comparing the domains that haven't been compared and then designing the area as a set. New domains have no library content to compare yet, so designing one starts with research for the library.
 
-1. **The rest of Workforce:** compare and design Separations and Retirement, with Labor relations and Personnel vetting added. Positions, Hiring, Personnel, Learning and Performance are designed. It's the largest area, and most of the patterns above show up in it.
+1. **The rest of Workforce:** research and design Labor relations and Personnel vetting, which are new. The seven other HR domains are designed, and EEO and Misconduct have their first rounds built. It's the largest area, and most of the patterns above show up in it.
 2. **Regulatory:** Licensing, Permits and Inspections, with a Regulatory foundation. It's the biggest gap, and brings in state and local work.
 3. **Financial:** Budget, Acquisition, Contract administration and Grants, with the Financial foundation.
 4. **Oversight:** Audits with Investigations, the Oversight foundation, and Ethics.

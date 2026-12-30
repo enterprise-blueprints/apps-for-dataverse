@@ -49,7 +49,7 @@ Core's Agreement table doesn't fit. It's between organizations and has nowhere t
 | Record | Change | What it holds |
 | --- | --- | --- |
 | Accommodation Request | Changed | The library's five states (Requested, In Discussion, Approved, In Place, Denied), plus Withdrawn. Gains the basis (disability, pregnancy or religion), who was asked first and when, the due date, interim help, the delay notice, the recommendation and who made it, and both confirmations: that it's in place and that it works. |
-| Medical Documentation | New | What was asked for and why, when it's due, when it came, who reviewed it, and whether it was enough. It serves accommodations, donated leave and family leave. |
+| Medical Documentation, in the foundation | New | *Moved to the foundation by the [Separations and Retirement design](separations-and-retirement.md#medical-documentation-moved-from-personnels-design), because a disability retirement needs it too.* What was asked for and why, when it's due, when it came, who reviewed it, and whether it was enough. It serves accommodations, donated leave and family leave. |
 | Donated Leave Case | New | An employee's approved need: who it's for, how long, the decision and its reason, whether coworkers may be told, and how it ended |
 | Leave Donation | Changed | Points to a case instead of a person. Gains the donor's limit, any waiver and the hours given back. |
 | Step Increase | New | One increase that's due: the date the waiting period ends, the rating it rests on, the determination, the notice, any reconsideration and the outcome |
@@ -62,7 +62,7 @@ Core's Agreement table doesn't fit. It's between organizations and has nowhere t
 
 **Why probation needs its own record.** It's a decision with a deadline, not a date to celebrate. For federal agencies, [5 CFR 11.5](https://www.law.cornell.edu/cfr/text/5/11.5) now says the agency must certify in writing, in the last 30 days, that keeping the employee serves the public interest, and must meet with them at least 60 days before the end. If nobody acts, the employee's service ends. A date on a milestone can't show that a certification is missing.
 
-**Why medical documents stand apart.** The [federal disability rules](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1630/section-1630.14) require medical information to be kept on separate forms in separate, confidential files, and let supervisors know only about limits on the work and the accommodation itself. So the table has its own role, Personnel - Medical Reviewer, and the HR Specialist role doesn't read it. The accommodation request loses Medical Documentation Provided and Documentation Date.
+**Why medical documents stand apart.** The [federal disability rules](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1630/section-1630.14) require medical information to be kept on separate forms in separate, confidential files, and let supervisors know only about limits on the work and the accommodation itself. So the table has its own role, Workforce - Medical Reviewer, and the HR Specialist role doesn't read it. The accommodation request loses Medical Documentation Provided and Documentation Date.
 
 **Links from a personnel action to an accommodation stay hidden,** as EEO's and Misconduct's do.
 
@@ -140,7 +140,7 @@ These can wait until the rest of the domains are designed. Each has a recommenda
 1. **Put the service agreement in the Workforce foundation.** *Recommended.* Three domains use it.
 2. **Use the position assignment for details and temporary promotions,** with no table in Personnel. *Recommended.*
 3. **Give probation its own record,** in Personnel. *Recommended.*
-4. **Keep medical documents in one table with its own role,** shared by accommodations and leave. *Recommended.*
+4. **Keep medical documents in one table with its own role,** shared by accommodations, leave and disability retirement. *Recommended.*
 5. **Move certificates to Core's credentials,** and remove Learning's two tables. *Recommended.*
 6. **Rename Qualification Requirement to Training Requirement.** *Recommended.* It says what the record is for. "Qualification" reads as what a job applicant needs, which Hiring and Positions hold.
 7. **Take FMLA out of the Leave Type choice.** *Recommended.* It's a right to be away, and the employee chooses which leave pays for it. Time off would mark the hours as family leave instead.

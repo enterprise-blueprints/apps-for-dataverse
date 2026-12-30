@@ -62,7 +62,7 @@ So the five tables move to the Workforce foundation, under names that suit both 
 | Disciplinary Charge | Adverse Action Ground |
 | Disciplinary Material | Adverse Action Material |
 | Disciplinary Reply | Adverse Action Reply |
-| Disciplinary Appeal | Adverse Action Appeal |
+| Disciplinary Appeal | Workforce Appeal, which also covers [appeals of other decisions](separations-and-retirement.md#workforce-appeal-wider-than-performances-design) |
 
 Each module adds its own lookups. Misconduct adds its corrective action decision, and its allegation on a ground. Performance adds its improvement opportunity, and its element on a ground. Those lookups stay hidden from people who don't work the case, as Misconduct's are now. The access team moves with the tables, and so does the employee relations role, which becomes Workforce - Employee Relations Specialist.
 
@@ -76,7 +76,7 @@ One table in the foundation serves both. Each row names one group: everyone, an 
 
 ### What this costs
 
-The foundation would grow from 5 tables to 14, counting the service agreement. Every Workforce module brings the whole foundation with it, so an agency that installs only Hiring gets tables it won't use. That's a fair price for not keeping three versions of a rating and two of a removal, but it's a reason to stop here unless Separations makes a strong case.
+The foundation would grow from 5 tables to 14, counting the service agreement. Every Workforce module brings the whole foundation with it, so an agency that installs only Hiring gets tables it won't use. That's a fair price for not keeping three versions of a rating and two of a removal, but it's a reason to be slow to add more. The [Separations and Retirement design](separations-and-retirement.md#the-foundation) adds two, for 16.
 
 ## Performance, first round: the yearly cycle
 
@@ -147,4 +147,4 @@ These can wait until the rest of the domains are designed. Each has a recommenda
 4. **Put the audience record in the foundation** instead of Learning. *Recommended.*
 5. **Keep every rating of an element,** not only the last. *Recommended.*
 6. **Decide what a goal is.** An element supports a goal, and Core has only organization initiatives, which are closer to projects. *Undecided.* It's a question for Strategic planning. Until then, the goal is text.
-7. **Decide whether requests to reconsider share a record.** A rating change, a denied step increase and a waiver of what's owed all have much the same fields. *Undecided.* Separations and Retirement will show whether there are more.
+7. **Decide whether requests to reconsider share a record.** A rating change, a denied step increase and a waiver of what's owed all have much the same fields. *Recommended: no.* Separations and Retirement turned out to have none, so each stays where it is.
