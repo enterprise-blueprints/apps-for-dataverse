@@ -145,6 +145,7 @@ What the designs say the public needs so far:
 | Policy and directives | Read the policies in force, such as those police have to post in California | [Policy and directives](proposals/policy-and-directives.md) |
 | Workplace safety | Let contractors and visitors report an injury or a danger | [Workplace safety](proposals/workplace-safety.md) |
 | IT services | Publish the list of systems that use AI, where the law asks for it | [IT services](proposals/it-services.md) |
+| Staff, not the public | Let staff see their own requests, policies and access without a license for the apps | [Staff without a license](proposals/staff-without-a-license.md) |
 
 Settle these before the first one:
 

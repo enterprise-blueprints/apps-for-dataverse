@@ -11,7 +11,7 @@
 - **The new Corrective Action record passes its test.** It holds the fix for a security weakness without any new columns. The weakness itself stays in this module.
 - **Risk Acceptance should move to Core.** Agencies here accept risks as often as they fix them.
 - **IT Service Management splits in three:** a Technology foundation that holds the list of systems, a new System Authorization module, and IT services, which keeps the rest.
-- **System Authorization has 10 tables, in three rounds.** Three come from IT Service Management. Weaknesses, exceptions and approvals come first, because agencies have them even without a formal approval process.
+- **System Authorization has 10 tables, in three rounds.** *Changed December 30, 2026:* [nine](it-services.md#the-technology-foundation-gains-one-table). Three come from IT Service Management. Weaknesses, exceptions and approvals come first, because agencies have them even without a formal approval process.
 - **It isn't a scanner.** Security tools find the holes. This records the ones that weren't fixed in time, and who decided what.
 
 ## What the rules say
