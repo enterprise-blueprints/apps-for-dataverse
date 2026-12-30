@@ -106,7 +106,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 
 | Module | Notes |
 | --- | --- |
-| Asset Management | Could suggest an agency property management domain. |
+| Asset Management | Agency property. The [design](proposals/agency-property.md) proposes a Property foundation, and adds requests, loss reports and rounds of offers before disposal. The module has no security roles yet. |
 | IT Service Management | Could suggest an agency IT operations domain. |
 | Project Tracking | |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
@@ -137,6 +137,7 @@ What the designs say the public needs so far:
 | EEO | Show representatives and responsible officials only what's sent to them | [EEO and Misconduct](proposals/eeo-and-misconduct.md) |
 | Public records | Ask for records, follow a request, read what's been released. The design doesn't cover this yet. | [Public services](proposals/public-services.md) |
 | Correspondence and Legal | Write to an official and follow the reply; file a claim against the agency | [Correspondence and Legal matters](proposals/correspondence-and-legal-matters.md) |
+| Agency property | Browse surplus and ask for items; let contractors confirm what they hold | [Agency property](proposals/agency-property.md) |
 
 Settle these before the first one:
 

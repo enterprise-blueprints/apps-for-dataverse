@@ -87,7 +87,7 @@ So far the list of domains has grown from the bottom up: from the modules the or
 | Grievances over pay, safety and working conditions | Left over when Dispute Resolution was removed | Nothing. The [Labor relations design](proposals/labor-relations.md) covers them. |
 | Benefits enrollment | A module without a domain | HR Benefits |
 | Time, attendance and travel | A module without a domain | Time, Travel & Expenses |
-| Agency property | A module without a domain | Asset Management |
+| Agency property | A module without a domain | Asset Management. The [design](proposals/agency-property.md) waits for the maintainer. |
 | IT operations and system authorization | A module without a domain | IT Service Management |
 | Executive correspondence and tasking | A module without a domain | Executive Coordination. The [design](proposals/correspondence-and-legal-matters.md) is approved. |
 | Boards, commissions and committees | A module without a domain | Member Organizations. The [design](proposals/boards-and-commissions.md) is approved. |
@@ -116,4 +116,4 @@ The [full list of domains](domain-list.md) is settled. Next, take one business a
 4. *Done:* **Oversight.** Audits, Ethics and the Oversight foundation are [designed](proposals/oversight.md).
 5. *Done:* **Public services.** Contact center, Benefit claims, Public records and Civil rights are [designed](proposals/public-services.md) with two shared features.
 6. *Done:* **The open patterns and a build order** are [settled](proposals/patterns-and-build-order.md).
-7. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority. Boards, commissions and public meetings is [designed](proposals/boards-and-commissions.md) and approved. Executive correspondence and Legal matters are [designed together](proposals/correspondence-and-legal-matters.md) and approved. Agency property comes next, then Emergency management.
+7. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority. Boards, commissions and public meetings is [designed](proposals/boards-and-commissions.md) and approved. Executive correspondence and Legal matters are [designed together](proposals/correspondence-and-legal-matters.md) and approved. Agency property is [designed](proposals/agency-property.md) and waits for the maintainer. Emergency management comes next.
