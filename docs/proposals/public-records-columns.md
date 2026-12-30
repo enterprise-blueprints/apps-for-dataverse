@@ -55,6 +55,8 @@ A user or team owns it. It starts from Misconduct's Discipline Appeal. Columns m
 | Remedy | Long text | What the agency has to do |
 | Remedy Done Date | Date | |
 
+*Changed December 30, 2026:* it also gets [Source Module, and Senior Reviewer as a forum](core-columns.md#changes-to-tables-already-in-core).
+
 **Two of Misconduct's columns stay behind.** Its link to the disciplinary action, and Result Reason, become columns that Misconduct adds. The reasons for a decision [don't belong in Core](public-services.md#decision-appeal).
 
 ## Public Records: first round

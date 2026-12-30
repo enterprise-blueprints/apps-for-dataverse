@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Review of Core](core-review.md) · [Table review](table-review.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The rule for people](people.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026,** for the maintainer to review. Nothing here is built. It covers the 24 new Core tables that don't have columns yet, and the changes to eight that exist. [Step 1's columns](public-records-columns.md#step-1-core) are already approved.
+**Written December 30, 2026.** **The maintainer approved all seven decisions the same day,** and asked for a general rule about who owns a record. Nothing here is built. It covers the 24 new Core tables that don't have columns yet, and the changes to eight that exist. [Step 1's columns](public-records-columns.md#step-1-core) are already approved.
 
 ## In short
 
@@ -470,15 +470,17 @@ Step 10. Your own rows. **It's locked once saved.**
 | Safety Incident has one kind | Allow several | A van crash can hurt someone and damage property |
 | The disaster's federal number is on Emergency | Keep the main one there, and the rest in Emergency Management | One storm can have several |
 
-## Decisions for the maintainer
+## Decisions
 
-1. **Add the 24 tables with these columns.** Each one is still built only when its step comes. *Recommended.*
-2. **Make the changes to the eight existing tables.** *Recommended.*
-3. **Add Source Module and Senior Reviewer to Decision Appeal.** *Recommended.*
-4. **Use the owner for whoever is responsible,** for agreements, corrective actions and risks. *Recommended.*
-5. **Let everyone read Signing Authority.** Required Report and Initiative Estimate show people their own rows. *Recommended.*
-6. **Lock an approved time entry,** and correct it with a new row. *Recommended.*
-7. **Put the 27 new choices in Core,** with the three that move there. *Recommended.*
+Every decision is approved.
+
+1. **Add the 24 tables with these columns.** Each one is still built only when its step comes. *Approved.*
+2. **Make the changes to the eight existing tables.** *Approved.*
+3. **Add Source Module and Senior Reviewer to Decision Appeal.** *Approved.*
+4. **Use the owner for whoever is responsible,** for agreements, corrective actions and risks. *Approved.*
+5. **Let everyone read Signing Authority.** Required Report and Initiative Estimate show people their own rows. *Approved.*
+6. **Lock an approved time entry,** and correct it with a new row. *Approved.*
+7. **Put the 27 new choices in Core,** with the three that move there. *Approved.*
 
 ## What hasn't been checked
 
