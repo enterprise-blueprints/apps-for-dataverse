@@ -42,12 +42,14 @@ Other solutions with unreleased changes show up in `status`. Look through the ap
 
 ## What to do next
 
+**The work is analysis and design for now, not building.** Since December 29, 2026 the maintainer wants both projects compared and designed across all their domains first, so the patterns show before anything else is built or changed. Treat it as backlog development for both.
+
 The main goal is to align the modules and the library with each other. Improvements to one module's app wait for later rounds, in the backlog's [open items](backlog.md#open-items). The maintainer picks. This is the suggested order:
 
-1. Build the first rounds the workforce crosswalks suggest, starting with a proposal for [Positions](crosswalks/positions.md) and [Hiring](crosswalks/hiring.md) together. Then [Personnel](crosswalks/personnel.md), [Learning](crosswalks/learning.md) and [Contact Center](crosswalks/contact-center.md). Every module that has a library domain now has a crosswalk, except the three that split from Financial Management.
-2. Carry on down the [order of work](proposals/domain-alignment.md#6-order-of-work), whose next step is the Oversight foundation and Audits. AI Assistance, the second half of step 4, is on hold, because Microsoft Agent 365 suits that governance better.
-3. Merge the Adjudication foundation's and Investigations' conflict declarations into Core's.
-4. Offer the library the changes listed in the [backlog](backlog.md#library-changes), the [domain alignment](proposals/domain-alignment.md#7-library-changes) and the [EEO and Misconduct proposal](proposals/eeo-and-misconduct.md#library-changes).
+1. Design the rest of Workforce: Personnel and Learning, then Performance, Separations and Retirement. [Positions and Hiring](proposals/positions-and-hiring.md) are designed. [Patterns across domains](patterns.md#whats-next) has the areas after that, and the candidate patterns so far.
+2. Do the same for the Financial, Oversight and Public services areas, then for the modules without a domain.
+3. Settle the patterns, then choose what to build. What was next to build, such as the Oversight foundation in the [order of work](proposals/domain-alignment.md#6-order-of-work) and merging the older conflict declarations into Core's, waits for that.
+4. Change the library. Its own backlog lists the changes by domain, on its `main` branch.
 5. Release, in the order above, whenever the maintainer wants to.
 
 Later: Court Case Management's [fourth round](proposals/court-case-management-third-round.md#later-rounds), assignment and appointment, and the [second round](proposals/eeo-and-misconduct.md#second-round) of EEO and Misconduct. The [time zone setting](proposals/time-zone-setting.md) for flows is on hold.

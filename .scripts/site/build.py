@@ -56,6 +56,7 @@ DOCS = [
     ("dataverse-notes", "What we've learned about how Dataverse and Power Automate behave."),
     ("releasing", "How versions are numbered and how a module is released."),
     ("backlog", "What's planned next, module by module."),
+    ("patterns", "Which domains are designed, and the shapes that repeat across them."),
     ("handoff", "Where the work stood on December 29, 2026, and how to pick it up."),
 ]
 

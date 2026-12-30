@@ -48,6 +48,8 @@ Nothing here is approved or built. The rounds are suggestions.
 
 ## Decisions this crosswalk raises
 
+The [Positions and Hiring design](../proposals/positions-and-hiring.md) takes these further. Nothing is built until the maintainer has seen the patterns across every domain.
+
 New tables and columns come to the maintainer as a proposal before they're built.
 
 1. **Build the position request, with its funding check and vacancy review, first.** Hiring's own request would then start from an approved position request, handed over through the Workforce foundation. *Recommended: yes.*

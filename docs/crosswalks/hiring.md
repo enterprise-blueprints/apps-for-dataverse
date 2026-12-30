@@ -57,11 +57,13 @@ Nothing here is approved or built. The rounds are suggestions.
 
 ## Decisions this crosswalk raises
 
+The [Positions and Hiring design](../proposals/positions-and-hiring.md) takes these further. Nothing is built until the maintainer has seen the patterns across every domain.
+
 New tables and columns come to the maintainer as a proposal before they're built.
 
 1. **Rework the applicant and the application.** Move HR Candidate's name, email, phone and address to Contact, and give the application one status with the library's states. *Recommended: yes, first, because later records build on it.*
 2. **Merge the three scoring tables into one rating,** for one rater, competency and application, that requires a conflict declaration. *Recommended: yes.*
-3. **Add certificates and quality categories,** named so state and local offices can use them too. Many call the same thing an eligible list. *Recommended: yes, in the first round.*
+3. **Add certificates and quality categories,** with a record for each candidate on a certificate. A state's or city's eligible list is a different record: it outlasts one vacancy and can supply many certificates. *Recommended: certificates in the first round, and eligible lists after a state or city procurement has been tested.*
 4. **Keep the requisition and its postings as two tables.** *Recommended: yes, and offer the split to the library.*
 5. **Drop the "HR" from table names,** as Appeals and EEO did when they were rebuilt. *Recommended: yes, while nothing is in use.*
 
