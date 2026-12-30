@@ -66,7 +66,7 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 
 ## Rules to build in
 
-1. **A person who asks keeps sight of what they asked for.** Creating a request makes them its owner. Assigning it to staff can then hide it from them. So the app shares it back, to read only. *Found December 30, 2026:* sharing a case also shares the records under it, so the [access test](access-test.md) has to show a safe way first.
+1. **A person who asks keeps sight of what they asked for.** Creating a request makes them its owner. Assigning it to staff can then hide it from them. So the app shares it back, to read only. *Found December 30, 2026:* sharing a case also shares the records under it, and the [access test](access-test.md#what-a-requester-sees) shows two safe ways.
 2. **An approver doesn't become the owner.** They get in through their role or by sharing, and Approved By records it.
 3. **A rule never checks the owner alone.** "Nobody approves their own" compares the approver with whoever did the work, since the owner can be changed first.
 4. **Every flow that creates a record sets its owner.** Otherwise the account the flow runs as owns it, and staff can't see it.
@@ -146,7 +146,7 @@ Every decision is approved.
 
 ## What hasn't been checked
 
-- **Nothing was tried in Dataverse.** The [access test](access-test.md) is planned. Two things need a test before step 1: whether a new case owner can open the parts the old one made, and whether passing on only the last owner's parts works.
+- **Handing over a case was tested on December 30, 2026.** Passing on the last owner's parts works, but the new owner still can't open parts that a colleague made. The [access test](access-test.md#a-new-owner-cant-open-whats-already-in-the-case) recommends adding them to the case's team too, which waits for the maintainer.
 - **Teams.** A team needs a role of its own before it can own a record. Who sets up a team for each office, and how it matches our Organization Unit, isn't designed.
 - **Offices.** An agency with several business units has to decide whether a record's office follows its owner. That's the same open question as [Oversight's shared records](oversight.md#who-sees-the-shared-records).
 - **The lists.** I sorted them from what each design says a table holds. Each one gets a last look when its columns are written.

@@ -83,7 +83,7 @@ In Investigations today, six of these tables get their access from the investiga
 | Team ownership | A team for each case or office owns its records | Agencies that already manage teams | Someone has to make and maintain the teams |
 | A flow or plug-in | It shares each new record with the right team | Rules the others can't express | Code to maintain, and a gap in access if it fails |
 
-They can be combined. For example, Investigations could keep its own cascade, and Audits could use a business unit. So the file doesn't depend on cascading, and the choice can wait until the foundation is built and tried.
+They can be combined. For example, Investigations could keep its own cascade, and Audits could use a business unit. So the file doesn't depend on cascading, and the choice can wait until the foundation is built and tried. *Added December 30, 2026:* the [access test](access-test.md#results) tried each of these on made-up tables, with a script in place of the flow.
 
 **How a referral works.** An auditor who suspects fraud sends it to investigators. An investigator who finds a weak control sends it to auditors. While planning, an audit manager can also ask whether an investigation is under way. The answer says only **proceed**, **wait** or **talk to us**. The library already says those details stay with two people.
 

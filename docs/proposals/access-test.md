@@ -2,12 +2,79 @@
 
 [Backlog](../backlog.md) · [Who owns a record](ownership.md) · [Build order](patterns-and-build-order.md#who-sees-shared-records) · [Oversight](oversight.md#who-sees-the-shared-records) · [The rule for people](people.md#a-bigger-question-who-can-read-contacts) · [Testing roles today](../building.md#testing-roles)
 
-**Written December 30, 2026,** and approved by the maintainer the same day, with a go-ahead to run it.
+**Written December 30, 2026,** and approved by the maintainer the same day. All 19 tests have run. The [results](#results) come first, and they leave [six new decisions](#decisions-from-the-results). The plan is below them.
 
-## In short
+## Results
+
+All 19 tests ran on December 30, 2026. The [script](../../.scripts/dataverse/access_test.py) can run them again.
+
+### A new owner can't open what's already in the case
+
+**This is the finding that matters most.** With the settings we use today, someone who takes over a case opens only the parts added after they took over. The parts made earlier stay closed to them, and so do the parts under those.
+
+| When Ana's case goes to Ben | Ben opens Ana's parts | Ben opens a colleague's | Ana still opens hers |
+| --- | --- | --- | --- |
+| Our settings today | No | No | Yes |
+| Passing on the last owner's parts, as we approved | Yes | **No** | No |
+| Passing on every part | Yes | Yes, but he now owns them all | No |
+| **Passing on the last owner's parts, and adding Ben to the case's team** | Yes | Yes, and the colleague keeps them | No |
+
+The same thing happens when someone picks a case up from a team's queue. Adding the new owner to the case's team fixes it, before or after the handover. Taking the last owner off the team closes everything they don't own.
+
+Parts that are closed move to the new owner too. That's fine, because [the owner is never the proof of who did something](ownership.md#when-a-fact-needs-its-own-column).
+
+### What a requester sees
+
+Sharing a case back showed the requester every staff note under it, including notes added later. That was only true for a requester whose role can read staff notes at all. Two things keep them apart:
+
+- **The requester's role has no rights on the staff's tables.** Then sharing the case shows the case and nothing else.
+- **The request and the case are two records.** This also works for someone who does both jobs.
+
+### An appeal shared by several modules
+
+| Way | Result |
+| --- | --- |
+| Share it with the case's automatic team | Dataverse refuses: "You can't share or unshare a record with a system-generated access team." |
+| Give it an automatic team of its own | It works, but every change has to be made on both teams |
+| **Create one team for each case** | One change opened or closed the case, its parts and its appeal. The team is still there after its last member leaves. |
+| Let an office's team own it | It works, and everyone in the office sees every appeal |
+
+**A second parent that passes down sharing is a trap.** Dataverse refuses it when we set it directly. It accepted the same thing in a solution import, and then wouldn't save any record that named both parents. So two modules could each work alone and break when they're installed together. Our rule against it stands.
+
+### Offices
+
+- **A supervisor sees only their own office,** and a record shared across offices stays shared when it gets a new owner.
+- **A record moves to its new owner's office,** and the last office's supervisor loses it. An agency can turn that off, and then both the new owner and the old office see it.
+- **Contacts can be split.** Everyone opened the staff contact, and only one office opened the member of the public. Our test did this with ownership across offices turned on.
+
+### Everything else passed
+
+- A test person gets the same answers signed in and through the administrator, so the second one needs no secret.
+- An approver gets in by sharing, loses access when it ends, and never becomes the owner.
+- A list that the agency owns and one that a team owns give people the same access, so the 51 built lists can stay.
+- A team needs a role before it can own a record.
+- Staff can't see a record that a script makes unless it names them as the owner.
+- Sharing with the last owner is off in a new environment.
+
+### What we didn't do
+
+- **Look at the screens.** The made-up tables have no app to open, so we haven't seen how a team we create would show on a case's form.
+- **Import a managed solution.** The import test used an unmanaged one.
+- **Try it in our own modules.** The made-up tables have the same settings, but nobody has handed over a real investigation or complaint.
+
+## Decisions from the results
+
+1. **A flow adds each new owner to the case's team** and takes the last one off. We keep passing on the last owner's parts too. *Recommended.*
+2. **Create a team for each case that has records in another module,** such as an appeal. Other cases keep the automatic team, which has its list of people on the form. *Recommended.*
+3. **Share a request back only when it's safe:** the request is its own record, or the requester's role has no rights on the staff's tables. *Recommended.*
+4. **Let a record move to its new owner's office,** which is what Dataverse does unless it's changed. Follow-up across offices uses sharing. *Recommended.*
+5. **Leave contacts open to everyone for now,** and tell agencies how to split them. Two offices could still add the same person twice, and we haven't solved that. *Recommended.*
+6. **Fix the modules we've built** when building starts again. None of their flows adds a new owner to a case's team. *Recommended.*
+
+## The plan in short
 
 - **It tests the approved designs before we build on them.** Changing who owns a table, or how a case shares its records, is hard once tables exist.
-- **It uses 19 small tests on made-up tables,** in a temporary environment that's deleted afterward.
+- **It uses 19 small tests on made-up tables,** in an environment of their own.
 - **Six tests matter most.** They cover handing over a case, what a requester sees, and an appeal shared by several modules.
 - **Reading for this plan already found two problems** in what we approved. They're next.
 
@@ -25,7 +92,7 @@ There are three other ways, and tests 8 to 10 compare them:
 | **We create one team for each case** | It can be shared with any number of records, so the case and its appeal use the same one | The list of people on the form is built for automatic teams |
 | An office's team owns the appeal | Everyone in that office sees all its appeals | Nothing separates one case from another |
 
-**I expect the second to win,** because one change to the team would change everything it can open.
+**I expected the second to win,** because one change to the team would change everything it can open.
 
 ### 2. Sharing a request with its requester could share the whole case
 
@@ -102,7 +169,7 @@ This affects any table that's both the request and the case, wherever staff are 
 3. **Look at three screens by hand:** the case's list of people, the Share window and a requester's view.
 4. **Write down what we learn** in the [Dataverse notes](../dataverse-notes.md), including anything that surprised us.
 5. **Update the designs,** then ask you to choose where more than one way works.
-6. **Delete the environment and the second test person,** after you've seen the results. The scripts stay in the repository, so we can run it all again.
+6. **Keep the environment and the second test person** for later questions, as the maintainer asked while the tests ran.
 
 ## What the results decide
 
@@ -118,7 +185,7 @@ This affects any table that's both the request and the case, wherever staff are 
 
 Every decision is approved.
 
-1. **Run it in a new temporary sandbox,** and delete it afterward. *Approved.*
+1. **Run it in a new sandbox.** *Approved,* and the maintainer chose to keep it afterward.
 2. **Add a second test person** with no license and no secret. *Approved.*
 3. **Drop the plan to share an appeal with the case's automatic team.** Choose between the other three after tests 8 to 10. *Approved.*
 4. **Hold the rule about sharing a request back** until test 5 shows a safe way. *Approved.*
@@ -129,4 +196,3 @@ Every decision is approved.
 - **Speed.** Sharing thousands of records can slow Dataverse down, and a few made-up ones won't show it.
 - **Flows.** Scripts stand in for them, so we won't learn how long someone waits for access.
 - **Portals.** Their access rules are separate, and the [portal test](portals.md#a-test-for-you-to-approve-later) covers them.
-- **Anything about running it.** I haven't tried the second person without a secret, or moving a record between offices by script.

@@ -114,7 +114,7 @@ The [Core review](proposals/core-review.md) set these rules, approved December 3
 - **The owner never proves who did something.** An administrator can reassign closed records too. Add a column when someone will ask later, when a rule compares the person, or when they can differ from the owner.
 - **The agency owns a list or rule** when everyone may read every row, nobody works on a row, a few people keep it and no row will ever be sensitive. If any of those is in doubt, choose user or team.
 - **Something that lasts, such as an agreement or an asset,** belongs to the team that keeps it up to date. A part of something bigger belongs to whoever owns the parent.
-- **When the app reassigns a request, it shares the request back** with the person who asked, to read only. If the request is also the case, that could share everything under it, so wait for the [access test](proposals/access-test.md).
+- **When the app reassigns a request, it shares the request back** with the person who asked, to read only. If the request is also the case, that shares everything under it that their role can read. The [access test](proposals/access-test.md#what-a-requester-sees) shows two safe ways.
 - **A rule compares named people,** never only the owner.
 - **A flow that creates a record sets its owner.**
 
@@ -179,7 +179,7 @@ Each module ships security roles for the jobs its app serves. They're a starting
 - **Supervisors work at Business Unit depth,** and hold Delete, Assign and Share. No role gives Organization depth on case or work records. Contacts and accounts are the exception, because they're the agency's shared directory of people and organizations.
 - **Reference tables are read across the organization.** Every role that uses one gets Read and Append To at Organization depth. Only a manager role changes them: Core - Reference Data Manager for Core's, and the module's lead role for the module's.
 - **Sensitive records stay out of the broad roles.** Only the role whose job is to handle them reads them across the business unit. Everyone else sees one through its access team.
-- **A case shares its records.** When people need everything under one record, such as the agents on an investigation, that record gets an access team, and its relationships to the records under it cascade Share, Unshare and Reparent. Adding someone to the team shares the whole case, including records added to it later.
+- **A case shares its records.** When people need everything under one record, such as the agents on an investigation, that record gets an access team, and its relationships to the records under it cascade Share, Unshare and Reparent. Adding someone to the team shares the whole case, including records added to it later. Giving someone the case doesn't: they can't open what's already in it until they're on the team.
 - **Each module's app is mapped to its roles,** so it shows only to people who hold one, and to administrators.
 - **Activity tables have no privileges of their own.** They use Dataverse's shared Activity privileges, which Basic User already grants.
 

@@ -163,7 +163,7 @@ A separate table for each kind of person wouldn't fix it, because the same perso
 - Leave the details on the form's record, as above, so fewer private people become contacts at all.
 - Let the broad role read staff and businesses, and give members of the public to the office that works with them.
 
-**The cost is duplicates.** An office that can't see a contact will add the person again. So this needs a real test, along with the [access groups](core-review.md#who-sees-what).
+**The cost is duplicates.** An office that can't see a contact will add the person again. So this needs a real test, along with the [access groups](core-review.md#who-sees-what). *Tested December 30, 2026:* the [split works](access-test.md#offices), but the duplicates aren't solved.
 
 ## Decisions
 
