@@ -121,7 +121,7 @@ The module takes the domain's name, **Personnel Vetting**, moves to `workforce/`
 | Misconduct, Performance | Tell OPM when disciplining an employee for conduct that could make them unsuitable | The July 2026 rule requires it. |
 | Separations | Lead to the new domain to end a person's eligibility | It leaves debriefing a clearance to the security office, which had no domain until now. |
 
-*Changed December 30, 2026:* the library's Personnel vetting domain is written, and so are these changes, except for Performance. It isn't published yet. The rule covers discipline for conduct, and Performance removes people only for poor work, under a different law. So only Misconduct changed.
+*Changed December 30, 2026:* the library's Personnel vetting domain is written, and so are these changes, except for Performance. It's published. The rule covers discipline for conduct, and Performance removes people only for poor work, under a different law. So only Misconduct changed.
 
 The library's domain covers both rounds of the module. It adds a process for overseeing the program. It also says that it isn't designed to hold classified information, though the wording in decision 9 is still open.
 
@@ -141,6 +141,7 @@ Every decision is approved except 9, which is undecided. The [columns](positions
 
 ## What hasn't been checked
 
-- **No procurement has tested this yet.** Washington's Metro transit agency asked for a [police background investigation system](https://usesettle.com/rfp-hunter/cloud-based-background-investigation-management-system-2329844) in 2026. Only a third party's summary could be read. It lists candidate forms, reference checks, investigators' findings and a full history of changes, which the first round covers in part.
+- *Changed December 30, 2026:* **five procurements have tested the library's domain:** two from the Defense Counterintelligence and Security Agency, and one each from the Consumer Financial Protection Bureau, HUD and Tennessee. Of 142 items, 69 fit and 48 didn't fit well or at all. The other 25 were about the product or contract. The [columns page](positions-hiring-vetting-columns.md#what-the-procurement-test-adds) lists what that adds here.
+- **No police department's request has tested it.** Washington's Metro transit agency asked for a [police background investigation system](https://usesettle.com/rfp-hunter/cloud-based-background-investigation-management-system-2329844) in 2026. Only a third party's summary could be read. It lists candidate forms, reference checks, investigators' findings and a full history of changes, which the first round covers in part.
 - **The rules for what cleared staff must report** couldn't be read at their source, because the government sites refused the request. The second round needs them.
 - **The FBI's service that reports new arrests** couldn't be read at its source either. The federal progress report confirms that agencies use it.

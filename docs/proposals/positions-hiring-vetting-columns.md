@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Positions and Hiring design](positions-and-hiring.md) · [Personnel vetting design](personnel-vetting.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. It covers the first rounds in step 3 of the build order: 32 tables, changes to two more, and 416 columns in all.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day,** except [what the procurement test adds](#what-the-procurement-test-adds), which came later and waits for review. Nothing here is built. It covers the first rounds in step 3 of the build order: 32 tables, changes to two more, and 416 columns in all.
 
 ## In short
 
@@ -668,6 +668,23 @@ This is the Personnel Security Eligibility table, with 49 columns today.
 
 **[California's General Services procedure](https://www.dgs.ca.gov/-/media/Divisions/OHR/Attachments/Abolish-Establish-Procedures.pdf)** for adding and ending positions asks for the office, fiscal year, duties, position number, classification, effective date and two sign-offs. The design has all of them. The budget office signs Core's Funding Confirmation, which also has the fiscal year.
 
+## What the procurement test adds
+
+**Written later on December 30, 2026, and waiting for review.** We tested the library's vetting domain against five procurements: two from the Defense Counterintelligence and Security Agency, and one each from the Consumer Financial Protection Bureau, HUD and Tennessee. The library's test changes aren't published yet. They suggest 15 columns on six of the tables above.
+
+| Table | New columns | Why |
+| --- | --- | --- |
+| Vetting Request | Urgent Reason (long text) | An office can ask for a case to go first |
+| Vetting Case | Vetting Priority (new choice: Routine, High, Urgent), Priority Reason (long text), Previous Vetting Case (lookup) | A manager decides what goes first. A new case can follow an earlier refusal, or one closed without a decision. |
+| Vetting Standard Check | Search Area (new choice: Nationwide, Statewide, County, Another Country), Must Report (long text) | Two programs can want different answers from the same check |
+| Vetting Check | Place Checked (text), Check Question (long text), Check Cost (currency), Stopped Date (date), Stop Reason (long text) | One check for each place a person lived, a short investigation of one question, and work that ends early |
+| Proposed Denial | Company Report Sent Date, Appearance Requested Date, Appearance Date (dates) | A person gets a copy of a credit report [before a refusal rests on it](https://www.law.cornell.edu/uscode/text/15/1681b), and can ask to appear |
+| Vetting Eligibility | Agreement Signed Date (date) | The nondisclosure agreement comes [before any classified information](https://www.law.cornell.edu/cfr/text/32/2001.80) |
+
+**Two choices get one more value.** Vetting Check Result gains Stopped Early, and Concern Source gains Forms, for a risk that a person's own answers show.
+
+**Two tables wait for the second round,** with alerts and reports. One would hold the rules that rate an alert, and the other would record a threat passed to another office. Questions from people being vetted would use the planned [Public Contact](public-services.md#public-contact) feature.
+
 ## Where this differs from the designs
 
 | Change | Why |
@@ -690,11 +707,11 @@ This is the Personnel Security Eligibility table, with 49 columns today.
 | Hiring | Keep an applicant's details as typed on the application, as Public records does |
 | Personnel vetting, new | Start with these ten records when the domain is written |
 
-The library comes first, as in every step. Its Hiring and Positions changes are written. Personnel vetting is a whole new domain, so it's a round of its own. *Changed December 30, 2026:* the Hiring and Positions changes are published. Personnel vetting is written, with all ten of these records, and isn't published yet.
+The library comes first, as in every step. Its Hiring and Positions changes are written. Personnel vetting is a whole new domain, so it's a round of its own. *Changed December 30, 2026:* the Hiring and Positions changes are published. Personnel vetting is published, with all ten of these records.
 
 ## Decisions
 
-Every decision is approved.
+The first eight decisions are approved. The ninth is waiting.
 
 1. **Add the three Position columns and Vetting Request** to the foundation. *Approved.*
 2. **Add Positions' five tables** and the columns on Position Description. *Approved.*
@@ -704,10 +721,11 @@ Every decision is approved.
 6. **Rebuild Personnel Vetting's first round as these ten tables,** with Vetting Standard Check and Vetting Factor added. *Approved.*
 7. **Leave out the three columns that could hold classified names.** *Approved.*
 8. **Add the new choices.** Risk Level, Position Sensitivity and Vetting Subject Type go in the foundation, and the rest stay in their module. *Approved.*
+9. **Add the 15 columns and two choices from the [procurement test](#what-the-procurement-test-adds)** to the first round, and leave its two tables for the second. *Waiting.*
 
 ## What hasn't been checked
 
-- **No agency's software requirements for vetting.** Honolulu's police asked for a background investigation system in January 2026, and the details need an account to read. The federal rule was the only test.
+- **No police department's requirements for vetting.** Honolulu's police asked for a background investigation system in January 2026, and the details need an account to read. *Changed December 30, 2026:* five other procurements have now [tested vetting](#what-the-procurement-test-adds).
 - **Buffalo's request for a hiring system** covers certified lists, and its site refused the request. Bay County, Michigan's was gone.
 - **Los Angeles County's rules** were read, not tried with someone who runs its hiring.
 - **Other state laws on job applications.** Some limit when an agency can ask about criminal history. The library has a column for the federal exception, and it isn't here yet.
