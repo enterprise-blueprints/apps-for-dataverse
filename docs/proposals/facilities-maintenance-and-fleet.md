@@ -144,7 +144,7 @@ The first round is mostly an app over the foundation: a form anyone can use, a b
 | 2 | Motor Pool | One place with shared vehicles: its hours and how to get the keys |
 | 2 | Vehicle Reservation | Who wants a vehicle, when, what for, and which one they got |
 | 2 | Vehicle Trip | Miles out and back, the driver, and any problem on return |
-| 2 | Vehicle Accident | What happened, the damage, the police report, the repair and any claim |
+| 2 | Vehicle Accident | The damage, the police report, the repair and any claim. *Changed December 30, 2026:* what happened is in Core's [Safety Incident](workplace-safety.md#core-one-record-for-what-happened), which this looks up. |
 | 3 | Fuel Access | One card or code: the person or vehicle, its limits, and when it was turned off |
 | 3 | Fuel Purchase | One purchase from the card company's file: gallons, cost, miles, and the result of any review |
 | 3 | Vehicle Rate | What a department pays by month, day or mile, and from when |

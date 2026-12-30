@@ -164,9 +164,9 @@ Four of its 11 tables already go to Emergency Management. Here are the other sev
 | --- | --- |
 | Finding | Control Deficiency |
 | Recommendation | The Oversight foundation's Recommendation |
-| Inspection | Control Test. Safety inspections wait for Workplace safety. |
+| Inspection | Control Test. Safety inspections go to [Workplace Safety](workplace-safety.md). |
 | Operational Item | Assessable Unit |
-| Operational Incident | Nowhere as a table. Broken equipment is a work order, an outage belongs to IT, an injury to Workplace safety, and a failed control is a deficiency. |
+| Operational Incident | Nowhere as a table. Broken equipment is a work order, an outage belongs to IT, an injury to [Workplace Safety](workplace-safety.md), and a failed control is a deficiency. |
 | Readiness Assessment | Nowhere. Its parts are typed-in totals, and tests and plan reviews cover the subject. |
 | Operational Impact | Nowhere. It collects staff ideas, savings and awards, and no domain covers that. |
 

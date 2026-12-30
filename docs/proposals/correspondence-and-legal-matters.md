@@ -161,7 +161,7 @@ A new module in `administrative/`. It needs Core and Records Management.
 | 1 | Matter Party | A person or business in the matter, and which side they're on |
 | 1 | Matter Date | A deadline, hearing or deposition: the date, what set it, and who's responsible |
 | 1 | Legal Advice | The question, the answer, the law it rests on, and whether it can be shared |
-| 2 | Claim | A claim against the agency: what happened, the amount asked, the date to decide by, the decision, when it was mailed, and the last day to sue |
+| 2 | Claim | A claim against the agency: what happened, the amount asked, the date to decide by, the decision, when it was mailed, and the last day to sue. *Changed December 30, 2026:* it looks up Core's [Safety Incident](workplace-safety.md#core-one-record-for-what-happened) when someone was hurt or lost something. |
 | 2 | Settlement Authority | Who can approve how much, and from when |
 | 2 | Settlement | The amount, the terms, the approval, the signed release, the payment and what should change |
 | 2 | Legal Demand | A subpoena or request for records or testimony: who asked, for what, the dates to object and answer, and who approved |

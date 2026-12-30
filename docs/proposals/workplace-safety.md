@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [Facilities maintenance and Fleet](facilities-maintenance-and-fleet.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library, and no module covers it. The Internal controls design left two things for this page: injuries, and the safety half of Operational Excellence's inspections.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. The Internal controls design left two things for this page: injuries, and the safety half of Operational Excellence's inspections.
 
 **Workplace safety** keeps an agency's own staff from getting hurt, and looks after them when they do. It covers unsafe conditions, accidents and close calls, the injury records the law requires, the compensation claim, and getting the person back to work. Inspecting other employers is [Inspections](regulatory.md).
 
@@ -180,20 +180,20 @@ The module goes in `workforce/`.
 | Add the domain, as outlined above | It doesn't exist |
 | Add a shared safety incident | Fleet, Legal matters and this domain all start from one, and none of the three is in the library yet |
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Put Safety Incident in Core.** *Recommended.* The other choice is one in each module, typed in again each time.
-2. **Point Fleet's Vehicle Accident and Legal Matters' Claim at it.** *Recommended.* This changes two approved designs.
-3. **Build one module for safety and workers' compensation,** with 10 tables, in `workforce/`. *Recommended.* The other choice is two modules, since fewer people may see claims. Roles for each table can handle that.
-4. **Follow claims without paying them.** *Recommended.*
-5. **Start with injuries, hazards and the yearly summary,** then inspections and reviews, then claims and return to work. *Recommended.*
-6. **Use Corrective Action for every fix.** *Recommended.*
-7. **Keep safety inspections apart from the Regulatory foundation.** *Recommended.*
-8. **Hold work limits but never a diagnosis.** *Recommended.*
-9. **Leave out long-term exposure records.** *Recommended.*
-10. **Add it as step 16,** and build Safety Incident before Fleet and Legal Matters. *Recommended.*
+1. **Put Safety Incident in Core.** *Approved.* The other choice is one in each module, typed in again each time.
+2. **Point Fleet's Vehicle Accident and Legal Matters' Claim at it.** *Approved.* This changes two approved designs.
+3. **Build one module for safety and workers' compensation,** with 10 tables, in `workforce/`. *Approved.* The other choice is two modules, since fewer people may see claims. Roles for each table can handle that.
+4. **Follow claims without paying them.** *Approved.*
+5. **Start with injuries, hazards and the yearly summary,** then inspections and reviews, then claims and return to work. *Approved.*
+6. **Use Corrective Action for every fix.** *Approved.*
+7. **Keep safety inspections apart from the Regulatory foundation.** *Approved.*
+8. **Hold work limits but never a diagnosis.** *Approved.*
+9. **Leave out long-term exposure records.** *Approved.*
+10. **Add it as step 16,** and build Safety Incident before Fleet and Legal Matters. *Approved.*
 
 ## What hasn't been checked
 
