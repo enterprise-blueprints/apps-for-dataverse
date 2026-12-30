@@ -115,7 +115,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |
 | Operational Excellence | Its inspections, findings and improvement work could suggest a readiness or continuous improvement domain. Its findings and recommendations suit Internal controls, the agency's side of an audit. |
 | Request Tracker | Too thin to serve public records requests or any other domain. *Decided December 29, 2026:* keep it for now. |
-| Member Organizations | No sample data yet. |
+| Member Organizations | Boards, commissions and public meetings. The [design](proposals/boards-and-commissions.md) proposes reworking it for public bodies, with seats, meetings and votes. No sample data or security roles yet. |
 | Knowledge Management | *Decided and done:* moved to `features/knowledge-management` as a Shared feature that Contact Center, Learning, IT Service Management and others can use. The flow its KM Catalog app uses moved in from Process Automation, so it depends only on Core. |
 | Shift Scheduling | Fits the contact center's agent schedules and forecasts. Not installed in the dev environments. |
 | Gamification | No domain. *Decided December 29, 2026:* keep it for now. |

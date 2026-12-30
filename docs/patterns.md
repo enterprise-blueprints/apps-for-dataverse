@@ -39,7 +39,7 @@ These come from scanning the library's records for all 21 domains, by name and f
 | Pattern | What it is | Where it shows up in the library | Question to settle |
 | --- | --- | --- | --- |
 | **Proposed action** | An official proposes something unfavorable, the person gets notice and time to answer, and someone else decides | Misconduct's disciplinary action, Performance's removal, Hiring's suitability decision and pass-over request, EEO's proposed dismissal, Contracts' disallowance | Misconduct's and Performance's are the same process, so they share an [adverse action](proposals/performance.md#adverse-action-moved-from-misconduct) in the Workforce foundation. A suitability refusal stays apart, in [Personnel vetting](proposals/personnel-vetting.md), because applicants and contractors get one too and HR staff mustn't see the reasons. Regulatory's enforcement case has the same steps for the public, and is a table of its own. |
-| **Decision by a group** | A board, panel or committee decides, and the record keeps who was there and why | The position management board, Hiring's selection review, Appeals' panels | Can Core's Formal Decision do this? Today it names one decision maker and one body, with no members. The Member Organizations module already manages boards, committees and their members, so it may be part of the answer. |
+| **Decision by a group** | A board, panel or committee decides, and the record keeps who was there and why | The position management board, Hiring's selection review, Appeals' panels | Can Core's Formal Decision do this? Today it names one decision maker and one body, with no members. The Member Organizations module already manages boards, committees and their members, so it may be part of the answer. The [Boards design](proposals/boards-and-commissions.md#core-one-new-table-and-a-wider-one) proposes one: the board and the result in Core, and the votes in the module. |
 | **Request with items** | One request covers several things, each with its own details | Position requests, purchase requests, awards for a group | Is this a rule for how to design requests? |
 | **Funds confirmed** | A budget analyst confirms that the money is there before a decision | Positions' funding check, hiring requests, purchase requests, training requests, awards, incentives | *Decided:* one [funding confirmation](proposals/financial.md#core-three-records) in Core, because modules in four areas need it. |
 | **Second look** | Another qualified person checks a decision before it stands | Classification evaluations, Hiring's priority claims, Misconduct's inquiry, Investigations' case review, Performance's unit review of ratings, Retirement's second review of a package | Does the shared quality review cover it, or is that only for sampling finished work? Oversight adds the review of work papers, the fact check of a report, and an ethics review. *Decided:* the shared [quality review](proposals/public-services.md#quality-review) only samples finished work. A second look is a step in its own case. |
@@ -89,7 +89,7 @@ So far the list of domains has grown from the bottom up: from the modules the or
 | Agency property | A module without a domain | Asset Management |
 | IT operations and system authorization | A module without a domain | IT Service Management |
 | Executive correspondence and tasking | A module without a domain | Executive Coordination |
-| Boards, commissions and committees | A module without a domain | Member Organizations |
+| Boards, commissions and committees | A module without a domain | Member Organizations. The [design](proposals/boards-and-commissions.md) waits for the maintainer. |
 | Readiness, incidents and exercises | A module without a domain | Operational Excellence |
 | Projects, events | Modules without a domain | Project Tracking, Event Management |
 
@@ -115,4 +115,4 @@ The [full list of domains](domain-list.md) is settled. Next, take one business a
 4. *Done:* **Oversight.** Audits, Ethics and the Oversight foundation are [designed](proposals/oversight.md).
 5. *Done:* **Public services.** Contact center, Benefit claims, Public records and Civil rights are [designed](proposals/public-services.md) with two shared features.
 6. *Done:* **The open patterns and a build order** are [settled](proposals/patterns-and-build-order.md).
-7. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority.
+7. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority. Boards, commissions and public meetings is [designed](proposals/boards-and-commissions.md), and waits for the maintainer.
