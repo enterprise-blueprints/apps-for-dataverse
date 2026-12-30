@@ -1,0 +1,109 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.contracts",
+  "module": "financial/financial-management",
+  "entities": {
+    "Contract": {
+      "tables": [
+        "appbase_contract"
+      ],
+      "fields": {
+        "startsAt": "appbase_performanceperiodstartdate",
+        "endsAt": "appbase_performanceperiodenddate",
+        "ceiling": "appbase_totalcontractvalue",
+        "obligated": "appbase_totalfundedamount",
+        "status": "appbase_stage"
+      }
+    },
+    "Contractor": {
+      "tables": []
+    },
+    "COR designation": {
+      "tables": []
+    },
+    "Performance standard": {
+      "tables": []
+    },
+    "Deliverable": {
+      "tables": [
+        "appbase_contractdeliverable"
+      ],
+      "fields": {
+        "title": "appbase_name",
+        "decidedAt": "appbase_accepteddate",
+        "decidedBy": "appbase_reviewer",
+        "reason": "appbase_reviewcomments",
+        "status": "appbase_acceptancestatus"
+      }
+    },
+    "Surveillance record": {
+      "tables": []
+    },
+    "Performance issue": {
+      "tables": []
+    },
+    "Invoice": {
+      "tables": [
+        "appbase_payment"
+      ],
+      "fields": {
+        "invoiceNumber": "appbase_invoicenumber",
+        "invoiceDate": "appbase_invoicedate",
+        "amount": "appbase_invoiceamount",
+        "status": "appbase_stage",
+        "approvedAt": "appbase_paymentapprovaldate",
+        "approvedBy": "appbase_paymentapprovedby",
+        "paidAt": "appbase_paymentdate",
+        "period": "appbase_paymentperiod"
+      }
+    },
+    "Modification": {
+      "tables": [
+        "appbase_contractamendment"
+      ],
+      "fields": {
+        "number": "appbase_amendmentnumber",
+        "kind": "appbase_amendmenttype",
+        "requestedBy": "appbase_amendedby",
+        "reason": "appbase_justification",
+        "priceChange": "appbase_amendmentvalue",
+        "signedAt": "appbase_approvaldate",
+        "effectiveAt": "appbase_effectivedate"
+      }
+    },
+    "Option": {
+      "tables": []
+    },
+    "Performance evaluation": {
+      "tables": []
+    },
+    "Message": {
+      "tables": []
+    },
+    "Task": {
+      "tables": [
+        "appbase_actionitem"
+      ]
+    },
+    "Conflict declaration": {
+      "tables": [
+        "appbase_conflictdeclaration"
+      ]
+    },
+    "Suggestion": {
+      "tables": []
+    },
+    "Retention": {
+      "tables": []
+    },
+    "Disallowance": {
+      "tables": []
+    },
+    "Debt": {
+      "tables": []
+    },
+    "Records search": {
+      "tables": []
+    }
+  }
+}

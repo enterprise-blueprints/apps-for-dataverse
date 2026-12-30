@@ -1,0 +1,117 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.acquisition",
+  "module": "financial/financial-management",
+  "entities": {
+    "Acquisition": {
+      "tables": [
+        "appbase_procurementpackage"
+      ],
+      "fields": {
+        "estimatedValue": "appbase_totalestimatedvalue",
+        "status": "appbase_stage",
+        "solicitationIssuedAt": "appbase_solicitationissuedate",
+        "awardedAt": "appbase_awarddate",
+        "contractingOfficerId": "appbase_contractingofficer",
+        "title": "appbase_name"
+      }
+    },
+    "Purchase request": {
+      "tables": [
+        "appbase_purchaserequest"
+      ],
+      "fields": {
+        "description": "appbase_purpose",
+        "estimate": "appbase_totalestimatedcost",
+        "fundingLine": "appbase_budgetlineitem",
+        "suggestedSources": "appbase_preferredvendor",
+        "neededBy": "appbase_deliveryrequireddate",
+        "submittedAt": "appbase_requestdate",
+        "acquisitionId": "appbase_relatedprocurementpackage"
+      }
+    },
+    "Market research report": {
+      "tables": []
+    },
+    "Acquisition plan": {
+      "tables": []
+    },
+    "Solicitation": {
+      "tables": []
+    },
+    "Amendment": {
+      "tables": []
+    },
+    "Question": {
+      "tables": []
+    },
+    "Offeror": {
+      "tables": []
+    },
+    "Proposal": {
+      "tables": []
+    },
+    "Evaluation finding": {
+      "tables": []
+    },
+    "Source selection decision": {
+      "tables": []
+    },
+    "Responsibility determination": {
+      "tables": []
+    },
+    "Award": {
+      "tables": [
+        "appbase_contract"
+      ],
+      "fields": {
+        "acquisitionId": "appbase_procurementpackage",
+        "offerorId": "appbase_contractor",
+        "contractNumber": "appbase_contractnumber",
+        "value": "appbase_totalcontractvalue",
+        "obligated": "appbase_totalfundedamount",
+        "signedAt": "appbase_awarddate"
+      }
+    },
+    "Order": {
+      "tables": [
+        "appbase_purchaseorder"
+      ],
+      "fields": {
+        "orderNumber": "appbase_purchaseordernumber",
+        "acquisitionId": "appbase_procurementpackage",
+        "contractNumber": "appbase_contract",
+        "value": "appbase_totalorderamount",
+        "placedAt": "appbase_orderdate"
+      }
+    },
+    "Debriefing": {
+      "tables": []
+    },
+    "Protest": {
+      "tables": []
+    },
+    "Message": {
+      "tables": []
+    },
+    "Task": {
+      "tables": [
+        "appbase_actionitem"
+      ]
+    },
+    "Conflict declaration": {
+      "tables": [
+        "appbase_conflictdeclaration"
+      ]
+    },
+    "Suggestion": {
+      "tables": []
+    },
+    "Retention": {
+      "tables": []
+    },
+    "Records search": {
+      "tables": []
+    }
+  }
+}

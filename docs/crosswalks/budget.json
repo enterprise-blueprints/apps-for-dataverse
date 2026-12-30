@@ -1,0 +1,76 @@
+{
+  "_comment": "Confirmed matches for this crosswalk. See .scripts/crosswalk.py for the format.",
+  "domain": "us.federal.budget",
+  "module": "financial/financial-management",
+  "entities": {
+    "Program": {
+      "tables": [
+        "appbase_program"
+      ]
+    },
+    "Budget call": {
+      "tables": []
+    },
+    "Request": {
+      "tables": [
+        "appbase_budget"
+      ],
+      "fields": {
+        "fiscalYear": "appbase_fiscalyear"
+      }
+    },
+    "Version": {
+      "tables": []
+    },
+    "OMB decision": {
+      "tables": []
+    },
+    "Apportionment": {
+      "tables": []
+    },
+    "Allotment": {
+      "tables": []
+    },
+    "Funding violation": {
+      "tables": []
+    },
+    "Public release": {
+      "tables": []
+    },
+    "Requested change": {
+      "tables": []
+    },
+    "Position": {
+      "tables": []
+    },
+    "Cost line": {
+      "tables": [
+        "appbase_budgetlineitem"
+      ],
+      "fields": {
+        "baseAmount": "appbase_plannedamount",
+        "fund": "appbase_financialfundingsource",
+        "objectCode": "appbase_financialclassification"
+      }
+    },
+    "Posting": {
+      "tables": [
+        "appbase_financialcommitment"
+      ],
+      "fields": {
+        "amount": "appbase_committedamount",
+        "fiscalYear": "appbase_fiscalyear",
+        "kind": "appbase_commitmenttype"
+      }
+    },
+    "Suggestion": {
+      "tables": []
+    },
+    "Retention": {
+      "tables": []
+    },
+    "Records search": {
+      "tables": []
+    }
+  }
+}
