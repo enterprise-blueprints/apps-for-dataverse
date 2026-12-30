@@ -64,7 +64,7 @@ The [Performance design](performance.md) moves Misconduct's appeal table to the 
 | Layoff notice | It isn't an adverse action. Nobody proposes it, and the employee doesn't reply. |
 | Requests to reconsider | Neither domain has one, so the question from the last design closes: leave them where they are. |
 
-**The foundation ends at 16 tables,** two more than the Performance design counted. With every existing Workforce domain now designed, that should be close to its final size.
+**The foundation ends at 16 tables,** two more than the Performance design counted. With every existing Workforce domain now designed, that should be close to its final size. *Later the same day, the designs for two new domains proposed one more each: a [bargaining unit](labor-relations.md#bargaining-unit-new) and a [vetting request](personnel-vetting.md#the-foundation-vetting-request-new).*
 
 ## Separations, first round: everyone who leaves
 

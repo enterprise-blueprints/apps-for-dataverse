@@ -109,7 +109,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Asset Management | Could suggest an agency property management domain. |
 | IT Service Management | Could suggest an agency IT operations domain. |
 | Project Tracking | |
-| Personnel Security | Could suggest a personnel vetting domain, near Hiring and Personnel administration. |
+| Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
 | Event Management | |
 | Executive Coordination | Close to executive correspondence and tasking. |
 | Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |

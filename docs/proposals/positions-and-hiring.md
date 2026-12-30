@@ -109,4 +109,4 @@ Every decision is approved except 6, which is undecided. The columns still go to
 3. **Remove the candidate table,** and keep the person as a Contact. *Approved.* It follows the rule for people.
 4. **Call the record a certificate,** with "referral list" in its description. *Approved.* San Francisco, New Jersey and federal agencies all use certification for this step.
 5. **Rename the tables** without "HR", such as Hiring Vacancy and Hiring Application. *Approved.*
-6. **Decide where suitability lives.** Hiring's suitability decision overlaps with the Personnel Security module's adjudications and background investigations. *Undecided.* It's a question for the oversight round.
+6. **Decide where suitability lives.** Hiring's suitability decision overlaps with the Personnel Security module's adjudications and background investigations. *Undecided.* The [Personnel vetting design](personnel-vetting.md) recommends moving it there, with Hiring seeing only a status. That's waiting for the maintainer.

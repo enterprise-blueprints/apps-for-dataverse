@@ -20,6 +20,7 @@ A domain is **compared** when it has a crosswalk, and **designed** when a page s
 | | Personnel, Learning | Compared and [designed](proposals/personnel-and-learning.md) |
 | | Performance | [Designed](proposals/performance.md). No module, so there's no crosswalk. |
 | | Separations, Retirement | [Designed](proposals/separations-and-retirement.md). No modules, so there are no crosswalks. |
+| | Labor relations, Personnel vetting | New to the library, and [both](proposals/labor-relations.md) [designed](proposals/personnel-vetting.md), waiting for approval. Personnel Security holds vetting today. |
 | Financial | Budget, Acquisition, Contract administration | Not compared. Financial Management has tables for all three. |
 | | Grants | Not compared. No module. |
 | Public services | Contact center | Compared |
@@ -33,7 +34,7 @@ These come from scanning the library's records for all 21 domains, by name and f
 
 | Pattern | What it is | Where it shows up in the library | Question to settle |
 | --- | --- | --- | --- |
-| **Proposed action** | An official proposes something unfavorable, the person gets notice and time to answer, and someone else decides | Misconduct's disciplinary action, Performance's removal, Hiring's suitability decision and pass-over request, EEO's proposed dismissal, Contracts' disallowance | Misconduct's and Performance's are the same process, so they share an [adverse action](proposals/performance.md#adverse-action-moved-from-misconduct) in the Workforce foundation. Does Hiring's suitability decision fit it too? It's about an applicant, so that's a question for Personnel vetting. The other two are about a complaint and a cost, not a person's job. |
+| **Proposed action** | An official proposes something unfavorable, the person gets notice and time to answer, and someone else decides | Misconduct's disciplinary action, Performance's removal, Hiring's suitability decision and pass-over request, EEO's proposed dismissal, Contracts' disallowance | Misconduct's and Performance's are the same process, so they share an [adverse action](proposals/performance.md#adverse-action-moved-from-misconduct) in the Workforce foundation. A suitability refusal stays apart, in [Personnel vetting](proposals/personnel-vetting.md), because applicants and contractors get one too and HR staff mustn't see the reasons. |
 | **Decision by a group** | A board, panel or committee decides, and the record keeps who was there and why | The position management board, Hiring's selection review, Appeals' panels | Can Core's Formal Decision do this? Today it names one decision maker and one body, with no members. The Member Organizations module already manages boards, committees and their members, so it may be part of the answer. |
 | **Request with items** | One request covers several things, each with its own details | Position requests, purchase requests, awards for a group | Is this a rule for how to design requests? |
 | **Funds confirmed** | A budget analyst confirms that the money is there before a decision | Positions' funding check, hiring requests, purchase requests, training requests, awards, incentives | One funding check that every request can use, in Core or the Financial foundation? |
@@ -46,6 +47,8 @@ These come from scanning the library's records for all 21 domains, by name and f
 | **Reconsideration** | A person asks the same agency to look again, and someone else decides, before any outside appeal | A rating change, a denied step increase, a denied accommodation, a waiver of what's owed under a service agreement | Settled for Workforce: leave each where it is. Separations and Retirement have none, so sharing would save little. |
 | **Checklist from a standard list** | A case starts with a set of things to finish, each with an owner, and shows what's missing | Separations' clearance items, Retirement's application documents, Hiring's onboarding | One checklist feature, or a table in each module? |
 | **Review again each year** | An approval stands only if someone looks at it again by a date | Telework agreements, retention incentives, development plans | Is a next review date with an Action Item enough, or does each review need a record? |
+| **Rules held as data** | The steps, checks or deadlines differ by contract, state or level, so they're reference records rather than choices | Labor relations' grievance steps, Personnel vetting's standards, Performance's rating levels, Retirement's plans | Is there one shape for "a set of steps with days to finish" that the Process Automation feature could hold? |
+| **Status without the reasons** | One team needs to know the result, and mustn't see why | Hiring and Personnel vetting, Misconduct and grievances, supervisors and medical documents | A record in the layer below, holding only the status. Does the same work outside Workforce? |
 | **Who it applies to** | A rule or offer covers a group of people, and the system works out who's in it | Learning's requirements and paths, Performance's programs and standard elements, group incentives | Within Workforce, one [audience](proposals/performance.md#workforce-audience-moved-from-learnings-design) in the foundation. Do other areas need it? |
 
 ## Rules the designs suggest
@@ -72,9 +75,9 @@ So far the list of domains has grown from the bottom up: from the modules the or
 | --- | --- | --- |
 | Regulatory inspections and enforcement | The library's backlog, as considered | Nothing. Operational Excellence has inspections, but of the agency's own work. |
 | Criminal case processing, jury management, court financials | The rest of a state court's work | Nothing. They would use the Adjudication foundation. |
-| Personnel vetting and background investigations | The library's backlog, as considered | Personnel Security. It overlaps with Hiring's suitability decision. |
+| Personnel vetting and background investigations | The library's backlog, as considered | Personnel Security. The [design](proposals/personnel-vetting.md) moves Hiring's suitability decision there. |
 | Civil service exams and eligible lists | The [Positions and Hiring design](proposals/positions-and-hiring.md#state-and-local-hiring) | Nothing |
-| Grievances over pay, safety and working conditions | Left over when Dispute Resolution was removed | Nothing |
+| Grievances over pay, safety and working conditions | Left over when Dispute Resolution was removed | Nothing. The [Labor relations design](proposals/labor-relations.md) covers them. |
 | Benefits enrollment | A module without a domain | HR Benefits |
 | Time, attendance and travel | A module without a domain | Time, Travel & Expenses |
 | Agency property | A module without a domain | Asset Management |
@@ -100,7 +103,7 @@ The result should be one table of every domain, built, designed or missing, with
 
 The [full list of domains](domain-list.md) is settled. Next, take one business area at a time, comparing the domains that haven't been compared and then designing the area as a set. New domains have no library content to compare yet, so designing one starts with research for the library.
 
-1. **The rest of Workforce:** research and design Labor relations and Personnel vetting, which are new. The seven other HR domains are designed, and EEO and Misconduct have their first rounds built. It's the largest area, and most of the patterns above show up in it.
+1. **The rest of Workforce:** settle the [Labor relations](proposals/labor-relations.md) and [Personnel vetting](proposals/personnel-vetting.md) designs. The seven other HR domains are designed, and EEO and Misconduct have their first rounds built.
 2. **Regulatory:** Licensing, Permits and Inspections, with a Regulatory foundation. It's the biggest gap, and brings in state and local work.
 3. **Financial:** Budget, Acquisition, Contract administration and Grants, with the Financial foundation.
 4. **Oversight:** Audits with Investigations, the Oversight foundation, and Ethics.
