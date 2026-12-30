@@ -203,7 +203,7 @@ They can be combined. For example, Investigations could keep its own cascade, an
 
 ## Decisions
 
-Every decision is approved except 11 and 12, which are undecided. The columns still go to the maintainer for review before anything is built.
+Every decision is approved except 11 and 12, which are undecided. The [columns](oversight-audits-ethics-columns.md) were written on December 30, 2026, and wait for the maintainer's review. They suggest three more tables, and an answer to decision 12.
 
 1. **Add an Oversight File to the foundation,** as the one place shared records point to. *Approved.*
 2. **Hold 12 tables in the foundation.** *Approved.* Now 11, since Corrective Action [goes to Core](internal-controls.md#decisions). The first plan had five. This adds the file, corrective actions, interference, serious problem reports, peer reviews with their cases, and referrals.
