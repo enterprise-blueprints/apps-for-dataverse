@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Oversight design](oversight.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Access test](access-test.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved the first ten decisions the same day.** An eleventh, from writing the library's Ethics domain, waits. Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 31 tables and 431 columns.
+**Written December 30, 2026.** **The maintainer approved all eleven decisions the same day.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 32 tables and 446 columns, counting what [writing the library's Ethics domain](#what-writing-ethics-adds) added.
 
 ## In short
 
@@ -502,9 +502,12 @@ Records Management's Public Release publishes the final report.
 | Kept In Other System, R | Yes or no | Such as the federal system, Integrity. We only track the dates. |
 | Yearly Due Month, Yearly Due Day | Whole number | |
 | New Filer Days, Leaving Days | Whole number | Days to file after starting or leaving. Blank when none is due. |
+| Trade Notice Days, Longest Trade Days | Whole number | After the person hears of a trade, and after the trade. Whichever comes first. |
 | Longest Extension Days | Whole number | |
 | Review Days | Whole number | |
 | Question Reply Days | Whole number | |
+| Remedy Days | Whole number | |
+| Supervisor Reviews First, R | Yes or no | If no, the supervisor never sees the report |
 | Late Fee Grace Days | Whole number | |
 | Late Fee Amount, Daily Late Fee, Largest Late Fee | Money | |
 | Effective Start Date, R | Date | |
@@ -582,6 +585,7 @@ The filer types these in.
 | Lowest Value, Highest Value | Money | The ends of the range. The same number twice when it's exact. |
 | Debt Interest Rate | Decimal | |
 | Start Date, End Date | Date | |
+| Trade Date, Trade Notice Date | Date | They set when a trade report is due |
 | Does Business With Agency | Yes or no | |
 | Document | Lookup to Core's Document | Some states ask for the contract |
 
@@ -612,6 +616,8 @@ One thing a person agreed to do.
 | Disclosed Interest | Lookup | |
 | Conflict Remedy Type, R | New choice | Stay Out Of It, Sell, Resign From It, Waiver, Trust, Change Of Duties, Pay Back, Other |
 | Remedy Details, R | Long text | |
+| Filer Told Date | Date | The time limit starts here |
+| Filer Response | Long text | They get to answer before a remedy is set |
 | Agreed Date | Date | |
 | Due Date, R | Date | Three months later, for a federal employee |
 | Extended Due Date | Date | |
@@ -623,11 +629,25 @@ One thing a person agreed to do.
 | Document | Lookup to Core's Document | The proof |
 | Checked By, P | Lookup to User | |
 | Checked Date | Date | |
-| Conflict Remedy Status, R | New choice | Proposed, Agreed, Done, Overdue And Referred, No Longer Needed |
-| Referred To Account | Lookup to Account | |
-| Referred Date | Date | |
+| Conflict Remedy Status, R | New choice | Proposed, Agreed, Done, Overdue, No Longer Needed |
 
 **The remedy points to the recusal, and never the other way.** Core's Recusal gives no reason, so a supervisor can see it.
+
+### Ethics Referral
+
+**The ethics official owns it, and nobody else sees it unless they share it.** One suspected violation, sent to the office that can look into it. The filer can read everything under their report, so it isn't part of the report.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Person, R, P | Lookup to Contact | |
+| Disclosure Report | Lookup | |
+| Suspected Violation, R | Long text | |
+| Referred To Account, R | Lookup to Account | |
+| Referred By, R, P | Lookup to User | |
+| Referred Date, R | Date | |
+| Ethics Agency Told Date | Date | When it went to the Department of Justice |
+| Outcome | Long text | |
+| Closed Date | Date | |
 
 ### Outside Activity Request
 
@@ -722,7 +742,7 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 | Peer Review covers reviews of this office | Cover both directions | The law asks for both |
 | Records Request, Template Step, Report Statement, Filing Requirement, Report Question | Oversight Records Request, Engagement Template Step, Audit Report Statement, Disclosure Requirement, Disclosure Question | The short names could be taken for another module's |
 
-**The totals:** the foundation has 12 tables instead of 10, Audits still has 11, and Ethics has 8 instead of 7.
+**The totals:** the foundation has 12 tables instead of 10, Audits still has 11, and Ethics has 9 instead of 7.
 
 ## Library changes
 
@@ -746,11 +766,11 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 | Audits, Investigations | Check both against the 2022 rewrite of the office report |
 | Ethics, new | Start with these eight records when the domain is written |
 
-*Changed December 30, 2026:* the Ethics domain is written, and waits to be published. It has 24 records: these eight, the gift report and copy request from the design's second round, a referral, the recusal, and the shared records for fees, letters, tasks and so on. The recusal is shared with the state courts.
+*Changed December 30, 2026:* the Ethics domain is written and published. It has 24 records: these eight, the gift report and copy request from the design's second round, a referral, the recusal, and the shared records for fees, letters, tasks and so on. The recusal is shared with the state courts.
 
 ### What writing Ethics adds
 
-**None of this is approved yet.** The rules ask for these facts, and the columns above have no place for them.
+**All of it is approved,** and is in the tables above. The rules ask for these facts, and the first version had no place for them.
 
 | Table | Add | Why |
 | --- | --- | --- |
@@ -761,7 +781,7 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 | Conflict Remedy | Filer Told Date and Filer Response | The person must be [told, and get a chance to respond](https://www.law.cornell.edu/cfr/text/5/2634.605), before a remedy is set. The three months start on that date. |
 | Ethics Referral, new | Person, Disclosure Report, Suspected Violation, Referred To Account, Referred By, Referred Date, Ethics Agency Told Date, Outcome, Closed Date | Someone who never files, or files falsely, is [referred](https://www.law.cornell.edu/cfr/text/5/2634.701) with no remedy to hang it on. The filer can read everything under their report, so it can't be there. |
 
-**With that table, Conflict Remedy loses Referred To Account and Referred Date.** Its Overdue And Referred status becomes Overdue.
+**With that table, Conflict Remedy lost Referred To Account and Referred Date.** Its Overdue And Referred status became Overdue.
 
 **Two differences are on purpose:**
 
@@ -770,7 +790,7 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 
 ## Decisions
 
-Every decision is approved except 11, which is new.
+Every decision is approved.
 
 1. **Build the foundation's tables with these columns.** *Approved.*
 2. **Add Recommendation Response,** so each answer is kept. *Approved.*
@@ -782,7 +802,7 @@ Every decision is approved except 11, which is new.
 8. **Give each investigation or engagement one team,** shared with it and its file. *Approved.* This settles [decision 12](oversight.md#decisions) in the design.
 9. **Use the five longer names.** *Approved.*
 10. **Add the 28 new choices.** The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
-11. **Add eight columns and Ethics Referral,** [found while writing the library's Ethics domain](#what-writing-ethics-adds), and take two columns off Conflict Remedy. *Waiting for the maintainer.*
+11. **Add eight columns and Ethics Referral,** [found while writing the library's Ethics domain](#what-writing-ethics-adds), and take two columns off Conflict Remedy. *Approved.*
 
 ## What hasn't been checked
 

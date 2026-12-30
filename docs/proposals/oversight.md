@@ -169,7 +169,7 @@ They can be combined. For example, Investigations could keep its own cascade, an
 
 **Ethics is a new domain.** Its six steps are above. The people are the filer, the reviewing official, the ethics official, the supervisor, the human resources specialist and a member of the public. It leads into Learning for training, Investigations for a false report and Misconduct for discipline.
 
-*Changed December 30, 2026:* the Audits and Investigations changes below are written and published. The Ethics domain is written too, and waits to be published. It shares the recusal with the state courts. The domains that declare conflicts still don't check it.
+*Changed December 30, 2026:* the Audits and Investigations changes below are written and published. The Ethics domain is written and published too. It shares the recusal with the state courts. The domains that declare conflicts still don't check it.
 
 **Eight rules promised a record that wasn't there:**
 
