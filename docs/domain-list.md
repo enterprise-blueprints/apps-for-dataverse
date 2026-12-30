@@ -224,7 +224,7 @@ Checked December 29, 2026 against the tables in all 24 domain modules, plus Core
 | Personnel Security | Personnel vetting. It would move from `oversight/` to `workforce/`, beside Hiring. |
 | Operational Excellence | Emergency management and continuity, with its findings going to Internal controls |
 | HR Benefits | Benefits enrollment |
-| Time, Travel & Expenses | Splits into Time and attendance, and Travel and expenses |
+| Time, Travel & Expenses | Splits into Time and attendance, and Travel and expenses, as [proposed](proposals/time-and-travel.md) |
 | IT Service Management | Splits into System authorization, and IT services |
 | Project Tracking | Projects and portfolios, and a start for Capital projects |
 | Programs and Services | Still replaced by Public Benefits. Its participation tables may suit Service coordination better, so check before deleting them. |

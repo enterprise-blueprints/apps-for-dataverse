@@ -120,7 +120,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Shift Scheduling | Fits the contact center's agent schedules and forecasts. Not installed in the dev environments. |
 | Gamification | No domain. *Decided December 29, 2026:* keep it for now. |
 | HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. |
-| Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. *Decided December 29, 2026:* [Legal Matters](proposals/correspondence-and-legal-matters.md#time-charged-to-a-case) needs them too, so design time charged to a case once, with Time, attendance and travel. |
+| Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. *Decided December 29, 2026:* [Legal Matters](proposals/correspondence-and-legal-matters.md#time-charged-to-a-case) needs them too, so design time charged to a case once, with Time, attendance and travel. *Proposed December 30, 2026:* the [design](proposals/time-and-travel.md) puts hours in Core and splits the module in two. |
 | Process Automation | A Shared feature, not a domain module. |
 
 ## Portals
