@@ -173,7 +173,7 @@ The module goes in `administrative/`, next to Executive Coordination.
 11. **Warn when nobody has updated a goal** for two periods. That's how Metro's systems faded.
 12. **Keep deadlines and limits as data:** the due dates, Texas' 5 percent, and how many years a report shows.
 
-**The license question comes up again.** Many people would enter one number a quarter. The [Internal controls design](internal-controls.md#rules-to-build-in) needs to test an emailed form for the same reason, and one test would answer both.
+**The license question comes up again.** Many people would enter one number a quarter. The [Internal controls design](internal-controls.md#rules-to-build-in) needs to test an emailed form for the same reason, and one test would answer both. *Changed December 30, 2026:* [Staff Question](staff-without-a-license.md#one-shared-table-staff-question) answers this, once its test passes.
 
 ## What the module wouldn't do
 

@@ -78,7 +78,7 @@ The [Performance design](performance.md) moves Misconduct's appeal table to the 
 | Exit Survey | Why they left and whether they'd come back, **with no link to the separation** |
 | Survivor Claim | One survivor's claim to a deceased employee's pay |
 
-**Keeping the survey anonymous takes more than hiding a name.** Dataverse records who created each row and when. So a flow creates the row under a service account, and copies in only the organization, the kind of departure and a range for length of service. The separation records that a survey was offered, not whether it was answered. Reports leave out any group with fewer than five answers.
+**Keeping the survey anonymous takes more than hiding a name.** Dataverse records who created each row and when. So a flow creates the row under a service account, and copies in only the organization, the kind of departure and a range for length of service. The separation records that a survey was offered, not whether it was answered. *Changed December 30, 2026:* the survey is a [form with no sign-in](staff-without-a-license.md#what-id-recommend). Reports leave out any group with fewer than five answers.
 
 **The checklist needs a source.** The library builds it from the property and card records. Here those belong to Asset Management and Personnel Security, which Separations can't depend on. The first round builds it from a standard list by kind of departure, and each owner confirms their own item. *Changed December 29, 2026:* it also adds an item for each [Item Held](agency-property.md#how-the-clearance-list-learns-what-someone-holds) in Core.
 

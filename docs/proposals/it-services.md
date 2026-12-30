@@ -154,7 +154,7 @@ The module stays in `operations/it-service-management`.
 10. **The person who asked decides whether it's fixed.** Closing a request without asking hides the problem San Diego found.
 11. **An emergency change can skip the approval, not the record.** Review it within days.
 
-**The license question, a fifth time.** Every employee needs to ask for help, and most won't have a license to open the app. Three of the four requests want a page where staff can do that. Five designs now wait for the same test, so it should happen before any of them is built.
+**The license question, a fifth time.** Every employee needs to ask for help, and most won't have a license to open the app. Three of the four requests want a page where staff can do that. Five designs now wait for the same test, so it should happen before any of them is built. *Changed December 30, 2026:* a [form](staff-without-a-license.md#one-shared-table-staff-question) answers this, once its test passes. Seeing your own requests waits for a staff website.
 
 ## What the module wouldn't do
 

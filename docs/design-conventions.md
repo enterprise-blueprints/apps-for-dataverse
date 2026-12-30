@@ -61,6 +61,7 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | A result the agency wants, that work, risks or ratings point to | Core's [Goal](proposals/strategic-planning.md#core-one-new-table) |
 | Citing a law, or one of the agency's own policies | Core's [Legal Authority](proposals/policy-and-directives.md#core-one-list-of-rules-to-cite). A text box holds only the section. |
 | An event in which a person or property was harmed, or nearly was | Core's [Safety Incident](proposals/workplace-safety.md#core-one-record-for-what-happened) |
+| A short question for staff who have no license | Process Automation's [Staff Question](proposals/staff-without-a-license.md#one-shared-table-staff-question). Their own reports come in through a form. |
 | Accepting a risk, or an exception to a rule or policy, until a set date | Core's [Risk Acceptance](proposals/system-authorization.md#core-move-risk-acceptance-there) |
 | AI assistance (the suggestion) | None for now. Microsoft Agent 365 governs the agents; see the [proposal](proposals/records-management-and-ai-assistance.md). |
 | Records retention, records searches and holds, public release | Records Management, a Shared feature |
@@ -88,7 +89,7 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | A request for several things | Items from the start, if each can get its own answer |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
-The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance, Goal and Safety Incident tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
+The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance, Goal and Safety Incident tables, the wider Formal Decision, and Staff Question and the other changes to Process Automation that these need are approved in principle and not built.
 
 ### Choices
 

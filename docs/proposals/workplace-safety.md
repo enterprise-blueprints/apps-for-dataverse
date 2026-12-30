@@ -155,7 +155,7 @@ The module goes in `workforce/`.
 11. **Ask about modified work within days,** and ask again on a date.
 12. **Watch for a drop in reports.** It can mean people are safer, or that they've stopped telling you.
 
-**The license question again.** Anyone can get hurt or see a danger, so every employee needs a way in. This is the fourth design to need it, after Internal controls, Strategic planning and [Policy and directives](policy-and-directives.md#rules-to-build-in). A simple form with a code to scan may be enough to report, since it needs no reply.
+**The license question again.** Anyone can get hurt or see a danger, so every employee needs a way in. This is the fourth design to need it, after Internal controls, Strategic planning and [Policy and directives](policy-and-directives.md#rules-to-build-in). A simple form with a code to scan may be enough to report, since it needs no reply. *Changed December 30, 2026:* a [form](staff-without-a-license.md#one-shared-table-staff-question) answers this, once its test passes.
 
 ## What the module wouldn't do
 

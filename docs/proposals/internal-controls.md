@@ -187,7 +187,7 @@ Four of its 11 tables already go to Emergency Management. Here are the other sev
 11. **Block a clean yearly statement** while a serious weakness is open.
 12. **Keep the days as data:** 180 days for a federal decision, six months for a California plan.
 
-**The license question.** South Dakota asks 548 people two short questions a year. Each might need a paid license to open the app. Test whether an emailed form can do it before building round 3.
+**The license question.** South Dakota asks 548 people two short questions a year. Each might need a paid license to open the app. Test whether an emailed form can do it before building round 3. *Changed December 30, 2026:* [Staff Question](staff-without-a-license.md#one-shared-table-staff-question) answers this, once its test passes.
 
 ## What the module wouldn't do
 

@@ -154,7 +154,7 @@ The module goes in `administrative/`.
 11. **Give new employees the policies for their job,** and people who change jobs the ones they're missing.
 12. **Publish from the record,** so the website can't show an old copy.
 
-**The license question matters most here.** Every employee has to confirm, and most won't have a license to open the app. This is the third design that depends on testing an emailed form or a Teams message, after [Internal controls](internal-controls.md#rules-to-build-in) and [Strategic planning](strategic-planning.md#rules-to-build-in). Test it before building round 2.
+**The license question matters most here.** Every employee has to confirm, and most won't have a license to open the app. This is the third design that depends on testing an emailed form or a Teams message, after [Internal controls](internal-controls.md#rules-to-build-in) and [Strategic planning](strategic-planning.md#rules-to-build-in). Test it before building round 2. *Changed December 30, 2026:* [Staff Question](staff-without-a-license.md#one-shared-table-staff-question) answers this, once its test passes.
 
 ## What the module wouldn't do
 

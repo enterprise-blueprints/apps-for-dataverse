@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [Strategic planning](strategic-planning.md) · [Policy and directives](policy-and-directives.md) · [Workplace safety](workplace-safety.md) · [IT services](it-services.md) · [Shared patterns and build order](patterns-and-build-order.md)
 
-**Written December 30, 2026, for the backlog.** Nothing here is approved, built or tested. Five designs need something small from nearly everyone in an agency. Most of those people would have no license to open the apps. This page compares the ways to reach them, and plans a test.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built or tested. Five designs need something small from nearly everyone in an agency. Most of those people would have no license to open the apps. This page compares the ways to reach them, and plans a test.
 
 It isn't legal or purchasing advice. Prices are Microsoft's list prices for businesses. I found no government prices.
 
@@ -137,17 +137,17 @@ It needs a development environment, one Microsoft 365 account with no Power Apps
 - **Build Staff Question with the first module that needs it.** In today's order that's Internal Controls, step 12, in its third round.
 - **The staff website joins the portals.** IT services needs it most.
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Use emails and forms first,** and leave Teams cards for later. *Recommended.*
-2. **Tell agencies to put a Process license on these flows.** *Recommended.* Don't rely on the cases where Microsoft's two documents disagree.
-3. **Add Staff Question to Process Automation.** *Recommended.* The other choice is for each module to send its own.
-4. **Let each form create the module's record directly,** with no shared table for reports. *Recommended.*
-5. **Put the staff website with the portals,** not in the modules. *Recommended.*
-6. **Use a form for the exit survey.** *Recommended.*
-7. **Run the test before building any round that depends on it.** *Recommended.*
+1. **Use emails and forms first,** and leave Teams cards for later. *Approved.*
+2. **Tell agencies to put a Process license on these flows.** *Approved.* Don't rely on the cases where Microsoft's two documents disagree.
+3. **Add Staff Question to Process Automation.** *Approved.* The other choice is for each module to send its own.
+4. **Let each form create the module's record directly,** with no shared table for reports. *Approved.*
+5. **Put the staff website with the portals,** not in the modules. *Approved.*
+6. **Use a form for the exit survey.** *Approved.*
+7. **Run the test before building any round that depends on it.** *Approved.*
 
 ## What hasn't been checked
 
