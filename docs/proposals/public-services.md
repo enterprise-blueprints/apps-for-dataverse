@@ -89,7 +89,7 @@ It takes the place of the Workforce Appeal, which was designed and not built. Th
 
 ### Quality Review
 
-This was already planned for Core. Contact center, Benefit claims, Appeals and Audits all sample finished work, score it and record errors. It should hold **only samples of finished work**. A second person's check before a decision stands is a step in that case, and stays in its module. That settles the "[second look](../patterns.md#candidate-patterns)" question.
+This was already planned for Core. Contact center, Benefit claims, Appeals and Audits all sample finished work, score it and record errors. It should hold **only samples of finished work**. A second person's check before a decision stands is a step in that case, and stays in its module. That settles the "[second look](../patterns.md#candidate-patterns)" question. *Changed December 30, 2026:* each error gets [a row of its own](core-review.md#quality-review-needs-a-second-table).
 
 ## Two shared features
 

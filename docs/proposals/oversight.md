@@ -105,7 +105,7 @@ They can be combined. For example, Investigations could keep its own cascade, an
 | 1 | Report Statement | One fact in the draft, the work paper behind it, and whether an independent checker agreed |
 | 2 | Management Challenge | One of the agency's most serious problems this year |
 | 2 | Named Organization | A company named in a report, and its 30 days to reply |
-| 2 | Quality Review, Quality Deficiency | A check of the office's own work, and each thing to fix |
+| 2 | Quality Review, Quality Deficiency | A check of the office's own work, and each thing to fix *Changed December 30, 2026:* it's now [Audit Quality Check](core-review.md#three-names-clash), and each thing to fix is a Corrective Action in Core. |
 | 2 | Follow-up Report | What's still unresolved, sent to the agency head twice a year |
 
 **Reused, not rebuilt:** Core's Conflict Declaration for independence, Core's Credential Assignment for certifications, Learning for training hours, and [Records Management](../../features/records-management/DESIGN.md) for publishing, keeping and searching. Milestones are Action Items.

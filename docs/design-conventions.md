@@ -59,7 +59,7 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Conflicts of interest, quality review (samples of finished work only) | Core |
 | The appeal of a decision, whoever decides it | Core's [Decision Appeal](proposals/public-services.md#decision-appeal) |
 | Fixing what a review, audit, test or exercise found in this agency | Core's [Corrective Action](proposals/internal-controls.md#core-one-record-for-fixing-what-was-found). What an outside party has to fix stays in the module. |
-| A result the agency wants, that work, risks or ratings point to | Core's [Goal](proposals/strategic-planning.md#core-one-new-table) |
+| A result the agency wants, that work, risks or ratings point to | Core's [Strategic Goal](proposals/strategic-planning.md#core-one-new-table) |
 | Citing a law, or one of the agency's own policies | Core's [Legal Authority](proposals/policy-and-directives.md#core-one-list-of-rules-to-cite). A text box holds only the section. |
 | An event in which a person or property was harmed, or nearly was | Core's [Safety Incident](proposals/workplace-safety.md#core-one-record-for-what-happened) |
 | A short question for staff who have no license | Process Automation's [Staff Question](proposals/staff-without-a-license.md#one-shared-table-staff-question). Their own reports come in through a form. |
@@ -91,7 +91,16 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | Something an outside party has to do, such as a condition on a permit, a grant or a sentence | A table in the module: what's promised, by when or how often, the proof, who checked it, and what happened if it wasn't kept. Core's Corrective Action is only for what this agency has to fix. |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
-The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance, Goal and Safety Incident tables, the wider Formal Decision, and Staff Question and the other changes to Process Automation that these need are approved in principle and not built.
+The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance, Strategic Goal and Safety Incident tables, the wider Formal Decision, and Staff Question and the other changes to Process Automation that these need are approved in principle and not built.
+
+### New tables in Core
+
+The [Core review](proposals/core-review.md) set these rules, approved December 30, 2026:
+
+- **Choose who owns the table before creating it.** Dataverse can't change that later. The agency owns a list everyone reads. A user or team owns the rest. The review [sorts the approved tables](proposals/core-review.md#who-sees-what).
+- **Name an approval the same way each time:** Approval Status, Approved By, Approval Date and Approval Notes. A decision about someone outside the agency uses Decision Status and Decision Date.
+- **Give each role one lookup,** and use a lookup to Funding Source instead of text.
+- **Keep the title plain.** A lookup shows a record's name even to someone who can't open it.
 
 ### Choices
 
@@ -139,7 +148,7 @@ When a library domain describes a person entity, its crosswalk maps it to Contac
 Each module ships security roles for the jobs its app serves. They're a starting point: an agency can copy one and change it to fit how its people work. [Building and changing modules](building.md#security-roles-and-access) explains how to make them.
 
 - **Names:** `<Module> - <Job>`, such as "Investigations - Special Agent". Core's roles start with "Core -".
-- **Each solution ships its own roles,** with privileges only on its own tables. No solution changes another solution's role, because the change would take over that role's layer when it's installed.
+- **Each solution ships its own roles,** with privileges on its own tables, and on tables in the layers below when the job needs them. No solution changes another solution's role, because the change would take over that role's layer when it's installed.
 - **Roles add up.** A user holds Dataverse's Basic User, then Core - User, then one or more module roles. Dataverse grants the widest access any of them gives, so a module role doesn't repeat what Core - User already grants.
 - **Staff work at User depth.** A role for the people doing the work lets them create records and work on the ones they own. They see more through sharing and access teams, not through a wider depth.
 - **Supervisors work at Business Unit depth,** and hold Delete, Assign and Share. No role gives Organization depth on case or work records. Contacts and accounts are the exception, because they're the agency's shared directory of people and organizations.

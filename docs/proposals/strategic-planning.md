@@ -98,6 +98,8 @@ People: the agency head, the planning or performance officer, the goal's leader,
 
 ### Core: one new table
 
+*Changed December 30, 2026:* its name is now [Strategic Goal](core-review.md#three-names-clash), because Dataverse has a table called Goal.
+
 **Goal holds:**
 
 - the goal in a few words, and a fuller statement

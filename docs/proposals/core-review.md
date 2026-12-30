@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Shared patterns and build order](patterns-and-build-order.md) · [The remaining domains](remaining-domains.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. The designs each added to Core one at a time. This puts all of it in one list, to catch overlaps before the first table is built.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. The designs each added to Core one at a time. This puts all of it in one list, to catch overlaps before the first table is built.
 
 ## In short
 
@@ -123,17 +123,19 @@ One piece of work can have several errors, and the library sends each one that a
 
 ## Decisions
 
-1. **Keep the 22 approved tables in Core,** and don't split it. *Recommended.*
-2. **Link users to contacts in step 1,** and build Emergency in step 4. *Recommended.*
-3. **Rename Goal to Strategic Goal and Site to Subject Site.** *Recommended.*
-4. **Rename Audits' Quality Review to Audit Quality Check,** and use Corrective Action for its deficiencies. *Recommended.*
-5. **Add a Quality Review Error table.** *Recommended.*
-6. **Remove Discussion Item, Personal Information and Personal Information Type.** *Recommended.*
-7. **Set ownership and access in three groups,** as above. *Recommended.*
-8. **Let a role cover tables in the layers below its own.** *Recommended.*
-9. **Stop everyone from reading every agreement.** *Recommended.*
-10. **Use the five rules** for each new Core table, and add them to the conventions. *Recommended.*
-11. **Review all the columns at once, before step 1.** *Recommended.*
+The maintainer agreed to all 11 as recommended on December 30, 2026, and asked for a closer look at the general rule for people.
+
+1. **Keep the 22 approved tables in Core,** and don't split it. *Approved.*
+2. **Link users to contacts in step 1,** and build Emergency in step 4. *Approved.*
+3. **Rename Goal to Strategic Goal and Site to Subject Site.** *Approved.*
+4. **Rename Audits' Quality Review to Audit Quality Check,** and use Corrective Action for its deficiencies. *Approved.*
+5. **Add a Quality Review Error table.** *Approved.*
+6. **Remove Discussion Item, Personal Information and Personal Information Type.** *Approved.*
+7. **Set ownership and access in three groups,** as above. *Approved.*
+8. **Let a role cover tables in the layers below its own.** *Approved.*
+9. **Stop everyone from reading every agreement.** *Approved.*
+10. **Use the five rules** for each new Core table, and add them to the conventions. *Approved.*
+11. **Review all the columns at once, before step 1.** *Approved.*
 
 **One older question comes back.** The [time zone setting](time-zone-setting.md) is on hold. Step 2 counts working days, and without it a flow that runs in the evening can start from the wrong day. It's worth deciding before then.
 

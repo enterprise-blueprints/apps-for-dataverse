@@ -16,6 +16,8 @@
 
 ### Sites: move to Core
 
+*Changed December 30, 2026:* its name is now [Subject Site](core-review.md#three-names-clash), because Power Pages has a table called Site.
+
 **Site** is one place that isn't necessarily the agency's: its address, parcel number, map point, use, and the larger parcel it came from. **Site Party** says who owns, runs or works on it, and from when to when.
 
 | Who needs it | What for |
