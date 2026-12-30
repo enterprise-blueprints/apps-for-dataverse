@@ -166,7 +166,7 @@ It goes in `safety/`, next to Emergency Management, and needs the Financial foun
 3. **Take insurance off first.** A project can't close while an expected payment is still open.
 4. **Warn before a deadline.** The number of days and months are data.
 
-**A project is its own table here.** Capital projects comes in the next group, and it may show that the two should share one.
+**A project is its own table here.** It points to Core's Organization Initiative, [as a capital project does](places-and-public-comment.md#a-project-cores-organization-initiative), so costs for both add up.
 
 ### Helping people: two more tables in Public Benefits
 

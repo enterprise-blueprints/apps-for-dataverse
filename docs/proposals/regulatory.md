@@ -115,7 +115,7 @@
 
 ## The Regulatory foundation
 
-**A domain module can't see another domain module's records.** So whatever two of the three need has to sit below them. That puts 17 tables in the foundation, the same number as Workforce. (It was 18 until the appeal moved to Core.) *Changed December 30, 2026:* it's 19 with public notices and comments, and [where the regulated site lives](remaining-domains.md#a-site) is open again.
+**A domain module can't see another domain module's records.** So whatever two of the three need has to sit below them. That puts 17 tables in the foundation, the same number as Workforce. (It was 18 until the appeal moved to Core.) *Changed December 30, 2026:* it's 15. The site and its parties [move to Core](places-and-public-comment.md#sites-move-to-core), and public notices and comments are [a shared feature](places-and-public-comment.md#public-notice-and-comments-a-shared-feature).
 
 People are Contacts and businesses are Accounts, as everywhere else, so there's no "regulated party" table.
 
@@ -123,8 +123,8 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 
 | Record | What it holds |
 | --- | --- |
-| Regulated Site | A place or parcel: its address, parcel number, use, and the larger parcel it was split from. It's separate from Core's Location, which describes the agency's own places. |
-| Site Party | Who owns, runs or works on a site, and from when to when. A repeat violation depends on who was in charge at the time. |
+| Regulated Site | A place or parcel: its address, parcel number, use, and the larger parcel it was split from. It's separate from Core's Location, which describes the agency's own places. *Changed December 30, 2026:* it's Core's [Site](places-and-public-comment.md#sites-move-to-core). |
+| Site Party | Who owns, runs or works on a site, and from when to when. A repeat violation depends on who was in charge at the time. *Changed December 30, 2026:* it's in Core too. |
 
 ### Asking and granting
 
@@ -136,7 +136,7 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 | Application Requirement | One needed item on one application, with its status, the proof and who checked it |
 | Application Pause | One stop of the clock, with the reason, the start and the end |
 | Authorization | What was granted: its number, holder, site, status and dates |
-| Authorization Condition | One term the holder must meet, whether it came from the approval or from discipline |
+| Authorization Condition | One term the holder must meet, whether it came from the approval or from discipline *Changed December 30, 2026:* it gains [four columns](places-and-public-comment.md#the-regulatory-foundation-does-most-of-it) for zoning. |
 | Regulatory Hold | A stop on issuing or renewing, on a person, a site or an authorization. It says who to call, and not why. |
 
 ### Checking and enforcing
@@ -170,8 +170,8 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 | 1 | Plan Submission | One round of plans, with its version and date |
 | 1 | Plan Review | One reviewer's or department's part of a round, whether it waits for another, and the result |
 | 1 | Plan Review Comment | One comment, the applicant's answer, and whether it's settled |
-| 2 | Public Notice | How and when the public was told, and until when they can comment. *Changed December 30, 2026:* it goes in the [foundation](remaining-domains.md#public-notice-and-comments), with the comments, because rulemaking, zoning and environmental review need both. |
-| 2 | Permit Comment | One comment from the public, and the agency's answer. *Changed December 30, 2026:* it goes in the foundation too, and needs a name that isn't about permits. |
+| 2 | Public Notice | How and when the public was told, and until when they can comment. *Changed December 30, 2026:* it's in [a shared feature](places-and-public-comment.md#public-notice-and-comments-a-shared-feature), with the comments, because rulemaking, zoning and environmental review need both. |
+| 2 | Permit Comment | One comment from the public, and the agency's answer. *Changed December 30, 2026:* it's Public Comment, in the same feature. |
 | 2 | Monitoring Report | What the holder of an operating permit measured and sent in, and whether it broke a limit |
 
 ### Inspections: second
@@ -190,13 +190,13 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 | 1 | License Qualification | One exam, degree, course or period of supervised work, and who confirmed it |
 | 1 | License Relationship | Ties a person's license to a business, a supervisor or a school, with dates |
 | 1 | Outside License | A license from another state, its standing, and any discipline there |
-| 1 | Financial Assurance | A bond, insurance policy or deposit, its amount and when it ends |
+| 1 | Financial Assurance | A bond, insurance policy or deposit, its amount and when it ends *Changed December 30, 2026:* it [moves to Core](places-and-public-comment.md#bonds-and-insurance-one-table-in-core). |
 | 2 | Education Audit | One renewal picked for a check of its courses, and the result |
 | 2 | Monitoring Check | One check that a disciplined licensee is keeping to an order |
 
 **Why this order.** Permits has the clearest evidence, with requirements from three local governments, and it uses the most of the foundation. Inspections adds enforcement. Licensing then needs the least that's new, but it has the most rules for each type.
 
-**The foundation can be built in two parts.** Permits needs the first two groups, plus the inspection, its results, the checklist and the violation. The complaint, the enforcement case, the sanction and the appeal can wait for Inspections. That's 14 tables, then four. *Changed December 29, 2026:* with the appeal in Core, it's 14, then three.
+**The foundation can be built in two parts.** Permits needs the first two groups, plus the inspection, its results, the checklist and the violation. The complaint, the enforcement case, the sanction and the appeal can wait for Inspections. That's 14 tables, then four. *Changed December 29, 2026:* with the appeal in Core, it's 14, then three. *Changed December 30, 2026:* with the site and its parties in Core too, it's 12, then three.
 
 ## Rules to build in
 
@@ -235,7 +235,7 @@ Every decision is approved, and 9 was settled by the Public services design. The
 
 1. **Build one Regulatory foundation that holds applications, authorizations, inspections and enforcement.** *Approved.* The alternative is a thin foundation with only sites and violations, but then Licensing and Permits would each carry their own copy of the application.
 2. **Use one Authorization record for licenses and permits.** *Approved.* The two stay separate domains and modules.
-3. **Give regulated sites their own table,** apart from Core's Location. *Approved.* Thousands of restaurants would swamp the agency's own list of places.
+3. **Give regulated sites their own table,** apart from Core's Location. *Approved.* It's now Core's [Site](places-and-public-comment.md#sites-move-to-core). Thousands of restaurants would swamp the agency's own list of places.
 4. **Use one Enforcement Case for fines and for discipline.** *Approved.*
 5. **Keep deadlines, pauses and the cost of being late as data on the type.** *Approved.*
 6. **Leave Core's credentials as they are,** and don't connect them to authorizations yet. *Approved.*

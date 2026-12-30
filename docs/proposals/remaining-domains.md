@@ -213,7 +213,7 @@ The order follows the [build order](patterns-and-build-order.md#a-build-order), 
 | --- | --- | --- | --- | --- |
 | 1, [done](time-and-travel.md) | Time and attendance, Travel and expenses | Court financials | Hours worked, and money owed to someone else | Step 2, Fees and Debts, for the check. Step 4, the Oversight foundation, for the rest. |
 | 2, [done](money-in-and-out.md) | Grants received, Interagency agreements, Disaster assistance | Victim services, for its payments | Payments out, outside money, agreements | Step 5, the Financial foundation |
-| 3 | Rulemaking, Planning and zoning, Real property, Capital projects | Environmental review, Public land leases, 311 | Sites, public notice and comments, projects | Step 6, the Regulatory foundation |
+| 3, [done](places-and-public-comment.md) | Rulemaking, Planning and zoning, Real property, Capital projects | Environmental review, Public land leases, 311 | Sites, public notice and comments, projects | Step 6, the Regulatory foundation |
 | 4 | Service coordination, Adult protective services, Employment services, Housing | Victim services again, for its service plan | The service plan, and a Human services foundation | Nothing yet. Step 8, Public Benefits, should know where the household lands. |
 
 **Building doesn't have to wait for all four.** Once Court financials is checked, Fees and Debts and Public Records can go ahead.
@@ -340,11 +340,11 @@ The maintainer agreed to all 11 as recommended on December 30, 2026.
 1. **Check Fees and Debts against Court financials** before its columns come for review, and add who a debt is owed to and one payment across several debts. *Approved.*
 2. **Make the same change in the library's** debt and account entry afterward. *Approved.*
 3. **Design hours worked once, with Time and attendance,** and take Time Charge out of the Oversight foundation until then. *Approved.*
-4. **Move Public Notice and the public's comments from Permits to the Regulatory foundation.** *Approved.*
-5. **Reopen where a regulated site lives,** and settle it with Planning and zoning and Real property. *Approved.*
+4. **Move Public Notice and the public's comments from Permits to the Regulatory foundation.** *Approved, then changed the same day:* they're [a shared feature](places-and-public-comment.md#public-notice-and-comments-a-shared-feature).
+5. **Reopen where a regulated site lives,** and settle it with Planning and zoning and Real property. *Approved.* Settled: it's [in Core](places-and-public-comment.md#sites-move-to-core).
 6. **Design payments out as one record,** with group 2. *Approved.*
 7. **Plan on a Human services foundation,** and decide what it holds with group 4. *Approved.*
-8. **Don't share a household, a reservation, a bond or a report owed** for now, and write the outside party's commitment into the design conventions as a shape. *Approved.*
+8. **Don't share a household, a reservation, a bond or a report owed** for now, and write the outside party's commitment into the design conventions as a shape. *Approved.* A bond has since [moved to Core](places-and-public-comment.md#bonds-and-insurance-one-table-in-core).
 9. **Design 13 domains, check five and leave 18,** in the four groups above. *Approved.*
 10. **Fold Claims against the government into Legal Matters,** so the list has 54 domains to add. *Approved.*
 11. **Choose one set of names for approvals,** and add it to the design conventions. *Approved.* I'd propose the names separately, after checking which choice each column uses.

@@ -70,7 +70,7 @@ The library already says that the federal purchasing rules are being rewritten. 
 | Eligibility Check | New | One look at whether a company or grantee is registered, or barred from awards: when, where and the result. All three award modules do this, and it goes out of date. |
 | Signing Authority | New | Who can sign what, up to how much, and until when. It's a federal contracting officer's warrant, or a city manager's limit. |
 
-*Changed December 30, 2026:* [Award Received and Reimbursement Claim](money-in-and-out.md#two-tables-in-the-financial-foundation) join them, which makes 10 tables. A payment to anyone is Core's [Disbursement](money-in-and-out.md#core-money-going-out).
+*Changed December 30, 2026:* [Award Received and Reimbursement Claim](money-in-and-out.md#two-tables-in-the-financial-foundation) join them, which makes 10 tables. [Contract Modification and Invoice](places-and-public-comment.md#the-module-2) make it 12. A payment to anyone is Core's [Disbursement](money-in-and-out.md#core-money-going-out).
 
 The table above has eight, and there's one more in the second round: a **Contractor Rating** that shares the final result of an evaluation, so Acquisition can read it without seeing the comments behind it.
 
@@ -88,8 +88,8 @@ The table above has eight, and there's one more in the second round: a **Contrac
 | 1 | Performance Standard, Performance Check | What good work means, and each check against it |
 | 1 | Performance Issue, Issue Step | A problem, and each stage of fixing it with its own date and letter |
 | 1 | Contract Deliverable, Contract Milestone | Kept |
-| 1 | Invoice | Payment, reworked: received, due, approved, or returned with a reason. The payment itself is a posting. |
-| 1 | Contract Modification | Contract Amendment, with who asked, the contractor's signature and the funding confirmation |
+| 1 | Invoice | Payment, reworked: received, due, approved, or returned with a reason. The payment itself is a posting. *Changed December 30, 2026:* it [moves to the foundation](places-and-public-comment.md#the-module-2), because capital projects need it. |
+| 1 | Contract Modification | Contract Amendment, with who asked, the contractor's signature and the funding confirmation *Changed December 30, 2026:* it moves to the foundation too. |
 | 1 | Contract Option | The decision to extend, and the date by which the contractor must be told |
 | 2 | Closeout Item | One thing to finish before the contract closes. *Changed December 29, 2026:* it's dropped. Closeout uses [tasks from a standard list](patterns-and-build-order.md#checklists). |
 | 2 | Performance Evaluation | Ratings, the contractor's comments and the review of a disagreement |

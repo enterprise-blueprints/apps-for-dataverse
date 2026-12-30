@@ -114,6 +114,8 @@ The [test for a foundation](patterns-and-build-order.md#how-i-decided) is two mo
 
 **Asset needs a few more columns:** how critical it is, when the warranty ends, its latest meter reading, when it's due for replacement, the cost to replace it, and since when it's been out of service.
 
+*Changed December 30, 2026:* [Real Property](places-and-public-comment.md#the-records) joins them, which makes 13.
+
 **That settles the four tables that were waiting.** All four become part of the foundation, and none stays in Asset Management.
 
 **A work order needs an asset or a place, not both.** A leaking roof has a place and no asset. Core's Location already nests, so a room can sit in a building. Real property can add more about buildings later.

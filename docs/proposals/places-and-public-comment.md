@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [The remaining domains](remaining-domains.md) · [Regulatory](regulatory.md) · [Boards](boards-and-commissions.md) · [Financial](financial.md) · [Money in and out](money-in-and-out.md) · [Agency property](agency-property.md) · [Facilities maintenance and Fleet](facilities-maintenance-and-fleet.md) · [Shared patterns and build order](patterns-and-build-order.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the maintainer to review.** Nothing here is approved or built. This is the third of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It also settles where a site lives, where public comments live, and what stands for a project.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. This is the third of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It also settles where a site lives, where public comments live, and what stands for a project.
 
 ## In short
 
@@ -220,17 +220,19 @@ It needs the Property and Financial foundations.
 
 ## Decisions
 
-1. **Move Site and Site Party to Core.** *Recommended.*
-2. **Make public notice and comments a shared feature** of four tables, instead of part of the Regulatory foundation. *Recommended.* It changes a decision approved today.
-3. **Hold a hearing only when every required notice has its proof.** *Recommended.*
-4. **Put Financial Assurance in Core.** *Recommended.* It also changes a decision approved today.
-5. **Use Core's Organization Initiative as the shared project.** *Recommended.*
-6. **Add a Rulemaking module** of five tables, in a new `regulatory/` folder with the other Regulatory modules. *Recommended.*
-7. **Add a Planning and Zoning module** of five tables, and four columns to Authorization Condition. *Recommended.*
-8. **Add Real Property to the Property foundation, and a module of six tables.** Leases stay in Core's Agreement, and public land leases come later. *Recommended.*
-9. **Add a Capital Projects module** of seven tables. *Recommended.*
-10. **Never overwrite an estimate.** *Recommended.*
-11. **Move Contract Modification and Invoice to the Financial foundation.** *Recommended.*
+The maintainer agreed to all 11 as recommended on December 30, 2026.
+
+1. **Move Site and Site Party to Core.** *Approved.*
+2. **Make public notice and comments a shared feature** of four tables, instead of part of the Regulatory foundation. *Approved.* It changes a decision approved today.
+3. **Hold a hearing only when every required notice has its proof.** *Approved.*
+4. **Put Financial Assurance in Core.** *Approved.* It also changes a decision approved today.
+5. **Use Core's Organization Initiative as the shared project.** *Approved.*
+6. **Add a Rulemaking module** of five tables, in a new `regulatory/` folder with the other Regulatory modules. *Approved.*
+7. **Add a Planning and Zoning module** of five tables, and four columns to Authorization Condition. *Approved.*
+8. **Add Real Property to the Property foundation, and a module of six tables.** Leases stay in Core's Agreement, and public land leases come later. *Approved.*
+9. **Add a Capital Projects module** of seven tables. *Approved.*
+10. **Never overwrite an estimate.** *Approved.*
+11. **Move Contract Modification and Invoice to the Financial foundation.** *Approved.*
 
 ## What hasn't been checked
 
