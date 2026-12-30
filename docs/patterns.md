@@ -21,7 +21,7 @@ A domain is **compared** when it has a crosswalk, and **designed** when a page s
 | | Performance | [Designed](proposals/performance.md). No module, so there's no crosswalk. |
 | | Separations, Retirement | [Designed](proposals/separations-and-retirement.md). No modules, so there are no crosswalks. |
 | | Labor relations, Personnel vetting | New to the library, and [both](proposals/labor-relations.md) [designed](proposals/personnel-vetting.md). Personnel Security holds vetting today. |
-| Regulatory | Licensing, Permits, Inspections | New to the library, and [designed together](proposals/regulatory.md) with a foundation, waiting for approval. No modules. |
+| Regulatory | Licensing, Permits, Inspections | New to the library, and [designed together](proposals/regulatory.md) with a foundation. No modules. |
 | Financial | Budget, Acquisition, Contract administration | Not compared. Financial Management has tables for all three. |
 | | Grants | Not compared. No module. |
 | Public services | Contact center | Compared |
@@ -105,7 +105,7 @@ The result should be one table of every domain, built, designed or missing, with
 The [full list of domains](domain-list.md) is settled. Next, take one business area at a time, comparing the domains that haven't been compared and then designing the area as a set. New domains have no library content to compare yet, so designing one starts with research for the library.
 
 1. *Done:* **the rest of Workforce.** All nine HR domains without a first round are designed, including the new [Labor relations](proposals/labor-relations.md) and [Personnel vetting](proposals/personnel-vetting.md), and EEO and Misconduct have their first rounds built.
-2. **Regulatory:** Licensing, Permits and Inspections are [designed](proposals/regulatory.md) with a Regulatory foundation, and wait for the maintainer. Rulemaking, priority 2, comes later.
+2. *Done:* **Regulatory.** Licensing, Permits and Inspections are [designed](proposals/regulatory.md) with a Regulatory foundation. Rulemaking, priority 2, comes later.
 3. **Financial:** Budget, Acquisition, Contract administration and Grants, with the Financial foundation.
 4. **Oversight:** Audits with Investigations, the Oversight foundation, and Ethics.
 5. **Public services:** Contact center, Benefit claims, Public records and Civil rights, with the shared Public Contact feature.
