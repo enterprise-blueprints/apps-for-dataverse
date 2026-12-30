@@ -726,6 +726,15 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 
 ## Library changes
 
+*Changed December 30, 2026:* the Audits and Investigations changes are written, and not published yet. The two share 11 records. Ethics is still to write.
+
+**Writing them turned up two things for these columns,** and neither is approved yet:
+
+| Table | Change | Why |
+| --- | --- | --- |
+| Recommendation Response | Add "Comment On The Draft" to Recommendation Response Type | The agency agrees or disagrees with each recommendation before the final report. The five values all come after it. |
+| Oversight Referral | Leave Oversight File blank when an investigation sends one | The audit side can open the referral, so a link to the file would tell it that a case exists. |
+
 | Domain | Change |
 | --- | --- |
 | Audits | Add the seven records and other changes in the [approved design](oversight.md#library-changes) |

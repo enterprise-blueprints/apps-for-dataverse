@@ -117,12 +117,12 @@
         "sentAt": "appbase_noticedate"
       }
     },
-    "Records request": {
+    "Oversight records request": {
       "tables": [
         "appbase_investigationrecordsrequest"
       ],
       "fields": {
-        "refused": "appbase_requeststatus",
+        "items": "appbase_recordsrequested",
         "reportedToHeadAt": "appbase_reportedtoagencyheaddate"
       }
     },
@@ -168,7 +168,6 @@
     },
     "Agency action": {
       "tables": [
-        "appbase_investigationrecommendation",
         "appbase_investigationcorrectiveaction"
       ]
     },
@@ -191,22 +190,18 @@
       ],
       "fields": {
         "problem": "appbase_description",
-        "sentToHeadAt": "appbase_senttoagencyheaddate"
+        "sentToHeadAt": "appbase_senttoagencyheaddate",
+        "sendBy": "appbase_congressduedate"
       }
     },
-    "Semiannual report": {
+    "Office report": {
       "tables": [
         "appbase_investigationsemiannualreport"
       ],
       "fields": {
-        "dojReferrals": "appbase_justicereferrals",
-        "stateReferrals": "appbase_stateandlocalreferrals",
-        "seniorCases": "appbase_senioremployeecasessubstantiated",
-        "undisclosedSeniorCases": "appbase_senioremployeecasesnotdisclosed",
-        "retaliationConsequences": "appbase_retaliationaccountability",
-        "sentToHeadAt": "appbase_senttoagencyheaddate",
-        "accessReports": "appbase_recordsrefusalsreported",
-        "seriousReports": "appbase_seriousproblemreports"
+        "retaliationOutcomes": "appbase_retaliationaccountability",
+        "dueToHeadAt": "appbase_agencyheadduedate",
+        "sentToHeadAt": "appbase_senttoagencyheaddate"
       }
     },
     "Interference with the office": {
@@ -220,11 +215,12 @@
     },
     "Peer review": {
       "tables": [
-        "appbase_investigationpeerreview",
-        "appbase_investigationpeerreviewcase"
+        "appbase_investigationpeerreview"
       ],
       "fields": {
-        "sampledCases": "appbase_casessampled"
+        "otherOffice": "appbase_reviewingoffice",
+        "closedFiles": "appbase_casesclosed",
+        "sampledFiles": "appbase_casessampled"
       }
     },
     "Retention": {
@@ -246,6 +242,60 @@
       }
     },
     "Review request": {
+      "tables": []
+    },
+    "Peer review case": {
+      "tables": [
+        "appbase_investigationpeerreviewcase"
+      ]
+    },
+    "Recommendation": {
+      "tables": [
+        "appbase_investigationrecommendation"
+      ],
+      "fields": {
+        "text": "appbase_recommendedaction",
+        "addressee": "appbase_recommendedto",
+        "issuedAt": "appbase_recommendationdate",
+        "status": "appbase_implementationstatus",
+        "decision": "appbase_recommendationstatus",
+        "decidedAt": "appbase_responsedate"
+      }
+    },
+    "Recommendation response": {
+      "tables": []
+    },
+    "Recovery": {
+      "tables": [
+        "appbase_investigationrecoveryrecord"
+      ],
+      "fields": {
+        "debtor": "appbase_recoveredfromperson",
+        "kind": "appbase_recoverytype"
+      }
+    },
+    "Corrective action": {
+      "tables": [
+        "appbase_investigationcorrectiveaction"
+      ],
+      "fields": {
+        "plan": "appbase_implementationplan",
+        "ownerId": "appbase_assignedto",
+        "office": "appbase_assignedorganizationunit",
+        "completedAt": "appbase_completiondate",
+        "checkedBy": "appbase_verifiedby",
+        "checkedAt": "appbase_verificationdate",
+        "checkResult": "appbase_verificationnotes",
+        "problem": "appbase_description"
+      }
+    },
+    "Oversight referral": {
+      "tables": []
+    },
+    "Office report figure": {
+      "tables": []
+    },
+    "Required report": {
       "tables": []
     }
   }
