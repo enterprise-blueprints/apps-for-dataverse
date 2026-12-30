@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** Nothing here is approved or built. Both domains are new to the library. The apps have the Executive Coordination module for the first and nothing for the second. This page covers what the rules say, what goes wrong, what the library should cover and what each module would hold.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. Both domains are new to the library. The apps have the Executive Coordination module for the first and nothing for the second. This page covers what the rules say, what goes wrong, what the library should cover and what each module would hold.
 
 - **Executive correspondence and tasking** gets a letter or an assignment to the right office, and gets a cleared, signed answer out on time.
 - **Legal matters** is the file the agency's own lawyers keep: advice, claims, lawsuits, subpoenas and settlements.
@@ -229,20 +229,22 @@ Santa Clara and King County want attorneys' hours by matter. The library already
 | Add a shared review record, and use it in Acquisition and Civil rights | Each has its own legal review |
 | Add a hold notice beside the records hold already proposed | A hold has to reach people |
 
-## Decisions to make before building
+## Decisions
 
-1. **Put Review Request in Core** for any office's review of another's work. *Recommended.*
-2. **Rework Executive Coordination as Correspondence and Tasking.** *Recommended.*
-3. **Use one record for letters, assignments and packages,** with a type. *Recommended.*
-4. **Drop the decision log, dependencies and risk links.** *Recommended.*
-5. **Build Legal Matters as a new module, in three rounds.** *Recommended.*
-6. **Use one matter record for advice and lawsuits.** *Recommended.*
-7. **Let it serve one agency or a whole government's lawyers.** *Recommended.*
-8. **Show a matter only to its team.** *Recommended.*
-9. **Hold settlement approval levels as data,** and block payment without approval and a release. *Recommended.*
-10. **Add Hold Notice to Records Management.** *Recommended.*
-11. **Design time charged to a case once,** with Time, attendance and travel. *Recommended.*
-12. **Add both modules as step 9 of the build order.** *Recommended.*
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
+
+1. **Put Review Request in Core** for any office's review of another's work. *Approved.*
+2. **Rework Executive Coordination as Correspondence and Tasking.** *Approved.*
+3. **Use one record for letters, assignments and packages,** with a type. *Approved.*
+4. **Drop the decision log, dependencies and risk links.** *Approved.*
+5. **Build Legal Matters as a new module, in three rounds.** *Approved.*
+6. **Use one matter record for advice and lawsuits.** *Approved.*
+7. **Let it serve one agency or a whole government's lawyers.** *Approved.*
+8. **Show a matter only to its team.** *Approved.*
+9. **Hold settlement approval levels as data,** and block payment without approval and a release. *Approved.*
+10. **Add Hold Notice to Records Management.** *Approved.*
+11. **Design time charged to a case once,** with Time, attendance and travel. *Approved.*
+12. **Add both modules as step 9 of the build order.** *Approved.*
 
 ## What hasn't been checked
 

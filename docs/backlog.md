@@ -111,7 +111,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Project Tracking | |
 | Personnel Security | Personnel vetting. The [design](proposals/personnel-vetting.md) says what the domain should cover and how the module should change. The module has no security roles yet. |
 | Event Management | |
-| Executive Coordination | Executive correspondence and tasking. The [design](proposals/correspondence-and-legal-matters.md) proposes reworking it to handle letters, clearance and signatures as well as assignments. |
+| Executive Coordination | Executive correspondence and tasking. *Decided:* reworked as Correspondence and Tasking, to handle letters, clearance and signatures as well as assignments. The [design](proposals/correspondence-and-legal-matters.md) is approved and not built. |
 | Programs and Services | *Decided:* replaced by Public Benefits, and retired once that module is built. It was a generic framework for any program, so it fit no domain well. Its Program table moved to the main Core in Core 1.3.0.0. |
 | Operational Excellence | Its inspections, findings and improvement work could suggest a readiness or continuous improvement domain. Its findings and recommendations suit Internal controls, the agency's side of an audit. |
 | Request Tracker | Too thin to serve public records requests or any other domain. *Decided December 29, 2026:* keep it for now. |
@@ -120,7 +120,7 @@ The [full list of domains](domain-list.md#modules-without-a-domain-today) sugges
 | Shift Scheduling | Fits the contact center's agent schedules and forecasts. Not installed in the dev environments. |
 | Gamification | No domain. *Decided December 29, 2026:* keep it for now. |
 | HR Benefits | Benefits administration: plans, enrollment periods, enrollments, life events and beneficiaries. Could suggest a benefits enrollment domain. Only its benefit elections overlap with Retirement, and they mean a different thing there. |
-| Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. |
+| Time, Travel & Expenses | Its time entries could serve the time entry records in Investigations and Audits. As a domain module, it can't be referenced by them, so time entries may need to move to Shared. *Decided December 29, 2026:* [Legal Matters](proposals/correspondence-and-legal-matters.md#time-charged-to-a-case) needs them too, so design time charged to a case once, with Time, attendance and travel. |
 | Process Automation | A Shared feature, not a domain module. |
 
 ## Portals

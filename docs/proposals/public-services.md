@@ -180,7 +180,7 @@ Regulatory, Financial, Oversight and Workforce designs already plan to use this 
 | 1 | Mediation | The offer, the mediator and the outcome, closed to investigators |
 | 1 | Data Request | What was asked for, when it's due, and what's missing |
 | 1 | Evidence Item | An interview, visit or document, and what it supports |
-| 1 | Statement of the Case | The facts and conclusions, and the legal review |
+| 1 | Statement of the Case | The facts and conclusions, and the legal review. *Changed December 29, 2026:* the review is a [Review Request](correspondence-and-legal-matters.md#core-one-table-for-asking-another-office) in Core. |
 | 1 | Agreement Term | One thing the organization will do, by when, and the proof |
 | 1 | Monitoring Report | Each report it sends, and whether it's enough |
 | 2 | Review Priority, Review Finding, Finding Comment | The year's reviews, each requirement checked, and each comment on the draft |

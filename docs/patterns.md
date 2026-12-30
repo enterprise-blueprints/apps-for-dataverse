@@ -56,6 +56,7 @@ These come from scanning the library's records for all 21 domains, by name and f
 | **Who it applies to** | A rule or offer covers a group of people, and the system works out who's in it | Learning's requirements and paths, Performance's programs and standard elements, group incentives | Within Workforce, one [audience](proposals/performance.md#workforce-audience-moved-from-learnings-design) in the foundation. Do other areas need it? |
 | **Scoring against criteria** | Reviewers score each candidate or offer against published criteria, and explain each score | Hiring's evaluations, Acquisition's evaluation findings, Grants' reviews | The shape is common, but nobody needs to see another module's scores. Is it a shared feature, or a rule for how to design one? |
 | **Access to shared records** | Records that several modules share, whose rows only some people may see | Oversight's recommendations and records requests, the Adjudication foundation's case | Which way suits each table: cascading, business units, team ownership or a flow? The [Oversight design](proposals/oversight.md#who-sees-the-shared-records) compares them. Core's Decision Appeal needs the same choice. |
+| **Another office's review** | An office is asked to review a draft, and agrees or disagrees, before someone signs or decides | Acquisition's and Civil rights' legal reviews, clearing a letter, and later Rulemaking and Policy | *Settled:* one [Review Request](proposals/correspondence-and-legal-matters.md#core-one-table-for-asking-another-office) in Core. |
 
 ## Rules the designs suggest
 
@@ -88,7 +89,7 @@ So far the list of domains has grown from the bottom up: from the modules the or
 | Time, attendance and travel | A module without a domain | Time, Travel & Expenses |
 | Agency property | A module without a domain | Asset Management |
 | IT operations and system authorization | A module without a domain | IT Service Management |
-| Executive correspondence and tasking | A module without a domain | Executive Coordination. The [design](proposals/correspondence-and-legal-matters.md) waits for the maintainer. |
+| Executive correspondence and tasking | A module without a domain | Executive Coordination. The [design](proposals/correspondence-and-legal-matters.md) is approved. |
 | Boards, commissions and committees | A module without a domain | Member Organizations. The [design](proposals/boards-and-commissions.md) is approved. |
 | Readiness, incidents and exercises | A module without a domain | Operational Excellence |
 | Projects, events | Modules without a domain | Project Tracking, Event Management |
@@ -115,4 +116,4 @@ The [full list of domains](domain-list.md) is settled. Next, take one business a
 4. *Done:* **Oversight.** Audits, Ethics and the Oversight foundation are [designed](proposals/oversight.md).
 5. *Done:* **Public services.** Contact center, Benefit claims, Public records and Civil rights are [designed](proposals/public-services.md) with two shared features.
 6. *Done:* **The open patterns and a build order** are [settled](proposals/patterns-and-build-order.md).
-7. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority. Boards, commissions and public meetings is [designed](proposals/boards-and-commissions.md) and approved. Executive correspondence and Legal matters are [designed together](proposals/correspondence-and-legal-matters.md), and wait for the maintainer.
+7. **Administration, Property and Emergency management,** starting with the priority 1 domains, then the rest of the list by priority. Boards, commissions and public meetings is [designed](proposals/boards-and-commissions.md) and approved. Executive correspondence and Legal matters are [designed together](proposals/correspondence-and-legal-matters.md) and approved. Agency property comes next, then Emergency management.

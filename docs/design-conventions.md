@@ -74,10 +74,11 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | A clock that stops several times | A record for each stop, with the due date worked out from them |
 | Scoring against criteria | A record for each criterion, and each reviewer's own score with a reason. The combined result is worked out, never typed. |
 | A decision by a group | The body, the date, the result and the reason, on the request. A board that votes in public gets a Formal Decision in Core, and its [votes stay in the Boards module](proposals/boards-and-commissions.md#core-one-new-table-and-a-wider-one). |
+| Another office's review of a draft | A [Review Request](proposals/correspondence-and-legal-matters.md#core-one-table-for-asking-another-office) in Core: who's asked, by when, the version reviewed, and whether they agree |
 | A request for several things | Items from the start, if each can get its own answer |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
-The Holiday and Public Body tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
+The Holiday, Public Body and Review Request tables, the wider Formal Decision and the changes to Process Automation that these need are approved in principle and not built.
 
 ### Choices
 

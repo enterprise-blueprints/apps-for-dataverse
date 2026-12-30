@@ -160,10 +160,11 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 2 | **Fees and Debts, then Public Records** | Step 1. Records Management is built. | It's small, every government has it, and it uses most of the shared records. |
 | 3 | **Positions, Hiring and Personnel Vetting,** first rounds | The Workforce foundation, which is built, and its Vetting Request | They hand work to each other. Personnel Security has no roles today, so its roles come first. |
 | 4 | **Oversight foundation, Audits, then Ethics** | Core's Recusal, for Ethics | Investigations is built and supplies nine of the 12 tables. |
-| 5 | **Financial foundation, Contract Administration, Acquisition, Grants, Budget** | Core's fund, classification and funding confirmation | A new foundation, but Financial Management has much of it. |
+| 5 | **Financial foundation, Contract Administration, Acquisition, Grants, Budget** | Core's fund, classification and funding confirmation. *Changed December 29, 2026:* also Core's [Review Request](correspondence-and-legal-matters.md#core-one-table-for-asking-another-office), for Acquisition. | A new foundation, but Financial Management has much of it. |
 | 6 | **Regulatory foundation, Permits, Inspections, Licensing** | Fees and Debts. *Changed December 29, 2026:* the first two rounds of [Boards and Commissions](boards-and-commissions.md) come before Licensing. | A new foundation, and nothing to start from. |
 | 7 | **The rest of Workforce:** Personnel, Learning, Performance, Separations, Retirement, Labor Relations | The other Workforce foundation tables | Mostly improvements to modules that exist, then new ones. |
 | 8 | **Public Contact, Contact Center, Public Benefits, Civil Rights** | Fees and Debts, and Core's Quality Review for Contact Center | Public Benefits is the largest module, and has the most to learn from the others. |
+| 9 | **Correspondence and Tasking, then Legal Matters** | Review Request, and a Hold Notice in Records Management | *Changed December 29, 2026:* added with their [design](correspondence-and-legal-matters.md). Correspondence is small and tests Review Request the hardest. |
 
 **Public Records tests the most for its size.** Its first round has eight tables, and Fees and Debts has six. Together they use Decision Appeal, fees, working days, a clock that stops, records searches, public release and retention.
 
