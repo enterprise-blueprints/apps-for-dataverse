@@ -14,7 +14,7 @@ A domain is **compared** when it has a crosswalk, and **designed** when a page s
 | --- | --- | --- |
 | Oversight | Investigations | Compared, and largely built |
 | | Audits | Compared in its [design](proposals/oversight.md). No module, so there's no crosswalk. |
-| | Ethics and financial disclosure | New to the library, and [designed](proposals/oversight.md). No module. *Changed December 30, 2026:* the library's domain is written. |
+| | Ethics and financial disclosure | New to the library, and [designed](proposals/oversight.md). No module. *Changed December 30, 2026:* the library's domain is written, and tested against eight procurements. |
 | Adjudication | Appeals, Court case management | Compared, and built through their first rounds |
 | Workforce | EEO, Misconduct | Compared, and first rounds built |
 | | Positions, Hiring | Compared and [designed](proposals/positions-and-hiring.md) |

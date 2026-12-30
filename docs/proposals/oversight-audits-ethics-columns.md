@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Oversight design](oversight.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Access test](access-test.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved all eleven decisions the same day.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 32 tables and 446 columns, counting what [writing the library's Ethics domain](#what-writing-ethics-adds) added.
+**Written December 30, 2026.** **The maintainer approved the first eleven decisions the same day. Decision 12 is waiting.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 32 tables and 446 columns, counting what [writing the library's Ethics domain](#what-writing-ethics-adds) added. Decision 12 would add [four tables and 39 columns](#what-testing-ethics-adds).
 
 ## In short
 
@@ -788,9 +788,87 @@ An outside audit's recommendation has no file. [Internal Controls](internal-cont
 - **The late fee.** The library uses the shared fee, payment and waiver records. The app keeps four columns on the report, because Ethics needs only Core and Records Management.
 - **How a recusal is confirmed.** In the library, the recusal says when the supervisor confirmed it. Core's Recusal stays as approved, and the remedy keeps Supervisor Told Date.
 
+### What testing Ethics adds
+
+**Waiting for the maintainer.** On December 30, 2026, we scored the library's Ethics domain against eight procurements. Six are federal, one is San Diego's, and one is from California's parks department. Of 143 items, 58 fit, 31 fit awkwardly, 12 had nowhere to go, and 42 were about the product or the contract. The library's changes are committed and not published.
+
+**Four new tables for the first round.** The agency owns the first three.
+
+**Disclosure Position:** one job, or one seat on a board, whose holder files.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Disclosure Report Type, R | Lookup | |
+| Position Number | Text | A board seat may not have one |
+| Position Title, R | Text | |
+| Organization Unit | Lookup | |
+| Requirement Reason, R | Long text | Copied to the person's Disclosure Requirement |
+| What To Report | Long text | California lists it for each position |
+| Decided By, P | Lookup to User | |
+| Effective Start Date, R | Date | |
+| Effective End Date | Date | |
+| Last Checked Date | Date | California's state agencies [check their list in odd-numbered years](https://www.fppc.ca.gov/filing-officers/conflict-of-interest-code-rules/state-agencies) |
+
+**Prohibited Holding:** one kind of interest that a law or the agency's own rule forbids.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Holding Description, R | Long text | |
+| Legal Authority | Lookup | |
+| Who It Covers, R | Long text | |
+| Covers Family, R | Yes or no | A spouse and minor children |
+| Exceptions | Long text | |
+| Days To Report, Days To Give Up | Whole number | [30 and 90 at Housing and Urban Development](https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec7501-104.xml) |
+| Effective Start Date, R | Date | |
+| Effective End Date | Date | |
+
+**Ethics Reviewer Assignment:** one person's part for one office.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Assigned User, R, P | Lookup to User | |
+| Organization Unit, R | Lookup | |
+| Disclosure Report Type | Lookup | Blank for all of them |
+| Ethics Reviewer Part, R | New choice | Reviews, Certifies, Helps People File |
+| Start Date, R | Date | |
+| End Date | Date | |
+
+A flow gives a filed report to the reviewer for that office. The person who helps people file gets a list by email of who still has to file. They get no access to the reports.
+
+**Disclosure Review Note:** a reviewer's note for whoever looks at the report next. It has the same owner as the report. The filer can read it, like everything else under their report.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Disclosure Report, R | Lookup | |
+| Note Text, R | Long text | |
+| Written By, R, P | Lookup to User | |
+| Written Date, R | Date | |
+
+**Ten columns on tables that are already approved:**
+
+| Table | Add | Why |
+| --- | --- | --- |
+| Disclosure Report Type | Form Edition, text | Three buyers want the form kept up to date |
+| Disclosure Report Type | Reports Per Year, whole number | San Diego's gift report is due twice a year |
+| Disclosure Requirement | Disclosure Position, lookup | Blank when the reason is the person and not the job |
+| Disclosure Report | Received Method, Core's Method Of Contact, and Entered By, a lookup to User | Some reports arrive on paper. The scan goes in Document. |
+| Disclosure Report | Correction Asked Date and Correction Due Date | The correction itself is a new report that points to this one, as approved |
+| Disclosed Interest | Prohibited Holding, lookup | A reviewer decides that it matches |
+| Disclosed Interest | Is Publicly Traded, yes or no, and Fund Sector, text | Federal rules treat [each kind of fund](https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec2640-201.xml) and share differently |
+
+**That would make 36 tables and 485 columns.**
+
+**These can wait for Ethics' second round,** and I'd write their columns then:
+
+- **Outside Activity Report,** for each year of approved outside work. [Health and Human Services requires it](https://www.govinfo.gov/content/pkg/CFR-2026-title5-vol3/xml/CFR-2026-title5-vol3-sec5502-102.xml) by February 28. We haven't found another agency that does.
+- **Ethics Program Review,** for a check of the program itself. Corrective Action would get a lookup to it.
+- **Checks of finished work.** They use Core's Quality Review, which comes in step 8. Ethics would add its lookups to it.
+- **Reports posted online.** That needs a public website, and depends on [whether Ethics serves a statewide commission](oversight.md#decisions).
+- **What an event or award needs before someone accepts it.** It goes on the Gift Report.
+
 ## Decisions
 
-Every decision is approved.
+Decisions 1 to 11 are approved. Decision 12 is waiting.
 
 1. **Build the foundation's tables with these columns.** *Approved.*
 2. **Add Recommendation Response,** so each answer is kept. *Approved.*
@@ -803,13 +881,14 @@ Every decision is approved.
 9. **Use the five longer names.** *Approved.*
 10. **Add the 28 new choices.** The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
 11. **Add eight columns and Ethics Referral,** [found while writing the library's Ethics domain](#what-writing-ethics-adds), and take two columns off Conflict Remedy. *Approved.*
+12. **Add four tables, ten columns on approved tables and one choice,** [found by testing Ethics against procurements](#what-testing-ethics-adds). Leave five other findings for the second round. *Waiting.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** The access test covered a part of a part, which is what a response is, but with made-up tables.
 - **An official adding a response.** They need the right to attach a row to a recommendation they can only read. Try that before building.
 - **Corrective actions.** The person fixing the problem owns them, so the auditors need to be given access. A flow could share each one with the file's team.
-- **Ethics still hasn't met a procurement.** The Transportation Department listed one for confidential reports in 2025, and its site refused the request. The columns were tested against rules instead.
+- **Two Ethics procurements we couldn't read.** The sites that hold the Maryland courts' request and San José's contract refused automated reading. *Changed December 30, 2026:* [eight others are tested](#what-testing-ethics-adds).
 - **The standards themselves.** The federal audit standards weren't read, because the site refused an earlier request. Neither were the ones for inspections.
 - **Ranges and fees in other states.** Only South Carolina's form was read in full.
 - **Forms, views, roles and flows.** Those come with the build.

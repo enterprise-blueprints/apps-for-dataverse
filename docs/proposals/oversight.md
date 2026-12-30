@@ -223,6 +223,6 @@ Every decision is approved except 11, which is undecided. The [columns](oversigh
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** The limit on inherited access comes from Microsoft's documentation and from how Investigations is set up. Try the ways to give access in a development environment before moving any tables.
-- **Ethics hasn't been tested against a procurement.** The Maryland courts published one for a disclosure system in 2021, but their site refused the download. The Government Accountability Office's reports on ethics programs were refused too.
+- **Ethics hasn't been tested against a procurement.** *Changed December 30, 2026:* the library's domain has been [tested against eight](oversight-audits-ethics-columns.md#what-testing-ethics-adds). The Maryland courts published one for a disclosure system in 2021, but their site refused the download. The Government Accountability Office's reports on ethics programs were refused too.
 - **State rules come from Florida, Washington and South Carolina.** Washington's own financial disclosure rules weren't read closely enough to use.
 - **OGE raised its reporting limits for gifts and travel** in [October 2026](https://www.federalregister.gov/documents/2026/10/28/2026-21997/executive-branch-financial-disclosure-and-standards-of-ethical-conduct-regulations). Amounts like that should be data.
