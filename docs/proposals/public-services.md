@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · [Contact center crosswalk](../crosswalks/contact-center.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. [What the requester sees](#what-the-requester-sees) was added on December 30, 2026, and its decisions, 13 to 18, wait for the maintainer. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. [What the requester sees](#what-the-requester-sees) was added on December 30, 2026, and the maintainer approved its decisions, 13 to 18, the same day. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
 
 ## In short
 
@@ -125,6 +125,7 @@ Regulatory, Financial, Oversight and Workforce designs already plan to use this 
 | 1 | Public Records Request | The request, who asked, the track, the due date and the status |
 | 1 | Request Track | A kind of request and its days: working or calendar, and what starts the clock |
 | 1 | Request Pause | Why the clock stopped, when, and when it started again |
+| 1 | Request Message | What was sent to the requester, the reply, and any new date. *Added December 30, 2026.* |
 | 1 | Responsive Record | One record found, where it came from, and what was decided |
 | 1 | Withholding | One thing held back, the exemption, and the harm or reason |
 | 1 | Exemption | The list of exemptions, for each law |
@@ -140,7 +141,7 @@ Regulatory, Financial, Oversight and Workforce designs already plan to use this 
 
 ### What the requester sees
 
-**Written December 30, 2026. The maintainer hasn't approved this part yet.** The [portals proposal](portals.md#what-order) starts with Public Records, and this design never said what the person asking would see. Most of it applies without a website too, because the same facts go out by email, by mail and over the phone.
+**Added and approved December 30, 2026.** The [portals proposal](portals.md#what-order) starts with Public Records, and this design never said what the person asking would see. Most of it applies without a website too, because the same facts go out by email, by mail and over the phone.
 
 **What the rules ask for:**
 
@@ -174,7 +175,7 @@ Staff and requesters share one status. The website and the letters hold the publ
 
 #### One more table: Request Message
 
-The design has nowhere to keep what was said to the requester. The library does: its Message, and the offer and new date on its Extension. One table here can do both jobs.
+The design had nowhere to keep what was said to the requester. The library does: its Message, and the offer and new date on its Extension. One table here can do both jobs.
 
 | It holds | Details |
 | --- | --- |
@@ -331,7 +332,7 @@ Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **
 
 ## Decisions
 
-Decisions 1 to 11 are approved, 12 is undecided, and 13 to 18 wait for the maintainer. The columns still go to the maintainer for review before anything is built.
+Every decision is approved except 12, which is undecided. The columns still go to the maintainer for review before anything is built.
 
 1. **Put one Decision Appeal in Core,** in place of the Workforce Appeal. *Approved.* It changes an approved design. Misconduct's built appeal table moves to Core instead of the Workforce foundation.
 2. **Use Core's Quality Review only for samples of finished work.** *Approved.*
@@ -345,12 +346,12 @@ Decisions 1 to 11 are approved, 12 is undecided, and 13 to 18 wait for the maint
 10. **Keep call routing and phones out of Contact Center.** *Approved.*
 11. **Build Public Records first,** with Fees and Debts, then Public Contact and Contact Center, then Public Benefits, then Civil Rights. *Approved.*
 12. **Decide whether Civil Rights should also serve a state human rights commission.** *Undecided.* Most of that work is about private employers and landlords. The library left it out on purpose. It would need the respondent's answer, conferences and a different kind of settlement.
-13. **Use one request status with eight values,** and keep the public wording in the website and the letters. *Recommended.*
-14. **Add a Request Message table to Public Records' first round,** which then has nine tables. *Recommended.*
-15. **Show an estimated finish date apart from the legal due date,** and tell the requester why when it moves. *Recommended.*
-16. **Email the status to the address on file** when someone has no account. *Recommended.*
-17. **Keep each request private, and publish a list without names** unless the agency decides otherwise. *Recommended.*
-18. **Never show an exclusion or a count of records found, and never collect identity documents on the website.** *Recommended.*
+13. **Use one request status with eight values,** and keep the public wording in the website and the letters. *Approved.*
+14. **Add a Request Message table to Public Records' first round,** which then has nine tables. *Approved.*
+15. **Show an estimated finish date apart from the legal due date,** and tell the requester why when it moves. *Approved.*
+16. **Email the status to the address on file** when someone has no account. *Approved.*
+17. **Keep each request private, and publish a list without names** unless the agency decides otherwise. *Approved.*
+18. **Never show an exclusion or a count of records found, and never collect identity documents on the website.** *Approved.*
 
 ## What hasn't been checked
 

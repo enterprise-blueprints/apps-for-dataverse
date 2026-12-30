@@ -104,7 +104,7 @@ The backlog has 15 rows. Sorted by what people do, they're four different jobs:
 | 5 | **The staff site:** your requests, policies and access | IT services. It's a second website, because staff and the public shouldn't share one. |
 | 6 | The rest, when an agency asks | Their modules |
 
-**The Public Records design had a gap:** it never said what the requester sees. *Changed December 30, 2026:* a [proposal](public-services.md#what-the-requester-sees) covers it and waits for the maintainer.
+**The Public Records design had a gap:** it never said what the requester sees. *Changed December 30, 2026:* [the design now covers it](public-services.md#what-the-requester-sees), and it's approved.
 
 ## Rules to build in
 

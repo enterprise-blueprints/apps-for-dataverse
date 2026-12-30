@@ -174,7 +174,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 16 | **Workplace Safety** | Core's [Safety Incident](workplace-safety.md#core-one-record-for-what-happened) and Corrective Action | *Changed December 30, 2026:* added with its [design](workplace-safety.md). Safety Incident gets built before Legal Matters and Fleet. The module can come any time after that. |
 | 17 | **IT services** | The Technology foundation, with its [System Change](it-services.md#the-technology-foundation-gains-one-table), and Core's Item Held and Review Request | *Changed December 30, 2026:* added with its [design](it-services.md). It reworks IT Service Management in three rounds. |
 
-**Public Records tests the most for its size.** Its first round has eight tables, and Fees and Debts has six. Together they use Decision Appeal, fees, working days, a clock that stops, records searches, public release and retention.
+**Public Records tests the most for its size.** Its first round has nine tables, and Fees and Debts has six. Together they use Decision Appeal, fees, working days, a clock that stops, records searches, public release and retention.
 
 **What changes from the [earlier order](domain-alignment.md#6-order-of-work):** it put Oversight and then Financial next, with Public Records after them. Oversight can wait, because there are no installs to protect when Investigations' tables move. If audits matter more to you than public records, steps 2 and 4 can swap.
 
