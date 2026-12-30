@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Oversight](oversight.md) · [Emergency management](emergency-management.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** Nothing here is approved or built. The domain is new to the library. The apps have a start in Operational Excellence and in Core's risks and compliance requirements. This page also answers two questions earlier designs left open: whether modules should share one record for fixing what a review found, and where the rest of Operational Excellence goes.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in Operational Excellence and in Core's risks and compliance requirements. This page also answers two questions earlier designs left open: whether modules should share one record for fixing what a review found, and where the rest of Operational Excellence goes.
 
 **Internal controls** are the checks an agency builds into its own work so that money, data and services don't go wrong. A second person approving a payment is one. The domain covers three jobs: answering auditors, knowing the risks and the controls that cover them, and telling the agency head each year whether those controls work.
 
@@ -212,25 +212,25 @@ Four of its 11 tables already go to Emergency Management. Here are the other sev
 | --- | --- |
 | Add the domain, as outlined above | It doesn't exist |
 | Add a shared corrective action, and use it in Audits | Audits has nowhere to record each action. The [Oversight design](oversight.md#library-changes) found this too. |
-| **Correct the audit follow-up rule** in Audits, Contract administration and Grants | All three cite the 1982 circular, which was replaced in November 2024. The new one sets 180 days. I didn't find the rule about recording a debt within 30 days in it, and Audits relies on that. |
+| **Correct the audit follow-up rule** in Audits, Contract administration and Grants. *Done December 30, 2026.* | All three cited the 1982 circular, which was replaced in November 2024. The six months for a decision stay, because [a law](https://www.law.cornell.edu/uscode/text/5/405) sets them too. The new circular has no 30 days for recording a debt, and no longer asks the follow-up official for a report of their own twice a year. |
 
-The last one is a mistake on the live site, so I'd fix it now instead of waiting for the build.
+The last one was a mistake on the live site, so it didn't wait for the build.
 
-## Decisions to make before building
+## Decisions
 
-New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Put Corrective Action in Core,** with a record for each change of date. *Recommended.* It closes [decision 12](emergency-management.md#decisions) of the Emergency management design.
-2. **Take Corrective Action out of the Oversight foundation,** which drops from 12 tables to 11. *Recommended.* This changes an approved design.
-3. **Replace Emergency Management's Improvement Item** with it. *Recommended.* This changes an approved design too.
-4. **Keep what outsiders have to fix in each module.** *Recommended.*
-5. **Build Internal Controls as a new module** on the Oversight foundation, and use its Recommendation for outside audits. *Recommended.* The other choice is a second recommendation table.
-6. **Answer audits first,** then risks and controls, then checks and the yearly statement. *Recommended.*
-7. **Leave internal auditors' work in Audits.** *Recommended.*
-8. **Rework Core's Risk Item,** and drop Analysis and Impact when Executive Coordination is reworked. *Recommended.*
-9. **Retire Operational Excellence,** without carrying over incidents, readiness assessments or staff ideas. *Recommended.*
-10. **Add Internal Controls as step 12,** and build Corrective Action in step 4. *Recommended.*
-11. **Correct the audit follow-up rule in the library now.** *Recommended.*
+1. **Put Corrective Action in Core,** with a record for each change of date. *Approved.* It closes [decision 12](emergency-management.md#decisions) of the Emergency management design.
+2. **Take Corrective Action out of the Oversight foundation,** which drops from 12 tables to 11. *Approved.* This changes an approved design.
+3. **Replace Emergency Management's Improvement Item** with it. *Approved.* This changes an approved design too.
+4. **Keep what outsiders have to fix in each module.** *Approved.*
+5. **Build Internal Controls as a new module** on the Oversight foundation, and use its Recommendation for outside audits. *Approved.* The other choice is a second recommendation table.
+6. **Answer audits first,** then risks and controls, then checks and the yearly statement. *Approved.*
+7. **Leave internal auditors' work in Audits.** *Approved.*
+8. **Rework Core's Risk Item,** and drop Analysis and Impact when Executive Coordination is reworked. *Approved.*
+9. **Retire Operational Excellence,** without carrying over incidents, readiness assessments or staff ideas. *Approved.*
+10. **Add Internal Controls as step 12,** and build Corrective Action in step 4. *Approved.*
+11. **Correct the audit follow-up rule in the library now.** *Approved.*
 
 ## What hasn't been checked
 

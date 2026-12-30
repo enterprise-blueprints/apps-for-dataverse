@@ -58,7 +58,7 @@ It answers the "[status without the reasons](../patterns.md#candidate-patterns)"
 | --- | --- | --- |
 | Oversight File | New | One investigation or engagement: its number, kind, office, dates and team. Its name is only a number, because a lookup shows a record's name even to people who can't open it. |
 | Recommendation | Moved, with more columns | What should change, who has to decide and by when, the decision, any disagreement and how it was settled, and the savings |
-| Corrective Action | Moved | One thing the agency will do, who will do it and by when. A recommendation can need several. |
+| Corrective Action | Moved | One thing the agency will do, who will do it and by when. A recommendation can need several. *Changed December 30, 2026:* it goes to [Core](internal-controls.md#core-one-record-for-fixing-what-was-found) instead, and the foundation adds a lookup from it to the recommendation. |
 | Recovery | Moved, with more columns | Money or property owed or recovered. Collecting a debt goes to the shared Fees and Debts feature. |
 | Records Request | Moved, with a reason for delay | What was asked for, when it was due and what came |
 | Interference | Moved | An attempt to limit or delay the office's work |
@@ -68,7 +68,7 @@ It answers the "[status without the reasons](../patterns.md#candidate-patterns)"
 | Time Charge | New | One person's hours on a file, or on training or leave |
 | Oversight Referral | New | A matter one side sends the other, and the answer |
 
-That's 12 tables: nine moved from Investigations and three new.
+That's 12 tables: nine moved from Investigations and three new. *Changed December 30, 2026:* 11, with eight moved, because Corrective Action goes to Core.
 
 **Why have a file.** Recommendations, corrective actions, recoveries, records requests, interference, time charges, referrals and sampled cases all need to say which piece of work they belong to. With the file, each has one lookup, whichever module the work is in. Without it, each module adds its own lookup to every table, which also works. The office report and peer reviews cover the whole office, so they don't belong to one file.
 
@@ -206,7 +206,7 @@ They can be combined. For example, Investigations could keep its own cascade, an
 Every decision is approved except 11 and 12, which are undecided. The columns still go to the maintainer for review before anything is built.
 
 1. **Add an Oversight File to the foundation,** as the one place shared records point to. *Approved.*
-2. **Hold 12 tables in the foundation.** *Approved.* The first plan had five. This adds the file, corrective actions, interference, serious problem reports, peer reviews with their cases, and referrals.
+2. **Hold 12 tables in the foundation.** *Approved.* Now 11, since Corrective Action [goes to Core](internal-controls.md#decisions). The first plan had five. This adds the file, corrective actions, interference, serious problem reports, peer reviews with their cases, and referrals.
 3. **Let auditors and investigators refer matters to each other,** with an answer that gives no details. *Approved.*
 4. **Rename the Semiannual Report to Office Report,** with its period as data. *Approved.*
 5. **Build Audits from the library,** not from Operational Excellence. *Approved.* It changes an earlier decision.

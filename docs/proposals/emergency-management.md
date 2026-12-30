@@ -15,7 +15,7 @@ The domain has three parts:
 - **Every agency needs the first two parts.** Only an emergency management office runs an operations center, and it may have to use its state's system. So response comes last.
 - **The clearest gap is after the event.** Agencies write good reports, and then nobody can show what was fixed.
 - **Core gains one record, Emergency.** Contracts, timesheets, equipment and later disaster aid can all point to it, so costs can be added up by disaster.
-- **It's a new module of 20 tables, in three rounds.** Four of Operational Excellence's tables feed it. The rest wait for Internal controls.
+- **It's a new module of 20 tables, in three rounds.** *Changed December 30, 2026:* 19, since improvement items use Core's [Corrective Action](internal-controls.md#core-one-record-for-fixing-what-was-found). Four of Operational Excellence's tables feed it. The rest wait for Internal controls.
 - **It won't dispatch anyone, send alerts or draw live maps.** It records what was decided, and when.
 
 ## What the rules say
@@ -119,7 +119,7 @@ A new module in a new `safety/` folder.
 | 1 | Exercise Objective | What it tests, how well it went, and what the evaluator saw | Operational Event Objective, merged with Outcome |
 | 1 | Exercise Participant | Who took part, and as what | Operational Event Participant |
 | 1 | After-Action Review | What went well and what didn't, for an exercise or a real emergency | Core's After Action Report |
-| 1 | Improvement Item | One thing to fix: the office, the due date, whether it was accepted, the proof, and whether the public can see it | New |
+| 1 | Improvement Item | One thing to fix: the office, the due date, whether it was accepted, the proof, and whether the public can see it | New. *Changed December 30, 2026:* uses Core's [Corrective Action](internal-controls.md#core-one-record-for-fixing-what-was-found) instead. |
 | 2 | Essential Function | Work that can't stop: the office, how soon it has to be back, and where it can move | New |
 | 2 | Function Need | One thing it depends on, such as a system, record, supplier or team, and what to do without it | New |
 | 2 | Succession Entry | Who takes over a role, in what order, and what they can sign | New |
@@ -202,7 +202,7 @@ The module keeps those seven until then, and retires once they have homes.
 
 ## Decisions
 
-Every decision is approved except 12, which is undecided. New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
 1. **Build a new Emergency Management module** in a `safety/` folder, not a bigger Operational Excellence. *Approved.*
 2. **Put Emergency in Core.** *Approved.*
@@ -213,9 +213,9 @@ Every decision is approved except 12, which is undecided. New tables, columns an
 7. **Include continuity here,** not as a domain of its own. *Approved.*
 8. **Record public alerts without sending them.** *Approved.*
 9. **Leave damage, aid and repayment to Disaster assistance.** *Approved.*
-10. **Leave Operational Excellence's other seven tables alone** until Internal controls is designed. *Approved.*
+10. **Leave Operational Excellence's other seven tables alone** until Internal controls is designed. *Approved.* [It now is](internal-controls.md#what-happens-to-operational-excellence), and the module retires.
 11. **Add the module as step 11** of the build order. *Approved.*
-12. **Decide whether to share one record for fixing what was found.** *Undecided.* Internal controls should settle it.
+12. **Decide whether to share one record for fixing what was found.** *Approved December 30, 2026.* It's [Corrective Action, in Core](internal-controls.md#core-one-record-for-fixing-what-was-found).
 
 ## What hasn't been checked
 
