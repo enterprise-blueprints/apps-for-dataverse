@@ -39,8 +39,6 @@
       ],
       "fields": {
         "title": "appbase_name",
-        "activities": "appbase_trainingcourse",
-        "order": "appbase_sequenceorder",
         "required": "appbase_isrequired"
       }
     },
@@ -50,9 +48,7 @@
       ],
       "fields": {
         "seats": "appbase_maximumenrollment",
-        "registered": "appbase_currentenrollment",
-        "cancelledAt": "appbase_cancellationdate",
-        "waitlist": "appbase_waitlistcount"
+        "cancelledAt": "appbase_cancellationdate"
       }
     },
     "Training request": {
@@ -91,7 +87,6 @@
       "fields": {
         "title": "appbase_name",
         "authority": "appbase_legalauthority",
-        "courseId": "appbase_requiredtrainingcourse",
         "interval": "appbase_validityperiodmonths",
         "firstDueDays": "appbase_graceperioddays"
       }
@@ -105,7 +100,7 @@
     "Training assignment": {
       "tables": []
     },
-    "Continued service agreement": {
+    "Service agreement": {
       "tables": []
     },
     "Program evaluation": {
@@ -119,6 +114,48 @@
     },
     "Waiver request": {
       "tables": []
+    },
+    "Requirement item": {
+      "tables": [
+        "appbase_qualificationrequirementitem"
+      ]
+    },
+    "Workforce audience": {
+      "tables": []
+    },
+    "Learning path item": {
+      "tables": [
+        "appbase_learningpathcourse"
+      ]
+    },
+    "Skill gap": {
+      "tables": []
+    },
+    "Training program": {
+      "tables": []
+    },
+    "Plan activity": {
+      "tables": []
+    },
+    "Enrollment": {
+      "tables": [
+        "appbase_trainingenrollment"
+      ]
+    },
+    "Credential type": {
+      "tables": [
+        "appbase_credentialtype"
+      ]
+    },
+    "Credential held": {
+      "tables": [
+        "appbase_credentialassignment"
+      ]
+    },
+    "Credential renewal": {
+      "tables": [
+        "appbase_trainingcertificaterenewal"
+      ]
     }
   }
 }

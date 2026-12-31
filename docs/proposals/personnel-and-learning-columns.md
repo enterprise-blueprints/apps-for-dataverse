@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Personnel and Learning design](personnel-and-learning.md) · [Performance design](performance.md) · [Separations and Retirement design](separations-and-retirement.md) · [Performance, Separations, Retirement and Labor Relations columns](performance-separations-retirement-labor-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** Nothing here is built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 582 columns, including the ones that exist today.
+**Written December 30, 2026.** **The maintainer approved decisions 1 to 8 on December 31, 2026.** [Decision 9](#decisions), four more columns on Probationary Period, waits for approval. Nothing here is built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 582 columns, including the ones that exist today.
 
 ## In short
 
@@ -880,7 +880,7 @@ These are lookups, on top of the columns counted above. They're hidden from peop
 
 ## Library changes
 
-The [design's list](personnel-and-learning.md#library-changes) still stands. The columns add these:
+**These are written, and not published yet,** in the library's format 0.56.0. The [design's list](personnel-and-learning.md#library-changes) still stands. The columns add these:
 
 | Domain | Change |
 | --- | --- |
@@ -893,7 +893,7 @@ The [design's list](personnel-and-learning.md#library-changes) still stands. The
 
 ## Decisions
 
-Every decision is approved.
+Decisions 1 to 8 are approved. Decision 9 is waiting.
 
 1. **Add the foundation's 13 tables,** counting the four that move from Misconduct, with the changes to built tables. *Approved.*
 2. **Add Rating Scale** as its own table. *Approved.*
@@ -903,11 +903,12 @@ Every decision is approved.
 6. **Rebuild Learning's first round as these 16 tables,** and fold Certificate Requirement into Training Requirement. *Approved.*
 7. **Keep Debt Number as text** on a service agreement. *Approved. It keeps Fees and Debts optional.*
 8. **Add the 39 new choices.** Each goes in the layer that holds its table. *Approved.*
+9. **Add four columns to Probationary Period:** Supervisor View and Meeting Notes (Long text), Supervisor View Date (Date) and Meeting Held By Person (Lookup to Contact). *Waiting for approval. Writing probation in the library showed the gap. [The rule](https://www.law.cornell.edu/cfr/text/5/11.5) has an official the agency names hold the meeting, and that often isn't the supervisor. The official needs the supervisor's view first, and the record had nowhere for it.*
 
 ## What hasn't been checked
 
 - **Hiding single columns.** Dataverse can do it, but we haven't tried it here. If it doesn't work well, those columns move to a table of their own. The test environment is a good place to try.
-- **The probation rule.** I couldn't read the order behind it again. The columns rest on the regulation the design cites.
+- **The probation rule's latest change.** I read the regulation again on December 31, 2026, as amended in August 2026, and the columns match it. I didn't read the order behind it. The rule doesn't cover a new supervisor's probation.
 - **State rules beyond Washington's.** The donated leave limits, probation lengths and penalties are different elsewhere.
 - **No procurement for Personnel.** The library tested Learning against a county and a university system.
 - **How an employee asks without a license.** That's [designed separately](staff-without-a-license.md).

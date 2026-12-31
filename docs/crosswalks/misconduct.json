@@ -58,7 +58,7 @@
         "action": "appbase_correctiveactiontype"
       }
     },
-    "Disciplinary action": {
+    "Adverse action": {
       "tables": [
         "appbase_disciplinaryaction"
       ]
@@ -101,6 +101,22 @@
       }
     },
     "Review request": {
+      "tables": []
+    },
+    "Allegation": {
+      "tables": [
+        "appbase_misconductallegation"
+      ]
+    },
+    "Charge or reason": {
+      "tables": [
+        "appbase_disciplinarycharge"
+      ]
+    },
+    "Medical documentation": {
+      "tables": []
+    },
+    "Training assignment": {
       "tables": []
     }
   }

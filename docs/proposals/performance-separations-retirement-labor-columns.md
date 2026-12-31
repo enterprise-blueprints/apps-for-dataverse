@@ -651,7 +651,7 @@ These are lookups, on top of the columns counted above.
 
 ## Library changes
 
-The designs' lists for [Performance](performance.md#library-changes) and for [Separations and Retirement](separations-and-retirement.md#library-changes) still stand. The columns add these:
+**These are written, and not published yet,** in the library's format 0.56.0. Labor relations comes later, as a new domain. The designs' lists for [Performance](performance.md#library-changes) and for [Separations and Retirement](separations-and-retirement.md#library-changes) still stand. The columns add these:
 
 | Domain | Change |
 | --- | --- |
