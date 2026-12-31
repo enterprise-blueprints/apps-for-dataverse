@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The design](correspondence-and-legal-matters.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** **The maintainer approved every decision the same day,** including decision 8, on [what writing the library's Correspondence domain adds](#what-writing-correspondence-adds), and decision 9, on [what writing Legal matters adds](#what-writing-legal-matters-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables, and decision 9 adds another three.
+**Written December 31, 2026.** **The maintainer approved decisions 1 to 9 the same day,** including decision 8, on [what writing the library's Correspondence domain adds](#what-writing-correspondence-adds), and decision 9, on [what writing Legal matters adds](#what-writing-legal-matters-adds). **Decision 10 is waiting for review:** [what testing Legal matters adds](#what-testing-legal-matters-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables, and decision 9 adds another three. Decision 10 would add eight.
 
 ## In short
 
@@ -533,8 +533,8 @@ The same owner as its engagement.
 | A signed release before the check, and no invoice paid twice | Yes for the release. A second invoice with the same number only gets a warning. |
 | [Maryland](https://dls.maryland.gov/pubs/prod/NoPblTabPDF/OAG26.pdf): each cost on its own case, billed people and rates checked against the contract, and an estimate | Yes |
 | [Santa Clara County](https://media.governmentnavigator.com/media/bid/1753293461_2025-07-23_RFP-PRC-FY26-0394.pdf): saved conflict checks, walls between teams, and reopening a matter without losing the first closing | Yes. The first and last were added by this test. |
-| Each court's rules, loaded and kept up to date | No. Products sell those. |
-| Billing the county's own departments for lawyers' time | No. Time Entry has the hours and the matter, and nothing makes the bill. |
+| Each court's rules, loaded and kept up to date | No. Products sell those. Decision 10 would let an office load a set it buys. |
+| Billing the county's own departments for lawyers' time | No. Time Entry has the hours and the matter, and nothing makes the bill. Decision 10 would add that. |
 | [Tulsa](https://www.cityoftulsa.org/media/21665/rfp-23-934-plus-addendum-2.pdf): stamping, blacking out and indexing evidence | No. Offices use separate tools. |
 | [San Diego County](https://media.governmentnavigator.com/media/bid/1742325349_RFP_1284_-_Legal_Case_and_Document_Management_System.pdf): the county's own claims against others | Partly. It's a matter, and the money owed is a debt in Fees and Debts. Nothing links the two. |
 
@@ -758,6 +758,203 @@ One row is one paper that a claim needs. It has the same owner as its claim. The
 - **The proof to ask for** is a note on the type here. The library keeps it as a list.
 - **The type doesn't name a records schedule item,** as in Correspondence.
 
+## What testing Legal matters adds
+
+**Waiting for review.** I scored the library's Legal matters domain against four procurements: Santa Clara County, Tulsa, San Diego County and King County. They ask for 428 things. The library's test page, `docs/rfi-analysis-legal.md`, has every item. It isn't a blind test, because I'd read parts of all four before writing these columns.
+
+The approved tables hold. Four things had no place: what a lawyer did before, what happens in court, an outside firm's contract, and charging offices for the lawyers' time.
+
+### Eight tables from the test
+
+#### Legal Past Job
+
+One row is one firm, client or major case from before. **The lawyer owns it,** and only the chief lawyer's team can also read it. The conflict check searches these, which it couldn't do before.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Attorney, R, P | Lookup to Contact | |
+| Worked For Account, Worked For Person, P | Lookups | |
+| Worked For Name, R, P | Text | As typed. Most old clients aren't contacts here. |
+| Past Job Type, R | New choice | Firm, Client, Major Case |
+| Work Description | Long text | Nothing that the old client would want kept private |
+| Matter Side | Legal Matter Party's choice | Which side they were on. Ours means the agency's. |
+| Start Date, End Date | Date | |
+| Signed Date | Date | The row locks |
+| Last Reviewed Date | Date | The lawyer checks the list again each year |
+
+#### Legal Filing
+
+One row is one paper filed with the court, by either side. It has the same owner as its matter. The adjudication modules have a filing table for cases that the agency decides. This one is for cases that someone else decides.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Legal Matter, R | Lookup to Legal Matter | |
+| Legal Filing Type, R | New choice | Complaint, Answer, Motion, Response, Brief, Notice Of Appeal, Order, Other |
+| Matter Side, R | Legal Matter Party's choice | Neither, when it's the court's own |
+| Filed Date, R | Date | |
+| Docket Number | Text | The court's number for this paper |
+| Answers Filing | Lookup to Legal Filing | |
+| Answer Due Matter Date, Hearing Matter Date | Lookups to Legal Matter Date | So each date has an owner and a backup |
+| Court Ruling | Long text | |
+| Ruling Date | Date | |
+| Legal Filing Status, R | New choice | Waiting For An Answer, Waiting For A Ruling, Granted, Granted In Part, Denied, Withdrawn, Finished |
+
+#### Legal Discovery Request
+
+Discovery is when each side asks the other for facts and papers before a trial. One row is one set of requests. It has the same owner as its matter.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Legal Matter, R | Lookup to Legal Matter | |
+| Request Set Number | Text | Such as "second set" |
+| Asked By Side, R | Legal Matter Party's choice | |
+| Discovery Type, R | New choice | Written Questions, Documents, Admissions, Inspection, Other |
+| Served Date, R | Date | |
+| What It Asks, R | Long text | |
+| Answer Due Matter Date | Lookup to Legal Matter Date | More time gets a new date there, with the reason |
+| Objection | Long text | |
+| Signed By, P | Lookup to User | The attorney who signed the answer |
+| Answered Date | Date | |
+| Corrected Date | Date | When the agency learned that an answer was wrong |
+| Discovery Status, R | New choice | New, Being Answered, Waiting For Signature, Answered, In Dispute, Withdrawn |
+
+Each part goes to someone as an Action Item. Its Regarding column points to the request, so it needs no new lookup.
+
+#### Legal Evidence Set
+
+One row is one set of papers that went out or came in. It has the same owner as its matter. It answers a discovery request or a demand.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Legal Matter, R | Lookup to Legal Matter | |
+| Legal Discovery Request | Lookup to Legal Discovery Request | |
+| Legal Demand | Lookup to Legal Demand | |
+| Is Coming In, R | Yes or no | |
+| Other Side Party, P | Lookup to Legal Matter Party | Who got it, or who sent it |
+| Page Numbers | Text | First and last, as stamped by the evidence tool |
+| What Is In It, R | Long text | |
+| What Was Held Back | Long text | Moves here from Legal Demand |
+| The approval | Four columns | Nothing goes out without it |
+| Sent Date | Date | |
+| Sent Method | Core's Notice Delivery Method | |
+| Received Date | Date | |
+| Asked Back Date | Date | Moves here from Legal Demand |
+
+#### Counsel Firm
+
+One row is one outside firm, or one lawyer who works alone. **The person who manages outside firms owns it.** An account can't hold this, because every module reads accounts.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Firm Account, R, P | Lookup to Account | |
+| Agreement | Lookup to Core's Agreement | The current contract, with its dates and its limit |
+| Billed To Date | Money | Worked out, across every matter on the contract |
+| Practice Areas | Long text | What they're good at |
+| Insurance End Date | Date | A reminder goes out before it ends |
+| Performance Notes | Long text | How earlier work went |
+| Counsel Firm Status, R | New choice | Can Take Work, Not Now, Ended |
+
+#### Counsel Request
+
+One row is one time that a firm asks before spending more. **The attorney who manages the firm owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Counsel Engagement, R | Lookup to Counsel Engagement | |
+| Counsel Request Type, R | New choice | Expert, Another Person, More Money, Travel, Other |
+| Request Details, R | Long text | |
+| Request Reason, R | Long text | |
+| Amount Asked | Money | |
+| Asked By Person, P | Lookup to Contact | |
+| Asked Date, R | Date | |
+| Needed By Date | Date | |
+| Signing Authority | Lookup to Core's Signing Authority | |
+| The approval | Four columns | |
+
+#### Legal Office Rate
+
+**The agency owns it.** One row is what an hour of the office's own work costs. The rate for one matter wins over the rate for a client, and that one wins over the usual rate.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Legal Office Role, R | New choice | Attorney, Senior Attorney, Paralegal, Investigator, Other |
+| Client Organization Unit, Client Account | Lookups | Blank for the usual rate |
+| Legal Matter | Lookup to Legal Matter | |
+| Is Flat Fee, R | Yes or no | |
+| Rate Amount, R | Money | |
+| Effective Start Date, R; Effective End Date | Date | A change starts a new row |
+
+#### Legal Statement
+
+One row is what one office owes for one month. **The billing person owns it.** The finance system collects the money.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Statement Number, R | Text, numbered automatically | |
+| Client Organization Unit, Client Account | Lookups | One of these two is filled in |
+| Period Start Date, R; Period End Date, R | Date | |
+| Total Hours | Decimal | Worked out |
+| Total Amount | Money | Worked out |
+| Credited Amount | Money | Worked out |
+| Credits Statement | Lookup to Legal Statement | The earlier one that it corrects |
+| Checked Date | Date | When the last attorney checked their lines |
+| Sent Date | Date | The lines lock |
+| Finance Reference Number | Text | |
+| Paid Date | Date | |
+| Legal Statement Status, R | New choice | Draft, Being Checked, Sent, Paid, Canceled |
+
+A statement shows a matter's number, and never its name.
+
+### Thirty-five columns from the test
+
+| Table | Column | Type | Why |
+| --- | --- | --- | --- |
+| Legal Matter | Court Stage | New choice: Answer, Trading Evidence, Motions, Mediation, Trial, Appeal | Status can't say how far a lawsuit has gone |
+| Legal Matter | Appeal Court Account, P | Lookup to Account | An appeal stays on the same matter |
+| Legal Matter | Appeal Case Number | Text | |
+| Legal Matter Type | Usual Folders | Long text | Each new matter starts with these |
+| Legal Matter Type | Closing Steps | Long text | A flow makes an Action Item for each one |
+| Legal Matter Party | What They Know | Long text | |
+| Legal Matter Party | Last Talked To Date | Date | |
+| Legal Matter Party | Talked To By, P | Lookup to User | |
+| Legal Matter Party | Dates They Can't Come | Text | |
+| Legal Matter Party | Agreed To Come Date | Date | |
+| Legal Date Rule | Court Account | Lookup to Account | Blank when every court counts the same way |
+| Legal Date Rule | Closed Day Rule | New choice: Move Later, Move Earlier, Don't Move | A [federal court](https://www.law.cornell.edu/rules/frcp/rule_6) moves a last day that lands on a weekend or a holiday |
+| Legal Date Rule | Holiday Calendar | Core's choice | |
+| Legal Date Rule | Rule Set Name | Text | When the office bought the rule as part of a set |
+| Legal Date Rule | Is Active, R | Yes or no | Someone checks a new rule before it's used |
+| Counsel Engagement | Counsel Firm, R | Lookup to Counsel Firm | Takes the place of Firm Account |
+| Counsel Engagement | Firm Accepted Date | Date | |
+| Counsel Engagement | Latest News | Long text | |
+| Counsel Engagement | Latest News Date | Date | A firm that goes quiet shows up |
+| Legal Matter Cost | Counsel Request | Lookup to Counsel Request | It shows that the cost was agreed to first |
+| Legal Matter Cost | Legal Statement | Lookup to Legal Statement | When an office pays for it |
+| Time Entry, in Core | Legal Office Rate | Lookup to Legal Office Rate | Legal Matters adds these seven |
+| Time Entry, in Core | Legal Statement | Lookup to Legal Statement | |
+| Time Entry, in Core | Is Chargeable | Yes or no | |
+| Time Entry, in Core | Charged Amount | Money | Copied when the statement goes out |
+| Time Entry, in Core | Held From Statement Date | Date | An attorney can hold a line back |
+| Time Entry, in Core | Charge Question | Long text | What the office asked about the line |
+| Time Entry, in Core | Charge Answer | Long text | |
+| Document, in Core | Legal Matter | Lookup to Legal Matter | Legal Matters adds these four, as EEO and Misconduct add theirs |
+| Document, in Core | Legal Filing | Lookup to Legal Filing | |
+| Document, in Core | Legal Evidence Set | Lookup to Legal Evidence Set | |
+| Document, in Core | Legal Matter Party, P | Lookup to Legal Matter Party | Such as a witness's statement |
+| Document, in Core | Final Date | Date | The final copy locks. Any module can use it. |
+| Document, in Core | Is Privileged | Yes or no | It can't go out by mistake. Any module can use it. |
+| Recusal, in Core | Recused Organization Unit | Lookup to Organization Unit | It keeps out a whole team. Then Recused Person isn't required. |
+
+**Two columns move, and one leaves.** What Was Held Back and Asked Back Date move from Legal Demand to Legal Evidence Set. One demand can be answered in several sets. Firm Account leaves Counsel Engagement, because the firm has a row of its own. Agreement stays there, so an old engagement keeps the contract that it started under.
+
+### What stays different after the test
+
+- **One entry for each person** is Core's Contact or Account. The library needed a new record for it. Dataverse can find and join doubles.
+- **Notes** use Dataverse's timeline, as in the other modules. So everyone who can open the matter can read them. Santa Clara County and Tulsa both ask for private notes, and this design doesn't have them.
+- **A copied matter, a locked matter and a reminder about a short week** are things the app does. They need no columns.
+- **Old balances, refunds and write-offs** stay in the finance system.
+- **Money the agency asks others to pay** waits. Only San Diego County asks for it.
+
 ## Decisions
 
 1. **Add the 19 tables** with these columns, for all three rounds of Legal Matters. *Approved.*
@@ -769,12 +966,13 @@ One row is one paper that a claim needs. It has the same owner as its claim. The
 7. **Move Notice Delivery Method to Core,** and add Claim Or Lawsuit to Corrective Action Source. *Approved.*
 8. **Add what [writing Correspondence](#what-writing-correspondence-adds) showed was missing:** three tables with 30 columns, 15 columns on other tables, two new choices and six values. Six approved columns move or leave. *Approved.*
 9. **Add what [writing Legal matters](#what-writing-legal-matters-adds) showed was missing:** three tables with 25 columns, 37 columns on other tables, three new choices and three values. Four approved columns move. *Approved.*
+10. **Add what [testing Legal matters](#what-testing-legal-matters-adds) showed was missing:** eight tables with 92 columns, 35 columns on other tables and 11 new choices. Two approved columns move and one leaves. *Waiting for review.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** Four things matter most: the conflict check across teams, hiding a matter's name in a lookup, blocking a payment until the release is signed, and matching a review to the latest draft.
 - **Lawyers' own ethics rules** still weren't studied. They decide who may see a matter, including system administrators.
 - **State rules on claims,** beyond Washington's. The dates are data, so each agency enters its own.
-- **How far a conflict check can go.** It searches this module's parties. It can't see cases in other modules, or names from an attorney's last job.
-- **King County's detailed checklists** are in attachments I haven't read. Its main document names two processes and no fields.
+- **How far a conflict check can go.** It searches this module's parties. It can't see cases in other modules. It can't see names from an attorney's last job either, unless decision 10 is approved.
+- **King County's detailed checklists** are in attachments I haven't read, and San Diego County's are in a workbook I haven't read. The test used only their main documents.
 - **Nobody who works in either office has seen this.** A small office may find Executive Item long, though only eight of its columns are required.
