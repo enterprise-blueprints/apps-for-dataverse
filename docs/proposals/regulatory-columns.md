@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved the first 16 [decisions](#decisions) the same day.** Decision 17 waits. It covers [what testing Licensing adds](#what-testing-licensing-adds): ten tables and 27 columns on others, which the totals below leave out. Decision 16 covers [what writing Licensing adds](#what-writing-licensing-adds): nine tables and 43 columns on others, which the totals below leave out. Decision 15 covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 17 covers [what testing Licensing adds](#what-testing-licensing-adds): ten tables and 27 columns on others, which the totals below leave out. Decision 16 covers [what writing Licensing adds](#what-writing-licensing-adds): nine tables and 43 columns on others, which the totals below leave out. Decision 15 covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -1455,7 +1455,7 @@ Approved for Licensing's second round. These are its columns. One date on which 
 
 ### What testing Licensing adds
 
-**All of this waits for approval,** as [decision 17](#decisions). The library's Professional and business licensing domain was compared with four requests: [Nebraska's health department](https://das.nebraska.gov/materiel/purchasing/6249/6249%20Z1%20Attachment%202%20Business%20Requirements%20Traceability.pdf), [Delaware's professional regulation office](https://bidcondocs.delaware.gov/STA/STA_16204NewLicensureApp_QA_Extract.pdf), [Texas's court certification commission](https://www.txcourts.gov/media/1361487/RFP-212-6-0611-JBCC-Licensing-and-Compliance-System.pdf) and [Vermont's professional regulation office](https://www.governmentcontracts.us/government-contracts/opportunity-details/84798899299814408.htm?searchText=Safety). It adds ten tables with 102 columns, all in Licensing, and 27 columns on other tables. None of them are in the totals above.
+**All of this is approved,** as [decision 17](#decisions). The library's Professional and business licensing domain was compared with four requests: [Nebraska's health department](https://das.nebraska.gov/materiel/purchasing/6249/6249%20Z1%20Attachment%202%20Business%20Requirements%20Traceability.pdf), [Delaware's professional regulation office](https://bidcondocs.delaware.gov/STA/STA_16204NewLicensureApp_QA_Extract.pdf), [Texas's court certification commission](https://www.txcourts.gov/media/1361487/RFP-212-6-0611-JBCC-Licensing-and-Compliance-System.pdf) and [Vermont's professional regulation office](https://www.governmentcontracts.us/government-contracts/opportunity-details/84798899299814408.htm?searchText=Safety). It adds ten tables with 102 columns, all in Licensing, and 27 columns on other tables. None of them are in the totals above.
 
 #### License Proof
 
@@ -1674,7 +1674,7 @@ One paper that staff chose to show the public. **The licensing team owns it.**
 
 ## Decisions
 
-Every decision is approved, except 17, which waits.
+Every decision is approved.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -1692,7 +1692,7 @@ Every decision is approved, except 17, which waits.
 14. **Add five tables with 40 columns, 34 columns on other tables, three choices and one choice value,** and rename Applicant Request to Regulatory Request. They were [found while writing the library's Inspections domain](#what-writing-inspections-adds). Five approved notice columns move to the new notice. *Approved.*
 15. **Add seven tables with 66 columns, 24 columns on other tables, seven choices, one choice value and two lists,** [found while testing Inspections against procurements](#what-testing-inspections-adds). Four approved columns move to the new tables. *Approved.*
 16. **Add nine tables with 103 columns, 43 columns on other tables, eleven choices and three choice values,** and settle the 22 columns of Education Audit and Monitoring Check. They were [found while writing the library's Licensing domain](#what-writing-licensing-adds). Seven approved columns move to the new tables, and Inspections' two evidence tables move to the foundation. *Approved.*
-17. **Add ten tables with 102 columns, 27 columns on other tables, six choices and two choice values,** [found while testing Licensing against procurements](#what-testing-licensing-adds). One required column becomes optional. *Waiting for approval.*
+17. **Add ten tables with 102 columns, 27 columns on other tables, six choices and two choice values,** [found while testing Licensing against procurements](#what-testing-licensing-adds). One required column becomes optional. *Approved.*
 
 ## What hasn't been checked
 
