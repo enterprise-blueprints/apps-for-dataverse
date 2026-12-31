@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [The design](correspondence-and-legal-matters.md) · [The columns](correspondence-and-legal-columns.md) · [Core's columns](core-columns.md) · [The access test](access-test.md) · [Dataverse notes](../dataverse-notes.md)
 
-**Tested December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing was built in our modules.
+**Tested December 31, 2026.** The maintainer approved all six [decisions](#decisions) the same day. Nothing was built in our modules.
 
 The Legal Matters design depends on four things that nobody had tried. I tried them on made-up tables, in the environment from the [access test](access-test.md), with the same two test people. The [script](../../.scripts/dataverse/legal_test.py) can run them again. The first run found several problems. I fixed what I could, and then all 53 checks passed.
 
@@ -65,12 +65,12 @@ Someone who joins a matter can read every note on its timeline, including those 
 
 ## Decisions
 
-1. **Use real-time rules on the server when a wrong save can't be undone,** such as a payment. Flows do everything else. *Waiting for review.*
-2. **Give Legal Matters three payment rules:** no payment is ready before the release is signed or a court orders it, a release date can't be emptied, and a payment stays with its settlement. *Waiting for review.*
-3. **Lock Matter Number, and copy it to the name** with a rule. *Waiting for review.*
-4. **Never use a formula column to read a restricted record or a hidden column,** in any module. A flow fills in the value, and we choose who sees it. *Waiting for review.*
-5. **Search each word of a name in the conflict check,** along with other names and past jobs. Its link to the matter doesn't pass on access. The person who opens the matter confirms the spelling of each name. *Waiting for review.*
-6. **Add a File column to Core's Document,** for drafts that need a review. Each new file raises the version, and a final one locks. *Waiting for review.*
+1. **Use real-time rules on the server when a wrong save can't be undone,** such as a payment. Flows do everything else. *Approved.*
+2. **Give Legal Matters three payment rules:** no payment is ready before the release is signed or a court orders it, a release date can't be emptied, and a payment stays with its settlement. *Approved.*
+3. **Lock Matter Number, and copy it to the name** with a rule. *Approved.*
+4. **Never use a formula column to read a restricted record or a hidden column,** in any module. A flow fills in the value, and we choose who sees it. *Approved.*
+5. **Search each word of a name in the conflict check,** along with other names and past jobs. Its link to the matter doesn't pass on access. The person who opens the matter confirms the spelling of each name. *Approved.*
+6. **Add a File column to Core's Document,** for drafts that need a review. Each new file raises the version, and a final one locks. *Approved.*
 
 ## What to know about real-time rules
 

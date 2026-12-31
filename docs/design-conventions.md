@@ -104,7 +104,7 @@ The [Core review](proposals/core-review.md) set these rules, approved December 3
 - **Choose who owns the table before creating it.** Dataverse can't change that later. The next section has the rule.
 - **Name an approval the same way each time:** Approval Status, Approved By, Approval Date and Approval Notes. A decision about someone outside the agency uses Decision Status and Decision Date.
 - **Give each role one lookup,** and use a lookup to Funding Source instead of text.
-- **Keep the title plain.** A lookup shows a record's name even to someone who can't open it.
+- **Keep the title plain.** A lookup shows a record's name even to someone who can't open it. Dataverse can't lock a name column, so where the name has to stay a number, a [rule copies the number back](proposals/legal-matters-test.md#a-matters-name).
 
 ### Who owns a record
 
@@ -133,6 +133,14 @@ Before moving a choice out of Core, check that no other solution uses it. A choi
 - **Long text:** use Description for what the record is, and Details for the narrative or working notes about it. When a long text column has one purpose, name it for that purpose, such as `appbase_DisclosureReason` or `appbase_DecisionRationale`. Long text is plain text with a 4,000-character limit, unless it's narrative people read and format, such as a summary or a section of a report, which uses rich text.
 - **Lookups to people:** name them for the role, such as Received By or Approved By. When a role can be a person or an organization, use a pair ending in Person and Account, such as Disclosed To Person and Disclosed To Account.
 - **Yes or no:** use the global choice `appbase_yesno` rather than a true/false column. Use a more specific choice only when it says something Yes and No can't.
+
+### Rules and worked-out values
+
+*Approved December 31, 2026,* after the [Legal Matters test](proposals/legal-matters-test.md).
+
+- **A flow does the work, unless a wrong save can't be undone.** A flow runs after the save, so it can't stop one. For something like a payment, use a real-time workflow. It refuses the save.
+- **Limit a rule on a shared table to its own module's rows.** A payment rule for settlements has to let a grant's payment through.
+- **Never use a formula column to read a restricted record or a hidden column.** It shows the value to everyone who can open the row. A flow fills it in, and we choose who sees it.
 
 ### Installation
 

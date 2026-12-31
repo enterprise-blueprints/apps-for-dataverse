@@ -439,6 +439,8 @@ Step 10. Your own rows. **It's locked once saved.**
 
 ## Changes to tables already in Core
 
+**Document gains a File column,** for a draft that needs a review. Each new file raises the version, and a final one locks. *Approved December 31, 2026,* after the [Legal Matters test](legal-matters-test.md#matching-a-review-to-a-draft).
+
 | Table | Gains | Loses |
 | --- | --- | --- |
 | Agreement | Who Pays (new choice: We Do, They Do, Nobody), Next Review Date, Our Signature Date, Their Signature Date, Legal Authority, Public URL, Source Module. Types: Interagency Agreement, Order, Amendment, Mutual Aid, Data Sharing. Status: Expired But Still In Effect. *Renamed December 31, 2026,* from Expired But Occupied, so it [covers union contracts too](performance-separations-retirement-labor-columns.md#columns-on-other-tables). | Nothing |
