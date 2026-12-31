@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 489 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved the first eleven [decisions](#decisions) the same day.** Decision 12, four columns found while writing the library's Permits domain, is waiting. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 489 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -805,7 +805,7 @@ These add to the [eight approved ones](regulatory.md#rules-to-build-in).
 
 ## Library changes
 
-None of the three domains is in the library yet. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
+*Changed December 30, 2026:* the library's Permits domain is written, and isn't published yet. Inspections and Licensing aren't written. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
 
 | Domain | Add |
 | --- | --- |
@@ -814,9 +814,27 @@ None of the three domains is in the library yet. The [design](regulatory.md#what
 | Inspections | The kinds of inspection, and which of them a permit needs |
 | Licensing | What someone needs to come back after a license expires |
 
+The Permits domain has 43 records. It covers the monitoring reports from the module's second round, and the notices and comments from the shared feature. It hasn't been tested against procurements line by line.
+
+### What writing Permits adds
+
+**These four columns are waiting for a decision.** They aren't in the tables above yet.
+
+| Table | Add | Why |
+| --- | --- | --- |
+| Authorization Type | Start Work Days | Start Work By Date is worked out, and nothing says how many days to use. |
+| Inspection Type | Comes After Inspection Type, a lookup | Work gets covered up. Framing has to pass before anyone can ask for the inspection that follows it. |
+| Plan Review | Signed Statement, a lookup to Core's Document | A private reviewer in Florida must [sign an affidavit](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.791.html) that the plans meet the code. The review can't finish without it. |
+| Authorization | Certificate Date | The day the building was approved for use. Completed is a status, and its date changes if the status does. |
+
+The library also differs in two ways that need no new columns:
+
+- **Notes from an early meeting** are a field on the library's project. In the app they can be a document on the project.
+- **The permit doesn't point back to its first application.** In the library, each application points to its permit. The app keeps both lookups, because Dataverse allows it and it saves a search.
+
 ## Decisions
 
-Every decision is approved.
+Decisions 1 to 11 are approved. Decision 12 is waiting.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -829,6 +847,7 @@ Every decision is approved.
 9. **Build Inspections' three tables with these columns.** *Approved.*
 10. **Build Licensing's three tables with these columns.** *Approved.*
 11. **Add the 46 new choices,** and move Clock Start to Core. The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
+12. **Add four columns** [found while writing the library's Permits domain](#what-writing-permits-adds). *Waiting.*
 
 ## What hasn't been checked
 
