@@ -850,7 +850,7 @@ The library now shares one more record, Person in a case, between Civil rights, 
 
 ## What testing benefits adds
 
-**This waits for the maintainer's review.** I [tested the library's benefits based on need](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/rfi-analysis-needs.md) against four procurements: Missouri, Alabama, Delaware and Indiana. They ask for 934 things. The library's changes are written and not published yet.
+**The maintainer approved this on December 31, 2026.** I [tested the library's benefits based on need](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/rfi-analysis-needs.md) against four procurements: Missouri, Alabama, Delaware and Indiana. They ask for 934 things. The library's changes are published.
 
 The tables above already pay a bill to an Account, with the household's number there. That was ahead of the library. Three things are still missing: what the supplier says, a season's limits, and how an amount was reached.
 
@@ -1019,7 +1019,7 @@ Its owner is the filing's owner. Someone who fled abuse may be on the other case
 6. **Keep mediation outside the case's sharing,** with only its result and end date copied to the case. *Approved.*
 7. **Give each basis its own allegation.** *Approved.* The other way is one row with several bases, which is quicker to enter and can't show different findings.
 8. **Add the three columns** that [writing the library](#what-writing-the-library-adds) turned up, and leave Disqualification and Article Flag in the second round. *Approved.*
-9. **Add seven tables for paying bills, seasons and amounts,** with 76 columns and 10 choices. Add 13 columns to approved tables, take three out, and leave three tables in the second round. [Testing benefits](#what-testing-benefits-adds) turned these up. *Waiting for review.*
+9. **Add seven tables for paying bills, seasons and amounts,** with 76 columns and 10 choices. Add 13 columns to approved tables, take three out, and leave three tables in the second round. [Testing benefits](#what-testing-benefits-adds) turned these up. *Approved.*
 
 ## What hasn't been checked
 
