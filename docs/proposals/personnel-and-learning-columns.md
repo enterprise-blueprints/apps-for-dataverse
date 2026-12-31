@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Personnel and Learning design](personnel-and-learning.md) · [Performance design](performance.md) · [Separations and Retirement design](separations-and-retirement.md) · [Performance, Separations, Retirement and Labor Relations columns](performance-separations-retirement-labor-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved decisions 1 to 8 on December 31, 2026.** [Decision 9](#decisions), four more columns on Probationary Period, waits for approval. Nothing here is built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 582 columns, including the ones that exist today.
+**Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** Nothing here is built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 586 columns, including the ones that exist today.
 
 ## In short
 
@@ -463,7 +463,11 @@ Accommodation Request today. **The accommodation coordinator owns it.**
 | Days Added | Whole number | For leave that doesn't count |
 | Extension Reason | Long text | |
 | Current End Date, R | Date | Worked out |
+| Supervisor View | Long text | How the employee is doing, written before the meeting |
+| Supervisor View Date | Date | |
 | Meeting Due Date, Meeting Date | Date | |
+| Meeting Held By Person, P | Lookup to Contact | The official the agency names, who often isn't the supervisor |
+| Meeting Notes | Long text | |
 | Decision Due Date | Date | |
 | Performance Rating | Lookup to Performance Rating | |
 | Probation Decision | New choice | Keep, End Employment, Move Back |
@@ -880,7 +884,7 @@ These are lookups, on top of the columns counted above. They're hidden from peop
 
 ## Library changes
 
-**These are written, and not published yet,** in the library's format 0.56.0. The [design's list](personnel-and-learning.md#library-changes) still stands. The columns add these:
+**These are written and published,** in the library's format 0.56.0. The [design's list](personnel-and-learning.md#library-changes) still stands. The columns add these:
 
 | Domain | Change |
 | --- | --- |
@@ -893,7 +897,7 @@ These are lookups, on top of the columns counted above. They're hidden from peop
 
 ## Decisions
 
-Decisions 1 to 8 are approved. Decision 9 is waiting.
+Every decision is approved.
 
 1. **Add the foundation's 13 tables,** counting the four that move from Misconduct, with the changes to built tables. *Approved.*
 2. **Add Rating Scale** as its own table. *Approved.*
@@ -903,7 +907,7 @@ Decisions 1 to 8 are approved. Decision 9 is waiting.
 6. **Rebuild Learning's first round as these 16 tables,** and fold Certificate Requirement into Training Requirement. *Approved.*
 7. **Keep Debt Number as text** on a service agreement. *Approved. It keeps Fees and Debts optional.*
 8. **Add the 39 new choices.** Each goes in the layer that holds its table. *Approved.*
-9. **Add four columns to Probationary Period:** Supervisor View and Meeting Notes (Long text), Supervisor View Date (Date) and Meeting Held By Person (Lookup to Contact). *Waiting for approval. Writing probation in the library showed the gap. [The rule](https://www.law.cornell.edu/cfr/text/5/11.5) has an official the agency names hold the meeting, and that often isn't the supervisor. The official needs the supervisor's view first, and the record had nowhere for it.*
+9. **Add four columns to Probationary Period:** Supervisor View and Meeting Notes (Long text), Supervisor View Date (Date) and Meeting Held By Person (Lookup to Contact). *Approved. Writing probation in the library showed the gap. [The rule](https://www.law.cornell.edu/cfr/text/5/11.5) has an official the agency names hold the meeting, and that often isn't the supervisor. The official needs the supervisor's view first, and the record had nowhere for it.*
 
 ## What hasn't been checked
 

@@ -6,7 +6,7 @@
 
 This crosswalk compares the data model in the library's Federal workplace misconduct and discipline domain with the tables in the Misconduct module. The [generated comparison](#appendix-generated-comparison) at the end lists the facts; the sections above it record what they mean and what to do about them.
 
-**The library's records changed on December 31, 2026,** and those changes aren't published yet. The [generated comparison](#appendix-generated-comparison) uses the new ones.
+**The library's records changed on December 31, 2026,** and those changes are published. The [generated comparison](#appendix-generated-comparison) uses the new ones.
 
 ## Records that match
 

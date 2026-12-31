@@ -8,7 +8,7 @@ This crosswalk compares the data model in the library's Federal personnel admini
 
 When this was written, 4 of the domain's 11 own records had a table. The personnel action matches almost completely. Accommodation, telework and leave donation match in purpose, and seven records are missing.
 
-**The library's records changed on December 31, 2026,** and those changes aren't published yet. The [generated comparison](#appendix-generated-comparison) uses the new ones.
+**The library's records changed on December 31, 2026,** and those changes are published. The [generated comparison](#appendix-generated-comparison) uses the new ones.
 
 ## Records that match
 

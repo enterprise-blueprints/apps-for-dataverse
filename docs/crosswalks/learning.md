@@ -8,7 +8,7 @@ This crosswalk compares the data model in the library's Learning and development
 
 When this was written, 6 of the domain's 11 own records had a table. Courses, sessions and completions are strong. What agencies must show an auditor is thin: who was assigned mandatory training, who approved outside training, and what the employee owes in return.
 
-**The library's records changed on December 31, 2026,** and those changes aren't published yet. The [generated comparison](#appendix-generated-comparison) uses the new ones.
+**The library's records changed on December 31, 2026,** and those changes are published. The [generated comparison](#appendix-generated-comparison) uses the new ones.
 
 ## Records that match
 
