@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The design](correspondence-and-legal-matters.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** **The maintainer approved decisions 1 to 9 the same day,** including decision 8, on [what writing the library's Correspondence domain adds](#what-writing-correspondence-adds), and decision 9, on [what writing Legal matters adds](#what-writing-legal-matters-adds). **Decision 10 is waiting for review:** [what testing Legal matters adds](#what-testing-legal-matters-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables, and decision 9 adds another three. Decision 10 would add eight.
+**Written December 31, 2026.** **The maintainer approved every decision the same day,** including decision 8, on [what writing the library's Correspondence domain adds](#what-writing-correspondence-adds), and decision 9, on [what writing Legal matters adds](#what-writing-legal-matters-adds). Decision 10 covers [what testing Legal matters adds](#what-testing-legal-matters-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables, and decision 9 adds another three. Decision 10 adds eight.
 
 ## In short
 
@@ -533,8 +533,8 @@ The same owner as its engagement.
 | A signed release before the check, and no invoice paid twice | Yes for the release. A second invoice with the same number only gets a warning. |
 | [Maryland](https://dls.maryland.gov/pubs/prod/NoPblTabPDF/OAG26.pdf): each cost on its own case, billed people and rates checked against the contract, and an estimate | Yes |
 | [Santa Clara County](https://media.governmentnavigator.com/media/bid/1753293461_2025-07-23_RFP-PRC-FY26-0394.pdf): saved conflict checks, walls between teams, and reopening a matter without losing the first closing | Yes. The first and last were added by this test. |
-| Each court's rules, loaded and kept up to date | No. Products sell those. Decision 10 would let an office load a set it buys. |
-| Billing the county's own departments for lawyers' time | No. Time Entry has the hours and the matter, and nothing makes the bill. Decision 10 would add that. |
+| Each court's rules, loaded and kept up to date | No. Products sell those. With decision 10, an office can load a set it buys. |
+| Billing the county's own departments for lawyers' time | No. Time Entry has the hours and the matter, and nothing makes the bill. Decision 10 adds that. |
 | [Tulsa](https://www.cityoftulsa.org/media/21665/rfp-23-934-plus-addendum-2.pdf): stamping, blacking out and indexing evidence | No. Offices use separate tools. |
 | [San Diego County](https://media.governmentnavigator.com/media/bid/1742325349_RFP_1284_-_Legal_Case_and_Document_Management_System.pdf): the county's own claims against others | Partly. It's a matter, and the money owed is a debt in Fees and Debts. Nothing links the two. |
 
@@ -760,7 +760,7 @@ One row is one paper that a claim needs. It has the same owner as its claim. The
 
 ## What testing Legal matters adds
 
-**Waiting for review.** I scored the library's Legal matters domain against four procurements: Santa Clara County, Tulsa, San Diego County and King County. They ask for 428 things. The library's test page, `docs/rfi-analysis-legal.md`, has every item. It isn't a blind test, because I'd read parts of all four before writing these columns.
+**The maintainer approved these on December 31, 2026.** I scored the library's Legal matters domain against four procurements: Santa Clara County, Tulsa, San Diego County and King County. They ask for 428 things. The library's test page, `docs/rfi-analysis-legal.md`, has every item. It isn't a blind test, because I'd read parts of all four before writing these columns.
 
 The approved tables hold. Four things had no place: what a lawyer did before, what happens in court, an outside firm's contract, and charging offices for the lawyers' time.
 
@@ -966,13 +966,13 @@ A statement shows a matter's number, and never its name.
 7. **Move Notice Delivery Method to Core,** and add Claim Or Lawsuit to Corrective Action Source. *Approved.*
 8. **Add what [writing Correspondence](#what-writing-correspondence-adds) showed was missing:** three tables with 30 columns, 15 columns on other tables, two new choices and six values. Six approved columns move or leave. *Approved.*
 9. **Add what [writing Legal matters](#what-writing-legal-matters-adds) showed was missing:** three tables with 25 columns, 37 columns on other tables, three new choices and three values. Four approved columns move. *Approved.*
-10. **Add what [testing Legal matters](#what-testing-legal-matters-adds) showed was missing:** eight tables with 92 columns, 35 columns on other tables and 11 new choices. Two approved columns move and one leaves. *Waiting for review.*
+10. **Add what [testing Legal matters](#what-testing-legal-matters-adds) showed was missing:** eight tables with 92 columns, 35 columns on other tables and 11 new choices. Two approved columns move and one leaves. *Approved.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** Four things matter most: the conflict check across teams, hiding a matter's name in a lookup, blocking a payment until the release is signed, and matching a review to the latest draft.
 - **Lawyers' own ethics rules** still weren't studied. They decide who may see a matter, including system administrators.
 - **State rules on claims,** beyond Washington's. The dates are data, so each agency enters its own.
-- **How far a conflict check can go.** It searches this module's parties. It can't see cases in other modules. It can't see names from an attorney's last job either, unless decision 10 is approved.
+- **How far a conflict check can go.** It searches this module's parties. It can't see cases in other modules. With decision 10, it also searches each attorney's past jobs.
 - **King County's detailed checklists** are in attachments I haven't read, and San Diego County's are in a workbook I haven't read. The test used only their main documents.
 - **Nobody who works in either office has seen this.** A small office may find Executive Item long, though only eight of its columns are required.
