@@ -9,7 +9,7 @@
 - **The owner is whoever has to move the record forward today.** That's a person, or a team while the work is waiting for one.
 - **The owner is about access and work, never a fact.** When someone needs to know later who was accountable, who approved or who did the work, that gets its own column.
 - **An administrator isn't the owner.** Their role lets them see every record in their office.
-- **The agency should own lists and rules: about 105 of our 760 tables.** A user or team should own everything else.
+- **The agency should own lists and rules: about 110 of our tables.** A user or team should own everything else.
 - **When in doubt, choose user or team.** That can act like an agency-owned table later. The other way round can't be done.
 
 ## What the owner does in Dataverse
@@ -85,7 +85,7 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 | Oversight and Technology (13) | Evidence Type, Evidence Storage Location, Investigative Category, Investigative Issue, Investigative Party Role, Investigative Referral Type, Investigative Type, Engagement Template, Engagement Template Step, Disclosure Report Type, Control Baseline, IT Catalog Item, Service Target |
 | Administrative (9) | Directive Type, Item Type, Matter Type, Meeting Rules, Project Criterion, Work Item Type, Records Request Track, Records Exemption, Event Type |
 | Workforce (21) | Vetting Standard, Training Requirement, Training Requirement Item, Appraisal Program, Appraisal Cycle, Standard Element, Retirement Plan, Agreement Article, Grievance Procedure, Procedure Step, Unit Status Change, Pay Period, Travel Purpose, Travel Rate, Expense Category, HR Benefit Plan, HR Benefit Option, HR Benefit Coverage Level, HR Benefit Rate, HR Benefit Eligibility Rule, HR Benefit Enrollment Period |
-| Regulatory, Property and Public services (5) | Zone, Inspection Program, Response Target, Vehicle Rate, Eligibility Rule |
+| Regulatory, Property and Public services (7) | Zone, Inspection Program, Response Target, Vehicle Rate, Eligibility Rule, Benefit Type, Civil Rights Rule |
 | Operations (1) | Request Type |
 
 **Everything else is owned by a user or team.** Seven that look like lists aren't:

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Public services design](public-services.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026, and waiting for the maintainer's review.** Nothing here is built. It covers step 8 in the build order: the Public Contact feature, three modules, and one more table for Fees and Debts. That's 32 tables and 547 columns, with 56 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 8 in the build order: the Public Contact feature, three modules, and one more table for Fees and Debts. That's 32 tables and 547 columns, with 56 new choices.
 
 ## In short
 
@@ -831,13 +831,13 @@ The [design's list](public-services.md#library-changes) still stands. The column
 
 ## Decisions
 
-1. **Add the 32 tables** with these columns. *Recommended.*
-2. **Add Benefit Type, Counted Member and Civil Rights Rule,** which the design didn't have. *Recommended.*
-3. **Rename Representative to Benefit Representative.** *Recommended.*
-4. **Add one choice to Core, Time Unit,** with Hours, Days, Months and Years. *Recommended.*
-5. **Retire External Interaction Source,** and leave three of today's columns behind with it. *Recommended.*
-6. **Keep mediation outside the case's sharing,** with only its result and end date copied to the case. *Recommended.*
-7. **Give each basis its own allegation.** *Recommended.* The other way is one row with several bases, which is quicker to enter and can't show different findings.
+1. **Add the 32 tables** with these columns. *Approved.*
+2. **Add Benefit Type, Counted Member and Civil Rights Rule,** which the design didn't have. *Approved.*
+3. **Rename Representative to Benefit Representative.** *Approved.*
+4. **Add one choice to Core, Time Unit,** with Hours, Days, Months and Years. *Approved.*
+5. **Retire External Interaction Source,** and leave three of today's columns behind with it. *Approved.*
+6. **Keep mediation outside the case's sharing,** with only its result and end date copied to the case. *Approved.*
+7. **Give each basis its own allegation.** *Approved.* The other way is one row with several bases, which is quicker to enter and can't show different findings.
 
 ## What hasn't been checked
 

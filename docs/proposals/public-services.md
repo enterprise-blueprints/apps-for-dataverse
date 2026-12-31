@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · [Contact center crosswalk](../crosswalks/contact-center.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. [What the requester sees](#what-the-requester-sees) was added on December 30, 2026, and the maintainer approved its decisions, 13 to 18, the same day. The [columns](public-services-columns.md) for everything but Public Records and most of Fees and Debts were written on December 31, 2026, and wait for review. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. [What the requester sees](#what-the-requester-sees) was added on December 30, 2026, and the maintainer approved its decisions, 13 to 18, the same day. The [columns](public-services-columns.md) for everything but Public Records and most of Fees and Debts were written and approved on December 31, 2026. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
 
 ## In short
 
@@ -229,7 +229,8 @@ People who sign in see all their requests in one place. An account is never requ
 | 1 | Benefit Decision | The decision, the reasons and the notice |
 | 1 | Award | The amount, the period, and when to renew *Changed December 30, 2026:* named Benefit Award. |
 | 1 | Proposed Change | A plan to reduce or stop a benefit, the notice, and the date it takes effect |
-| 1 | Representative | Who can act for the person, from when to when |
+| 1 | Representative | Who can act for the person, from when to when *Changed December 31, 2026:* named Benefit Representative. |
+| 1 | Benefit Type, Counted Member | *Added December 31, 2026,* with the [columns](public-services-columns.md): each kind of help and its deadlines, and who counts for it |
 | 2 | Exam Request | A medical exam and its report |
 | 2 | Survivor Claim | A survivor taking over a pending claim *Changed December 30, 2026:* named Substitute Claimant. |
 | 2 | Payment Manager | Someone who manages the money for the person |
@@ -258,6 +259,7 @@ People who sign in see all their requests in one place. An account is never requ
 | 1 | Statement of the Case | The facts and conclusions, and the legal review. *Changed December 29, 2026:* the review is a [Review Request](correspondence-and-legal-matters.md#core-one-table-for-asking-another-office) in Core. |
 | 1 | Agreement Term | One thing the organization will do, by when, and the proof |
 | 1 | Monitoring Report | Each report it sends, and whether it's enough *Changed December 30, 2026:* named Agreement Report. |
+| 1 | Civil Rights Rule | *Added December 31, 2026,* with the [columns](public-services-columns.md): each law's deadlines |
 | 2 | Review Priority, Review Finding, Finding Comment | The year's reviews, each requirement checked, and each comment on the draft |
 | 2 | Enforcement Action | The warning, any funds held back, the hearing or referral |
 | 2 | Program Decision | The decision on a complaint about the agency's own program |
