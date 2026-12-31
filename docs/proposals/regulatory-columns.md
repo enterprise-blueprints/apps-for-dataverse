@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved the first 13 [decisions](#decisions) the same day.** Decision 14, [what writing Inspections adds](#what-writing-inspections-adds), waits for approval. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -809,7 +809,7 @@ These add to the [eight approved ones](regulatory.md#rules-to-build-in).
 
 ## Library changes
 
-*Changed December 30, 2026:* the library's Permits domain is written and published. Inspections and Licensing aren't written. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
+*Changed December 30, 2026:* the library's Permits domain is written and published. Inspections is written, and not published. Licensing isn't written. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
 
 | Domain | Add |
 | --- | --- |
@@ -922,9 +922,127 @@ In Fees and Debts. One counter's money for one day. **The person who counts it o
 - **Postage and notices** are charges on a fee, at their actual cost.
 - **Bringing back an expired permit** is already a kind of application.
 
+### What writing Inspections adds
+
+**Nothing in this section is approved yet.** It waits as decision 14. The library's Inspections and enforcement domain is written, and not published or tested against procurements. Writing it turned up five tables, with 40 columns, and 34 columns on other tables. None of them are in the totals above.
+
+#### Violation Notice
+
+In the Regulatory foundation. One notice can list several violations. **The person who sends it owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Violation Notice Kind, R | New choice | Warning, Notice To Fix, Citation, Emergency Order, Hearing Notice, Decision |
+| Regulatory Inspection | Lookup | At least one of these two is filled in |
+| Enforcement Case | Lookup | |
+| Notice Person, P | Lookup to Contact | One of these two is filled in |
+| Notice Account | Lookup to Account | |
+| Sent Date, R | Date | |
+| Delivered Date | Date | When the law counts it as delivered. The time to answer often starts here. |
+| Document | Lookup to Core's Document | |
+
+**It replaces five approved columns:** Notice Date and Notice Method on Violation, and Notice Date, Notice Method and Notice Delivered Date on Enforcement Case.
+
+#### Violation Notice Delivery
+
+In the Regulatory foundation. One try to deliver a notice. It has the notice's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Violation Notice, R | Lookup | |
+| Notice Method, R | The choice that was on Violation | |
+| Delivery Address, P | Text | As it was that day |
+| Tried Date Time, R | Date and time | |
+| Tried By, P | Lookup to User | |
+| Delivery Result | New choice | Delivered, Refused, Nobody There, Came Back, Not Signed For, Posted |
+| Signed By Name, P | Text | |
+| Document | Lookup to Core's Document | The receipt, or a dated photo of the posted notice |
+
+**Why both:** Florida lets a city [post a notice](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0162/Sections/0162.12.html) if nobody signs for the certified letter within 30 days, and keeps proof. One date and one method can't show both tries. Chicago's auditors [couldn't confirm](https://igchicago.org/wp-content/uploads/2025/10/Audit-of-CFDs-Annual-Fire-Prevention-Inspections-and-Tests.pdf) that notices arrived.
+
+#### Penalty Rule
+
+In Inspections. What a program charges for each kind of violation. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Inspection Program, R | Lookup | |
+| Severity, R | Core's Severity Level | |
+| Is Repeat, R | Yes or no | |
+| Usual Amount | Money | |
+| Usual Daily Amount | Money | |
+| Highest Amount | Money | What the law allows |
+| Legal Authority | Lookup | |
+| Effective Start Date, Effective End Date | Date | |
+
+#### Enforcement Step Rule
+
+In Inspections. When a program goes further, and how. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Inspection Program, R | Lookup | |
+| Step Order, R | Whole number | |
+| Severity | Core's Severity Level | Blank means every level |
+| Is Repeat, R | Yes or no | |
+| Days After Due Date | Whole number | |
+| Next Enforcement Step, R | New choice | Warning, Second Look With A Fee, Citation, Enforcement Case, Order To Close |
+| Legal Authority | Lookup | |
+| Effective Start Date, Effective End Date | Date | |
+
+**Why both:** San Diego's auditors found that investigators [took different steps](https://www.sandiego.gov/sites/default/files/22-009_dsd_code_enforcement.pdf) in similar cases.
+
+#### Evidence Handoff
+
+In Inspections. One time a sample changed hands. It has the evidence's owner. Investigations has a similar record for its own evidence. Domain modules can't share it, and this one needs less.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Inspection Evidence, R | Lookup | |
+| Given By Name, R, P | Text | Some of these people work at a lab |
+| Taken By Name, R, P | Text | |
+| Moved Date Time, R | Date and time | |
+| Handoff Place | Text | |
+| Condition Notes | Long text | |
+
+**Columns on other tables:**
+
+| Table | Add | Why |
+| --- | --- | --- |
+| Violation | Violation Notice, Fixed Date | The notice that listed it. A daily fine stops on the day it was fixed, not on the day someone came to look. |
+| Inspection Checklist Item | Proof Accepted | What the owner can send to show a fix |
+| Regulatory Inspection | Told Ahead Reason, Told Ahead Approved By, P, Person's Response, Refused To Sign, R, Report Due Date, Public On Date | Federal workplace inspectors need [a listed reason, and usually approval](https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/xml/CFR-2025-title29-vol5-sec1903-6.xml), to tell a business ahead. Washington [records a refusal to sign](https://app.leg.wa.gov/WAC/default.aspx?cite=246-215-08445). |
+| Regulatory Complaint | Someone Hurt, R, Agreed To Share Date, Preferred Language, Referral Received Date | Whether the reporter agreed to be named, and proof that the other office has it |
+| Enforcement Case | Settlement Approved By, P | Someone else approves an agreement |
+| Enforcement Sanction | Penalty Rule, Held Back Amount, Held Back Until Date, Lien Checked By, P, Lien End Date | Part of a fine can wait to see whether the violation comes back. Florida's lien [ends after 20 years](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0162/Sections/0162.10.html). |
+| Applicant Request | Violation, Steps Taken, Safe Until Then, Workers Told Date, Objections | An owner who asks for more time says [what they've done and how workers are safe](https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/xml/CFR-2025-title29-vol5-sec1903-14a.xml). Workers have 10 working days to object. |
+| Site Risk Rating | Suggested Risk Level | So a different choice shows |
+| Inspection Program | Repeat Within Months, New Inspector After Visits, Public After Days | |
+| Fee Schedule Item, in Fees and Debts | Inspection Program | For second looks |
+| Subject Site, in Core | Opened Date, Closed Date, Closed Reason, Safety Warning, Safety Warning End Date | A closed place leaves the list with a reason. A warning tells the next inspector about a danger, such as a loose dog. |
+
+**One table gets a better name.** Applicant Request becomes **Regulatory Request,** because an owner with a violation isn't an applicant. Its two choices change to match.
+
+**One choice gets a new value.** Hold Effect gets Stops Operating, for a place that has to close.
+
+**What needs nothing new:**
+
+- **The reporter's details** are a record of their own in the library. The app hides those columns instead, as decision 7 says. If the test shows that they can leak, they move to a table of their own.
+- **Who covers which area** is the office's teams and Office Area. The library has a record for each inspector's area and training.
+- **A lien** is columns on the sanction. The library makes it a record that points to the debt.
+- **A hearing** is two columns on the case. The library has a record for it, because one can be put off.
+
+**What can wait for the second round,** beside the correction plan. Each needs its columns written and approved first:
+
+| Record | What it holds |
+| --- | --- |
+| Outside Test Report | A contractor's test of sprinklers, an elevator or a boiler, with when it's due and the result. A failed one opens a violation. |
+| Joint Visit and its answers | A supervisor's own answers beside the inspector's, to see whether they agree |
+| Work At The Owner's Cost | A repair or a fence the agency has done, who approved it, and what it cost |
+
 ## Decisions
 
-Every decision is approved.
+Decisions 1 to 13 are approved. **Decision 14 waits for the maintainer.**
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -939,11 +1057,13 @@ Every decision is approved.
 11. **Add the 46 new choices,** and move Clock Start to Core. The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
 12. **Add four columns** [found while writing the library's Permits domain](#what-writing-permits-adds). *Approved.*
 13. **Add three tables, 34 columns, six choices, two choice values and one list of inspectors** [found while testing Permits against procurements](#what-testing-permits-adds). *Approved.*
+14. **Add five tables with 40 columns, 34 columns on other tables, three choices and one choice value,** and rename Applicant Request to Regulatory Request. They were [found while writing the library's Inspections domain](#what-writing-inspections-adds). Five approved notice columns move to the new notice. *Waiting.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** Test hiding the reporter first, and then whether a flow can work out due dates across pauses and holidays.
 - **Texas's detailed requirements** are in a separate workbook that I haven't read.
+- **Inspections hasn't been tested against procurements.** Permits was, and that added three tables.
 - **No procurement from a health or food agency.** Those parts rest on law. Louisiana's environmental agency was tested on its permits, and not on inspections.
 - **Other states.** The rules come from Washington, Florida, Arizona and the federal government.
 - **Washington changed its permit laws in 2026.** I read the current text, and didn't check when each change takes effect.

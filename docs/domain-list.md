@@ -6,7 +6,7 @@
 
 The levels, priorities and suggested homes are judgments, not findings, and can change. None of the new domains has been researched or tested against a procurement yet.
 
-**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only. *Changed December 30, 2026:* the library's Personnel vetting, Ethics and Permits domains are written, so it has 24, and 51 are left to add.
+**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only. *Changed December 30, 2026:* the library's Personnel vetting, Ethics, Permits and Inspections domains are written, so it has 25, and 50 are left to add. Inspections isn't published yet.
 
 ## How to read it
 
