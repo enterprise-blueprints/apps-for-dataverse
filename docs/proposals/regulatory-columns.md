@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved the first 12 [decisions](#decisions) the same day.** Decision 13 is new, and waits for approval. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -818,7 +818,7 @@ These add to the [eight approved ones](regulatory.md#rules-to-build-in).
 | Inspections | The kinds of inspection, and which of them a permit needs |
 | Licensing | What someone needs to come back after a license expires |
 
-The Permits domain has 43 records. It covers the monitoring reports from the module's second round, and the notices and comments from the shared feature. It hasn't been tested against procurements line by line.
+The published Permits domain has 43 records, and testing it added five more, which aren't published yet. It covers the monitoring reports from the module's second round, and the notices and comments from the shared feature. [What testing it adds](#what-testing-permits-adds) is below.
 
 ### What writing Permits adds
 
@@ -836,9 +836,95 @@ The library also differs in two ways that need no new columns:
 - **Notes from an early meeting** are a field on the library's project. In the app they can be a document on the project.
 - **The permit doesn't point back to its first application.** In the library, each application points to its permit. The app keeps both lookups, because Dataverse allows it and it saves a search.
 
+### What testing Permits adds
+
+**This waits for the maintainer,** as decision 13. The library tested its Permits domain against [seven procurements](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/rfi-analysis-permits.md): 330 items, of which 54 fit awkwardly and 60 had nowhere to go. The library added five records. The apps need three tables, with 31 columns, and 34 columns on other tables. None of them are in the totals above.
+
+#### Applicant Request
+
+In the Regulatory foundation, because license holders ask for the same things. **The person answering it owns it.** The office's team does until someone picks it up.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Application | Lookup | One of these two is filled in |
+| Authorization | Lookup | |
+| Applicant Request Type, R | New choice | Withdraw, More Time, Refund, Faster Review, Correct Details, Give It Up |
+| Request Reason | Long text | |
+| Received Date, R | Date | |
+| Requested End Date | Date | For more time |
+| Fee | Lookup to Fee | For a faster review. The fee already has the estimate and the most they agreed to pay. |
+| Due Date | Date | Louisiana answers within 10 working days |
+| Applicant Request Status, R | New choice | Waiting, Approved, Refused, Dropped |
+| Decided By, P | Lookup to User | |
+| Decision Date | Date | |
+| Decision Reasons | Long text | Required for a refusal |
+| Ended Date | Date | When a faster review stopped |
+
+#### Office Area
+
+In the Regulatory foundation. Which office covers a place. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Organization Unit, R | Lookup | |
+| City | Text | At least one of these two is filled in. They match Subject Site. |
+| County | Text | |
+| Uses Own System, R | Yes or no | |
+| Effective Start Date, Effective End Date | Date | |
+
+#### Daily Closeout
+
+In Fees and Debts. One counter's money for one day. **The person who counts it owns it,** and then the person who checks it.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Organization Unit, R | Lookup | |
+| Counter Name | Text | When an office has more than one |
+| Business Date, R | Date | |
+| Counted Amount | Currency | Cash and checks |
+| Recorded Amount | Currency | Worked out from the payments |
+| Processor Amount | Currency | What the card company reports |
+| Bank Amount | Currency | |
+| Difference Explanation | Long text | Required when the amounts don't match |
+| Counted By, R, P | Lookup to User | |
+| Checked By, P | Lookup to User | Never the person who counted |
+| Checked Date | Date | |
+| Closeout Status, R | New choice | Open, Counted, Checked |
+
+**Columns on other tables:**
+
+| Table | Add | Why |
+| --- | --- | --- |
+| Authorization Type | Can Be Issued At Once, R | Only the official's fixed rules can issue it without a person. New Jersey requires this for home solar systems. |
+| Regulatory Deadline | Organization Unit | An office can have its own limit where the law allows |
+| Authorization Requirement | Obtained By, R | New choice: Applicant, Agency. The agency gets some items itself, such as a view on historic places. |
+| Regulatory Application | Organization Unit, R, Change Class, Decided By Fixed Rules, R, Expected Decision Date, Draft Sent Date, Reasons Document | The office that decides. Change Class is a new choice: Class 1, Class 2, Class 3. The expected date is worked out from recent ones, and is an estimate. The last two are for a draft permit and its fact sheet. |
+| Application Party | Preferred Contact Method, Preferred Language | How to reach each person |
+| Application Requirement | Asked Account, Asked Date, Due Date | Which agency was asked, and when it has to answer |
+| Authorization Condition | Regulatory Application, What To Measure, Limit Amount, Limit Unit | A draft's conditions exist before the permit does, so they need the application. Repeats already says how often to measure. |
+| Plan Submission | Sealed By Name, P, Seal License Number | Who sealed the plans |
+| Plan Review | No Ties Statement Date, Signer License Number | For a private reviewer |
+| Permit Project | Low Balance Amount | When to warn that the deposit is running low |
+| Financial Assurance, in Core | Cost To Cover | What the bond has to pay for, beside what it pays |
+| Fee Schedule Item, in Fees and Debts | Organization Unit, Funding Source, Withdrawal Refund Percent | Each office's own price, where the money goes, and how much comes back |
+| Fee, in Fees and Debts | Permit Project, Fee Due Stage | New choice: Now, When Issued, Before Final Approval |
+| Payment Received, in Fees and Debts | Permit Project, Daily Closeout | A deposit belongs to a project before it belongs to a fee |
+| Time Entry, in Core | Permit Project, Plan Review, Fee | Hours charged to a project, and the bill they ended up on |
+
+**Two choices get a new value.** Authorization Kind gets Written Answer, for a question that ends in a letter and not a permit. Application Decision gets Answered.
+
+**One list of people:** Regulatory Inspection gets a many-to-many list of other inspectors. The lead inspector still owns the visit.
+
+**What needs nothing new:**
+
+- **Staff notes** use Dataverse's own timeline on the application and the permit. The library has a record for them.
+- **Hours charged to a project** are Core's Time Entry. The library has a Time charge record.
+- **Postage and notices** are charges on a fee, at their actual cost.
+- **Bringing back an expired permit** is already a kind of application.
+
 ## Decisions
 
-Every decision is approved.
+The first 12 are approved. Decision 13 waits for the maintainer.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -852,12 +938,13 @@ Every decision is approved.
 10. **Build Licensing's three tables with these columns.** *Approved.*
 11. **Add the 46 new choices,** and move Clock Start to Core. The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
 12. **Add four columns** [found while writing the library's Permits domain](#what-writing-permits-adds). *Approved.*
+13. **Add three tables, 34 columns, six choices, two choice values and one list of inspectors** [found while testing Permits against procurements](#what-testing-permits-adds). *Waiting for approval.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** Test hiding the reporter first, and then whether a flow can work out due dates across pauses and holidays.
 - **Texas's detailed requirements** are in a separate workbook that I haven't read.
-- **No procurement from a health, food or environmental agency.** Those parts rest on law.
+- **No procurement from a health or food agency.** Those parts rest on law. Louisiana's environmental agency was tested on its permits, and not on inspections.
 - **Other states.** The rules come from Washington, Florida, Arizona and the federal government.
 - **Washington changed its permit laws in 2026.** I read the current text, and didn't check when each change takes effect.
 - **Second rounds:** monitoring reports, correction plans, course audits and checks on discipline.
