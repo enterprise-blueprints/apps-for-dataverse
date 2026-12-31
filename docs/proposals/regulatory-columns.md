@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved the first eleven [decisions](#decisions) the same day.** Decision 12, four columns found while writing the library's Permits domain, is waiting. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 489 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -39,6 +39,7 @@ One kind of license or permit. **The agency owns it.**
 | Fixed End Month, Fixed End Day | Whole number | For licenses that all end on the same day, such as December 31 |
 | Charges For Part Of A Year, R | Yes or no | |
 | Renewal Opens Days | Whole number | How long before the end someone can renew |
+| Start Work Days | Whole number | How long a holder has to start work |
 | Continues While Renewing, R | Yes or no | It stays in force while a renewal that arrived on time is decided |
 | Can Be Transferred, R | Yes or no | |
 | In Public Lookup, R | Yes or no | |
@@ -213,6 +214,7 @@ What was granted. **The team in the office that granted it owns it.**
 | Last Renewed Date | Date | |
 | Start Work By Date | Date | Worked out |
 | Work Started Date | Date | |
+| Certificate Date | Date | The day the building was approved for use |
 
 ### Authorization Condition
 
@@ -272,6 +274,7 @@ New since the design. One kind of inspection, such as framing or a restaurant vi
 | Usual Minutes | Whole number | For scheduling |
 | Advance Notice Allowed, R | Yes or no | It's a crime in federal workplace safety, unless it's authorized |
 | Can Be Requested, R | Yes or no | A builder asks for a framing inspection. A restaurant doesn't ask. |
+| Comes After Inspection Type | Lookup | The one that has to pass first |
 | Effective Start Date, Effective End Date | Date | |
 
 ### Inspection Checklist Item
@@ -549,6 +552,7 @@ One reviewer's part of a round. **The reviewer owns it.**
 | Due Date | Date | |
 | Finished Date | Date | |
 | Review Result | New choice | Approved, Approved With Notes, Changes Needed, Not Needed |
+| Signed Statement | Lookup to Core's Document | From a private reviewer, where the law asks for one |
 | Review Notes | Long text | |
 | Review Hours | Decimal | For agencies that charge by the hour |
 
@@ -805,7 +809,7 @@ These add to the [eight approved ones](regulatory.md#rules-to-build-in).
 
 ## Library changes
 
-*Changed December 30, 2026:* the library's Permits domain is written, and isn't published yet. Inspections and Licensing aren't written. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
+*Changed December 30, 2026:* the library's Permits domain is written and published. Inspections and Licensing aren't written. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
 
 | Domain | Add |
 | --- | --- |
@@ -818,7 +822,7 @@ The Permits domain has 43 records. It covers the monitoring reports from the mod
 
 ### What writing Permits adds
 
-**These four columns are waiting for a decision.** They aren't in the tables above yet.
+**All four are approved,** and are in the tables above.
 
 | Table | Add | Why |
 | --- | --- | --- |
@@ -834,7 +838,7 @@ The library also differs in two ways that need no new columns:
 
 ## Decisions
 
-Decisions 1 to 11 are approved. Decision 12 is waiting.
+Every decision is approved.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -847,7 +851,7 @@ Decisions 1 to 11 are approved. Decision 12 is waiting.
 9. **Build Inspections' three tables with these columns.** *Approved.*
 10. **Build Licensing's three tables with these columns.** *Approved.*
 11. **Add the 46 new choices,** and move Clock Start to Core. The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
-12. **Add four columns** [found while writing the library's Permits domain](#what-writing-permits-adds). *Waiting.*
+12. **Add four columns** [found while writing the library's Permits domain](#what-writing-permits-adds). *Approved.*
 
 ## What hasn't been checked
 
