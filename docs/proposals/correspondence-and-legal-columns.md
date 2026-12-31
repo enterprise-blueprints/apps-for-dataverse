@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The design](correspondence-and-legal-matters.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices.
+**Written December 31, 2026.** **The maintainer approved decisions 1 through 7 the same day.** Decision 8, on [what writing the library domain adds](#what-writing-correspondence-adds), is waiting for review. Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. The approved part is 19 tables and 357 columns, with 35 new choices.
 
 ## In short
 
@@ -552,7 +552,7 @@ The same owner as its engagement.
 
 ## Library changes
 
-Neither domain is in the library yet. Both would be new, as the [design](correspondence-and-legal-matters.md#library-changes) says. These columns add five things to that outline:
+The library's Executive correspondence domain is written, and not published yet. It has the first two rows below. Legal matters is still to write, as the [design](correspondence-and-legal-matters.md#library-changes) says. These columns add five things to the design's outline:
 
 | Domain | Add |
 | --- | --- |
@@ -561,6 +561,98 @@ Neither domain is in the library yet. Both would be new, as the [design](corresp
 | Legal matters | A claim that changes, or gets a second look, with its new date |
 | Legal matters | Judgments beside settlements, and who pays when it isn't the agency |
 | Records searches and holds pattern | Each person told to keep records, and when they confirmed |
+
+## What writing Correspondence adds
+
+**Decision 8 below asks the maintainer to approve these.** I wrote the library's Executive correspondence domain, then compared its records with the tables above. The approved tables hold. The domain keeps three things the tables would lose, because they have room for only the latest one.
+
+### Three more tables
+
+#### Executive Item Question
+
+One row is one thing a letter asks. A letter with four questions can go to three offices, and nobody should have to reread it to see whether each one got an answer.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Executive Item, R | Lookup to Executive Item | |
+| Question Order | Whole number | |
+| Question, R | Long text | In the sender's own words |
+| Executive Item Assignment | Lookup to Executive Item Assignment | The office that answers it |
+| Where Answered | Text | Such as the paragraph. An empty one shows a warning before the draft goes to other offices. |
+| Not Answered Reason | Long text | When the agency won't answer it |
+
+#### Executive Package
+
+One row is one try at a signature. The office's contact owns it. Once it's sent up, the person who owns the item does. A package that comes back gets a new row, so the agency can count how often that happens, and why.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Executive Item, R | Lookup to Executive Item | |
+| Package Summary, R | Long text | Half a page: what was asked, what the reply says and who agreed |
+| Document | Lookup to Core's Document | |
+| Document Version | Text | Copied and locked |
+| Open Disagreement | Long text | When an office still disagrees |
+| Missing Review Reason | Long text | Moves here from Executive Item |
+| Missing Review Allowed By, P | Lookup to User | Moves here from Executive Item |
+| Sent Up By, P | Lookup to User | |
+| Sent Up Date | Date | |
+| Late Reason | Long text | Needed after the item's Package Due Date |
+| Checked By, P | Lookup to User | Quality Checked By on Executive Item today |
+| Checked Date | Date | Quality Checked Date on Executive Item today |
+| Package Status, R | New choice | Being Put Together, Being Checked, With The Signer, Signed, Returned |
+| Return Reason | New choice | Question Not Answered, Review Missing Or Expired, Wrong Fact, Enclosure Missing, Unclear Or Wrong Tone, Signer Wants A Change |
+| Return Notes | Long text | In the signer's own words, when it was the signer |
+| Returned Date | Date | |
+
+#### Executive Assignment Date Change
+
+It's the same shape as Core's [Corrective Action Date Change](core-columns.md#corrective-action-date-change). A request that's turned down stays on file too.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Executive Item Assignment, R | Lookup to Executive Item Assignment | |
+| Old Due Date, R | Date | A flow copies it |
+| New Due Date, R | Date | |
+| Change Reason, R | Long text | |
+| The approval | Four columns | The due date moves once it's approved |
+
+### Fifteen columns on other tables
+
+| Table | Column | Type | Why |
+| --- | --- | --- | --- |
+| Executive Item | Expected Result | Long text | A leader's request needs one sentence on what will prove it's done |
+| Executive Item | Due Date Set By Law, R | Yes or no | Nobody can move that date here |
+| Executive Item | Earlier Executive Item | Lookup to Executive Item | When the sender writes back after the item closed |
+| Executive Item | Transfer Accepted Date | Date | The item stays open until the other office says it has the letter |
+| Executive Item, Executive Item Person | Preferred Reply Method, P | Core's Method Of Contact | One column on each. Each person can ask for a letter or an email. |
+| Executive Item Assignment | Handed In Date | Date | The result can wait for someone to accept it |
+| Executive Item Assignment | Result Accepted By, P | Lookup to User | The office that did the work can't accept its own |
+| Executive Item Assignment | Result Accepted Date | Date | |
+| Executive Reply | Executive Package | Lookup to Executive Package | It ties the reply to the version that was signed |
+| Executive Reply | Signing Authority | Lookup to Core's Signing Authority | It shows that the signer could sign |
+| Review Request, in Core | Executive Item Review Rule | Lookup to Executive Item Review Rule | Correspondence adds it, as it adds Executive Item |
+| Review Request, in Core | Settled By, P | Lookup to User | Who decided when an office disagreed. Any module can use it. |
+| Review Request, in Core | Settlement Notes | Long text | What they decided, and why |
+| Quality Review, in Core | Executive Reply | Lookup to Executive Reply | Correspondence adds it. A sample of replies is read each month. |
+
+**Six columns leave.** Four move from Executive Item to Executive Package, as marked above. New Date Reason and New Date Allowed By leave Executive Item Assignment, because the date change table holds them.
+
+### Six values on approved choices
+
+| Choice | Gains |
+| --- | --- |
+| Item Assignment Status | Handed In |
+| Reply Type | Correction |
+| Closed Reason on Executive Item | Passed To Another Process, such as a records request or a report of fraud |
+| Signing Authority Type, in Core | Correspondence, and Office Review for the people who can answer for their office |
+| Quality Error Type, in Core | Question Not Answered |
+
+### What stays different
+
+- **Drafts have no table.** The library has a record for each version. The app uses Core's Document and a version number, which the review and the package copy.
+- **The lowest person who may sign has no column.** The library's item type has one. In the app, Limitations on Signing Authority can say it.
+- **The type doesn't name a records schedule item.** The library's does. Records Management picks it on its Retention Record.
+- **Messages and tasks use the shared features,** as in every other module.
 
 ## Decisions
 
@@ -571,6 +663,7 @@ Neither domain is in the library yet. Both would be new, as the [design](corresp
 5. **Send "what should change" to a Corrective Action,** in place of an Action Item. *Approved.*
 6. **Hide the amounts the agency expects to pay,** even from people who can open the matter but don't need them. *Approved.*
 7. **Move Notice Delivery Method to Core,** and add Claim Or Lawsuit to Corrective Action Source. *Approved.*
+8. **Add what [writing Correspondence](#what-writing-correspondence-adds) showed was missing:** three tables with 30 columns, 15 columns on other tables, two new choices and six values. Six approved columns move or leave. *Waiting for review.*
 
 ## What hasn't been checked
 
