@@ -766,7 +766,10 @@ These 5 columns aren't in the count either.
 
 ## Library changes
 
-The [design's list](financial.md#library-changes) still stands, except the signing authority, which is there now. These columns add four:
+The [design's list](financial.md#library-changes) still stands, except the signing authority, which is there now. These columns add four.
+
+*Added December 30, 2026:* these are written in the library, in format 0.53.0, and not published yet. The eligibility check is shared too.
+
 
 | Domain | Add |
 | --- | --- |
