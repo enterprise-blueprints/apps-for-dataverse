@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved the first 15 [decisions](#decisions) the same day.** Decision 16 waits. It covers [what writing Licensing adds](#what-writing-licensing-adds): nine tables and 43 columns on others, which the totals below leave out. Decision 15 covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 16 covers [what writing Licensing adds](#what-writing-licensing-adds): nine tables and 43 columns on others, which the totals below leave out. Decision 15 covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -809,7 +809,7 @@ These add to the [eight approved ones](regulatory.md#rules-to-build-in).
 
 ## Library changes
 
-*Changed December 30, 2026:* the library's Permits and Inspections domains are written and published. Licensing is written, and not published yet. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
+*Changed December 30, 2026:* the library's Permits, Inspections and Licensing domains are written and published. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
 
 | Domain | Add |
 | --- | --- |
@@ -1198,7 +1198,7 @@ In Inspections. One class, talk or visit to help. **The person who leads it owns
 
 ### What writing Licensing adds
 
-**This waits for approval,** as [decision 16](#decisions). The library's Professional and business licensing domain has 56 records. Most of them match what's approved. Comparing them adds nine tables with 103 columns, writes the 22 columns of two tables that were already approved for a second round, and adds 43 columns to other tables. None of them are in the totals above.
+**All of this is approved,** as [decision 16](#decisions). The library's Professional and business licensing domain has 56 records. Most of them match what's approved. Comparing them adds nine tables with 103 columns, writes the 22 columns of two tables that were already approved for a second round, and adds 43 columns to other tables. None of them are in the totals above.
 
 #### Case Stage
 
@@ -1454,7 +1454,7 @@ Approved for Licensing's second round. These are its columns. One date on which 
 
 ## Decisions
 
-Every decision is approved, except 16, which waits.
+Every decision is approved.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -1471,7 +1471,7 @@ Every decision is approved, except 16, which waits.
 13. **Add three tables, 34 columns, six choices, two choice values and one list of inspectors** [found while testing Permits against procurements](#what-testing-permits-adds). *Approved.*
 14. **Add five tables with 40 columns, 34 columns on other tables, three choices and one choice value,** and rename Applicant Request to Regulatory Request. They were [found while writing the library's Inspections domain](#what-writing-inspections-adds). Five approved notice columns move to the new notice. *Approved.*
 15. **Add seven tables with 66 columns, 24 columns on other tables, seven choices, one choice value and two lists,** [found while testing Inspections against procurements](#what-testing-inspections-adds). Four approved columns move to the new tables. *Approved.*
-16. **Add nine tables with 103 columns, 43 columns on other tables, eleven choices and three choice values,** and settle the 22 columns of Education Audit and Monitoring Check. They were [found while writing the library's Licensing domain](#what-writing-licensing-adds). Seven approved columns move to the new tables, and Inspections' two evidence tables move to the foundation. *Waiting for approval.*
+16. **Add nine tables with 103 columns, 43 columns on other tables, eleven choices and three choice values,** and settle the 22 columns of Education Audit and Monitoring Check. They were [found while writing the library's Licensing domain](#what-writing-licensing-adds). Seven approved columns move to the new tables, and Inspections' two evidence tables move to the foundation. *Approved.*
 
 ## What hasn't been checked
 
