@@ -160,7 +160,7 @@ Moved from Misconduct's Disciplinary Action. **The employee relations specialist
 | Proposed Date, M | Date | |
 | Legal Authority, M | Lookup to Legal Authority | |
 | Notice Delivered Date | Date | The clock starts here |
-| Notice Delivery Method | New choice | In Person, Certified Mail, Electronic, Other |
+| Notice Delivery Method | New choice in Core | In Person, Certified Mail, Registered Mail, Electronic, Other. *Changed December 31, 2026:* it goes in Core, because [Legal Matters](correspondence-and-legal-columns.md#links-these-modules-add) uses it too. |
 | Short Notice Reason | Long text | Such as a likely crime |
 | Work During Notice | New choice | Usual Duties, Other Duties, Paid Leave, Unpaid Leave |
 | Reply Due Date, Extended Reply Due Date, M | Date | |

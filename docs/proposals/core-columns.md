@@ -179,7 +179,7 @@ Step 4. Your own rows. Has Source Module. **The owner is the person who has to f
 | --- | --- | --- |
 | Problem Description, R | Long text | |
 | Problem Cause | Long text | |
-| Corrective Action Source, R | New choice | Audit, Internal Review, Control Test, Security Assessment, Exercise Or Emergency, Quality Review, Safety Review, Repeated Complaints, Other |
+| Corrective Action Source, R | New choice | Audit, Internal Review, Control Test, Security Assessment, Exercise Or Emergency, Quality Review, Safety Review, Repeated Complaints, Claim Or Lawsuit, Other. *Claim Or Lawsuit added December 31, 2026,* with [Legal Matters](correspondence-and-legal-columns.md#links-these-modules-add). |
 | Organization Unit, R, M | Lookup | The office responsible |
 | Action Plan, M | Long text | |
 | Priority, M | Core's Priority | |

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The design](correspondence-and-legal-matters.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026. It waits for the maintainer's review.** Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices.
 
 ## In short
 
@@ -564,13 +564,13 @@ Neither domain is in the library yet. Both would be new, as the [design](corresp
 
 ## Decisions
 
-1. **Add the 19 tables** with these columns, for all three rounds of Legal Matters. *Waiting for review.*
-2. **Add Executive Item Review Rule and Executive Item Person,** which the design didn't have. *Waiting for review.*
-3. **Use the longer table names,** such as Legal Claim and Executive Reply. *Waiting for review.*
-4. **Put court judgments in Legal Settlement.** *Waiting for review.*
-5. **Send "what should change" to a Corrective Action,** in place of an Action Item. *Waiting for review.*
-6. **Hide the amounts the agency expects to pay,** even from people who can open the matter but don't need them. *Waiting for review.*
-7. **Move Notice Delivery Method to Core,** and add Claim Or Lawsuit to Corrective Action Source. *Waiting for review.*
+1. **Add the 19 tables** with these columns, for all three rounds of Legal Matters. *Approved.*
+2. **Add Executive Item Review Rule and Executive Item Person,** which the design didn't have. *Approved.*
+3. **Use the longer table names,** such as Legal Claim and Executive Reply. *Approved.*
+4. **Put court judgments in Legal Settlement.** *Approved.*
+5. **Send "what should change" to a Corrective Action,** in place of an Action Item. *Approved.*
+6. **Hide the amounts the agency expects to pay,** even from people who can open the matter but don't need them. *Approved.*
+7. **Move Notice Delivery Method to Core,** and add Claim Or Lawsuit to Corrective Action Source. *Approved.*
 
 ## What hasn't been checked
 
