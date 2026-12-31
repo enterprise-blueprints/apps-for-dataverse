@@ -848,6 +848,167 @@ The library now shares one more record, Person in a case, between Civil rights, 
 
 **Two more use Core.** A review requirement is a Compliance Requirement. A comment on a finding stays in the second round, with the reviews themselves.
 
+## What testing benefits adds
+
+**This waits for the maintainer's review.** I [tested the library's benefits based on need](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/rfi-analysis-needs.md) against four procurements: Missouri, Alabama, Delaware and Indiana. They ask for 934 things. The library's changes are written and not published yet.
+
+The tables above already pay a bill to an Account, with the household's number there. That was ahead of the library. Three things are still missing: what the supplier says, a season's limits, and how an amount was reached.
+
+### Seven more tables for the first round
+
+#### Benefit Supplier
+
+The agency owns it. It's a company that agreed to take payments for households. A supplier's own details stay on its Account.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Supplier Account, R, P | Lookup to Account | |
+| Supplier Type, R | New choice | Gas, Electricity, Delivered Fuel, Water, Landlord, Repair Company, Other |
+| Days To Answer | Whole number | |
+| Needs Delivery Ticket | Yes or no | Such as propane, paid only once it's delivered |
+| Agreement Document | Lookup to Core's Document | |
+| Start Date, R | Date | |
+| End Date | Date | |
+
+#### Household Bill
+
+Its owner is the filing's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Benefit Filing, R | Lookup to Benefit Filing | |
+| Bill Type, R | New choice | Heating, Electricity, Water, Rent, Property Tax, Repair, Other |
+| Fuel Type | New choice | Natural Gas, Electricity, Propane, Fuel Oil, Kerosene, Wood, Coal, Other |
+| Main Source | Yes or no | The main way the home is heated |
+| Benefit Supplier | Lookup to Benefit Supplier | |
+| Payee Account, P | Lookup to Account | When it has no agreement |
+| Payee Reference Number, P | Text | The account number |
+| Name On The Bill, P | Text | |
+| Name Differs Reason | Long text | Such as a landlord or a late spouse |
+| Included In Rent | Yes or no | |
+| Monthly Rent | Currency | When the amount depends on it |
+| Service Status | New choice | On, Shut-Off Notice, Off, Almost Out Of Fuel |
+| Service Stops Date Time | Date and time | |
+| Credit Balance | Currency | |
+
+#### Supplier Answer
+
+Its owner is the award's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Benefit Award, R | Lookup to Benefit Award | |
+| Household Bill, R | Lookup to Household Bill | |
+| Amount Offered, R | Currency | |
+| Asked Date Time, R | Date and time | |
+| Answer By Date, R | Date | Worked out from the supplier |
+| Supplier Answer Status, R | New choice | Waiting, Accepted, Refused, No Answer |
+| Refused Reason | Long text | |
+| Answered By Name, P | Text | |
+| Answered Date Time | Date and time | |
+| Service Back Date Time | Date and time | |
+| Amount Returned | Currency | |
+| Returned Date | Date | |
+| Returned Reason | Long text | |
+| Disbursement | Lookup to Core's Disbursement | |
+
+#### Benefit Season
+
+The agency owns it.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Benefit Type, R | Lookup to Benefit Type | |
+| Start Date, R | Date | |
+| End Date, R | Date | |
+| Opens Early Date | Date | |
+| Opens Early For | Long text | Such as homes with someone over 60 or under 6 |
+| Funding Source | Lookup to Core's Funding Source | |
+| Amount Available | Currency | |
+| Most Per Household | Currency | |
+| Payments Allowed | Whole number | Blank when there's no limit |
+| Extra Amount Allowed | Currency | |
+| Extra Allowed For | Text | Such as a new furnace |
+| Opened Reason | Long text | Such as a jump in prices or a cold snap |
+| Season Status, R | New choice | Planned, Open, Out Of Money, Closed |
+
+#### Benefit Calculation
+
+Its owner is the issue's owner. Once an award uses it, nobody can change it.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Benefit Issue, R | Lookup to Benefit Issue | |
+| Calculation Type, R | New choice | Trial, Decision, Correction |
+| Period Start Date, R | Date | |
+| Period End Date | Date | |
+| Household Size Used | Whole number | Copied and locked |
+| Result Amount | Currency | Worked out from its lines |
+| Earlier Calculation | Lookup to Benefit Calculation | The one it corrects |
+| Difference | Currency | Worked out. It becomes back pay or a debt. |
+
+#### Calculation Line
+
+Its owner is the calculation's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Benefit Calculation, R | Lookup to Benefit Calculation | |
+| Line Order, R | Whole number | |
+| Line Type, R | New choice | Income Counted, Income Left Out, Deduction, Table Amount, Part Month, Added, Taken Back |
+| Line Text, R | Text | In words the person reads |
+| Amount, R | Currency | |
+| Financial Item | Lookup to Financial Item | |
+| Eligibility Rule | Lookup to Eligibility Rule | |
+| Line Reason | Long text | Needed when income is left out |
+
+#### Possible Duplicate
+
+Its owner is the filing's owner. Someone who fled abuse may be on the other case, so only the filing's own staff and their supervisor can see it.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Benefit Filing, R | Lookup to Benefit Filing | |
+| Household Member | Lookup to Household Member | |
+| Other Filing, R | Lookup to Benefit Filing | |
+| Match Type, R | New choice | Person, Address, Bill |
+| Found Date, R | Date | |
+| Duplicate Result | New choice | Same Person, Someone Else, Allowed By Law |
+| Result Reason | Long text | |
+| Checked By, P | Lookup to User | |
+| The approval | Four columns | Only when both are paid, or a person moves from one case to the other |
+
+### Columns on approved tables
+
+| Table | Column | Type | Why |
+| --- | --- | --- | --- |
+| Benefit Type | Days To Reopen | Whole number | A benefit stopped over a missing paper starts again if it comes in time |
+| Benefit Type | Report Months | Whole number | Some benefits ask for a short report halfway through |
+| Benefit Filing | Entered Date Time | Date and time | Paper often comes in days before anyone types it |
+| Benefit Filing | Address Is Protected | Yes or no | The state keeps this person's address secret |
+| Benefit Filing | Delete Unsent Date | Date | For one started online and never sent |
+| Household Member | Moved Out Reason | Text | Such as a death |
+| Financial Item | Left Out | Yes or no | Income or property that doesn't count |
+| Financial Item | Left Out Reason | Long text | |
+| Benefit Issue | Household Bill | Lookup to Household Bill | It takes over from Payee Account and Payee Reference Number |
+| Benefit Issue | Benefit Season | Lookup to Benefit Season | |
+| Benefit Issue | Waiting List Date | Date | |
+| Benefit Issue | Offered Date | Date | When more money arrived |
+| Benefit Award | Benefit Calculation | Lookup to Benefit Calculation | It takes over from How It Was Worked Out |
+
+**Three approved columns come out:** Payee Account and Payee Reference Number on Benefit Issue, and How It Was Worked Out on Benefit Award. The award keeps its own payee, copied from the bill.
+
+**One choice gets a value.** Issue Status gains Waiting For Money.
+
+### What waits for the second round
+
+- **Suspected Violation** goes with Disqualification. A report leads to a finding, and the finding bars someone. Building one without the other leaves half a process.
+- **Benefit Referral** sends a household to other help. A task can do this until someone needs to count them.
+- **Mass Change** changes many awards at once. A small program can do that with a flow.
+- **A check before applying, and a page where suppliers answer,** need a public website.
+
+**Notes need no table.** Staff use Dataverse's own timeline, as in Regulatory.
+
 ## Decisions
 
 1. **Add the 32 tables** with these columns. *Approved.*
@@ -858,11 +1019,13 @@ The library now shares one more record, Person in a case, between Civil rights, 
 6. **Keep mediation outside the case's sharing,** with only its result and end date copied to the case. *Approved.*
 7. **Give each basis its own allegation.** *Approved.* The other way is one row with several bases, which is quicker to enter and can't show different findings.
 8. **Add the three columns** that [writing the library](#what-writing-the-library-adds) turned up, and leave Disqualification and Article Flag in the second round. *Approved.*
+9. **Add seven tables for paying bills, seasons and amounts,** with 76 columns and 10 choices. Add 13 columns to approved tables, take three out, and leave three tables in the second round. [Testing benefits](#what-testing-benefits-adds) turned these up. *Waiting for review.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** The mediation link matters most, because a mistake there breaks a promise to both sides. The access test sandbox can check it.
 - **Civil Rights for a state human rights commission is still [undecided](public-services.md#decisions).** These columns don't cover the respondent's answer or a fact-finding conference.
+- **Nobody has said how many programs pay suppliers.** A program that only pays people can leave Benefit Supplier, Household Bill and Supplier Answer empty.
 - **Medicaid and unemployment weren't tested again.** The module is for smaller programs.
 - **I read parts of each rule, not all of it.** The food assistance rules alone are very long.
 - **Privacy rules for benefit data still weren't studied.** Tax, health and immigration data each have their own.
