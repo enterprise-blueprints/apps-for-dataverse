@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Public services design](public-services.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 8 in the build order: the Public Contact feature, three modules, and one more table for Fees and Debts. That's 32 tables and 547 columns, with 56 new choices.
+**Written December 31, 2026.** **The maintainer approved the first seven decisions the same day.** Decision 8 is waiting for review. Nothing here is built. It covers step 8 in the build order: the Public Contact feature, three modules, and one more table for Fees and Debts. That's 32 tables and 547 columns, with 56 new choices.
 
 ## In short
 
@@ -817,7 +817,7 @@ These are on top of the columns counted above.
 
 ## Library changes
 
-The [design's list](public-services.md#library-changes) still stands. The columns add these:
+**These are written,** *December 31, 2026,* and not yet published. They cover this list and what was left of the [design's list](public-services.md#library-changes) for these three domains.
 
 | Domain | Change |
 | --- | --- |
@@ -829,6 +829,25 @@ The [design's list](public-services.md#library-changes) still stands. The column
 | Contact center | How to reach someone safely |
 | Fees and debts pattern | Several people owing one debt |
 
+The library now shares one more record, Person in a case, between Civil rights, Inspections and Licensing. Its format is 0.58.0.
+
+## What writing the library adds
+
+*Waiting for review.* I compared the library's new records with the tables above, and the approved columns hold. Three are missing:
+
+| Table | Column | Type | Why |
+| --- | --- | --- | --- |
+| Benefit Issue | Urgent Found Late Reason | Long text | Staff should catch an urgent need the day an application arrives. When they don't, the record says why. |
+| Benefit Interview | Interpreter Name, P | Text | The table says an interpreter is needed, and not who it was |
+| Civil Rights Party | Consent Asked Date | Date | The table has the due date and the answer's date, and not when the office asked |
+
+**Two library records wait for the second round,** as the design says:
+
+- **Disqualification** says who can't take part in a program, and until when. Until it's built, an Eligibility Rule with the type Status can ask whether anyone is barred. The result doesn't say who, or until when.
+- **Article Flag** is an agent's note that an article is wrong or missing.
+
+**Two more use Core.** A review requirement is a Compliance Requirement. A comment on a finding stays in the second round, with the reviews themselves.
+
 ## Decisions
 
 1. **Add the 32 tables** with these columns. *Approved.*
@@ -838,6 +857,7 @@ The [design's list](public-services.md#library-changes) still stands. The column
 5. **Retire External Interaction Source,** and leave three of today's columns behind with it. *Approved.*
 6. **Keep mediation outside the case's sharing,** with only its result and end date copied to the case. *Approved.*
 7. **Give each basis its own allegation.** *Approved.* The other way is one row with several bases, which is quicker to enter and can't show different findings.
+8. **Add the three columns** that [writing the library](#what-writing-the-library-adds) turned up, and leave Disqualification and Article Flag in the second round. *Recommended, waiting for review.*
 
 ## What hasn't been checked
 
