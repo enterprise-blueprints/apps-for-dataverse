@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026. The [decisions](#decisions) are waiting for the maintainer's approval.** Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 489 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 489 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -816,19 +816,19 @@ None of the three domains is in the library yet. The [design](regulatory.md#what
 
 ## Decisions
 
-These are waiting for the maintainer.
+Every decision is approved.
 
-1. **Build the foundation's approved 15 tables with these columns.**
-2. **Add Regulatory Deadline,** and take the time limits off the type.
-3. **Add Application Party and Application Site.**
-4. **Add Inspection Type.**
-5. **Keep one authorization through every renewal,** and give a new holder a new one. Each application keeps the dates it granted.
-6. **Keep the reason for a hold off the hold.** The case points to it.
-7. **Hide the reporter's name, email, phone and address** with column security, and keep a complaint's first priority.
-8. **Build Permits' four tables with these columns,** and add its seven columns to the application.
-9. **Build Inspections' three tables with these columns.**
-10. **Build Licensing's three tables with these columns.**
-11. **Add the 46 new choices,** and move Clock Start to Core. The foundation gets the ones its tables use, and the rest stay in their module.
+1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
+2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
+3. **Add Application Party and Application Site.** *Approved.*
+4. **Add Inspection Type.** *Approved.*
+5. **Keep one authorization through every renewal,** and give a new holder a new one. Each application keeps the dates it granted. *Approved.*
+6. **Keep the reason for a hold off the hold.** The case points to it. *Approved.*
+7. **Hide the reporter's name, email, phone and address** with column security, and keep a complaint's first priority. *Approved.*
+8. **Build Permits' four tables with these columns,** and add its seven columns to the application. *Approved.*
+9. **Build Inspections' three tables with these columns.** *Approved.*
+10. **Build Licensing's three tables with these columns.** *Approved.*
+11. **Add the 46 new choices,** and move Clock Start to Core. The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
 
 ## What hasn't been checked
 
