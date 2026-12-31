@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Agency property](agency-property.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. Both domains are new to the library. The apps have a start in Asset Management, which has service records, inspection requirements and costs. The [Agency property design](agency-property.md) said to design these two before building the asset, and this page does that.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. *Added December 31, 2026:* the columns are written and wait for review, for [the foundation](property-columns.md) and [both modules](facilities-and-fleet-columns.md). Both domains are new to the library. The apps have a start in Asset Management, which has service records, inspection requirements and costs. The [Agency property design](agency-property.md) said to design these two before building the asset, and this page does that.
 
 - **Facilities maintenance** keeps buildings and their equipment working: requests, repairs and planned upkeep.
 - **Fleet** looks after vehicles: who drives them, how much they're used, their upkeep and when to replace them.
