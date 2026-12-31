@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The design](correspondence-and-legal-matters.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** **The maintainer approved every decision the same day,** including decision 8, on [what writing the library's Correspondence domain adds](#what-writing-correspondence-adds). **Decision 9 waits for review.** It covers [what writing Legal matters adds](#what-writing-legal-matters-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables, and decision 9 would add another three.
+**Written December 31, 2026.** **The maintainer approved every decision the same day,** including decision 8, on [what writing the library's Correspondence domain adds](#what-writing-correspondence-adds), and decision 9, on [what writing Legal matters adds](#what-writing-legal-matters-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables, and decision 9 adds another three.
 
 ## In short
 
@@ -552,7 +552,7 @@ The same owner as its engagement.
 
 ## Library changes
 
-The library's Executive correspondence domain is written and published. It has the first two rows below. Legal matters is written but not published, and has the next two. These columns add five things to the [design's](correspondence-and-legal-matters.md#library-changes) outline:
+The library's Executive correspondence domain is written and published. It has the first two rows below. Legal matters is written and published too, and has the next two. These columns add five things to the [design's](correspondence-and-legal-matters.md#library-changes) outline:
 
 | Domain | Add |
 | --- | --- |
@@ -656,7 +656,7 @@ It's the same shape as Core's [Corrective Action Date Change](core-columns.md#co
 
 ## What writing Legal matters adds
 
-**These wait for the maintainer.** I wrote the library's Legal matters domain, then compared its records with the tables above. The approved tables hold. Three things need a table of their own, and some rules in the library have nowhere to keep their facts here.
+**The maintainer approved these on December 31, 2026.** I wrote the library's Legal matters domain, then compared its records with the tables above. The approved tables hold. Three things need a table of their own, and some rules in the library have nowhere to keep their facts here.
 
 ### Three more tables for Legal Matters
 
@@ -768,7 +768,7 @@ One row is one paper that a claim needs. It has the same owner as its claim. The
 6. **Hide the amounts the agency expects to pay,** even from people who can open the matter but don't need them. *Approved.*
 7. **Move Notice Delivery Method to Core,** and add Claim Or Lawsuit to Corrective Action Source. *Approved.*
 8. **Add what [writing Correspondence](#what-writing-correspondence-adds) showed was missing:** three tables with 30 columns, 15 columns on other tables, two new choices and six values. Six approved columns move or leave. *Approved.*
-9. **Add what [writing Legal matters](#what-writing-legal-matters-adds) showed was missing:** three tables with 25 columns, 37 columns on other tables, three new choices and three values. Four approved columns move. *Waiting for review.*
+9. **Add what [writing Legal matters](#what-writing-legal-matters-adds) showed was missing:** three tables with 25 columns, 37 columns on other tables, three new choices and three values. Four approved columns move. *Approved.*
 
 ## What hasn't been checked
 
