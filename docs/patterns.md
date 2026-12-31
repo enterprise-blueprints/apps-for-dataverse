@@ -92,7 +92,7 @@ So far the list of domains has grown from the bottom up: from the modules the or
 | Time, attendance and travel | A module without a domain | Time, Travel & Expenses |
 | Agency property | A module without a domain | Asset Management. The [design](proposals/agency-property.md) is approved. |
 | IT operations and system authorization | A module without a domain | IT Service Management |
-| Executive correspondence and tasking | A module without a domain | Executive Coordination. The [design](proposals/correspondence-and-legal-matters.md) is approved. *Changed December 31, 2026:* the library's domain is written, and not published yet. |
+| Executive correspondence and tasking | A module without a domain | Executive Coordination. The [design](proposals/correspondence-and-legal-matters.md) is approved. *Changed December 31, 2026:* the library's domain is written and published. |
 | Boards, commissions and committees | A module without a domain | Member Organizations. The [design](proposals/boards-and-commissions.md) is approved. |
 | Readiness, incidents and exercises | A module without a domain | Operational Excellence. The [Emergency management design](proposals/emergency-management.md) takes its exercises and is approved. The [Internal controls design](proposals/internal-controls.md) is approved. It places the rest and retires the module. |
 | Projects, events | Modules without a domain | Project Tracking, Event Management |

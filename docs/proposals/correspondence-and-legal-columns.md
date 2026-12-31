@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The design](correspondence-and-legal-matters.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** **The maintainer approved decisions 1 through 7 the same day.** Decision 8, on [what writing the library domain adds](#what-writing-correspondence-adds), is waiting for review. Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. The approved part is 19 tables and 357 columns, with 35 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day,** including decision 8, on [what writing the library domain adds](#what-writing-correspondence-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables.
 
 ## In short
 
@@ -552,7 +552,7 @@ The same owner as its engagement.
 
 ## Library changes
 
-The library's Executive correspondence domain is written, and not published yet. It has the first two rows below. Legal matters is still to write, as the [design](correspondence-and-legal-matters.md#library-changes) says. These columns add five things to the design's outline:
+The library's Executive correspondence domain is written and published. It has the first two rows below. Legal matters is still to write, as the [design](correspondence-and-legal-matters.md#library-changes) says. These columns add five things to the design's outline:
 
 | Domain | Add |
 | --- | --- |
@@ -564,7 +564,7 @@ The library's Executive correspondence domain is written, and not published yet.
 
 ## What writing Correspondence adds
 
-**Decision 8 below asks the maintainer to approve these.** I wrote the library's Executive correspondence domain, then compared its records with the tables above. The approved tables hold. The domain keeps three things the tables would lose, because they have room for only the latest one.
+**The maintainer approved these on December 31, 2026.** I wrote the library's Executive correspondence domain, then compared its records with the tables above. The approved tables hold. The domain keeps three things the tables would lose, because they have room for only the latest one.
 
 ### Three more tables
 
@@ -663,7 +663,7 @@ It's the same shape as Core's [Corrective Action Date Change](core-columns.md#co
 5. **Send "what should change" to a Corrective Action,** in place of an Action Item. *Approved.*
 6. **Hide the amounts the agency expects to pay,** even from people who can open the matter but don't need them. *Approved.*
 7. **Move Notice Delivery Method to Core,** and add Claim Or Lawsuit to Corrective Action Source. *Approved.*
-8. **Add what [writing Correspondence](#what-writing-correspondence-adds) showed was missing:** three tables with 30 columns, 15 columns on other tables, two new choices and six values. Six approved columns move or leave. *Waiting for review.*
+8. **Add what [writing Correspondence](#what-writing-correspondence-adds) showed was missing:** three tables with 30 columns, 15 columns on other tables, two new choices and six values. Six approved columns move or leave. *Approved.*
 
 ## What hasn't been checked
 
