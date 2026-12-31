@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 16 covers [what writing Licensing adds](#what-writing-licensing-adds): nine tables and 43 columns on others, which the totals below leave out. Decision 15 covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved the first 16 [decisions](#decisions) the same day.** Decision 17 waits. It covers [what testing Licensing adds](#what-testing-licensing-adds): ten tables and 27 columns on others, which the totals below leave out. Decision 16 covers [what writing Licensing adds](#what-writing-licensing-adds): nine tables and 43 columns on others, which the totals below leave out. Decision 15 covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -791,6 +791,7 @@ These add to the [eight approved ones](regulatory.md#rules-to-build-in).
 | [Gorham](https://www.gorhammaine.gov/sites/g/files/vyhlif4456/f/news/rfp_-_inspection_software_final_-_blf_revisions_91422.pdf) | Covers comments and answers for each round, reviews at once or in order, standard comments, holds on an address, and a checklist of common violations |
 | [Fargo](https://download.fargond.gov/0/rfp_-_permit_and_project_management_system.pdf) | Covers several parcels for each project, one main contact, several violations on a case, holds that a case places, and hidden reporters. **Application Site and Application Party came from here.** Deposits for plan review need a check against Fees and Debts. |
 | [Texas](https://media.governmentnavigator.com/media/bid/1723835921_08-16-2024_452-24-BLC020.pdf) | Covers people tied to businesses, 45 days to replace someone in charge, supervised hours, course files, exam results and bonds |
+| [Delaware](https://bidcondocs.delaware.gov/STA/STA_16204NewLicensureApp_QA_Extract.pdf), Nebraska, Texas's courts and Vermont | Tested in full, with the library's Licensing domain. See [what it adds](#what-testing-licensing-adds). |
 | [Arizona's nursing board audit](https://www.azauditor.gov/sites/default/files/2025-09/25-110_Report.pdf) | Covers a limit for each priority, a date for each main step, and a priority that changes |
 
 **What none of it covers** is what the design already [leaves out](regulatory.md#what-these-modules-wouldnt-do): maps, marked-up drawings, card payments, working without a signal, and a website.
@@ -1452,9 +1453,228 @@ Approved for Licensing's second round. These are its columns. One date on which 
 - **A settlement that is or isn't a finding** is already two values of Case Outcome.
 - **The reporter's details** stay hidden columns, as decision 7 says.
 
+### What testing Licensing adds
+
+**All of this waits for approval,** as [decision 17](#decisions). The library's Professional and business licensing domain was compared with four requests: [Nebraska's health department](https://das.nebraska.gov/materiel/purchasing/6249/6249%20Z1%20Attachment%202%20Business%20Requirements%20Traceability.pdf), [Delaware's professional regulation office](https://bidcondocs.delaware.gov/STA/STA_16204NewLicensureApp_QA_Extract.pdf), [Texas's court certification commission](https://www.txcourts.gov/media/1361487/RFP-212-6-0611-JBCC-Licensing-and-Compliance-System.pdf) and [Vermont's professional regulation office](https://www.governmentcontracts.us/government-contracts/opportunity-details/84798899299814408.htm?searchText=Safety). It adds ten tables with 102 columns, all in Licensing, and 27 columns on other tables. None of them are in the totals above.
+
+#### License Proof
+
+One request to send proof of a license somewhere, or for another copy of the card. **The licensing team owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization, R | Lookup | |
+| License Proof Kind, R | New choice | Letter, Full History, Sealed Letter, Copy Of The Card |
+| Asked By Person, P | Lookup to Contact | Blank when another state asks |
+| Asked By Name, P | Text | As typed |
+| Received Date, R | Date | |
+| Proof Reason | Text | |
+| Send To Name, R | Text | Another state, an employer or an insurer |
+| Send To Address, P | Long text | |
+| Fee | Lookup to Fees and Debts' Fee | |
+| Sent Date | Date | |
+| Accepted Date | Date | |
+| Document | Lookup to Core's Document | What was sent, as it was that day |
+
+**Why:** Nebraska and Delaware both ask for it, and Delaware wants the letter to go out with no work by staff. The letter always shows public discipline.
+
+#### License List
+
+One list of license holders, made once or sent on a schedule. **The licensing team owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization Type | Lookup | Blank covers every type |
+| License List Kind, R | New choice | Public List, Employer's Staff, National System, Another Agency |
+| Asked By Account | Lookup to Account | One of these two is filled in |
+| Asked By Person, P | Lookup to Contact | |
+| Which Licenses, R | Long text | Status and place, for example |
+| Facts Included, R | Long text | Only public ones, unless an agreement says more |
+| Send Frequency | Core's Schedule Frequency | Blank for a list that's made once |
+| Send To, P | Text | |
+| Agreement Document | Lookup to Core's Document | For another agency or a national system |
+| Fee | Lookup to Fees and Debts' Fee | |
+| Last Sent Date | Date | |
+| End Date | Date | |
+
+**Why:** Delaware's hospitals subscribe to lists, and its nurses' licenses go to a national system each day.
+
+#### Accepted Course Provider
+
+A school or company whose courses all count. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization Type, R | Lookup | |
+| Provider Account | Lookup to Account | |
+| Provider Name, R | Text | |
+| Accepted Basis, R | New choice | Named In A Rule, Approved By The Board, Approved By Staff |
+| Start Date, R | Date | |
+| End Date | Date | |
+
+#### Approved Course
+
+One course that someone asked the board to count. **A specialist owns it** until it's decided, and then the agency's team does.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Course Number, R | Text, numbered automatically | |
+| Authorization Type, R | Lookup | |
+| Accepted Course Provider | Lookup | |
+| Provider Name, R | Text | As typed |
+| Course Title, R | Text | |
+| Topic | Text | |
+| Hours, R | Decimal | |
+| Asked By Person, P | Lookup to Contact | A holder can ask too |
+| Received Date, R | Date | |
+| Decision Status, R | Core's Item Decision Status | |
+| Decision Reason | Long text | Required for a refusal |
+| Decided By, P | Lookup to User | |
+| Decision Date | Date | |
+| Good Until Date | Date | A course taken before this day still counts |
+| Document | Lookup to Core's Document | The outline |
+| Fee | Lookup to Fees and Debts' Fee | |
+
+**Why:** some of Delaware's boards accept only providers, and some approve every course. Learning's courses are for the agency's own staff, so they stay apart.
+
+#### Exam Sitting
+
+One day and part of an exam that the office gives itself. **The specialist running it owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization Type, R | Lookup | |
+| Exam Name, R | Text | |
+| Exam Part, Exam Form | Text | |
+| Start Date Time, R | Date and time | |
+| Place, R | Text | |
+| Seat Count, R | Whole number | |
+| Passing Score | Decimal | Locked before the exam |
+| Led By, P | Lookup to Contact | |
+| Closed Date | Date | |
+
+#### Exam Seat
+
+One person's place in a sitting. It has the sitting's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Exam Sitting, R | Lookup | |
+| Exam Taker, R, P | Lookup to Contact | |
+| Regulatory Application | Lookup | |
+| License Qualification | Lookup | The score, once there is one |
+| Seat Number | Text | |
+| Given Date, R | Date | |
+| Given Up Date | Date | |
+| Signed In Time, Left Time | Date and time | |
+| Seat Notes | Long text | |
+
+**Why:** Texas's court reporters take an exam in parts that the commission runs, with a list of who sits each one. Nebraska runs exams too.
+
+#### Renewal Permission
+
+One holder lets one employer renew or pay for them. **The licensing team owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Holder Person, R, P | Lookup to Contact | |
+| Authorization | Lookup | Blank covers all their licenses |
+| Employer Account, R | Lookup to Account | |
+| May Renew, R | Yes or no | |
+| May Pay, R | Yes or no | |
+| Agreed Date, R | Date | |
+| End Date | Date | The holder can end it at any time |
+
+**Why:** Nebraska wants a holder to be able to hand a renewal to an employer. In Delaware, one hospital pays for many doctors in training.
+
+#### Past Offense
+
+One offense that a person told the office about. **A small team owns it,** the same one as License Private Detail.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Offense Person, R, P | Lookup to Contact | |
+| Regulatory Application | Lookup | One of these two is filled in |
+| Past Record Question | Lookup | |
+| Offense, R | Text | |
+| Place | Text | |
+| Occurred Date | Date | |
+| Past Offense Result, R | New choice | Convicted, Not Convicted, Dismissed, Waiting, Pardoned Or Cleared |
+| Result Date | Date | |
+| Sentence End Date | Date | |
+| Told Date, R | Date | |
+| Document | Lookup to Core's Document | |
+
+**Why:** Texas asks for the arrest date, the offense and the result. **It holds only what the person said.** What comes back from a background check still leaves nothing but its result.
+
+#### Group Message
+
+One message to everyone with a kind of license, or to some of them. **The person writing it owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization Type | Lookup | Blank covers every type |
+| Who Gets It, R | Long text | Such as those in one county |
+| Subject, R | Text | |
+| Message Text, R | Long text | |
+| Is Urgent, R | Yes or no | |
+| Approval Status, R | Core's Approval Status | |
+| Approved By, P | Lookup to User | Someone other than the writer |
+| Sent Date Time | Date and time | |
+| People Sent To, People Not Reached | Whole number | |
+
+**Why:** Vermont writes to its license holders in emergencies, and Delaware does it often.
+
+#### Public License Document
+
+One paper that staff chose to show the public. **The licensing team owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization, R | Lookup | |
+| Public Document Kind, R | New choice | Order, Agreement, Inspection Report, Ownership, Other |
+| Document, R | Lookup to Core's Document | |
+| Public Title, R | Text | |
+| Chosen By, R, P | Lookup to User | |
+| Public Date, R | Date | |
+| Taken Down Date | Date | |
+| Taken Down Reason | Text | |
+
+**Columns on other tables:**
+
+| Table | Add | Why |
+| --- | --- | --- |
+| Authorization Type | Replaces Authorization Type, Abandoned After Days | An aide's license ends when they become a nurse. An application closes after so long with no answer. |
+| Authorization Requirement | Needed Authorization Type, First Term Hours, Passing Score | An advanced nurse needs a nurse's license first. A short first term asks for fewer hours. |
+| Regulatory Application | Start Wanted Date, First Application Route, Closing Warning Date | Someone can ask to start later. When staff change the path, the first one stays. |
+| Application Requirement | Added Or Waived Reason | Staff can add or waive one item for one person |
+| Authorization | Replaced By Authorization, Extended Until Date, Extended Reason | A board can give more time without moving the next end date |
+| License Qualification | Approved Course, Exam Part, Exam Form, Passing Score | |
+| License Relationship | Ownership Percent | Owners are already one of its kinds |
+| Education Audit | Education Audit Pick Reason, R, Asked For By, P | It's a new choice: Picked At Random, Renewed Late, Hours Fall Short, Order, Staff Asked |
+| Regulatory Complaint | Closing Agreed By, P | Delaware wants a second person to agree |
+| Enforcement Case Party | Regulatory Complaint, Authorization, Party Result | Several people can be named before there's a case, and each gets their own result |
+| Enforcement Sanction | Authorization | One order can cover several people, or two licenses of one person |
+| Fee, in Fees and Debts | Period Start Date, Period End Date | For a yearly fee, or part of a term |
+| Balance Entry, in Fees and Debts | Refund Returned Date | When a refund check comes back in the mail |
+
+**One column stops being required.** Enforcement Case on Enforcement Case Party can be blank when Regulatory Complaint is filled in.
+
+**Two choices get a new value.** Authorization Status gets Replaced. Party Role gets License Holder.
+
+**What needs nothing new:**
+
+- **A license that rests on another** uses Parent Authorization, which is approved.
+- **A business that moves or is sold** uses Subject Site, Site Party and Transferred From Authorization.
+- **A hold that staff place, or one that only warns,** is already in Regulatory Hold.
+- **A bounced check** already has Returned Date and Returned Reason, and Bill To Name can be someone with no license.
+- **The rule a charge cites** is already Compliance Requirement on Violation.
+- **Giving up a license to end a case** is already Surrendered, with Status Reason.
+- **An abandoned application** is already a value of Application Decision.
+
 ## Decisions
 
-Every decision is approved.
+Every decision is approved, except 17, which waits.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -1472,11 +1692,12 @@ Every decision is approved.
 14. **Add five tables with 40 columns, 34 columns on other tables, three choices and one choice value,** and rename Applicant Request to Regulatory Request. They were [found while writing the library's Inspections domain](#what-writing-inspections-adds). Five approved notice columns move to the new notice. *Approved.*
 15. **Add seven tables with 66 columns, 24 columns on other tables, seven choices, one choice value and two lists,** [found while testing Inspections against procurements](#what-testing-inspections-adds). Four approved columns move to the new tables. *Approved.*
 16. **Add nine tables with 103 columns, 43 columns on other tables, eleven choices and three choice values,** and settle the 22 columns of Education Audit and Monitoring Check. They were [found while writing the library's Licensing domain](#what-writing-licensing-adds). Seven approved columns move to the new tables, and Inspections' two evidence tables move to the foundation. *Approved.*
+17. **Add ten tables with 102 columns, 27 columns on other tables, six choices and two choice values,** [found while testing Licensing against procurements](#what-testing-licensing-adds). One required column becomes optional. *Waiting for approval.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** Test hiding the reporter first, and then whether a flow can work out due dates across pauses and holidays.
-- **Texas's detailed requirements** are in a separate workbook that I haven't read.
+- **Texas's detailed requirements** are in a separate workbook that I couldn't find. **New Hampshire's 2026 licensing request** is on a site that refuses automated reading.
 - **Undercover visits with buyers under age.** They need a design of their own.
 - **Hawaii's food inspection request has no date.** It names tablets from about 2014, so newer ones may ask for more. Clark County, Washington's request, from August 2022, is the best next test.
 - **Other states.** The rules come from Washington, Florida, Arizona and the federal government.
