@@ -9,7 +9,7 @@ description: Use before writing a script, flow, import or test that touches Data
 
 ## Before starting, or when something fails
 
-1. Read the headings in `docs/dataverse-notes.md`, then the sections that fit the work: Calling the Web API, Solutions, syncs and imports, Tables and choices, Dates, Forms and views, Cloud flows, Roles and access teams, Sample data.
+1. Read the headings in `docs/dataverse-notes.md`, then the sections that fit the work: Calling the Web API, Solutions, syncs and imports, Tables and choices, Dates, Forms and views, Rules that run inside a save, Cloud flows, Roles and access teams, Sample data.
 2. For an error, search the notes for a few words of its message.
 3. If the notes don't cover it, check Microsoft's documentation, then try it on something throwaway.
 

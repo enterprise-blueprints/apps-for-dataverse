@@ -37,10 +37,11 @@ def managed(value, name):
 # Tables
 
 def table(dv, schema_name, display, plural, access_teams=False, audit=True, activities=False, description="",
-          organization_owned=False):
+          organization_owned=False, notes=False):
     """A user-owned table with the conventional primary column, appbase_Name (text, 850). activities=True lets
     activities, such as Core's Action Items, be set regarding its records; it can't be turned off later.
-    organization_owned=True is for reference tables that everyone reads, such as types; it can't be changed later."""
+    organization_owned=True is for reference tables that everyone reads, such as types; it can't be changed later. notes=True lets
+    people write notes on its timeline."""
     ln = schema_name.lower()
     if dv.exists(f"EntityDefinitions(LogicalName='{ln}')?$select=LogicalName"):
         print(f"exists: table {schema_name}")
@@ -48,7 +49,7 @@ def table(dv, schema_name, display, plural, access_teams=False, audit=True, acti
     dv.post("EntityDefinitions", {
         "@odata.type": "Microsoft.Dynamics.CRM.EntityMetadata", "SchemaName": schema_name,
         "DisplayName": label(display), "DisplayCollectionName": label(plural), "Description": label(description),
-        "OwnershipType": "OrganizationOwned" if organization_owned else "UserOwned", "HasActivities": activities, "HasNotes": False, "IsActivity": False,
+        "OwnershipType": "OrganizationOwned" if organization_owned else "UserOwned", "HasActivities": activities, "HasNotes": notes, "IsActivity": False,
         "AutoCreateAccessTeams": access_teams, "ChangeTrackingEnabled": True, "IsQuickCreateEnabled": True,
         "IsAuditEnabled": managed(audit, "canmodifyauditsettings"),
         "IsDuplicateDetectionEnabled": managed(True, "canmodifyduplicatedetectionsettings"),

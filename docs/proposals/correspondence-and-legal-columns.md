@@ -970,7 +970,7 @@ A statement shows a matter's number, and never its name.
 
 ## What hasn't been checked
 
-- **Nothing was tried in Dataverse.** Four things matter most: the conflict check across teams, hiding a matter's name in a lookup, blocking a payment until the release is signed, and matching a review to the latest draft.
+- **Most of this wasn't tried in Dataverse.** The four riskiest parts were, on made-up tables: the conflict check across teams, hiding a matter's name in a lookup, blocking a payment until the release is signed, and matching a review to the latest draft. The [test](legal-matters-test.md) has the results, and six decisions that wait for review.
 - **Lawyers' own ethics rules** still weren't studied. They decide who may see a matter, including system administrators.
 - **State rules on claims,** beyond Washington's. The dates are data, so each agency enters its own.
 - **How far a conflict check can go.** It searches this module's parties. It can't see cases in other modules. With decision 10, it also searches each attorney's past jobs.

@@ -60,6 +60,14 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **Search matches from the start of the text,** so "Cox" doesn't find Kenneth Cox. `*Cox` does.
 - **A Quick Find view's query can't be changed through the Web API.** Patching its `fetchxml` fails with "An unexpected error occurred.", even with the same text. Change it in the source and import the solution.
 
+## Rules that run inside a save
+
+- **A real-time workflow can refuse a save, and a cloud flow can't.** Its Stop Workflow step with the status Canceled gives a 400 with our message, and nothing is saved. That applies to administrators too. Set to run as its owner, it reads related records that the person saving can't open.
+- **A script can create one.** Post to `workflows` with `category` 0, `type` 1, `mode` 1, `scope` 4 and the XAML, then set `statecode` 1 and `statuscode` 2. `rule()` in `legal_test.py` does it. Turn the old one off before deleting it.
+- **It sees only the record and the records that its lookups point to.** It can't look at child rows, so put the rule on the child, or stop the parent's column from changing.
+- **It runs when a file column changes,** if the column is in its list of columns. That can lock a file. A file column holds an ID, which changes with every upload, even of the same file.
+- **A FetchXML filter can compare columns in two tables** with `valueof="alias.column"`. It refuses a text column against a file column: "are not supported for comparison".
+
 ## Cloud flows
 
 - **Records as action inputs are objects.** A bound or unbound action's record input, such as AddUserToRecordTeam's Record and TeamTemplate, takes an object like the Web API's, with the type and the ID: `{"@@odata.type": "Microsoft.Dynamics.CRM.teamtemplate", "teamtemplateid": "<id>"}`. A string like `teamtemplates(<id>)` fails with "not convertible to type/format 'Object'". Write the key `@@odata.type`, because a flow reads anything starting with `@` as an expression.
@@ -91,6 +99,10 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **`AddPrivilegesRole` never removes a privilege.** `schema.set_privileges()` uses it, so rerunning it with fewer rights leaves the old ones. Take a privilege away in the role editor or with `RemovePrivilegeRole`.
 - **Setting a lookup needs Append To on the record it points to,** at a depth that reaches that record, as well as Append on the record being changed. A role with full rights to a table still gets 403 when a required lookup names someone else's record. Test creating a record with every required lookup filled in.
 - **A lookup shows the name of a record to people who can't open it.** Reading the record itself gives 403, and `$expand` returns nothing, but the lookup's `FormattedValue` still carries the name. Only column security on the lookup hides it. This matters wherever a shared table points at a sensitive case, and even a harmless name shows that the case exists.
+- **A formula column shows values from records the reader can't open,** and from secured columns. Dataverse works it out with a system account. `legal_test.py names` and `legal_test.py payment` show both. [Microsoft says so](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/define-calculated-fields) for calculated columns. Joining tables in a query doesn't have this problem: the joined values come back empty.
+- **A table's name column can't be secured,** and neither can an activity's Regarding. `CanBeSecuredForRead` and the two like it are false. Anyone who can change a record can type a private name there, and every lookup then shows it.
+- **A secured column with an automatic number stops people from creating rows,** with "does not have create permissions to a ... secured field", even when they send no value. Give them a field security profile that allows Create and Read, and not Update.
+- **An access-restricted child needs a relationship that doesn't cascade.** The owner of the parent can open a child under a cascading one, whoever owns the child.
 - **A team with no role can't own a record.** The error says the "Principal team" with `privilegeCount=0` "is missing" a read privilege. Give the team a role from its own business unit first.
 - **An administrator can act as a test user** with the `CallerObjectId` header, set to the user's `azureactivedirectoryobjectid`. The answers match signing in as that user, so a second test user needs no secret.
 - **A record moves to its new owner's business unit** unless `AlwaysMoveRecordToOwnerBusinessUnit` is false and `EnableOwnershipAcrossBusinessUnits` is true. Both are in the organization's `orgdborgsettings`, and a missing one means the default. With the second one on, a user can hold a role from another business unit.
