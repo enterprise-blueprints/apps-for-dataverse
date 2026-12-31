@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved [decisions](#decisions) 1 to 14 the same day.** Decision 15 waits for approval. It covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -924,7 +924,7 @@ In Fees and Debts. One counter's money for one day. **The person who counts it o
 
 ### What writing Inspections adds
 
-**All of this is approved,** as decision 14. The library's Inspections and enforcement domain is published, and not tested against procurements yet. Writing it turned up five tables, with 40 columns, and 34 columns on other tables. None of them are in the totals above.
+**All of this is approved,** as decision 14. The library's Inspections and enforcement domain is published, and [tested against six procurements](#what-testing-inspections-adds). Writing it turned up five tables, with 40 columns, and 34 columns on other tables. None of them are in the totals above.
 
 #### Violation Notice
 
@@ -1040,9 +1040,165 @@ In Inspections. One time a sample changed hands. It has the evidence's owner. In
 | Joint Visit and its answers | A supervisor's own answers beside the inspector's, to see whether they agree |
 | Work At The Owner's Cost | A repair or a fence the agency has done, who approved it, and what it cost |
 
+### What testing Inspections adds
+
+**This waits for approval,** as decision 15. The library's Inspections and enforcement domain was tested against [six procurements](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/rfi-analysis-inspections.md): Boston's health commission, Malibu's code officers, the Texas Railroad Commission, HUD, FDA and Hawaii's health department. Of 436 items, 191 fit, 75 were awkward, 91 had no place and 79 describe any system. That adds seven tables, with 66 columns, and 24 columns on other tables. None of them are in the totals above.
+
+#### Inspected Part
+
+In the Regulatory foundation, because Inspection Result points to it. One home, shared area or machine looked at during a visit. It has the inspection's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Inspection, R | Lookup | |
+| Part Kind, R | New choice | Home, Shared Area, Outside, Room, Machine Or System |
+| Part Label, R | Text | Such as Apartment 4C |
+| How Chosen, R | New choice | At Random, Spare, Always Inspected, Reported Problem |
+| Replaces Part | Lookup to Inspected Part | The one a spare stands in for |
+| Entry Result | The choice on Regulatory Inspection | |
+| Not Done Reason | Text | |
+| Started Date Time, Finished Date Time | Date and time | |
+
+**Why:** HUD sets [how many homes to look at](https://sam.gov/opp/036baca14afb4451a60ecfc3d7cedcf4/view) by the size of the property. The [federal rule](https://www.govinfo.gov/content/pkg/CFR-2025-title24-vol1/xml/CFR-2025-title24-vol1-sec5-705.xml) covers the inside, the outside and the homes.
+
+#### Enforcement Case Party
+
+In the Regulatory foundation. One person or company with a part in a case, beside the respondent. It has the case's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Enforcement Case, R | Lookup | |
+| Party Person, P | Lookup to Contact | One of these two is filled in |
+| Party Account | Lookup to Account | |
+| Party Role, R | New choice | Owner, Tenant, Contractor, Representative, Witness, Staff Member, Other |
+| Speaks For Party | Lookup to Enforcement Case Party | Whom a lawyer speaks for |
+| Permission Shown Date | Date | When they proved they can |
+| Start Date, End Date | Date | |
+
+#### Enforcement Case Referral
+
+In the Regulatory foundation. One time a case went to a lawyer, a court or another agency. **The enforcement officer owns it,** and keeps following it.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Enforcement Case, R | Lookup | |
+| Case Referral Kind, R | New choice | Agency's Lawyers, Court, Prosecutor, Another Agency |
+| Sent To Account | Lookup to Account | One of these two is filled in |
+| Sent To Name | Text | |
+| What Was Asked, R | Long text | |
+| Sent By, R, P | Lookup to User | |
+| Sent Date, R | Date | |
+| Received Date | Date | When they confirmed it |
+| Their Reference Number | Text | |
+| Next Date | Date | |
+| Referral Outcome | Long text | |
+| Closed Date | Date | |
+
+**It replaces one approved column:** Court Reference Number on Enforcement Case. Asking the agency's lawyers for a view, without sending the case, is still Core's Review Request.
+
+#### Visit Frequency Rule
+
+In Inspections. How often to visit at one level of risk. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Inspection Program, R | Lookup | |
+| Risk Level, R | The choice on Site Risk Rating | |
+| Most Days Between Visits, R | Whole number | |
+| Fewest Days Between Visits | Whole number | FDA leaves a shop alone for 365 days |
+| Legal Authority | Lookup | |
+| Effective Start Date, Effective End Date | Date | |
+
+**It replaces three approved columns:** High Risk Days, Medium Risk Days and Low Risk Days on Inspection Program. Hawaii has four levels.
+
+#### Visit Date Offer
+
+In Inspections. One date offered for a visit that isn't a surprise. It has the inspection's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Inspection, R | Lookup | |
+| Offered Date Time, R | Date and time | |
+| Told Date | Date | |
+| Told Method | Core's Method Of Contact | |
+| Offer Answer | New choice | Accepted, Asked For Another, Refused, No Answer |
+| Answer Date | Date | |
+| Change Reason | Long text | |
+| Change Allowed By, P | Lookup to User | |
+| Last Reminder Date | Date | |
+| Residents Told Date | Date | As the owner reported it |
+
+#### Inspection Review
+
+In Inspections. One time someone checked a visit's results before they were final. **The reviewer owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Inspection, R | Lookup | |
+| Sent Date Time, R | Date and time | The visit locks here |
+| Due Date | Date | Worked out |
+| Reviewed By, P | Lookup to User | Never the inspector |
+| What The System Noticed | Long text | Such as a violation with no photo |
+| Inspection Review Decision | New choice | Accepted, Question, Rejected |
+| Decision Reason | Long text | Required, unless it's accepted |
+| Decided Date | Date | |
+| Asked For By The Operator, R | Yes or no | [HUD's rule](https://www.govinfo.gov/content/pkg/CFR-2025-title24-vol1/xml/CFR-2025-title24-vol1-sec5-711.xml) lets an owner ask within 45 days |
+
+**Why:** Texas, HUD and FDA all ask for it. Core's Quality Review can't do this, because it checks a sample after the work is final.
+
+#### Outreach Activity
+
+In Inspections. One class, talk or visit to help. **The person who leads it owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Outreach Kind, R | New choice | Class, Talk, Meeting, Community Event, Visit To Help |
+| Organization Unit, R | Lookup | |
+| Subject Site | Lookup | For a visit to help one place |
+| Place Description | Text | |
+| Start Date Time, R | Date and time | |
+| Topics Covered, R | Long text | |
+| Language Used | Text | |
+| Led By, R, P | Lookup to User | |
+| Asked For By Name, P | Text | |
+| People Reached | Whole number | |
+| Follow Up Notes | Long text | |
+
+**Why:** [FDA's standards](https://www.fda.gov/media/86853/download) ask every food program to teach and to keep a record. Boston spends a section on it.
+
+**Columns on other tables:**
+
+| Table | Add | Why |
+| --- | --- | --- |
+| Inspection Type | Tell Ahead Days, First Reminder Days, Second Reminder Days, Visit Hours, How Many Parts, Needs Review, R, Review Days | HUD tells an owner 28 days ahead, reminds them 14 and 2 days before, and reviews every visit |
+| Inspection Checklist Item | Photo Required, R | |
+| Regulatory Inspection | Replaces Inspection, Asked For By Account, Not Done Reason, Inspector Signed Date, Posted Sign | A rejected visit is done again by someone else. Another agency can ask for one. Hawaii posts a colored sign at the door. |
+| Inspection Result | Inspected Part | Which home it was in |
+| Regulatory Complaint | Place Description, Problem Kinds | A landmark, when there's no address, and more than one kind of hazard |
+| Enforcement Case | Joined To Case, Related Case, Hearing Open To Public, R, Person Signed Date | Texas joins, splits and links cases, and lists its hearings. The last is for an agreement signed online. |
+| Inspection Program | Posts A Sign, R | |
+| Subject Site, in Core | Added From, Not Covered Reason | Where a place came from. A state can't enforce FDA's tobacco rules on tribal land [without the tribe's consent](https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapVII-partA-sec372.htm). |
+| Credential Assignment, in Core | Returned Date | When someone gave back a badge or a commission |
+
+**One choice gets a new value.** Risk Level gets Very High, for a program with four levels.
+
+**Two many-to-many lists:** the Credential Types an Inspection Program asks for, and the other Inspection Types whose checklists a visit used.
+
+**What needs nothing new:**
+
+- **An inspector's commission, license, background check and insurance** are Core's Credential Assignment. The library has a record of its own.
+- **The day's money** is the approved Daily Closeout, and each fee already names its Funding Source.
+- **Receipts** already have a number in Fees and Debts.
+- **Notes** use Dataverse's own timeline, as Permits does. The library has a record for them.
+- **Stopping a renewal over an unpaid fine,** and a hold that only warns, are already values of Hold Effect.
+- **A complaint made by staff** is already a Reporter Kind.
+- **Statements and reminders** for unpaid fines come with Fees and Debts' letters.
+
+**What should wait for a design of its own:** visits where someone under age tries to buy tobacco. FDA's states hire buyers aged 16 to 20, with a parent's consent for minors, and keep their names private.
+
 ## Decisions
 
-Every decision is approved.
+Decisions 1 to 14 are approved. Decision 15 waits for the maintainer.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -1058,13 +1214,14 @@ Every decision is approved.
 12. **Add four columns** [found while writing the library's Permits domain](#what-writing-permits-adds). *Approved.*
 13. **Add three tables, 34 columns, six choices, two choice values and one list of inspectors** [found while testing Permits against procurements](#what-testing-permits-adds). *Approved.*
 14. **Add five tables with 40 columns, 34 columns on other tables, three choices and one choice value,** and rename Applicant Request to Regulatory Request. They were [found while writing the library's Inspections domain](#what-writing-inspections-adds). Five approved notice columns move to the new notice. *Approved.*
+15. **Add seven tables with 66 columns, 24 columns on other tables, seven choices, one choice value and two lists,** [found while testing Inspections against procurements](#what-testing-inspections-adds). Four approved columns move to the new tables. *Waiting for approval.*
 
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** Test hiding the reporter first, and then whether a flow can work out due dates across pauses and holidays.
 - **Texas's detailed requirements** are in a separate workbook that I haven't read.
-- **Inspections hasn't been tested against procurements.** Permits was, and that added three tables.
-- **No procurement from a health or food agency.** Those parts rest on law. Louisiana's environmental agency was tested on its permits, and not on inspections.
+- **Undercover visits with buyers under age.** They need a design of their own.
+- **Hawaii's food inspection request has no date.** It names tablets from about 2014, so newer ones may ask for more. Clark County, Washington's request, from August 2022, is the best next test.
 - **Other states.** The rules come from Washington, Florida, Arizona and the federal government.
 - **Washington changed its permit laws in 2026.** I read the current text, and didn't check when each change takes effect.
 - **Second rounds:** monitoring reports, correction plans, course audits and checks on discipline.
