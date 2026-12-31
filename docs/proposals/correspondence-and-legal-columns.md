@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The design](correspondence-and-legal-matters.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** **The maintainer approved every decision the same day,** including decision 8, on [what writing the library domain adds](#what-writing-correspondence-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables.
+**Written December 31, 2026.** **The maintainer approved every decision the same day,** including decision 8, on [what writing the library's Correspondence domain adds](#what-writing-correspondence-adds). **Decision 9 waits for review.** It covers [what writing Legal matters adds](#what-writing-legal-matters-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables, and decision 9 would add another three.
 
 ## In short
 
@@ -552,7 +552,7 @@ The same owner as its engagement.
 
 ## Library changes
 
-The library's Executive correspondence domain is written and published. It has the first two rows below. Legal matters is still to write, as the [design](correspondence-and-legal-matters.md#library-changes) says. These columns add five things to the design's outline:
+The library's Executive correspondence domain is written and published. It has the first two rows below. Legal matters is written but not published, and has the next two. These columns add five things to the [design's](correspondence-and-legal-matters.md#library-changes) outline:
 
 | Domain | Add |
 | --- | --- |
@@ -560,7 +560,7 @@ The library's Executive correspondence domain is written and published. It has t
 | Executive correspondence | Everyone who signed a letter, and a reply to each |
 | Legal matters | A claim that changes, or gets a second look, with its new date |
 | Legal matters | Judgments beside settlements, and who pays when it isn't the agency |
-| Records searches and holds pattern | Each person told to keep records, and when they confirmed |
+| Records searches and holds pattern | Each person told to keep records, and when they confirmed. Legal matters has this in records of its own, a legal hold and a hold notice. The shared pattern stays as it is until a second domain needs them. |
 
 ## What writing Correspondence adds
 
@@ -654,6 +654,110 @@ It's the same shape as Core's [Corrective Action Date Change](core-columns.md#co
 - **The type doesn't name a records schedule item.** The library's does. Records Management picks it on its Retention Record.
 - **Messages and tasks use the shared features,** as in every other module.
 
+## What writing Legal matters adds
+
+**These wait for the maintainer.** I wrote the library's Legal matters domain, then compared its records with the tables above. The approved tables hold. Three things need a table of their own, and some rules in the library have nowhere to keep their facts here.
+
+### Three more tables for Legal Matters
+
+#### Legal Conflict Check
+
+One row is one check. A matter gets one when it opens, and another each time someone joins it. **A team for the chief lawyer owns it,** and nobody else can open it, because what matched can give away a private matter. The attorney sees only that the matter is waiting.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Legal Matter, R | Lookup to Legal Matter | |
+| Names Checked, R | Long text | Moves here from Legal Matter |
+| Conflict Checked Date, R | Date | Moves here from Legal Matter |
+| Conflict Check Result, R | New choice, already approved | Moves here from Legal Matter |
+| What Matched | Long text | |
+| Conflict Checked By, P | Lookup to User | Who looked at the result. Moves here from Legal Matter. |
+| Conflict Decision Reason | Long text | Why it matters, or doesn't |
+
+#### Legal Claim Proof
+
+One row is one paper that a claim needs. It has the same owner as its claim. The agency can ask for everything at once, and count how often it had to ask again.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Legal Claim, R | Lookup to Legal Claim | |
+| Claim Proof Type, R | New choice | Itemized Bill, Repair Estimate, Medical Report, Employer's Statement, Photo Or Video, Death Certificate, Proof They Can Sign, Other |
+| Asked Date | Date | |
+| Due Date | Date | |
+| Received Date | Date | |
+| Document | Lookup to Core's Document | |
+| Is Medical, R | Yes or no | Its file goes in a folder that only the people deciding the claim can open |
+| Proof Notes | Long text | Such as what's still wrong with it |
+
+#### Legal Date Rule
+
+**The agency owns it.** One row says which date follows from an event, such as 60 days to answer after being served. The app suggests the date, and an attorney confirms it. It's a short list of common dates, not every court's rules.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Legal Matter Type | Lookup to Legal Matter Type | Blank when it's true for all of them |
+| Matter Date Type, R | Legal Matter Date's choice | The date it sets |
+| Counted From, R | New choice | Received, Changed, Filed, Served, Answer Mailed, Second Look Asked, Judgment |
+| Time Amount, R | Whole number | |
+| Time Unit, R | Core's choice | |
+| Day Count Type | Core's choice | Needed when the unit is days |
+| Citation Section | Text | |
+| Legal Authority | Lookup to Core's Legal Authority | |
+| Effective Start Date, R; Effective End Date | Date | A change starts a new row |
+
+### Thirty-seven columns on other tables
+
+| Table | Column | Type | Why |
+| --- | --- | --- | --- |
+| Legal Matter | Backup Attorney, P | Lookup to User | Someone has to see the dates when the lead is away |
+| Legal Matter | Served Method | Text | How the papers arrived can change the time to answer |
+| Legal Matter | Employee Sued Personally | Yes or no | Different rules can apply |
+| Legal Matter | Who Decides To Settle | Text | It isn't always the agency |
+| Legal Matter | Facts Sent Date | Date | When court counsel got the agency's file |
+| Legal Matter | Result Final Date | Date | After the time to appeal |
+| Legal Matter Type | Usual Proof | Long text | What to ask for |
+| Legal Matter Type | Fix Plan Needed Above | Money | Los Angeles County asks for a plan above [$100,000](https://riskmanagement.lacounty.gov/risk-management-inspector-general/) |
+| Legal Matter Date | Legal Date Rule | Lookup to Legal Date Rule | Where a suggested date came from |
+| Legal Matter Date | Counted From Date | Date | |
+| Legal Advice | Facts Confirmed By, P | Lookup to Contact | Someone in the office that asked |
+| Legal Advice | Facts Confirmed Date | Date | |
+| Legal Advice | What Changed | Long text | When it replaces an older answer |
+| Legal Claim | Legal Claim Status, R | New choice | Received, Finding The Facts, Waiting For A Decision, Denied, Agreed, Sent To Another Agency, Ended |
+| Legal Claim | Recommended By, P | Lookup to User | They can't decide it too |
+| Legal Claim | Reserve Set Date | Date, a hidden column | |
+| Legal Claim | Signing Authority | Lookup to Core's Signing Authority | It shows that the person could decide this amount |
+| Legal Claim | Second Look Person, P | Lookup to User | Someone who had no part in the first answer |
+| Legal Settlement | Cost So Far | Money | Our hours and bills when it's recommended. The approver sees it next to the amount. |
+| Legal Settlement | Needs Court Approval | Yes or no | Such as a settlement for a child |
+| Legal Settlement | Paid Back To Fund Date | Date | Some payments from a [shared fund](https://fiscal.treasury.gov/payments-from-government/judgment-fund/faqs) have to be paid back |
+| Legal Demand | Signing Authority | Lookup to Core's Signing Authority | |
+| Legal Demand | What Was Held Back | Long text | A federal subpoena needs [a description of it](https://www.law.cornell.edu/rules/frcp/rule_45) |
+| Legal Demand | Asked Back Date | Date | When something private went out by mistake |
+| Counsel Engagement | No Conflict Confirmed Date | Date | The firm's own answer |
+| Counsel Engagement | Paying Office Agreed By, P | Lookup to User | |
+| Counsel Engagement | Paying Office Agreed Date | Date | |
+| Legal Matter Cost | Checked By, P | Lookup to User | They can't approve the line too |
+| Legal Matter Cost | Cost Problem Decision | Long text | Why a line with a problem was accepted or lowered |
+| Hold Notice, in Records Management | New Keeper Person, P | Lookup to Contact | Who took over when someone left |
+| Hold Notice, in Records Management | Others Named | Long text | Who else may have something |
+| Records Hold, in Records Management | Covers Start Date | Date | The records it covers, not the hold itself |
+| Records Hold, in Records Management | Covers End Date | Date | |
+| Records Hold, in Records Management | Reminder Months | Whole number | A long hold needs repeating |
+| Records Hold, in Records Management | Systems On Hold | Long text | Such as email or cameras that delete by themselves |
+| Review Request, in Core | First Due Date | Date | Worked out. It shows whether advice came by the date first agreed. |
+| Recusal, in Core | Legal Matter | Lookup to Legal Matter | Legal Matters adds it, and a wall is a recusal. It never points to the check, because a recusal gives no reason. |
+
+**Four columns leave Legal Matter** for Legal Conflict Check, as marked above. The matter's status still shows that a check is open.
+
+**Signing Authority Type, in Core, gains three values:** Claims, Testimony And Records, and Outside Lawyers.
+
+### What stays different here
+
+- **How sure an attorney is** has no column. It goes in Reasoning.
+- **A promise in a settlement** is an Action Item, as already approved. The library uses its shared task.
+- **The proof to ask for** is a note on the type here. The library keeps it as a list.
+- **The type doesn't name a records schedule item,** as in Correspondence.
+
 ## Decisions
 
 1. **Add the 19 tables** with these columns, for all three rounds of Legal Matters. *Approved.*
@@ -664,6 +768,7 @@ It's the same shape as Core's [Corrective Action Date Change](core-columns.md#co
 6. **Hide the amounts the agency expects to pay,** even from people who can open the matter but don't need them. *Approved.*
 7. **Move Notice Delivery Method to Core,** and add Claim Or Lawsuit to Corrective Action Source. *Approved.*
 8. **Add what [writing Correspondence](#what-writing-correspondence-adds) showed was missing:** three tables with 30 columns, 15 columns on other tables, two new choices and six values. Six approved columns move or leave. *Approved.*
+9. **Add what [writing Legal matters](#what-writing-legal-matters-adds) showed was missing:** three tables with 25 columns, 37 columns on other tables, three new choices and three values. Four approved columns move. *Waiting for review.*
 
 ## What hasn't been checked
 
