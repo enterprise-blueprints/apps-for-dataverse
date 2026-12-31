@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Full list of domains](../domain-list.md) · [Patterns across domains](../patterns.md) · [Personnel vetting design](personnel-vetting.md) · [Performance design](performance.md) · [Workforce foundation](workforce-foundation.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 7 is still open. Nothing here is built. The domain is new to both projects, so this page covers what the library should say first, then what a module would hold.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 7 is still open. Nothing here is built. *Changed December 31, 2026:* the library's domain is [written](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/data/federal-labor.json), and isn't published yet. The first round's [columns](performance-separations-retirement-labor-columns.md#labor-relations) are approved, and [what the library adds](performance-separations-retirement-labor-columns.md#what-writing-labor-relations-adds) is waiting for review. The domain is new to both projects, so this page covers what the library should say first, then what a module would hold.
 
 Labor relations is how an agency deals with its employees' unions: agreeing on a contract, living by it, and settling disputes about it. This page also covers grievances from employees with no union. Pay, safety and general grievances have had no home since Dispute Resolution was removed.
 

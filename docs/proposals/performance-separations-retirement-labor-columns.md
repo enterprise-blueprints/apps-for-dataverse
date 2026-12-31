@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Performance design](performance.md) · [Separations and Retirement design](separations-and-retirement.md) · [Labor Relations design](labor-relations.md) · [Foundation, Personnel and Learning columns](personnel-and-learning-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** Nothing here is built. It covers the second half of step 7 in the build order: the first rounds of four new modules. That's 29 tables and 393 columns. All four sit on the [Workforce foundation](personnel-and-learning-columns.md#the-workforce-foundation), which comes first.
+**Written December 30, 2026.** **The maintainer approved decisions 1 to 7 on December 31, 2026.** Decision 8, [what writing the library's domain adds](#what-writing-labor-relations-adds), is waiting for review. Nothing here is built. It covers the second half of step 7 in the build order: the first rounds of four new modules. That's 29 tables and 393 columns. All four sit on the [Workforce foundation](personnel-and-learning-columns.md#the-workforce-foundation), which comes first.
 
 ## In short
 
@@ -651,7 +651,7 @@ These are lookups, on top of the columns counted above.
 
 ## Library changes
 
-**These are written and published,** in the library's format 0.56.0. Labor relations comes next, as a new domain. The designs' lists for [Performance](performance.md#library-changes) and for [Separations and Retirement](separations-and-retirement.md#library-changes) still stand. The columns add these:
+**These are written and published,** in the library's format 0.56.0. The new Labor relations domain is written in format 0.57.0, and isn't published yet. The designs' lists for [Performance](performance.md#library-changes) and for [Separations and Retirement](separations-and-retirement.md#library-changes) still stand. The columns add these:
 
 | Domain | Change |
 | --- | --- |
@@ -659,11 +659,103 @@ These are lookups, on top of the columns counted above.
 | Separations | Disability as a kind of separation, and the notice about keeping health coverage |
 | Separations | A survivor's details as typed, and what each claim rests on |
 | Retirement | Which final payments count, an explanation of unusual pay, and a deposit's last day |
-| Labor relations, new | Start with these eight records, and the shared agreement, when the domain is written |
+| Labor relations, new | *Done:* it starts with these eight records and the contract, and [adds more](#what-writing-labor-relations-adds) |
+
+## What writing Labor relations adds
+
+**Proposed December 31, 2026. None of this is approved.** The library's [Labor relations domain](https://enterprise-blueprints.github.io/#labor) is written. I compared its records with the tables above, and the approved design holds. It needs three more tables, 24 columns on others and three new choices.
+
+### Unit Status Change
+
+**The agency owns it.** It's in Labor Relations. The foundation's Bargaining Unit keeps the status in force today, and this keeps the ones before it. An order can take a unit's rights away, and a court can give them back, so an agency has to know what the status was on any day.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Bargaining Unit, R | Lookup to Bargaining Unit | |
+| Bargaining Unit Status, R | The foundation's choice | |
+| Start Date, R | Date | |
+| End Date | Date | |
+| Legal Authority | Lookup to Legal Authority | The law, order or ruling |
+| Change Reason | Long text | |
+| Supporting Document | Lookup to Core's Document | |
+
+### Grievance Member
+
+**It has the same owner as its grievance.** The design left this for the second round. The next table needs it, because an award can owe each person a different amount.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Grievance, R | Lookup to Grievance | |
+| Member Person, R, P | Lookup to Contact | |
+| What They Lost | Long text | |
+| Amount Owed | Currency | |
+| Paid Date | Date | |
+| Added Date | Date | |
+
+### Remedy Action
+
+**The person who has to do it owns it.** One settlement or award can order several things, such as back pay, a corrected record and a posted notice. Each has its own person, date and proof.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Grievance, R | Lookup to Grievance | |
+| Grievance Member | Lookup to Grievance Member | |
+| Arbitration | Lookup to Arbitration | Blank for a settlement |
+| Action To Take, R | Long text | |
+| Remedy Action Type, R | New choice | Pay, Leave, Record Correction, Notice, Training, Change Of Practice, Other |
+| Remedy Hours | Decimal | |
+| Remedy Amount | Currency | |
+| Interest Amount | Currency | |
+| Due Date, R | Date | |
+| Done Date | Date | |
+| Proof Document | Lookup to Core's Document | |
+| Union Reply | Long text | When the union says it isn't right |
+
+**It replaces four columns:** Grievance's Remedy Due Date and Remedy Done Date, and Arbitration's Carry Out By Date and Carried Out Date.
+
+**Core's Corrective Action doesn't fit.** That record fixes a weakness in how the agency works, and it can be public. A remedy is about one employee and what they're owed.
+
+### Columns on other tables
+
+| Table | New columns | Why |
+| --- | --- | --- |
+| Position, in the foundation | No Unit Reason (new choice: Supervisor Or Manager, Confidential Employee, Personnel Work, Labor Relations Work, National Security Work, Internal Investigations, No Union, Other) | A blank unit can mean "none" or "nobody checked". Federal law [lists who can't be in a unit](https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partIII-subpartF-chap71-subchapII-sec7112.htm). |
+| Agreement, in Core | End Reason (Long text) | Someone may end a contract early, and has to say why |
+| Agreement Article | Replaces Article (Lookup to Agreement Article) | A side agreement can change one article |
+| Grievance Procedure | What It Leaves Out (Long text), Checked By (Lookup to User), Checked Date (Date) | One wrong number of days makes every deadline wrong, so a second person checks |
+| Grievance | Similar Grievance (Lookup to Grievance), Settled Date (Date) | The person who answers can see how a similar case ended |
+| Grievance Step | Extension Asked By (Text), Extension Agreed Date (Date), Meeting Skipped (Yes or no), Agreed Notes (Long text) | Both sides can agree to skip a meeting |
+| Arbitration | Names Came From (Text), Names Struck (Long text), No Stake Signed Date (Date) | How the arbitrator was chosen |
+| Arbitration | Served Date (Date), Served Method (Text) | The time to challenge an award [starts when it's served](https://www.govinfo.gov/content/pkg/CFR-2025-title5-vol3/xml/CFR-2025-title5-vol3-part2425.xml), not on the award's own date |
+| Arbitration | Challenge Goes To (new choice: Labor Board, Court), Challenge Advice (Long text), Challenge Decided By (Lookup to User), Challenge Decided Date (Date) | The agency decides whether to challenge, and has to do it in time |
+| Arbitration | Challenged By Side (the choice on Procedure Step), Challenge Answer Due Date (Date), Challenge Answered Date (Date) | The union can challenge too, and the agency has to answer |
+
+**One status gets a wider name.** Core's approved list of agreement statuses adds Expired But Occupied, for leases. A union contract can also stay in effect after its end date, so one status, **Expired But Still In Effect,** would cover both.
+
+### Tables for the second round
+
+The design named seven. The library adds six. Their columns come with that round.
+
+| Table | What it holds |
+| --- | --- |
+| Unit Petition | A request to the labor board to create, change or end a unit, with its dates |
+| Bargaining Goal | The agency's private aim and limit for one article. Only its own team can see it. |
+| Bargaining Session | One meeting: when, how long and who came. Asking for help with a deadlock takes these facts. |
+| Bargaining Dispute | The agency says it doesn't have to bargain over a proposal, and the union appeals |
+| Formal Meeting | One meeting the union had a right to attend, and when it was told |
+| Requested Item | One thing the union asked for in an information request, with its own answer and reason |
+
+**Official Time becomes Union Time Request.** It holds the request and its approval. The hours go in Core's Time Entry, as [already approved](time-and-travel.md#core-hours-worked).
+
+### What stays out
+
+- **Hearing exhibits.** Core's Document can point to the arbitration.
+- **Each side's private notes.** They wait for [who can see a grievance](labor-relations.md#decisions). The library shows one answer: both sides share one file, and each side's notes are kept apart. An agency that doesn't let its unions into the app needs only its own notes.
+- **Who has joined the union.** Nothing records it.
 
 ## Decisions
 
-Every decision is approved.
+Decisions 1 to 7 are approved. Decision 8 isn't.
 
 1. **Build Performance's first round as these seven tables.** *Approved.*
 2. **Build Separations' first round as these five tables.** *Approved.*
@@ -672,6 +764,7 @@ Every decision is approved.
 5. **Build Retirement's first round as these nine tables.** *Approved.*
 6. **Build Labor Relations' first round as these eight tables,** and add Bargaining Unit to Core's Agreement. *Approved.*
 7. **Add the 35 new choices.** Each stays in its module. *Approved.*
+8. **Add what writing Labor relations found:** three tables with 25 columns, 24 columns on others, three new choices and a wider name for one agreement status. Drop the four columns that Remedy Action replaces, and add six tables to the second round's list. *Recommended: yes. Each one answers a rule or a case that the approved tables can't hold.*
 
 ## What hasn't been checked
 
