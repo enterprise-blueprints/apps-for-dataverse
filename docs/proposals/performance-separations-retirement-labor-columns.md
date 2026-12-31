@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Performance design](performance.md) · [Separations and Retirement design](separations-and-retirement.md) · [Labor Relations design](labor-relations.md) · [Foundation, Personnel and Learning columns](personnel-and-learning-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved decisions 1 to 7 on December 31, 2026.** Decision 8, [what writing the library's domain adds](#what-writing-labor-relations-adds), is waiting for review. Nothing here is built. It covers the second half of step 7 in the build order: the first rounds of four new modules. That's 29 tables and 393 columns. All four sit on the [Workforce foundation](personnel-and-learning-columns.md#the-workforce-foundation), which comes first.
+**Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** That includes [what writing the library's Labor relations domain adds](#what-writing-labor-relations-adds), which comes on top of the counts below. Nothing here is built. It covers the second half of step 7 in the build order: the first rounds of four new modules. That's 29 tables and 389 columns. All four sit on the [Workforce foundation](personnel-and-learning-columns.md#the-workforce-foundation), which comes first.
 
 ## In short
 
@@ -525,8 +525,6 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | Grievance Result | New choice | Granted, Partly Granted, Denied, Settled, Withdrawn, Too Late |
 | Settlement Terms | Long text | |
 | Sets No Precedent | Yes or no | |
-| Remedy Due Date | Date | |
-| Remedy Done Date | Date | |
 | Closed Date | Date | |
 
 ### Grievance Article
@@ -578,8 +576,6 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | Challenge By Date | Date | |
 | Challenged Date | Date | |
 | Challenge Result | Long text | |
-| Carry Out By Date | Date | |
-| Carried Out Date | Date | |
 
 ### Labor Representative
 
@@ -651,7 +647,7 @@ These are lookups, on top of the columns counted above.
 
 ## Library changes
 
-**These are written and published,** in the library's format 0.56.0. The new Labor relations domain is written in format 0.57.0, and isn't published yet. The designs' lists for [Performance](performance.md#library-changes) and for [Separations and Retirement](separations-and-retirement.md#library-changes) still stand. The columns add these:
+**These are written and published,** in the library's format 0.56.0. The new Labor relations domain is published in format 0.57.0. The designs' lists for [Performance](performance.md#library-changes) and for [Separations and Retirement](separations-and-retirement.md#library-changes) still stand. The columns add these:
 
 | Domain | Change |
 | --- | --- |
@@ -663,7 +659,7 @@ These are lookups, on top of the columns counted above.
 
 ## What writing Labor relations adds
 
-**Proposed December 31, 2026. None of this is approved.** The library's [Labor relations domain](https://enterprise-blueprints.github.io/#labor) is written. I compared its records with the tables above, and the approved design holds. It needs three more tables, 24 columns on others and three new choices.
+**The maintainer approved all of this on December 31, 2026.** The library's [Labor relations domain](https://enterprise-blueprints.github.io/#labor) is written. I compared its records with the tables above, and the approved design holds. It needs three more tables, 24 columns on others and three new choices.
 
 ### Unit Status Change
 
@@ -711,7 +707,7 @@ These are lookups, on top of the columns counted above.
 | Proof Document | Lookup to Core's Document | |
 | Union Reply | Long text | When the union says it isn't right |
 
-**It replaces four columns:** Grievance's Remedy Due Date and Remedy Done Date, and Arbitration's Carry Out By Date and Carried Out Date.
+**It replaced four columns,** which are gone from the tables above: Grievance's Remedy Due Date and Remedy Done Date, and Arbitration's Carry Out By Date and Carried Out Date.
 
 **Core's Corrective Action doesn't fit.** That record fixes a weakness in how the agency works, and it can be public. A remedy is about one employee and what they're owed.
 
@@ -755,7 +751,7 @@ The design named seven. The library adds six. Their columns come with that round
 
 ## Decisions
 
-Decisions 1 to 7 are approved. Decision 8 isn't.
+Every decision is approved.
 
 1. **Build Performance's first round as these seven tables.** *Approved.*
 2. **Build Separations' first round as these five tables.** *Approved.*
@@ -764,7 +760,7 @@ Decisions 1 to 7 are approved. Decision 8 isn't.
 5. **Build Retirement's first round as these nine tables.** *Approved.*
 6. **Build Labor Relations' first round as these eight tables,** and add Bargaining Unit to Core's Agreement. *Approved.*
 7. **Add the 35 new choices.** Each stays in its module. *Approved.*
-8. **Add what writing Labor relations found:** three tables with 25 columns, 24 columns on others, three new choices and a wider name for one agreement status. Drop the four columns that Remedy Action replaces, and add six tables to the second round's list. *Recommended: yes. Each one answers a rule or a case that the approved tables can't hold.*
+8. **Add what writing Labor relations found:** three tables with 25 columns, 24 columns on others, three new choices and a wider name for one agreement status. Drop the four columns that Remedy Action replaces, and add six tables to the second round's list. *Approved. Each one answers a rule or a case that the first tables couldn't hold.*
 
 ## What hasn't been checked
 

@@ -441,7 +441,7 @@ Step 10. Your own rows. **It's locked once saved.**
 
 | Table | Gains | Loses |
 | --- | --- | --- |
-| Agreement | Who Pays (new choice: We Do, They Do, Nobody), Next Review Date, Our Signature Date, Their Signature Date, Legal Authority, Public URL, Source Module. Types: Interagency Agreement, Order, Amendment, Mutual Aid, Data Sharing. Status: Expired But Occupied. | Nothing |
+| Agreement | Who Pays (new choice: We Do, They Do, Nobody), Next Review Date, Our Signature Date, Their Signature Date, Legal Authority, Public URL, Source Module. Types: Interagency Agreement, Order, Amendment, Mutual Aid, Data Sharing. Status: Expired But Still In Effect. *Renamed December 31, 2026,* from Expired But Occupied, so it [covers union contracts too](performance-separations-retirement-labor-columns.md#columns-on-other-tables). | Nothing |
 | Formal Decision | Public Body, Requested By, Needed By Date, Staff Recommendation, Result Summary, Conditions, Source Module | Decision Body, the text |
 | Compliance Requirement | Nothing | Compliance Status |
 | Credential Assignment | Education Hours Earned | Nothing |
