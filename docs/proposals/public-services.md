@@ -313,7 +313,7 @@ Dataverse's queues, Knowledge Management and Shift Scheduling cover the rest. **
 
 **The shared appeal and the fees and debts changes are written too,** *December 30, 2026,* and are published. Eight domains now keep one Decision appeal: Civil rights, EEO, Public records, Hiring, Performance, Positions, Separations and Misconduct. Fees and debts stay two patterns, because a debt has rights and deadlines a fee doesn't. They share the balance entry and the waiver request, and debts have a repayment plan. A second change, written the same day and published, adds the payment received and the fee schedule item.
 
-**The changes to Benefit claims, Civil rights and Contact center are written too,** *December 31, 2026,* and not yet published. The [columns page](public-services-columns.md#library-changes) has the list.
+**The changes to Benefit claims, Civil rights and Contact center are written too,** *December 31, 2026,* and are published. The [columns page](public-services-columns.md#library-changes) has the list.
 
 **Benefit claims needed the most.** Add the household member, the income, expense or asset, the verification item, the interview and the disqualification, and a state example such as food assistance. The backlog already asks for applications as well as claims.
 
