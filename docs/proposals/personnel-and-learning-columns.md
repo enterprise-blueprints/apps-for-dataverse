@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Personnel and Learning design](personnel-and-learning.md) · [Performance design](performance.md) · [Separations and Retirement design](separations-and-retirement.md) · [Performance, Separations, Retirement and Labor Relations columns](performance-separations-retirement-labor-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** Nothing here is approved or built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 582 columns, including the ones that exist today.
+**Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** Nothing here is built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 582 columns, including the ones that exist today.
 
 ## In short
 
@@ -868,7 +868,7 @@ These are lookups, on top of the columns counted above. They're hidden from peop
 | Personnel Action Type gets a second new effect | A flow has to know which assignment to end |
 | Medical papers are a file on their own table | Core's Document can be read by more people |
 | Accommodations have a fourth basis, Safety | Washington's rules |
-| Rating Scale, Rating Level and Bargaining Unit belong to the agency | They're lists. The [ownership page](ownership.md#every-table-that-the-agency-should-own) doesn't name them yet. |
+| Rating Scale, Rating Level and Bargaining Unit belong to the agency | They're lists. The [ownership page](ownership.md#every-table-that-the-agency-should-own) now names them. |
 
 **What goes away:**
 
@@ -893,16 +893,16 @@ The [design's list](personnel-and-learning.md#library-changes) still stands. The
 
 ## Decisions
 
-Every decision waits for approval.
+Every decision is approved.
 
-1. **Add the foundation's 13 tables,** counting the four that move from Misconduct, with the changes to built tables. *Recommended.*
-2. **Add Rating Scale** as its own table. *Recommended.*
-3. **Add Ends Temporary Assignment** to the action type's effects. *Recommended.*
-4. **Rebuild Personnel's first round as these ten tables.** *Recommended.*
-5. **Keep an accommodation's basis and a donated leave reason with the office that handles them.** *Recommended: hide those columns from everyone else.*
-6. **Rebuild Learning's first round as these 16 tables,** and fold Certificate Requirement into Training Requirement. *Recommended.*
-7. **Keep Debt Number as text** on a service agreement. *Recommended. It keeps Fees and Debts optional.*
-8. **Add the 39 new choices.** Each goes in the layer that holds its table. *Recommended.*
+1. **Add the foundation's 13 tables,** counting the four that move from Misconduct, with the changes to built tables. *Approved.*
+2. **Add Rating Scale** as its own table. *Approved.*
+3. **Add Ends Temporary Assignment** to the action type's effects. *Approved.*
+4. **Rebuild Personnel's first round as these ten tables.** *Approved.*
+5. **Keep an accommodation's basis and a donated leave reason with the office that handles them.** *Approved: hide those columns from everyone else.*
+6. **Rebuild Learning's first round as these 16 tables,** and fold Certificate Requirement into Training Requirement. *Approved.*
+7. **Keep Debt Number as text** on a service agreement. *Approved. It keeps Fees and Debts optional.*
+8. **Add the 39 new choices.** Each goes in the layer that holds its table. *Approved.*
 
 ## What hasn't been checked
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Performance design](performance.md) · [Separations and Retirement design](separations-and-retirement.md) · [Labor Relations design](labor-relations.md) · [Foundation, Personnel and Learning columns](personnel-and-learning-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** Nothing here is approved or built. It covers the second half of step 7 in the build order: the first rounds of four new modules. That's 29 tables and 393 columns. All four sit on the [Workforce foundation](personnel-and-learning-columns.md#the-workforce-foundation), which comes first.
+**Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** Nothing here is built. It covers the second half of step 7 in the build order: the first rounds of four new modules. That's 29 tables and 393 columns. All four sit on the [Workforce foundation](personnel-and-learning-columns.md#the-workforce-foundation), which comes first.
 
 ## In short
 
@@ -663,15 +663,15 @@ The designs' lists for [Performance](performance.md#library-changes) and for [Se
 
 ## Decisions
 
-Every decision waits for approval.
+Every decision is approved.
 
-1. **Build Performance's first round as these seven tables.** *Recommended.*
-2. **Build Separations' first round as these five tables.** *Recommended.*
-3. **Keep a survivor's details on the claim** instead of making each one a contact. *Recommended.*
-4. **Limit what an exit survey says about the person** to a large office, a kind of departure, a range of years and a month. *Recommended.*
-5. **Build Retirement's first round as these nine tables.** *Recommended.*
-6. **Build Labor Relations' first round as these eight tables,** and add Bargaining Unit to Core's Agreement. *Recommended.*
-7. **Add the 35 new choices.** Each stays in its module. *Recommended.*
+1. **Build Performance's first round as these seven tables.** *Approved.*
+2. **Build Separations' first round as these five tables.** *Approved.*
+3. **Keep a survivor's details on the claim** instead of making each one a contact. *Approved.*
+4. **Limit what an exit survey says about the person** to a large office, a kind of departure, a range of years and a month. *Approved.*
+5. **Build Retirement's first round as these nine tables.** *Approved.*
+6. **Build Labor Relations' first round as these eight tables,** and add Bargaining Unit to Core's Agreement. *Approved.*
+7. **Add the 35 new choices.** Each stays in its module. *Approved.*
 
 ## What hasn't been checked
 

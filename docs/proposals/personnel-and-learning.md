@@ -84,7 +84,7 @@ Core's Agreement table doesn't fit. It's between organizations and has nowhere t
 | Training Completion | Training Completion | What was completed. Links to the assignment, request or class it came from. Gains the actual cost, whether it was self-reported, the date it was reported, the rating, and whether it's used on the job. |
 | Training Session | Training Session | Start and end become real dates with times. Its two instructor columns go. |
 | Training Session Instructor | A name and nothing else | Joins a class to each of its instructors |
-| Certificate Requirement, Certificate Renewal | The same | Stay, but point to Core's credentials |
+| Certificate Requirement, Certificate Renewal | The same | Stay, but point to Core's credentials. *Changed December 31, 2026:* Certificate Requirement [folds into Training Requirement](personnel-and-learning-columns.md#where-this-differs-from-the-designs), which leaves 16 tables. |
 | Certificate, Certificate Achievement | Two tables | **Removed.** Core's Credential Type and Credential Assignment already hold the same thing. |
 | Academic program, term, completion and requirement | Four tables | **Removed.** Few agencies grant degrees, and the source stays in git history. |
 
