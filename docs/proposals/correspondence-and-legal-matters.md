@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. Both domains are new to the library. The apps have the Executive Coordination module for the first and nothing for the second. This page covers what the rules say, what goes wrong, what the library should cover and what each module would hold.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. The [columns](correspondence-and-legal-columns.md) were written on December 31, 2026, and wait for review. Both domains are new to the library. The apps have the Executive Coordination module for the first and nothing for the second. This page covers what the rules say, what goes wrong, what the library should cover and what each module would hold.
 
 - **Executive correspondence and tasking** gets a letter or an assignment to the right office, and gets a cleared, signed answer out on time.
 - **Legal matters** is the file the agency's own lawyers keep: advice, claims, lawsuits, subpoenas and settlements.
