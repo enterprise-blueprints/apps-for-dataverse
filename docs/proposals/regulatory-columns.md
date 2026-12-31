@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 15 covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved the first 15 [decisions](#decisions) the same day.** Decision 16 waits. It covers [what writing Licensing adds](#what-writing-licensing-adds): nine tables and 43 columns on others, which the totals below leave out. Decision 15 covers [what testing Inspections adds](#what-testing-inspections-adds): seven tables and 24 columns on others, which the totals below leave out. Decision 14 covers [what writing Inspections adds](#what-writing-inspections-adds): five tables and 34 columns on others, which the totals below leave out. Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -809,7 +809,7 @@ These add to the [eight approved ones](regulatory.md#rules-to-build-in).
 
 ## Library changes
 
-*Changed December 30, 2026:* the library's Permits and Inspections domains are written and published. Licensing isn't written. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
+*Changed December 30, 2026:* the library's Permits and Inspections domains are written and published. Licensing is written, and not published yet. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
 
 | Domain | Add |
 | --- | --- |
@@ -1196,9 +1196,265 @@ In Inspections. One class, talk or visit to help. **The person who leads it owns
 
 **What should wait for a design of its own:** visits where someone under age tries to buy tobacco. FDA's states hire buyers aged 16 to 20, with a parent's consent for minors, and keep their names private.
 
+### What writing Licensing adds
+
+**This waits for approval,** as [decision 16](#decisions). The library's Professional and business licensing domain has 56 records. Most of them match what's approved. Comparing them adds nine tables with 103 columns, writes the 22 columns of two tables that were already approved for a second round, and adds 43 columns to other tables. None of them are in the totals above.
+
+#### Case Stage
+
+In the Regulatory foundation, so inspection complaints can use it too. One stage a complaint or case went through. It has the complaint's or the case's owner. The next stage starts the day this one ends, so no day goes missing.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Complaint | Lookup | One of these two is filled in |
+| Enforcement Case | Lookup | |
+| Case Stage Kind, R | New choice | First Look, Investigation, Choosing What Happens, Settlement, Hearing, Decision |
+| Regulatory Deadline | Lookup | The limit that applies |
+| Start Date, R | Date | |
+| Due Date | Date | Worked out |
+| End Date | Date | |
+| Late Reason, New Plan | Long text | |
+| Looked At By, P | Lookup to User | The manager who looked at a late one |
+| Looked At Date | Date | |
+
+**Why:** Washington sets [a limit for each stage](https://app.leg.wa.gov/WAC/default.aspx?cite=246-14&full=true), not only for the whole complaint. [Virginia's auditors](https://www.oversight.gov/sites/default/files/documents/reports/2026-03/DPOR%20Compliance%20and%20Investigations%20Audit%20Report.pdf) found complaints waiting for a first look.
+
+#### Enforcement Hearing
+
+In the Regulatory foundation. One hearing on a case. It has the case's owner.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Enforcement Case, R | Lookup | |
+| Enforcement Sanction | Lookup | The emergency order that a quick hearing is about |
+| Enforcement Hearing Kind, R | New choice | Emergency Order, Charges, Return Of A License |
+| Asked For Date | Date | |
+| Hold By Date | Date | Worked out |
+| Scheduled Start | Date and time | |
+| Place Or Link | Text | |
+| Open To Public, R | Yes or no | |
+| Interpreter Language | Text | |
+| Evidence Shared Date | Date | When both sides got it |
+| Hearing Officer, P | Lookup to Contact | |
+| New Date Reason | Long text | A hearing that moves is a new row |
+| Held Date | Date | |
+| Recording | Lookup to Core's Document | |
+
+**It replaces six approved columns:** Hearing Date, Hearing Officer and Hearing Open To Public on Enforcement Case, and the emergency hearing's three dates on Enforcement Sanction. A disciplined person can have two hearings, and either can be put off. A [quick hearing](https://app.leg.wa.gov/RCW/default.aspx?cite=18.130.135) in Washington has to happen within 14 days of the request.
+
+#### Past Record Question
+
+In Licensing. Someone asks whether an old conviction would rule out a license, before they pay for school. **The licensing team owns it,** and no other board sees it.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Asked By Person, R, P | Lookup to Contact | |
+| Authorization Type, R | Lookup | |
+| Received Date, R | Date | |
+| Complete Date | Date | The time to answer starts here |
+| Due Date | Date | Worked out |
+| What Happened, R | Long text | In their own words |
+| Happened Date | Date | |
+| What Has Happened Since | Long text | |
+| Past Record Answer | New choice | Not A Problem, Could Be Fixed, Rules It Out |
+| Answer Reasons | Long text | |
+| How To Fix It | Long text | |
+| Answer Sent Date | Date | |
+
+**Why:** [Arizona](https://www.azleg.gov/ars/41/01093-04.htm) gives everyone the right to ask first. A yes also binds the agency later, so the answer has to be easy to find.
+
+#### Exam Change Request
+
+In Licensing. One request to take an exam differently because of a disability. **A specialist owns it.** It needs a role of its own, and the board never sees that someone asked.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Asked By Person, R, P | Lookup to Contact | |
+| Authorization Type, R | Lookup | |
+| Exam Name, R | Text | |
+| What Is Needed, R | Long text | |
+| Changes Before | Long text | What they had at school, for example |
+| Document | Lookup to Core's Document | |
+| Received Date, R | Date | |
+| Exam Change Status, R | The status choice on Regulatory Request | |
+| What Was Allowed | Long text | |
+| Decision Reasons | Long text | |
+| Decided By, P | Lookup to User | |
+| Decision Date | Date | |
+| Sent To Exam Company Date | Date | |
+
+**Why:** the [federal rule](https://www.govinfo.gov/content/pkg/CFR-2025-title28-vol1/xml/CFR-2025-title28-vol1-sec36-309.xml) asks for a timely answer, and gives weight to changes the person had before.
+
+#### Background Check
+
+In Licensing. One source asked about one applicant. **A specialist trained to read results owns it.** The result itself is never stored.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Checked Person, R, P | Lookup to Contact | |
+| Regulatory Application | Lookup | |
+| Background Check Source, R | New choice | State Police, FBI, National List, Other |
+| Person Agreed Date | Date | |
+| Asked Date, Returned Date | Date | |
+| Something Came Back, R | Yes or no | |
+| Copy Sent Date | Date | When the person could see it |
+| Answer Due Date | Date | Nobody can refuse the license before this |
+| Answer Received Date | Date | |
+| Source Corrected Date | Date | |
+| Background Check Result | New choice | Clear, Reviewed And No Concern, Sent To The Board |
+| Reviewed By, P | Lookup to User | |
+| Reviewed Date | Date | |
+| Record Destroyed Date | Date | |
+
+**Why:** the approved item only keeps a result. The [FBI's rule](https://www.govinfo.gov/content/pkg/CFR-2025-title28-vol2/xml/CFR-2025-title28-vol2-sec50-12.xml) gives people time to correct a record before anyone turns them down, so the dates need a place.
+
+#### License Private Detail
+
+In Licensing. The facts the law makes the agency ask for, kept away from the license file. **A small team owns it.** Each person has one.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Detail Person, R, P | Lookup to Contact | |
+| Social Security Number, P | Text | Hidden with column security too |
+| Status Checked, R | Yes or no | Immigration status, where the law asks |
+| Status Check Result | New choice | Confirmed, Not Confirmed, Waiting |
+| Status Checked Date | Date | |
+
+**Why:** federal law makes states [collect the number](https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapIV-partD-sec666.htm) with a license application, for child support. It also [limits state licenses](https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap14-subchapII-sec1621.htm) by immigration status, unless the state decides otherwise. The other choice is to keep the number in the state's child support system and record only that it was given. That's safer, where the agency can do it.
+
+#### Fitness Exam
+
+In Licensing. One mental or physical exam that the board ordered. **The investigator owns it.** It needs a role of its own, because it's about someone's health.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Complaint, R | Lookup | |
+| Formal Decision | Lookup to Core's Formal Decision | The order |
+| Fitness Exam Kind, R | New choice | Mental Health, Physical, Both |
+| Exam Reasons, R | Long text | What raised the doubt about safe work |
+| Examiner Name, P | Text | |
+| Scheduled Date | Date | |
+| Object By Date | Date | |
+| Objection, Objection Answer | Long text | |
+| Fitness Exam Result | New choice | Safe To Work, Safe With Limits, Not Safe Now, Didn't Go |
+| Result Date | Date | |
+
+**Why:** [Washington's boards](https://app.leg.wa.gov/RCW/default.aspx?cite=18.130.170) can order one, and the notice has to give the reasons.
+
+#### Sanction Guide
+
+In Licensing. The usual range for one kind of violation. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization Type | Lookup | Blank covers every type |
+| Violation Kind, R | Text | |
+| Severity, R | Core's Severity Level | |
+| Lowest Sanction, R | Text | |
+| Highest Sanction, R | Text | |
+| What Makes It Worse, What Makes It Better | Long text | |
+| Legal Authority | Lookup | |
+| Effective Start Date, Effective End Date | Date | |
+
+**Inspections' Penalty Rule stays apart.** It's an amount of money for each program. A guide for a profession is a range that runs from a reprimand to losing the license.
+
+#### Discipline Report
+
+In Licensing. One report of a sanction to one place that has to know. **A specialist owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Enforcement Sanction, R | Lookup | |
+| Report Recipient Kind, R | New choice | Federal Data Bank, National List, Another State, Employer, Other |
+| Sent To Name, R | Text | |
+| Changes Report | Lookup to Discipline Report | When an appeal changes the first one |
+| Due Date | Date | Worked out |
+| Report Text | Long text | |
+| Sent Date | Date | |
+| Accepted Date | Date | |
+| Their Reference Number | Text | |
+| Copy To Holder Date | Date | |
+| Disputed Date | Date | |
+| Dispute Result | Long text | |
+
+**It replaces one approved column:** Reported Elsewhere Date on Enforcement Sanction. One order can go to several places, and the [federal data bank](https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol1/xml/CFR-2025-title45-vol1-sec60-5.xml) allows 30 days.
+
+#### Education Audit
+
+Approved for Licensing's second round. These are its columns. One renewal picked for a check of its courses. **A specialist owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization, R | Lookup | |
+| Picked Date, R | Date | A flow picks at random, and staff can't remove one |
+| Period Start Date, Period End Date, R | Date | |
+| Asked Date | Date | |
+| Due Date | Date | Worked out |
+| Answer Date | Date | |
+| Hours Needed, Hours Proved | Decimal | |
+| Education Audit Result | New choice | Met, Making Up Hours, Not Met, Sent To Complaints |
+| Make Up By Date | Date | |
+| Checked By, P | Lookup to User | |
+| Closed Date | Date | |
+
+#### Monitoring Check
+
+Approved for Licensing's second round. These are its columns. One date on which a term of an order had to be shown. **The person watching the case owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization Condition, R | Lookup | |
+| Due Date, R | Date | |
+| Received Date | Date | |
+| What Was Sent | Long text | |
+| Document | Lookup to Core's Document | |
+| Checked By, P | Lookup to User | |
+| Checked Date | Date | |
+| Was Met | Yes or no | Blank until someone checks |
+| What Happens Next | Long text | |
+
+**Columns on other tables:**
+
+| Table | Add | Why |
+| --- | --- | --- |
+| Authorization Type | Staff May Approve, R, Can Be Multistate, R, Most Businesses In Charge Of | A clear file doesn't wait for a board meeting. An agency can limit how many businesses one person is in charge of. |
+| Authorization Requirement | Topic | Some renewals need hours in a certain subject |
+| Regulatory Application | Closer Look Reason | Why a file went to the board |
+| Authorization | Is Temporary, R, Status Reason, Home State, Home State Proved Date | A permit can cover the wait for [one last check](https://app.leg.wa.gov/RCW/default.aspx?cite=18.130.064). A [multistate license](https://www.azleg.gov/ars/32/01660.htm) depends on where the nurse lives. |
+| Authorization Condition | Shown To Public, R | |
+| Regulatory Complaint | Report Due Date, Priority Approved By, P, First Step Reason, Person Told Date, Not Told Yet Reason, Ask Again By Date, Asked Again Date | Employers have a limit for reporting. The person complained about [has to be told](https://app.leg.wa.gov/RCW/default.aspx?cite=18.130.095), or the file says why not. The reporter can [ask once more](https://app.leg.wa.gov/RCW/default.aspx?cite=18.130.057). |
+| Violation | Charge Number, Charge Answer, Finding Reasons, What Was Relied On | A charge is a violation that a case has to prove. Charge Answer is a new choice: Admits, Denies, Doesn't Know. |
+| Enforcement Case | On Hold Since Date | When a court or the police ask the agency to wait |
+| Enforcement Sanction | Sanction Guide | |
+| Regulatory Request | Enforcement Case, Earliest Date, Ask Again Date | For asking to have a license back |
+| Inspection Evidence | Enforcement Case, Under Oath, R, Original File Mark, Has Health Facts, R, Hearing Copy | The mark shows that nobody changed the original. The hearing copy has other patients' names covered. |
+| License Qualification | Not Counted Reason | |
+| Outside License | Last Used Date, Orders End Date, Found By Search, R | A [military family's license](https://www.govinfo.gov/content/pkg/USCODE-2023-title50/html/USCODE-2023-title50-chap50-subchapVII-sec4025a.htm) counts until the orders end, if they used it in the last two years |
+| License Relationship | Other Side Told Date, Replaced Date | |
+| Financial Assurance, in Core | Holder Told Date | Washington's contractors hear within two days |
+| Formal Decision, in Core | Regulatory Complaint, Past Record Question | A panel decides whether to investigate |
+| Conflict Declaration, in Core | Regulatory Application, Enforcement Case | Members sign before they see the file |
+| Review Request, in Core | Formal Decision | A state official checks a board's decision that [could limit competition](https://www.law.cornell.edu/supremecourt/text/13-534) |
+
+**Two approved tables move to the foundation.** Inspection Evidence becomes **Regulatory Evidence,** and Evidence Handoff goes with it. Licensing's investigators need both, and domain modules can't share a table any other way.
+
+**Three choices get a new value.** The kind of Regulatory Request gets Have A License Back. Violation Status gets Proven. Review Type, in Core, gets Competition.
+
+**One rule changes.** Rule 5 says that no criminal history is kept. A Past Record Question holds what the person chose to tell the agency, so the rule should cover only what comes back from a check.
+
+**What needs nothing new:**
+
+- **The license holder** is a Contact or an Account. The library gives them one record. The address the public sees is already Printed Address.
+- **A board's decision** is Core's Formal Decision.
+- **A statement** is evidence of that kind, and already has the name of who gave it.
+- **How a license was earned elsewhere** is already the three confirmed columns on Outside License.
+- **How long a business has to replace someone** is already a kind of Regulatory Deadline.
+- **A settlement that is or isn't a finding** is already two values of Case Outcome.
+- **The reporter's details** stay hidden columns, as decision 7 says.
+
 ## Decisions
 
-Every decision is approved.
+Every decision is approved, except 16, which waits.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -1215,6 +1471,7 @@ Every decision is approved.
 13. **Add three tables, 34 columns, six choices, two choice values and one list of inspectors** [found while testing Permits against procurements](#what-testing-permits-adds). *Approved.*
 14. **Add five tables with 40 columns, 34 columns on other tables, three choices and one choice value,** and rename Applicant Request to Regulatory Request. They were [found while writing the library's Inspections domain](#what-writing-inspections-adds). Five approved notice columns move to the new notice. *Approved.*
 15. **Add seven tables with 66 columns, 24 columns on other tables, seven choices, one choice value and two lists,** [found while testing Inspections against procurements](#what-testing-inspections-adds). Four approved columns move to the new tables. *Approved.*
+16. **Add nine tables with 103 columns, 43 columns on other tables, eleven choices and three choice values,** and settle the 22 columns of Education Audit and Monitoring Check. They were [found while writing the library's Licensing domain](#what-writing-licensing-adds). Seven approved columns move to the new tables, and Inspections' two evidence tables move to the foundation. *Waiting for approval.*
 
 ## What hasn't been checked
 
