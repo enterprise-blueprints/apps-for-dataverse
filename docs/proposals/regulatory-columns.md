@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved the first 12 [decisions](#decisions) the same day.** Decision 13 is new, and waits for approval. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
+**Written December 30, 2026.** **The maintainer approved every [decision](#decisions) the same day.** Decision 13 covers [what testing Permits adds](#what-testing-permits-adds): three tables and 34 more columns, which the totals below leave out. Decision 12 covers four columns found while writing the library's Permits domain. Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 493 columns, and there's no module today for any of them.
 
 ## In short
 
@@ -818,7 +818,7 @@ These add to the [eight approved ones](regulatory.md#rules-to-build-in).
 | Inspections | The kinds of inspection, and which of them a permit needs |
 | Licensing | What someone needs to come back after a license expires |
 
-The published Permits domain has 43 records, and testing it added five more, which aren't published yet. It covers the monitoring reports from the module's second round, and the notices and comments from the shared feature. [What testing it adds](#what-testing-permits-adds) is below.
+The Permits domain had 43 records, and testing it added five more. It covers the monitoring reports from the module's second round, and the notices and comments from the shared feature. [What testing it adds](#what-testing-permits-adds) is below.
 
 ### What writing Permits adds
 
@@ -838,7 +838,7 @@ The library also differs in two ways that need no new columns:
 
 ### What testing Permits adds
 
-**This waits for the maintainer,** as decision 13. The library tested its Permits domain against [seven procurements](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/rfi-analysis-permits.md): 330 items, of which 54 fit awkwardly and 60 had nowhere to go. The library added five records. The apps need three tables, with 31 columns, and 34 columns on other tables. None of them are in the totals above.
+**All of this is approved,** as decision 13. The library tested its Permits domain against [seven procurements](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/rfi-analysis-permits.md): 330 items, of which 54 fit awkwardly and 60 had nowhere to go. The library added five records. The apps need three tables, with 31 columns, and 34 columns on other tables. None of them are in the totals above.
 
 #### Applicant Request
 
@@ -924,7 +924,7 @@ In Fees and Debts. One counter's money for one day. **The person who counts it o
 
 ## Decisions
 
-The first 12 are approved. Decision 13 waits for the maintainer.
+Every decision is approved.
 
 1. **Build the foundation's approved 15 tables with these columns.** *Approved.*
 2. **Add Regulatory Deadline,** and take the time limits off the type. *Approved.*
@@ -938,7 +938,7 @@ The first 12 are approved. Decision 13 waits for the maintainer.
 10. **Build Licensing's three tables with these columns.** *Approved.*
 11. **Add the 46 new choices,** and move Clock Start to Core. The foundation gets the ones its tables use, and the rest stay in their module. *Approved.*
 12. **Add four columns** [found while writing the library's Permits domain](#what-writing-permits-adds). *Approved.*
-13. **Add three tables, 34 columns, six choices, two choice values and one list of inspectors** [found while testing Permits against procurements](#what-testing-permits-adds). *Waiting for approval.*
+13. **Add three tables, 34 columns, six choices, two choice values and one list of inspectors** [found while testing Permits against procurements](#what-testing-permits-adds). *Approved.*
 
 ## What hasn't been checked
 
