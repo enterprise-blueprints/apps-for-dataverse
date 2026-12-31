@@ -770,7 +770,6 @@ The [design's list](financial.md#library-changes) still stands, except the signi
 
 *Added December 30, 2026:* these are written in the library, in format 0.53.0, and published. The eligibility check is shared too.
 
-
 | Domain | Add |
 | --- | --- |
 | Contract administration | A delivery, and lines on the contract and the invoice |

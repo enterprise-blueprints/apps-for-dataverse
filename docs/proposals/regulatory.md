@@ -4,6 +4,8 @@
 
 **Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 9 was settled later that day. Nothing here is built. All three domains are new to the library, and the apps have no module for any of them. This page covers what the library should say, and what a foundation and three modules would hold. Table names are working names.
 
+*Added December 30, 2026:* the [columns](regulatory-columns.md) are written, and are waiting for approval.
+
 - **Licensing** decides whether a person or business is qualified to do something, and keeps that decision up to date.
 - **Permits** decides whether something can be built, run or released at a place, and on what terms.
 - **Inspections** checks whether people and places follow the rules, and acts when they don't.

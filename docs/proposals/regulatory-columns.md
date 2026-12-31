@@ -1,0 +1,841 @@
+# Columns: Regulatory foundation, Permits, Inspections and Licensing
+
+[Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Regulatory design](regulatory.md) · [Places and public comment](places-and-public-comment.md) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
+
+**Written December 30, 2026. The [decisions](#decisions) are waiting for the maintainer's approval.** Nothing here is built. It covers step 6 in the build order: the Regulatory foundation, and the first rounds of Permits, Inspections and Licensing. That's 29 tables and 489 columns, and there's no module today for any of them.
+
+## In short
+
+- **The approved design mostly holds.** Testing it against real rules adds [four tables](#where-this-differs-from-the-design) to the foundation.
+- **Every time limit is a row, not a column.** One Washington permit has three different clocks, and Florida's depend on the size of the building. A complaint, a citation and an answer have limits too.
+- **What was typed on an application stays there.** The applicant is also a Contact or an Account, so the agency can see everything they hold.
+- **A complaint keeps its first priority** when someone changes it, with the reason.
+- **Who complained is hidden** from everyone but the staff handling complaints.
+- **A hold never says why.** It gives an office to call. The case points to the hold, so opening a hold doesn't show the case.
+
+**How to read it:** every table also has a Name. **R** means required. **P** means a person or an account. "New choice" means a list we'd add. **Worked out** means a flow or Dataverse fills it in, and nobody can edit it. A user or team owns every table, unless it says the agency does. A part has the same owner as the record it belongs to.
+
+## The Regulatory foundation
+
+Nineteen tables, four more than approved. The first sixteen come with Permits. The last three come with Inspections.
+
+### Authorization Type
+
+One kind of license or permit. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Type Code, R | Text | |
+| Authorization Kind, R | New choice | License, Permit, Registration, Certificate, Land Use Approval. Each app shows its own kinds. |
+| Held By, R | New choice | Person, Business, Either |
+| Organization Unit, R | Lookup | The office that decides |
+| Public Body | Lookup to Core's Public Body | When a board decides |
+| Legal Authority | Lookup | |
+| Description | Long text | |
+| Needs Site, R | Yes or no | |
+| Needs Public Notice, R | Yes or no | |
+| Needs Public Hearing, R | Yes or no | |
+| Term Months | Whole number | Blank means it doesn't run out |
+| Fixed End Month, Fixed End Day | Whole number | For licenses that all end on the same day, such as December 31 |
+| Charges For Part Of A Year, R | Yes or no | |
+| Renewal Opens Days | Whole number | How long before the end someone can renew |
+| Continues While Renewing, R | Yes or no | It stays in force while a renewal that arrived on time is decided |
+| Can Be Transferred, R | Yes or no | |
+| In Public Lookup, R | Yes or no | |
+| Effective Start Date, Effective End Date | Date | |
+
+### Regulatory Deadline
+
+New since the design. One time limit in the rules. **The agency owns it.** A new law is a new row, so older applications keep their own limit.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Deadline Kind, R | New choice | Check It's Complete, Check It Again, Decide, Applicant Replies, Start The Work, Assess A Complaint, Resolve A Complaint, Cite A Violation, Prove A Correction, Answer A Notice, Ask For An Emergency Hearing, Hold An Emergency Hearing, Replace A Person In Charge |
+| Authorization Type | Lookup | Blank when it covers every type |
+| Request Type | The same choice as on Regulatory Application | Such as a shorter limit for renewals |
+| Priority | Core's Priority | For complaints |
+| Applies When | Text | Such as "under 7,500 square feet" |
+| Number Of Days, R | Whole number | |
+| Day Count Type, R | Core's Day Count Type | |
+| Holiday Calendar | Core's Holiday Calendar | |
+| Clock Start, R | Choice, moved to Core | Day Received, Next Day, Next Working Day |
+| Extension Days | Whole number | The most the law allows |
+| Late Result, R | New choice | Nothing, Counts As Complete, Counts As Approved, One Refund, Refund Each Day |
+| Late Refund Percent | Decimal | |
+| Longer Delay Percent | Decimal | How late counts as very late, as a share of the limit |
+| Longer Delay Refund Percent | Decimal | |
+| Legal Authority | Lookup | |
+| Effective Start Date, Effective End Date | Date | |
+
+### Authorization Requirement
+
+One thing a type needs. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization Type, R | Lookup | |
+| Requirement Kind, R | New choice | Document, Plan, Exam, Education, Supervised Work, Background Check, Bond Or Insurance, Another Authorization, Statement, Office Review, Inspection |
+| Requirement Stage, R | New choice | To Apply, To Decide, After It's Granted |
+| Request Type | The same choice as on Regulatory Application | Blank means all of them |
+| Application Route | The same choice as on Regulatory Application | Someone licensed elsewhere may need less |
+| Expired At Least Months | Whole number | Some states ask for more the longer a license has been expired |
+| Display Order | Whole number | |
+| Instructions | Long text | What the applicant reads |
+| Is Required, R | Yes or no | |
+| Required Hours | Decimal | |
+| Required Amount | Money | Such as the size of a bond |
+| Inspection Type | Lookup | When the requirement is an inspection |
+| Good For Months | Whole number | How long proof of it lasts |
+| Legal Authority | Lookup | |
+| Effective Start Date, Effective End Date | Date | |
+
+### Regulatory Application
+
+A request for a new license or permit, or to renew, change, transfer or bring one back. **The person working on it owns it.** The office's team does until someone picks it up.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Application Number, R | Text, numbered automatically | |
+| Authorization Type, R | Lookup | |
+| Request Type, R | New choice | New, Renewal, Change, Transfer, Bring Back |
+| Application Route, R | New choice | Standard, Licensed Elsewhere, Military Family, Other |
+| Authorization | Lookup | The one it renews or changes |
+| Applicant Person, P | Lookup to Contact | One of these two is filled in |
+| Applicant Account | Lookup to Account | |
+| Applicant Name, R, P | Text | As typed on the form |
+| Applicant Email, Applicant Phone, P | Text | |
+| Applicant Address, P | Long text | |
+| Subject Site | Lookup to Core's Subject Site | The main one |
+| Request Description, R | Long text | |
+| Received Date Time, R | Date and time | |
+| Received Method | Core's Method Of Contact | |
+| Signed Date | Date | When the applicant swore it was true |
+| Complete Date | Date | The clock to decide starts here |
+| Complete Basis | New choice | Staff Decided, Time Ran Out |
+| Clock Restart Date | Date | When the project changed so much that the time starts over |
+| Clock Restart Reason | Long text | |
+| Regulatory Deadline | Lookup | The limit to decide that applies |
+| First Due Date | Date | Worked out, then locked |
+| Due Date | Date | Worked out from the limit, the pauses and any extra days |
+| Extra Days | Whole number | |
+| Extra Days Reason | Long text | |
+| Applicant Agreed Date | Date | When the applicant agreed in writing to more time |
+| Deadline Waived Date | Date | When the applicant gave up the limit in writing |
+| Days Counted | Whole number | Worked out |
+| Application Status, R | New choice | Draft, Received, Incomplete, In Review, Waiting, Ready To Decide, Decided, Closed |
+| Application Decision | New choice | Approved, Approved With Conditions, Denied, Withdrawn, Abandoned |
+| Decided By, P | Lookup to User | For a board, Core's Formal Decision holds the vote |
+| Decision Date | Date | |
+| Decision Reasons | Long text | Required for a denial |
+| Decision Sent Date | Date | |
+| Granted Start Date, Granted End Date | Date | What this decision allowed, so each renewal leaves a trace |
+| Late Refund Amount | Money | Worked out |
+
+### Application Party
+
+New since the design. Someone else on the application.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Application, R | Lookup | |
+| Application Party Role, R | New choice | Property Owner, Contractor, Architect, Engineer, Applicant's Agent, Business Owner, Other |
+| Party Person, P | Lookup to Contact | |
+| Party Account | Lookup to Account | |
+| Party Name, R, P | Text | As typed |
+| Party Email, Party Phone, P | Text | |
+| License Number | Text | As typed |
+| Authorization | Lookup | When this agency issued that license |
+| License Checked Date | Date | |
+| Is Main Contact, R | Yes or no | |
+
+### Application Site
+
+New since the design. Another parcel the application covers. The main one is on the application.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Application, R | Lookup | |
+| Subject Site, R | Lookup | |
+
+### Application Requirement
+
+One needed item on one application. A flow copies the list from the type.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Application, R | Lookup | |
+| Authorization Requirement | Lookup | Blank for something extra that staff asked for |
+| Requirement Text, R | Long text | Copied that day |
+| Requirement Status, R | New choice | Needed, Received, Met, Not Met, Waived, Doesn't Apply |
+| Received Date | Date | |
+| Document | Lookup to Core's Document | |
+| Financial Assurance | Lookup to Core's Financial Assurance | |
+| Proof Authorization | Lookup to Authorization | When another license or permit is the proof |
+| Checked By, P | Lookup to User | |
+| Checked Date | Date | |
+| Check Notes | Long text | For a background check, only the result goes here |
+| Good Until Date | Date | |
+
+### Application Pause
+
+One stop of the clock.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Application, R | Lookup | |
+| Pause Reason, R | New choice | Waiting For Information, Waiting For A Fee, Waiting For Notice To Be Posted, Applicant Asked, Waiting For Another Agency, Environmental Study, Appeal, Complaint Open Elsewhere |
+| Start Date, R | Date | The day the agency wrote to the applicant, for the first three |
+| End Date | Date | Blank while it's paused |
+| What Was Asked | Long text | |
+| Waiting On Account | Lookup to Account | The other agency |
+| Warned About Delay, R | Yes or no | Washington can add 30 days only if its letter said so |
+
+### Authorization
+
+What was granted. **The team in the office that granted it owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization Number, R | Text | It stays the same when it's renewed |
+| Authorization Type, R | Lookup | |
+| Holder Person, P | Lookup to Contact | One of these two is filled in |
+| Holder Account | Lookup to Account | |
+| Printed Name, R, P | Text | As it appears on the license or permit |
+| Printed Address, P | Long text | |
+| Subject Site | Lookup | |
+| Regulatory Application | Lookup | The one that first granted it |
+| Parent Authorization | Lookup | Such as a building permit above an electrical one |
+| Transferred From Authorization | Lookup | A new holder gets a new record |
+| First Issued Date, R | Date | |
+| Current Start Date, Expiration Date | Date | |
+| Authorization Status, R | New choice | Active, Continued During Renewal, Inactive, Suspended, Expired, Completed, Surrendered, Revoked |
+| Status Date, R | Date | |
+| Last Renewed Date | Date | |
+| Start Work By Date | Date | Worked out |
+| Work Started Date | Date | |
+
+### Authorization Condition
+
+One term the holder must meet. **The team that checks it owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization | Lookup | |
+| Subject Site | Lookup | So an inspector sees every open condition on the place |
+| Enforcement Case | Lookup | When it came from discipline. It comes with the last three tables. |
+| Condition Source, R | New choice | Standard, Added By Staff, Board Or Council, Discipline, Agreement |
+| Content Template | Lookup to Core's Content Template | The standard wording |
+| Condition Number | Text | |
+| Condition Text, R | Long text | Copied, then edited if needed |
+| What Sets It Off | Text | Such as "before anyone moves in" |
+| Who Pays | Text | |
+| Confirming Organization Unit, R | Lookup | |
+| Stays With The Land, R | Yes or no | |
+| Due Date | Date | |
+| Repeats | Core's Schedule Frequency | |
+| Condition Status, R | New choice | Open, Met, Not Met, Removed |
+| Confirmed By, P | Lookup to User | |
+| Confirmed Date | Date | |
+| Document | Lookup to Core's Document | |
+
+### Regulatory Hold
+
+A stop on issuing or renewing. **The team of the office that placed it owns it,** so only they can lift it. Everyone who issues can read it.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Held Person, P | Lookup to Contact | At least one of these four is filled in |
+| Held Account | Lookup to Account | |
+| Subject Site | Lookup | |
+| Authorization | Lookup | |
+| Authorization Type | Lookup | When it stops only one kind of permit |
+| Hold Effect, R | New choice | Stops New Ones, Stops Renewals, Stops Both, Warning Only |
+| Organization Unit, R | Lookup | |
+| Who To Call, R | Text | An office and a number |
+| Placed By, R, P | Lookup to User | |
+| Start Date, R | Date | |
+| Lifted By, P | Lookup to User | |
+| Lifted Date | Date | |
+
+**It has no column for the reason,** and it doesn't point to the case. The case points to it.
+
+### Inspection Type
+
+New since the design. One kind of inspection, such as framing or a restaurant visit. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Type Code, R | Text | |
+| Organization Unit, R | Lookup | |
+| Description | Long text | |
+| Legal Authority | Lookup | |
+| Usual Minutes | Whole number | For scheduling |
+| Advance Notice Allowed, R | Yes or no | It's a crime in federal workplace safety, unless it's authorized |
+| Can Be Requested, R | Yes or no | A builder asks for a framing inspection. A restaurant doesn't ask. |
+| Effective Start Date, Effective End Date | Date | |
+
+### Inspection Checklist Item
+
+One thing to check. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Inspection Type, R | Lookup | |
+| Item Number, R | Text | |
+| Checklist Section | Text | |
+| What To Check, R | Long text | |
+| Compliance Requirement | Lookup to Core's Compliance Requirement | The rule behind it |
+| Violation Wording | Long text | What the notice says when it isn't met |
+| Usual Severity | Core's Severity Level | |
+| Usual Correction Days | Whole number | |
+| Is Required, R | Yes or no | |
+| Effective Start Date, Effective End Date | Date | |
+
+### Regulatory Inspection
+
+One visit. **The inspector owns it.** The office's team does until someone's assigned.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Inspection Number, R | Text, numbered automatically | |
+| Inspection Type, R | Lookup | |
+| Inspection Reason, R | New choice | Routine, Needed For A Permit, Complaint, Follow Up, Condition Check, Incident |
+| Subject Site | Lookup | |
+| Regulatory Application | Lookup | |
+| Authorization | Lookup | |
+| Follows Up Inspection | Lookup | |
+| Requested Date | Date | |
+| Requested By Name, P | Text | |
+| Scheduled Start, Scheduled End | Date and time | |
+| Inspector, P | Lookup to User | |
+| Outside Inspector, P | Lookup to Contact | A private provider, where the law allows one |
+| Outside Inspector Account | Lookup to Account | |
+| Told Ahead, R | Yes or no | |
+| Entry Result | New choice | Let In, Refused, Nobody There, Entered With A Warrant, Emergency Entry |
+| Entry Notes | Long text | Such as the warrant's number |
+| Started Date Time, Finished Date Time | Date and time | |
+| Inspection Status, R | New choice | Requested, Scheduled, Done, Not Done, Canceled |
+| Inspection Outcome | Core's Pass Fail Status | |
+| Inspection Score | Decimal | For agencies that post one |
+| Summary | Long text | |
+| Person Met Name, Person Met Title, P | Text | |
+| Report Given Date | Date | |
+| Document | Lookup to Core's Document | The signed report |
+
+### Inspection Result
+
+One item on one visit.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Inspection, R | Lookup | |
+| Inspection Checklist Item | Lookup | Blank for something that isn't on the list |
+| Item Text, R | Long text | Copied that day |
+| Item Result, R | New choice | Meets The Rule, Doesn't Meet It, Fixed During The Visit, Not Seen, Doesn't Apply |
+| What Was Seen | Long text | Required when it doesn't meet the rule |
+
+### Violation
+
+One rule broken. **The inspector or investigator following it up owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Violation Number, R | Text, numbered automatically | |
+| Inspection Result | Lookup | |
+| Regulatory Inspection | Lookup | |
+| Regulatory Complaint | Lookup | Comes with the last three tables |
+| Enforcement Case | Lookup | Comes with the last three tables |
+| Subject Site | Lookup | |
+| Authorization | Lookup | |
+| Authorization Condition | Lookup | When it's a condition that was broken |
+| Responsible Person, P | Lookup to Contact | Who was in charge when it happened. It doesn't change when the place is sold. |
+| Responsible Account | Lookup to Account | |
+| Compliance Requirement | Lookup | |
+| Rule Text, R | Long text | Copied that day |
+| What Was Seen, R | Long text | |
+| Occurred Date | Date | |
+| Found Date, R | Date | |
+| Cite By Date | Date | Worked out. The last day the agency can act. |
+| Severity, R | Core's Severity Level | |
+| Is Willful, R | Yes or no | |
+| Repeats Violation | Lookup | |
+| Notice Date | Date | |
+| Notice Method | New choice | Handed Over, Certified Mail, Mail, Email, Posted, Published |
+| First Correction Date | Date | |
+| Correction Due Date | Date | |
+| New Date Reason | Long text | A new owner may get more time |
+| New Date Allowed By, P | Lookup to User | |
+| Proof Required, R | Yes or no | |
+| Reported Fixed Date | Date | When the owner said so |
+| How It Was Fixed | Long text | |
+| Confirmed By, P | Lookup to User | |
+| Confirmed Fixed Date | Date | |
+| Violation Status, R | New choice | Alleged, Open, Reported Fixed, Fixed, Not Proven, Withdrawn |
+
+### Regulatory Complaint
+
+What someone reported. **The intake team owns it, and then the investigator.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Complaint Number, R | Text, numbered automatically | |
+| Organization Unit, R | Lookup | |
+| Received Date Time, R | Date and time | |
+| Received Method | Core's Method Of Contact | |
+| Reporter Name, P | Text | Hidden, like the next three |
+| Reporter Email, Reporter Phone, Reporter Address, P | Text | Hidden |
+| Is Anonymous, R | Yes or no | Florida's code inspectors usually can't act on one |
+| Reporter Kind, R | New choice | Member Of The Public, Customer Or Patient, Employer, Another License Holder, Another Agency, Agency Staff |
+| Required By Law, R | Yes or no | Some employers have to report |
+| About Person, P | Lookup to Contact | |
+| About Account | Lookup to Account | |
+| About Name, P | Text | As the reporter gave it |
+| Authorization | Lookup | |
+| Subject Site | Lookup | |
+| What Was Reported, R | Long text | |
+| Incident Date | Date | |
+| Same Matter As | Lookup to Regulatory Complaint | |
+| First Priority, R | Core's Priority | Locked |
+| Priority, R | Core's Priority | |
+| Priority Reason | Long text | Required for a change |
+| Immediate Danger, R | Yes or no | |
+| Assessed Date | Date | |
+| First Step | New choice | Investigate, Inspect, Refer, Take No Action |
+| Referred To Account | Lookup to Account | |
+| Investigated By, P | Lookup to User | |
+| Investigation Finished Date | Date | |
+| Due Date | Date | Worked out |
+| Finding Result | Core's Finding Result | Substantiated ones count toward a site's risk |
+| Closed Date | Date | |
+| Closing Reason | Long text | |
+| Reporter Told Date | Date | |
+| Public On Date | Date | Blank while it's private |
+| Complaint Status, R | New choice | Received, Assessed, Under Review, Waiting For A Decision, Closed |
+
+### Enforcement Case
+
+One or more violations taken forward. **The enforcement officer owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Case Number, R | Text, numbered automatically | |
+| Enforcement Kind, R | New choice | Fine Or Order, License Discipline, Emergency Action, Court Action |
+| Organization Unit, R | Lookup | |
+| Respondent Person, P | Lookup to Contact | One of these two is filled in |
+| Respondent Account | Lookup to Account | |
+| Representative Person, P | Lookup to Contact | |
+| Subject Site | Lookup | |
+| Authorization | Lookup | |
+| Regulatory Hold | Lookup | The hold this case placed |
+| Investigated By, R, P | Lookup to User | This person can't decide it |
+| Agency Attorney, P | Lookup to User | |
+| Notice Date | Date | |
+| Notice Method | The same choice as on Violation | |
+| Notice Delivered Date | Date | The time to answer often starts here |
+| No Chance To Comply Reason | Long text | Why the agency skipped it, such as danger to the public |
+| First Answer Due Date | Date | Worked out, then locked |
+| Answer Due Date | Date | |
+| More Time Reason | Long text | |
+| More Time Allowed By, P | Lookup to User | |
+| Answer Date | Date | |
+| Answer Kind | New choice | Agrees, Disagrees, Asks For A Hearing, Offers To Settle, No Answer |
+| Answer Text | Long text | |
+| Hearing Date | Date | |
+| Hearing Officer, P | Lookup to Contact | |
+| Case Outcome | New choice | Violation Found, Not Proven, Settled With A Finding, Settled Without A Finding, Dismissed |
+| Decided By, P | Lookup to User | For a board, Core's Formal Decision holds the vote |
+| Decision Date | Date | |
+| Decision Reasons | Long text | |
+| Final Date | Date | When it can't be contested any more |
+| Court Reference Number | Text | |
+| Document | Lookup to Core's Document | The order or the agreement |
+| Public On Date | Date | |
+| Case Status, R | New choice | Preparing, Notice Sent, Answered, Hearing, Decided, Watching Compliance, Closed |
+
+### Enforcement Sanction
+
+One penalty or order.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Enforcement Case, R | Lookup | |
+| Violation | Lookup | The one it's for |
+| Sanction Type, R | New choice | Fine, Order To Fix, Stop Work, Reprimand, Probation, Limits On Practice, Suspension, Revocation, Denial, Training Or Treatment, Supervised Practice, Refund To Customer, Agency's Costs, Surrender |
+| Sanction Status, R | New choice | Proposed, Ordered, On Hold, Finished, Overturned |
+| Fixed Amount | Money | |
+| Daily Amount | Money | For a fine that runs each day |
+| Daily Start Date, Daily End Date | Date | |
+| Total Amount | Money | Worked out. Fees and Debts collects it. |
+| Penalty Basis | Long text | Size, seriousness, good faith and history, or why it departs from the usual penalties |
+| Start Date, End Date | Date | Blank end means until someone lifts it |
+| On Hold Terms | Long text | What keeps it on hold |
+| Is Emergency, R | Yes or no | Ordered before a decision |
+| Emergency Hearing Asked Date | Date | |
+| Emergency Hearing Due Date | Date | Worked out |
+| Emergency Hearing Date | Date | |
+| Emergency Result | New choice | Kept, Changed, Lifted |
+| Finished Date | Date | |
+| Lien Reference Number | Text | |
+| Lien Recorded Date, Lien Released Date | Date | |
+| Reported Elsewhere Date | Date | Such as to the federal data bank on health professionals |
+
+### What the foundation adds to other tables
+
+These 12 lookups aren't in the count above.
+
+| Table | Lookups |
+| --- | --- |
+| Fee, in Fees and Debts | Regulatory Application, Authorization, Regulatory Inspection |
+| Fee Schedule Item, in Fees and Debts | Authorization Type |
+| Debt, in Fees and Debts | Enforcement Sanction |
+| Decision Appeal, in Core | Regulatory Application, Enforcement Case |
+| Formal Decision, in Core | Regulatory Application, Enforcement Case |
+| Financial Assurance, in Core | Authorization |
+| Review Request, in Core | Regulatory Application, Enforcement Case |
+
+## Permits: first round
+
+Four tables, as approved.
+
+### Permit Project
+
+One piece of work that needs several permits. **The coordinator owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Project Number, R | Text, numbered automatically | |
+| Project Description, R | Long text | |
+| Subject Site | Lookup | |
+| Applicant Person, P | Lookup to Contact | |
+| Applicant Account | Lookup to Account | |
+| Permit Coordinator, R, P | Lookup to User | Washington's law asks for one |
+| Combined Review, R | Yes or no | The applicant chose to have it all decided together |
+| Parent Permit Project | Lookup | A subdivision, and then each phase |
+| Start Date | Date | |
+| Due Date | Date | Worked out. The latest one among its applications. |
+| Project Status, R | New choice | Planning, Under Review, Being Built, Finished, Stopped |
+
+### Plan Submission
+
+One round of plans.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Application, R | Lookup | |
+| Round Number, R | Whole number | |
+| Received Date, R | Date | |
+| Submitted By Name, P | Text | |
+| Plan Version | Text | |
+| What Changed | Long text | |
+| Document | Lookup to Core's Document | |
+| Review Due Date | Date | |
+| Returned Date | Date | When every comment went back together |
+| Submission Result, R | New choice | Under Review, Returned For Changes, Accepted, Replaced |
+
+### Plan Review
+
+One reviewer's part of a round. **The reviewer owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Plan Submission, R | Lookup | |
+| Review Discipline, R | New choice | Zoning, Building, Structural, Electrical, Plumbing, Mechanical, Fire, Accessibility, Public Works, Health, Environmental, Other |
+| Organization Unit | Lookup | |
+| Reviewer, P | Lookup to User | |
+| Outside Reviewer, P | Lookup to Contact | |
+| Outside Reviewer Account | Lookup to Account | |
+| Waits For Plan Review | Lookup | Blank means it can start now |
+| Sent Date | Date | |
+| Due Date | Date | |
+| Finished Date | Date | |
+| Review Result | New choice | Approved, Approved With Notes, Changes Needed, Not Needed |
+| Review Notes | Long text | |
+| Review Hours | Decimal | For agencies that charge by the hour |
+
+### Plan Review Comment
+
+One comment, and the applicant's answer.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Plan Review, R | Lookup | |
+| Comment Number, R | Whole number | |
+| Page Reference | Text | |
+| Content Template | Lookup to Core's Content Template | The standard comment it started from |
+| Comment Text, R | Long text | |
+| Compliance Requirement | Lookup | The rule behind it |
+| Must Be Fixed, R | Yes or no | |
+| Applicant Answer | Long text | |
+| Answer Date | Date | |
+| Comment Status, R | New choice | Open, Answered, Settled, Dropped |
+| Settled By, P | Lookup to User | |
+| Settled Date | Date | |
+| Earlier Comment | Lookup to Plan Review Comment | The same point from the last round |
+
+### What Permits adds to other tables
+
+These seven columns aren't in the count either.
+
+| Table | Columns |
+| --- | --- |
+| Regulatory Application | Permit Project, Work Class, Work Value, Floor Area, Homes Added, Current Use, Proposed Use |
+
+**Work Class is a new choice:** New, Addition, Alteration, Repair, Demolition, Change Of Use. Florida's time limits depend on the value of the work and the floor area.
+
+## Inspections: first round
+
+Three tables, as approved.
+
+### Inspection Program
+
+A kind of oversight, such as restaurants. **The agency owns it.**
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Program Code, R | Text | |
+| Organization Unit, R | Lookup | |
+| Inspection Type, R | Lookup | The routine visit |
+| Description | Long text | |
+| Legal Authority | Lookup | |
+| High Risk Days, Medium Risk Days, Low Risk Days | Whole number | Days between visits |
+| New Site Days | Whole number | How soon after opening |
+| Effective Start Date, Effective End Date | Date | |
+
+### Site Risk Rating
+
+A site's rating in one program. **The inspection team for that area owns it.** A new rating is a new row.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Subject Site, R | Lookup | |
+| Inspection Program, R | Lookup | |
+| Authorization | Lookup | |
+| Risk Level, R | New choice | High, Medium, Low, No Visits Needed |
+| Rating Reasons, R | Long text | |
+| Hazards | Long text | Such as the kind of food and how it's prepared |
+| People Served | Whole number | |
+| Serves Vulnerable People, R | Yes or no | |
+| Checks Itself, R | Yes or no | It follows an approved safety plan of its own |
+| Past Violations, Repeat Violations, Confirmed Complaints | Whole number | Worked out on the day it was rated |
+| Rated By, R, P | Lookup to User | |
+| Rated Date, R | Date | |
+| End Date | Date | When a newer rating replaced it |
+| Last Visit Date | Date | Worked out |
+| Next Visit Date | Date | Worked out |
+
+### Inspection Evidence
+
+A photo, sample, statement or measurement.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Regulatory Inspection | Lookup | One of the first two is filled in |
+| Regulatory Complaint | Lookup | |
+| Violation | Lookup | |
+| Evidence Kind, R | New choice | Photo, Sample, Statement, Measurement, Document, Other |
+| Evidence Number, R | Text | |
+| Evidence Description, R | Long text | |
+| Collected By, R, P | Lookup to User | |
+| Collected Date Time, R | Date and time | |
+| Statement From Name, P | Text | |
+| Document | Lookup to Core's Document | |
+| Where It's Kept | Text | |
+| Lab Account | Lookup to Account | |
+| Sent To Lab Date | Date | |
+| Lab Result Date | Date | |
+| Lab Result | Long text | |
+| Measured Amount | Decimal | |
+| Measured Unit | Text | |
+| Disposed Date | Date | |
+
+### What Inspections adds to other tables
+
+| Table | Lookups |
+| --- | --- |
+| Regulatory Inspection | Inspection Program |
+| Regulatory Complaint | Inspection Program |
+| Regulatory Deadline | Inspection Program |
+
+## Licensing: first round
+
+Three tables, as approved.
+
+### License Qualification
+
+One exam, degree, course or period of supervised work. **The licensing team owns it.** It belongs to the person, so a later application can use it again.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Qualified Person, R, P | Lookup to Contact | |
+| Authorization | Lookup | The license a course counts toward |
+| Qualification Kind, R | New choice | Exam, Degree, Course, Continuing Education, Supervised Work |
+| Qualification Title, R | Text | |
+| Topic | Text | Some renewals need hours in a certain topic |
+| Provider Account | Lookup to Account | |
+| Provider Name | Text | As typed, or as the school's file gives it |
+| Start Date, Finish Date | Date | |
+| Hours | Decimal | |
+| Score | Decimal | |
+| Attempt Number | Whole number | |
+| Pass Fail Status | Core's Pass Fail Status | |
+| Supervised By, P | Lookup to Contact | |
+| Supervisor Authorization | Lookup to Authorization | It has to be active for those dates |
+| Verification Status, R | Core's Verification Status | |
+| Verification Method | New choice | From The Source, Looked Up Online, Supervisor Signed, Applicant's Word |
+| Verified By, P | Lookup to User | |
+| Verified Date | Date | |
+| Source Reference Number | Text | So loading a school's file twice adds nothing |
+| Good Until Date | Date | |
+| Document | Lookup to Core's Document | |
+
+### License Relationship
+
+Ties a license to a business, a supervisor or a school.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Authorization, R | Lookup | The person's license, or the student's permit |
+| Relationship Kind, R | New choice | Works For, In Charge Of, Supervised By, Studies At, Owner Or Officer |
+| Related Authorization | Lookup to Authorization | One of these two is filled in |
+| Related Account | Lookup to Account | |
+| Start Date, R | Date | |
+| End Date | Date | |
+| End Reason | Text | |
+| Confirmed Date | Date | When the other side agreed |
+| Replace By Date | Date | Worked out, when a business has to find someone new |
+
+### Outside License
+
+A license from another state or country.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| License Holder, R, P | Lookup to Contact | |
+| Regulatory Application | Lookup | |
+| State Or Province | Lookup | |
+| Country | Lookup | |
+| Issuing Agency Name, R | Text | |
+| License Number, R | Text | |
+| License Title, R | Text | |
+| Issued Date | Date | |
+| Expiration Date | Date | |
+| License Standing, R | New choice | Not Checked, Good Standing, Limited, Suspended, Revoked, Surrendered, Expired |
+| Education Confirmed, Exam Confirmed, Experience Confirmed, R | Yes or no | What the other state checked at the time |
+| Has Discipline, R | Yes or no | |
+| Discipline Details | Long text | |
+| Discipline Resolved Date | Date | |
+| Complaint Open, R | Yes or no | It pauses the application in Arizona |
+| Is Multistate, R | Yes or no | |
+| Verification Method | The same choice as on License Qualification | |
+| Verified By, P | Lookup to User | |
+| Verified Date | Date | |
+| Document | Lookup to Core's Document | |
+
+### What Licensing adds to other tables
+
+| Table | Columns |
+| --- | --- |
+| Application Requirement | License Qualification, Outside License |
+| Authorization | Is Multistate |
+
+## Who sees what
+
+| Who | How they get in |
+| --- | --- |
+| Permit, licensing and inspection staff | Roles that cover their office. The type or the kind of inspection says which office that is. |
+| A reviewer or inspector from another office | A flow shares the application or the inspection with them, and its parts come with it |
+| Complaint and enforcement staff | Their own role. Nobody else in the agency opens a complaint or a case. |
+| Who complained | A column security profile, given only to staff who handle complaints |
+| Everyone who issues | Holds, to read |
+| Applicants, builders and license holders | Nothing yet. That needs [a portal](portals.md). |
+| The public | Nothing yet. The public dates and the type's setting say what a portal may show. |
+
+**Hiding the reporter hasn't been tried.** What Was Reported can still give someone away, so staff need to write a clean summary before they share it.
+
+## Rules to build in
+
+These add to the [eight approved ones](regulatory.md#rules-to-build-in).
+
+1. **A decision waits** until every required item is met, waived or doesn't apply, and no hold applies.
+2. **A new round of plans waits** until every comment on the last one has gone back.
+3. **Whoever investigated can't decide the case.**
+4. **A legal deadline is worked out, never typed.** Staff do set the dates for plan reviews, conditions and corrections.
+5. **No criminal history is kept.** A background check leaves only its result, as Texas requires of its system.
+6. **When a relationship or a supervisor's license ends,** staff get a task to check the licenses that depended on it.
+
+## Tested against real rules
+
+| What it asks for | This design |
+| --- | --- |
+| **[Is an application complete, in Washington](https://app.leg.wa.gov/RCW/default.aspx?cite=36.70B.070):** 28 days to say. After that it counts as complete. 14 days to check anything added. | Meets it. **Regulatory Deadline and Complete Basis came from here.** |
+| **[Deciding on time, in Washington](https://app.leg.wa.gov/RCW/default.aspx?cite=36.70B.080):** 65, 100 or 170 days, less six kinds of waiting. A long silence can add 30 days, if the letter warned of it. A late decision refunds 10 or 20 percent. | Meets it. The reasons for a pause follow its list. |
+| **[Building permits in Florida](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.792.html):** limits by size and value, and 10 percent off for each business day late | Meets it. Staff pick which limit applies. |
+| **[Renewing on time, federally](https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partI-chap5-subchapII-sec558.htm):** the license stays in force. Written notice and a chance to comply come before most suspensions. | Meets it |
+| **[Coming back after a license expires, in Washington](https://app.leg.wa.gov/WAC/default.aspx?cite=246-12-040):** three lists, by how long it's been | Meets it. **Expired At Least Months came from here.** |
+| **[Licensed in another state, in Arizona](https://www.azleg.gov/ars/32/04302.htm):** a year's license, good standing, discipline resolved and no open complaint | Meets it |
+| **[How often to inspect restaurants](https://app.leg.wa.gov/WAC/default.aspx?cite=246-215-08405)** and [what the report says](https://app.leg.wa.gov/WAC/default.aspx?cite=246-215-08430) | Meets most of it. The type of water supply and sewage has no column. |
+| **[Citing](https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap15-sec658.htm), [contesting](https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap15-sec659.htm) and [correcting](https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/xml/CFR-2025-title29-vol5-sec1903-19.xml) a federal workplace safety violation** | Meets most of it. Correction plans come in the second round. Employees can contest the date too, and only the employer's answer has a place. |
+| **[Code enforcement in Florida](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0162/Sections/0162.06.html)** and [its daily fines](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0162/Sections/0162.09.html) | Meets it. A new owner's extra time is a new correction date. |
+| **[Discipline in Washington](https://app.leg.wa.gov/RCW/default.aspx?cite=18.130.160)** and [emergency suspensions](https://app.leg.wa.gov/RCW/default.aspx?cite=18.130.135): a dozen sanctions, some on hold, and a hearing within 14 days of asking | Meets it. A settlement [without a finding](https://app.leg.wa.gov/RCW/default.aspx?cite=18.130.172) has its own outcome. |
+| **[A federal water permit](https://www.govinfo.gov/content/pkg/CFR-2025-title40-vol24/xml/CFR-2025-title40-vol24-sec122-41.xml):** limits, regular reports and a 24-hour report of danger | Not yet. It needs the second round's Permit Monitoring Report. |
+
+## Tested against what agencies ask for
+
+| Agency | This design |
+| --- | --- |
+| [Bismarck](https://www.bismarcknd.gov/DocumentCenter/View/54890/Permit-License-Asset-Mgmt---RFP) | Covers parcels that split, one end date with a part-year fee, reviews by several offices and outside reviewers, and earlier versions of plans |
+| [Gorham](https://www.gorhammaine.gov/sites/g/files/vyhlif4456/f/news/rfp_-_inspection_software_final_-_blf_revisions_91422.pdf) | Covers comments and answers for each round, reviews at once or in order, standard comments, holds on an address, and a checklist of common violations |
+| [Fargo](https://download.fargond.gov/0/rfp_-_permit_and_project_management_system.pdf) | Covers several parcels for each project, one main contact, several violations on a case, holds that a case places, and hidden reporters. **Application Site and Application Party came from here.** Deposits for plan review need a check against Fees and Debts. |
+| [Texas](https://media.governmentnavigator.com/media/bid/1723835921_08-16-2024_452-24-BLC020.pdf) | Covers people tied to businesses, 45 days to replace someone in charge, supervised hours, course files, exam results and bonds |
+| [Arizona's nursing board audit](https://www.azauditor.gov/sites/default/files/2025-09/25-110_Report.pdf) | Covers a limit for each priority, a date for each main step, and a priority that changes |
+
+**What none of it covers** is what the design already [leaves out](regulatory.md#what-these-modules-wouldnt-do): maps, marked-up drawings, card payments, working without a signal, and a website.
+
+## Where this differs from the design
+
+| Design | What I'd do instead | Why |
+| --- | --- | --- |
+| Time limits are columns on Authorization Type | Add Regulatory Deadline | One permit has several clocks, and complaints and cases have limits too |
+| The application names one applicant | Add Application Party | Owners, contractors, architects and agents all take part |
+| One site for each application | Add Application Site | Fargo and Bismarck both want several parcels |
+| A checklist is for "a kind of inspection" | Add Inspection Type | Nothing listed the kinds |
+| Clock Start is a choice in Public Records | Move it to Core | Two areas use it now, and neither is built |
+
+**The totals:** the foundation has nineteen tables instead of 15. It would be built as sixteen, then three. The modules have four, three and three, as approved.
+
+## Library changes
+
+None of the three domains is in the library yet. The [design](regulatory.md#what-the-library-should-cover) lists the processes each one needs. These columns add:
+
+| Domain | Add |
+| --- | --- |
+| All three | Time limits as a record, with what happens when the agency is late |
+| Permits | The other people and parcels on an application |
+| Inspections | The kinds of inspection, and which of them a permit needs |
+| Licensing | What someone needs to come back after a license expires |
+
+## Decisions
+
+These are waiting for the maintainer.
+
+1. **Build the foundation's approved 15 tables with these columns.**
+2. **Add Regulatory Deadline,** and take the time limits off the type.
+3. **Add Application Party and Application Site.**
+4. **Add Inspection Type.**
+5. **Keep one authorization through every renewal,** and give a new holder a new one. Each application keeps the dates it granted.
+6. **Keep the reason for a hold off the hold.** The case points to it.
+7. **Hide the reporter's name, email, phone and address** with column security, and keep a complaint's first priority.
+8. **Build Permits' four tables with these columns,** and add its seven columns to the application.
+9. **Build Inspections' three tables with these columns.**
+10. **Build Licensing's three tables with these columns.**
+11. **Add the 46 new choices,** and move Clock Start to Core. The foundation gets the ones its tables use, and the rest stay in their module.
+
+## What hasn't been checked
+
+- **Nothing was tried in Dataverse.** Test hiding the reporter first, and then whether a flow can work out due dates across pauses and holidays.
+- **Texas's detailed requirements** are in a separate workbook that I haven't read.
+- **No procurement from a health, food or environmental agency.** Those parts rest on law.
+- **Other states.** The rules come from Washington, Florida, Arizona and the federal government.
+- **Washington changed its permit laws in 2026.** I read the current text, and didn't check when each change takes effect.
+- **Second rounds:** monitoring reports, correction plans, course audits and checks on discipline.
+- **Forms, views, roles and flows.** Those come with the build.
