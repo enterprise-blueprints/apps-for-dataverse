@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Patterns across domains](../patterns.md) · [Domain alignment](domain-alignment.md) · [Contact center crosswalk](../crosswalks/contact-center.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. [What the requester sees](#what-the-requester-sees) was added on December 30, 2026, and the maintainer approved its decisions, 13 to 18, the same day. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Decision 12 is still open. [What the requester sees](#what-the-requester-sees) was added on December 30, 2026, and the maintainer approved its decisions, 13 to 18, the same day. The [columns](public-services-columns.md) for everything but Public Records and most of Fees and Debts were written on December 31, 2026, and wait for review. Nothing here is built. It covers Contact center, Benefit claims, Public records and Civil rights, and two shared features they need: Public Contact, and Fees and Debts. Table names are working names.
 
 ## In short
 

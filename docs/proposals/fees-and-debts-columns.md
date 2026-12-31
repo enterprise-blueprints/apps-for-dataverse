@@ -6,7 +6,7 @@
 
 ## In short
 
-- **Seven tables, as approved.** Debt Person, for debts several people owe together, still waits for Public Benefits.
+- **Seven tables, as approved.** Debt Person, for debts several people owe together, still waits for Public Benefits. *Added December 31, 2026:* its [columns](public-services-columns.md#debt-person) are written, and wait for review.
 - **Every change to a balance is its own row.** Nobody types a balance, and nobody edits or deletes a row. A mistake gets a second row that reverses it.
 - **Each row says which part of the debt it changes.** Federal rules [set the order](https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol3/xml/CFR-2025-title31-vol3-sec901-9.xml) a payment covers penalties, costs, interest and then the debt itself. One total can't show that.
 - **Two names change:** Account Entry becomes Balance Entry, and Payment becomes Payment Received.
