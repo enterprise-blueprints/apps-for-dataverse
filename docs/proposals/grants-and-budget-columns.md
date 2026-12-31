@@ -475,7 +475,7 @@ New. What a deciding body said. Each body's decision is its own row.
 
 The [design's list](financial.md#library-changes) still stands. These columns add three.
 
-*Added December 30, 2026:* these are written in the library, in format 0.53.0, and not published yet. Writing them also gave Budget three new requirements: estimating revenue, planning each month's spending and moving money. The tables for those come in [Budget's second round](financial.md#budget-fourth).
+*Added December 30, 2026:* these are written in the library, in format 0.53.0, and published. Writing them also gave Budget three new requirements: estimating revenue, planning each month's spending and moving money. The tables for those come in [Budget's second round](financial.md#budget-fourth).
 
 
 | Domain | Add |

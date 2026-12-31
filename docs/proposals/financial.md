@@ -160,7 +160,7 @@ The table above has eight, and there's one more in the second round: a **Contrac
 
 ## Library changes
 
-*Added December 30, 2026:* everything on this list is written in the library, in format 0.53.0, and not published yet. One part differs: a closeout item is a task there, as the [patterns review](patterns-and-build-order.md) suggests. OMB's grant rules are still a proposal, so the library says so and follows the rules in force.
+*Added December 30, 2026:* everything on this list is written in the library, in format 0.53.0, and published. One part differs: a closeout item is a task there, as the [patterns review](patterns-and-build-order.md) suggests. OMB's grant rules are still a proposal, so the library says so and follows the rules in force.
 
 **Ten rules promise a record that isn't there.** The pattern is the one Positions and Hiring showed: a rule says "each", and one field has to hold them all.
 
