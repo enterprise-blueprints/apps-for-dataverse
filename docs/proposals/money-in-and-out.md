@@ -4,7 +4,7 @@
 
 **Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. This is the second of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It also settles how the modules ask for money to be paid out, and checks victim compensation against that.
 
-*Added January 1, 2027:* the [columns for Grants Received, Interagency Agreements and disaster help](money-in-and-out-columns.md) are written and wait for review.
+*Added January 1, 2027:* the [columns for Grants Received, Interagency Agreements and disaster help](money-in-and-out-columns.md) are approved.
 
 ## In short
 

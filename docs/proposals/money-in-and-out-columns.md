@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The approved design](money-in-and-out.md) · [Financial columns](financial-columns.md) · [Public services columns](public-services-columns.md) · [Emergency and recovery columns](emergency-and-recovery-columns.md) · [Core's columns](core-columns.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers what was left of the [money design](money-in-and-out.md): two modules in step 5 of the build order, and two tables for Public Benefits in step 8. That's 10 tables and 187 columns, with 19 new choices.
+**Written January 1, 2027.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built. It covers what was left of the [money design](money-in-and-out.md): two modules in step 5 of the build order, and two tables for Public Benefits in step 8. That's 10 tables and 187 columns, with 19 new choices.
 
 ## In short
 
@@ -383,18 +383,18 @@ None of these three parts is in the library yet. Their outlines gain five things
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build Grants Received's first round,** two tables. *Waiting for review.*
-2. **Build its second round,** three tables. *Waiting for review.*
-3. **Use Core's Required Report for reports to funders.** *Waiting for review.* This changes the approved design, which used action items.
-4. **Build Interagency Agreements,** with Agreement Funding and Agreement Bill. *Waiting for review.*
-5. **Add Agreement Party.** *Waiting for review.* This changes the approved design.
-6. **Refuse to approve a bill** until someone has checked the work. *Waiting for review.*
-7. **Add Loss Item and Other Help** to Public Benefits, when a program needs them. *Waiting for review.*
-8. **Never open a debt against a disaster survivor without a person deciding.** *Waiting for review.*
-9. **Add the 25 columns to other tables.** *Waiting for review.*
-10. **Add the 19 new choices,** and give four tables the names above. *Waiting for review.*
+1. **Build Grants Received's first round,** two tables. *Approved.*
+2. **Build its second round,** three tables. *Approved.*
+3. **Use Core's Required Report for reports to funders.** *Approved.* This changes the approved design, which used action items.
+4. **Build Interagency Agreements,** with Agreement Funding and Agreement Bill. *Approved.*
+5. **Add Agreement Party.** *Approved.* This changes the approved design.
+6. **Refuse to approve a bill** until someone has checked the work. *Approved.*
+7. **Add Loss Item and Other Help** to Public Benefits, when a program needs them. *Approved.*
+8. **Never open a debt against a disaster survivor without a person deciding.** *Approved.*
+9. **Add the 25 columns to other tables.** *Approved.*
+10. **Add the 19 new choices,** and give four tables the names above. *Approved.*
 
 ## What hasn't been checked
 
