@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [System authorization](system-authorization.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. This page also checks something the System authorization design assumed: that an exception to a policy fits Core's Risk Acceptance.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. This page also checks something the System authorization design assumed: that an exception to a policy fits Core's Risk Acceptance. *Added December 31, 2026:* the [columns](policy-and-directives-columns.md) are written and wait for review.
 
 **A directive** is a written rule an agency sets for itself: a policy, an order, a manual or a procedure. The domain covers writing it, clearing it, issuing it, making sure people have read it, looking at it again on time, and ending it.
 
@@ -195,7 +195,7 @@ Every decision is approved. New tables, columns and choices still go to the main
 
 ## What hasn't been checked
 
-- **A real request for a policy system.** I found none I could read, so the second round rests on audits and agencies' own rules.
+- **A real request for a policy system.** I found none I could read, so the second round rests on audits and agencies' own rules. *Changed December 31, 2026:* two turned up, and the [columns](policy-and-directives-columns.md#tested-against-real-rules) are tested against both.
 - **Statewide policy offices.** Some states set policies for every agency. I read one department's rules, not a state's.
 - **Police accreditation standards.** Atlanta names them, and I didn't read them.
 - **How agencies treat guidance they give the public.** A federal order from 2019 required an online list of it. I didn't confirm whether that still applies.
