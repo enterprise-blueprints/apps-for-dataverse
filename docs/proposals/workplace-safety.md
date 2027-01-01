@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [Facilities maintenance and Fleet](facilities-maintenance-and-fleet.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. The Internal controls design left two things for this page: injuries, and the safety half of Operational Excellence's inspections.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. The Internal controls design left two things for this page: injuries, and the safety half of Operational Excellence's inspections. *Added December 31, 2026:* the [columns](workplace-safety-columns.md) are written and wait for review.
 
 **Workplace safety** keeps an agency's own staff from getting hurt, and looks after them when they do. It covers unsafe conditions, accidents and close calls, the injury records the law requires, the compensation claim, and getting the person back to work. Inspecting other employers is [Inspections](regulatory.md).
 
