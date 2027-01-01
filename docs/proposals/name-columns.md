@@ -480,7 +480,7 @@ Every decision is approved.
 
 ## What hasn't been checked
 
-- **Nothing was tried in Dataverse for this page.** Two things need a short test first: a name column that numbers itself, and a rule that builds a name from a parent's number. Copying a number is the only part we've tested.
-- **The label.** Microsoft's page says [a name column's label can't be changed](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entities-portal) after the table is saved. New tables should get the right one the first time. Built ones may have to keep "Name".
+- *Tested the same day.* **A name column can number itself, and a rule can build a name from a parent's number.** The [test](name-columns-test.md) also found that a limited case's parties need a flow.
+- **The label.** Microsoft's page says [a name column's label can't be changed](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entities-portal) after the table is saved. The [test](name-columns-test.md#numbers) changed one through the Web API, so built tables can get the right label too.
 - **Who points to what.** I counted lookups with a script that reads the columns pages and the built solutions. It may have missed a few that are described in a sentence. An action item or an email can also point to almost anything.
 - **Names made by the limited-case rule.** Older copies of a caption, such as in an email's subject, stay as they were.

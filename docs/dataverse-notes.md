@@ -36,6 +36,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 ## Tables and choices
 
 - **New choice values continue the module's series,** 147130xxx. Values only need to be unique within one choice, but continuing the series avoids confusion. Check `src/OptionSets` for the highest value in use.
+- **A table's name column can number itself.** Read the column's `StringAttributeMetadata`, set `AutoNumberFormat`, and PUT it back. `number_the_name()` in `name_test.py` does it. Rows keep the names they had, a value that's sent is kept, and the label can change in the same call, though Microsoft's page for makers says it can't.
 - **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.
 
 ## Dates
@@ -66,6 +67,9 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **A script can create one.** Post to `workflows` with `category` 0, `type` 1, `mode` 1, `scope` 4 and the XAML, then set `statecode` 1 and `statuscode` 2. `rule()` in `legal_test.py` does it. Turn the old one off before deleting it.
 - **It sees only the record and the records that its lookups point to.** It can't look at child rows, so put the rule on the child, or stop the parent's column from changing.
 - **It runs when a file column changes,** if the column is in its list of columns. That can lock a file. A file column holds an ID, which changes with every upload, even of the same file.
+- **It can build a name from several columns,** and from a record that a lookup points to. `join()` in `name_test.py` writes the steps. A whole number over 999 comes out with a comma, a choice comes out as its words, and an empty column leaves a gap.
+- **Saving a column with the value it already has still starts it.** So a flow can make a rule run again on child rows, which the parent's rule can't reach.
+- **It isn't in a solution until it's added,** as component type 29. An export without it gives no warning.
 - **A FetchXML filter can compare columns in two tables** with `valueof="alias.column"`. It refuses a text column against a file column: "are not supported for comparison".
 
 ## Cloud flows

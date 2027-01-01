@@ -98,6 +98,7 @@ An administrator sees everything, so a role can only be tested as someone else. 
 - **When a module's roles change,** add checks for it to `check_roles.py`. `test_user.py` sets the test user's roles, adds it to access teams, shares records with it, and calls the Web API as it.
 - **To try out who can see what,** before a design depends on it, use `python .scripts/dataverse/access_test.py`. It has made-up tables, two offices and two test people in an environment of its own, `ACCESSTEST`. Add a group of tests to it for each new question. The second person needs an app registration but no secret, because the administrator acts as them.
 - **To try out rules, numbers and drafts for Legal Matters,** use `python .scripts/dataverse/legal_test.py` in the same environment. The [results](proposals/legal-matters-test.md) say what each group checks.
+- **To try out how names get filled in,** use `python .scripts/dataverse/name_test.py` there too. The [results](proposals/name-columns-test.md) say what it found.
 - **The test identity** is in `.config/test-identity.json`, which git ignores. To set one up, create an app registration and a client secret with the Azure CLI (`az ad app create`, `az ad sp create`, `az ad app credential reset`), and fill in a copy of `.config/test-identity-template.json`. `TestUser` adds it to each environment the first time. The secret expires, so make a new one with `az ad app credential reset` when it does.
 
 ## Cloud flows
