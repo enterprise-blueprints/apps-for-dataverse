@@ -109,11 +109,11 @@ Core has Account for the organization, Contact for the person, and Agreement for
 
 | Round | Table | What it holds |
 | --- | --- | --- |
-| 1 | Partner Relationship | One office's work with one organization: the purpose, how active it is, who looks after it, and when to review it. Two offices that work with the same organization have one each, so they can find each other. |
+| 1 | Partner Relationship | One office's work with one organization: the purpose, how active it is, who looks after it, and when to review it. Two offices that work with the same organization have one each, so they can find each other. *Changed January 1, 2027:* it also says what kind of partner this is, the main region it covers, and the [initiative](what-agencies-are-buying.md#partners) it's part of. |
 | 1 | Partner Role | One person's part at an organization, such as director or grants contact, with dates |
 | 1 | Partner Commitment | One promise, by us or by them: what, by when, and whether it was kept |
 | 2 | Partner Topic | The list of subjects an agency cares about, such as housing or broadband |
-| 2 | Partner Coverage | One topic and place that a partner covers, which shows the gaps |
+| 2 | Partner Coverage | One more topic or place that a partner covers, which shows the gaps |
 
 **Meetings, calls and emails need no table.** Dataverse's own activities can point to the relationship, and they work with Outlook.
 
@@ -126,6 +126,7 @@ Core has Account for the organization, Contact for the person, and Agreement for
 3. **Leave out an organization's bid or application while it's being decided.** Those talks belong in Acquisition or Grants.
 4. **Hand it over when someone leaves.** List their relationships and open promises for the next person.
 5. **Ask once a year whether a relationship is still active.**
+6. **Don't rate a partner's influence.** It's an opinion, and rule 2 applies to it.
 
 **Who sees what needs a decision.** The point is for offices to find each other, so everyone who uses the app should see that a relationship exists and who looks after it. Notes and meetings stay with the office. Our [security rules](../design-conventions.md#security-roles) don't let a role read work records across the agency, so this would be an exception.
 

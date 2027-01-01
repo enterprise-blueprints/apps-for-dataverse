@@ -6,7 +6,7 @@
 
 The levels, priorities and suggested homes are judgments, not findings, and can change. None of the new domains has been researched or tested against a procurement yet.
 
-**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only. *Changed December 30, 2026:* the library's Personnel vetting, Ethics, Permits and Inspections domains are written, so it has 25, and 50 are left to add. *Changed January 1, 2027:* Volunteer programs joined the list, so 55 to add in all, with 21 at priority 3.
+**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only. *Changed December 30, 2026:* the library's Personnel vetting, Ethics, Permits and Inspections domains are written, so it has 25, and 50 are left to add. *Changed January 1, 2027:* Volunteer programs joined the list, so 55 to add in all, with 21 at priority 3. Later that day, Risk and insurance joined at priority 2, and Recreation programs moved up to 2. That makes 56 to add: 11 at priority 1, 25 at priority 2 and 20 at priority 3.
 
 ## How to read it
 
@@ -106,6 +106,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Grants received | The other side of Grants: finding, applying for, spending and reporting on another government's money | State, local | Financial Management's funding sources | Both | 2 |
 | Travel and expenses | Trip requests, approvals, expense reports and reimbursement | All | Time, Travel & Expenses | Both | 2 |
 | Interagency agreements | One agency does work or buys for another: terms, funding, billing and closeout | All | Core's Agreement | Both | 2 |
+| Risk and insurance | The agency's own insurance: policies, insured property, what each loss cost, telling insurers, getting money back, and checking others' proof of insurance. *Added January 1, 2027,* with a [design](proposals/risk-and-insurance.md) whose decisions are waiting. | All, but written for state and local | Nothing | Both | 2 |
 | Loans and business incentives | Applications, underwriting or eligibility, terms, compliance and default, for loans, guarantees and tax incentives | All | Would draw on Grants | Both | 3 |
 
 ### Property and infrastructure (new area)
@@ -155,7 +156,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Domain | What it covers | Level | Starts from | Home | Priority |
 | --- | --- | --- | --- | --- | --- |
 | Community service requests (311) | A resident reports a pothole or missed pickup; a crew fixes it and the resident hears back | Local | Contact Center, for the contact | Both | 2 |
-| Recreation programs and reservations | Classes, camps, facility bookings, fees and waiting lists | Local, state | Event Management | Both | 3 |
+| Recreation programs and reservations | Classes, camps, facility bookings, fees and waiting lists. *Moved up from priority 3 on January 1, 2027,* after looking at [what agencies are buying](proposals/what-agencies-are-buying.md#booking-places). | Local, state | Event Management | Both | 2 |
 | Volunteer programs | Volunteers and unpaid interns apply, are checked, are placed and log hours. *Added January 1, 2027,* with a [first sketch](proposals/everyday-apps.md#volunteers-and-interns). | All | Nothing | Both | 3 |
 | Vital records | Birth, death and marriage records, corrections and certified copies | State, local | Nothing | Library | 3 |
 
@@ -173,11 +174,13 @@ These came up in the outside lists, but they fit inside a domain or a shared fea
 | Bid protests; vendor performance and closeout | Acquisition; Contract administration |
 | Code enforcement, environmental cleanup orders, and food, farm, fire and workplace safety inspections | Inspections and compliance enforcement, as variations |
 | Child care, health facility, alcohol, cannabis, gaming, hunting and fishing licenses | Professional and business licensing, as variations |
+| Permits for events on public property | Permits and plan review, as a [variation](proposals/regulatory.md#a-variation-event-permits) |
 | Complaints about police conduct | Investigations and Misconduct, as a variation |
 | Language access; answering the public | Contact center |
 | Press questions and publishing | Communications, an [everyday app](proposals/everyday-apps.md#communications) |
 | Records management; debts and fees; conflicts of interest; public releases | Shared features and Core, as [already decided](proposals/domain-alignment.md#3-shared-patterns) |
 | Events; shift schedules; knowledge articles; process automation | Tools that several domains use, not domains |
+| Lost and found | A kind of request in Request Tracker, an [everyday app](proposals/everyday-apps.md#requests) |
 | AI governance | On hold, with AI Assistance |
 
 ## Left out
@@ -192,6 +195,7 @@ Governments do all of this, but it runs mostly on specialized systems, machinery
 | Police records and dispatch, fire and ambulance response | Emergency management, and Misconduct |
 | Prisons and jails | Community supervision, in the library |
 | Schools, colleges and libraries | Grants, Hiring and Civil rights serve them as they do any agency |
+| Police officers' paid work for private clients | Nothing planned. *Added January 1, 2027.* |
 | Hospitals, clinics and paying Medicaid claims | Licensing and Inspections, for the facilities |
 | Water, power, waste, transit, roads, airports and ports | Permits, Facilities maintenance and Capital projects |
 | Driver's licenses and vehicle registration | Appeals of a suspension |

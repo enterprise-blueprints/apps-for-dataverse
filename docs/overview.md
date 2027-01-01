@@ -38,7 +38,7 @@ A few rules hold everywhere. A person is a Contact unless there's a good reason.
 
 | Part of the work | Where it stands |
 | --- | --- |
-| **List of domains** | Done. 21 were in the library, and 54 more were added to the list. |
+| **List of domains** | Done. 21 were in the library, and 56 more were added to the list. |
 | **Designs** | Done for all 21, and for 34 of the 54. The other 20 are [sketched](proposals/remaining-domains.md) and can wait. |
 | **Columns** | Written and approved for every step of the build order, on 30 pages, and [compared with each other](proposals/column-review.md). |
 | **Table names** | Settled for [795 tables](proposals/name-columns.md), so a lookup shows something useful and nothing private. |

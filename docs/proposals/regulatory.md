@@ -176,6 +176,37 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 | 2 | Permit Comment | One comment from the public, and the agency's answer. *Changed December 30, 2026:* it's Public Comment, in the same feature. |
 | 2 | Monitoring Report | What the holder of an operating permit measured and sent in, and whether it broke a limit *Changed December 30, 2026:* named [Permit Monitoring Report](table-review.md#names-used-twice). |
 
+### A variation: event permits
+
+*Added January 1, 2027.* The maintainer approved covering event permits here, after [Tampa](https://media.governmentnavigator.com/media/bid/1766104220_12_18_2025-_26-P-00042.pdf) asked for software in December 2025. Its special events office has five coordinators. In 2024 they handled 330 events, and the city requires a permit for any event on its property with 25 or more people.
+
+An event permit is an Authorization like any other. What's different is that the event happens at set times, often in several places, and comes back every year.
+
+| What Tampa asked for | This design |
+| --- | --- |
+| A short inquiry that can turn into an application | Partly. An application can start as a draft, but there's no lighter form for a question. |
+| Site plans and road closures, checked by police, fire and solid waste | Yes. Each round of plans goes to each office. The list of reviewers needs Police, Parks, Solid Waste and Traffic. |
+| Several spaces for one event | Yes, with Application Site |
+| Insurance, a liquor license and other permits together | Yes, with Core's Financial Assurance, and a Permit Project that groups them |
+| Bills for staff by the hour or a flat fee, changed on the day | Yes, with Time Entry and Fees and Debts |
+| Money that goes to different departments | Yes. Each price names its own fund. |
+| A calendar that tells setting up, the event and taking down apart | **No.** An application has no event times. |
+| Events the office doesn't manage, on the same calendar | **No** |
+| Copying last year's event | **No** |
+| Applicants following their status, signing and paying online | That's a [portal](../backlog.md#portals) |
+| Drawing the layout on a map | No, as with [other permits](#what-these-modules-wouldnt-do) |
+| Renting picnic shelters | Recreation programs and reservations |
+
+**One table would close the three gaps.** It's a proposal, as [decision 10](#decisions).
+
+| Round | Record | What it holds |
+| --- | --- | --- |
+| 2 | Permit Event Time | One stretch of an event at one place: setting up, the event or taking down, when it starts and ends, how many people, and any road it closes. It can stand alone, for an event someone else manages. |
+
+- **It warns when two events want the same place at the same time.** A coordinator decides, because some can share.
+- **A button copies last year's application,** with its places, times and conditions. Insurance and approvals have to be new.
+- **Recreation programs will need to hold a place for a time, too.** Look at whether the two share a record when that domain is designed.
+
 ### Inspections: second
 
 | Round | Record | What it holds |
@@ -233,7 +264,7 @@ People are Contacts and businesses are Accounts, as everywhere else, so there's 
 
 ## Decisions
 
-Every decision is approved, and 9 was settled by the Public services design. The columns still go to the maintainer for review before anything is built.
+Decisions 1 to 9 are approved, and 9 was settled by the Public services design. Decision 10 is waiting. The columns still go to the maintainer for review before anything is built.
 
 1. **Build one Regulatory foundation that holds applications, authorizations, inspections and enforcement.** *Approved.* The alternative is a thin foundation with only sites and violations, but then Licensing and Permits would each carry their own copy of the application.
 2. **Use one Authorization record for licenses and permits.** *Approved.* The two stay separate domains and modules.
@@ -244,6 +275,7 @@ Every decision is approved, and 9 was settled by the Public services design. The
 7. **Reuse Core's Compliance Requirement for the rules inspectors cite.** *Approved.* Check its status column first, since that describes how well the agency itself complies. *Changed December 30, 2026:* the status column [goes](system-authorization.md#core-move-risk-acceptance-there).
 8. **Build Permits, then Inspections, then Licensing.** *Approved.*
 9. **Use one appeal record in Core for every area.** *Approved,* as the [Decision Appeal](public-services.md#decision-appeal). Financial's bid protests [stay apart](financial.md#what-it-does-to-the-patterns).
+10. **Add Permit Event Time to Permits,** in round 2, with four more kinds of reviewer. *Waiting. Added January 1, 2027.* I recommend it. Without it, an event permit has no dates of its own, and nobody can see that two events clash.
 
 ## What hasn't been checked
 

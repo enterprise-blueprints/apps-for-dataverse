@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Domain list](../domain-list.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **Waiting for the maintainer's decisions.** Nothing here is approved or built.
+**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance now has a [design](risk-and-insurance.md), and its decisions are waiting.
 
 After approving the [everyday apps](everyday-apps.md), the maintainer asked what line of business applications agencies are asking vendors for. This page compares that with our list.
 
@@ -82,7 +82,7 @@ I read the first three. The other four come from listings.
 
 ### A first sketch
 
-These are names only. Columns would come later.
+*Replaced January 1, 2027* by the [design](risk-and-insurance.md), which moves the loss to Core. These are names only.
 
 | Round | Table | What it holds |
 | --- | --- | --- |
@@ -146,13 +146,13 @@ These two support [Partner Relationships](everyday-apps.md#partners), which rest
 
 ## Decisions
 
-The maintainer hasn't decided any of these yet.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Add Risk and insurance to the domain list,** at priority 2, for both projects. Design it before naming any columns.
-2. **Raise Recreation programs and reservations from priority 3 to 2,** and design it after Risk and insurance.
-3. **Add event permits to the Permits design** as a variation, and test the design against Tampa's request.
-4. **Put region, kind of partner and initiative on Partner Relationship** in round 1, when its columns are written. Leave out influence.
-5. **Leave out the rest:** officers' paid work, lost and found, and writing contracts from clauses.
+1. **Add Risk and insurance to the domain list,** at priority 2, for both projects. *Approved.* Design it before naming any columns. The [design](risk-and-insurance.md) is written.
+2. **Raise Recreation programs and reservations from priority 3 to 2,** and design it after Risk and insurance. *Approved.*
+3. **Add event permits to the Permits design** as a variation, and test the design against Tampa's request. *Approved,* and [tested](regulatory.md#a-variation-event-permits). The test suggests one table, which needs its own decision.
+4. **Put region, kind of partner and initiative on Partner Relationship** in round 1, when its columns are written. Leave out influence. *Approved.*
+5. **Leave out the rest:** officers' paid work, lost and found, and writing contracts from clauses. *Approved.*
 
 ## What hasn't been checked
 
