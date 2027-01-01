@@ -2,14 +2,14 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The approved design](boards-and-commissions.md) · [Notice and Comment columns](notice-rulemaking-zoning-columns.md#notice-and-comment-a-shared-feature) · [Core's columns](core-columns.md) · [Modeling people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** The [decisions](#decisions) are waiting for review. Nothing here is built. This module replaces Member Organizations, in step 6 of the build order. It has 14 tables and 272 columns, with 31 new choices.
+**Written January 1, 2027.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built. This module replaces Member Organizations, in step 6 of the build order. It has 14 tables and 272 columns, with 31 new choices.
 
 ## In short
 
 - **The approved design holds.** Its 14 remaining tables are all here. Public Speaker and Required Report had already moved to shared tables.
 - **Eight tables get new names.** Our naming rule asks for the module's subject first, so Agenda Item becomes Board Agenda Item.
 - **The clerk counts nothing by hand.** The quorum and the result come from a row for each member on each vote.
-- **A board member's name shows in lookups.** That's an exception to our rule, and it needs your approval.
+- **A board member's name shows in lookups.** That's an approved exception to our rule.
 - **A closed session's record never says what it was about** to someone outside that role.
 
 **How to read it:** **R** means required. **P** means a person or an account, or details that identify one. **M** means it's in Member Organizations today, sometimes under another name, and its values move. "New choice" means a list we'd add. **Worked out** means a flow or Dataverse fills it in, and nobody can edit it. **The approval** means [the usual four columns](property-columns.md#in-short).
@@ -513,19 +513,19 @@ Boards isn't in the library yet. Its outline gains four things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the first round,** seven tables, with these columns. *Waiting for review.*
-2. **Build the second round,** six tables. *Waiting for review.*
-3. **Build Board Measure** in the third round. *Waiting for review.*
-4. **Start every table's name with "Board".** *Waiting for review.*
-5. **Show a board member's name** in the record's name. *Waiting for review.* It would be the second exception, after Authorized Driver.
-6. **Keep applicants out of contacts** until staff match them, usually when they're chosen. *Waiting for review.*
-7. **Lock a motion and its votes** once the clerk confirms the result. *Waiting for review.* A mistake needs a new motion or an administrator.
-8. **Keep closed sessions to a small team of their own.** *Waiting for review.*
-9. **Add hours to Notice and Comment,** with three columns. *Waiting for review.* This changes a page approved today.
-10. **Add the other 19 columns to shared tables.** *Waiting for review.*
-11. **Add the 31 new choices,** and drop the 22 that Member Organizations has now. *Waiting for review.*
+1. **Build the first round,** seven tables, with these columns. *Approved.*
+2. **Build the second round,** six tables. *Approved.*
+3. **Build Board Measure** in the third round. *Approved.*
+4. **Start every table's name with "Board".** *Approved.*
+5. **Show a board member's name** in the record's name. *Approved.* It's the second exception, after Authorized Driver.
+6. **Keep applicants out of contacts** until staff match them, usually when they're chosen. *Approved.*
+7. **Lock a motion and its votes** once the clerk confirms the result. *Approved.* A mistake needs a new motion or an administrator.
+8. **Keep closed sessions to a small team of their own.** *Approved.*
+9. **Add hours to Notice and Comment,** with three columns. *Approved.* This changes a page approved today.
+10. **Add the other 19 columns to shared tables.** *Approved.*
+11. **Add the 31 new choices,** and drop the 22 that Member Organizations has now. *Approved.*
 
 ## What hasn't been checked
 

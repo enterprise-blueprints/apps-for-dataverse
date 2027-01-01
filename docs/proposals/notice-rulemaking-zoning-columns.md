@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The approved design](places-and-public-comment.md) · [Regulatory columns](regulatory-columns.md) · [Policy and Directives columns](policy-and-directives-columns.md) · [Boards design](boards-and-commissions.md) · [Core's columns](core-columns.md) · [Modeling people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The maintainer approved its [decisions](#decisions) on January 1, 2027. Nothing here is built. It covers one shared feature and two modules, all in step 6 of the build order. That's 16 tables and 306 columns, with 26 new choices.
+**Written December 31, 2026.** The maintainer approved its [decisions](#decisions) on January 1, 2027. Nothing here is built. It covers one shared feature and two modules, all in step 6 of the build order. That's 16 tables and 309 columns, with 26 new choices.
 
 ## In short
 
@@ -36,6 +36,7 @@ No module covers any of this today, so nothing moves. Each table starts with who
 | Notice Counted From, R | New choice | The Hearing, The Day Comments Open, The Day Comments Close, The Day It's Complete |
 | Most Days Before | Whole number | It can't run any earlier |
 | Fewest Days Before | Whole number | It can't run any later |
+| Fewest Hours Before | Whole number | For laws that count hours. *Added January 1, 2027,* with [Boards and Commissions](boards-and-commissions-columns.md#links-and-columns-these-add). |
 | Most Days After | Whole number | For a notice that follows an event |
 | Day Count Type, R | Core's Day Count Type | |
 | Order Number | Whole number | 1 and 2, when it has to run twice |
@@ -113,6 +114,7 @@ A many-to-many link to Core's Language lists the languages it went out in.
 | Confirmed By, P | Lookup to User | |
 | Order Reference Number | Text | |
 | Delivered Date | Date | The day it ran, was mailed or went up |
+| Latest Date Time, Delivered Date Time | Date and time | Only when the rule counts hours. *Added January 1, 2027,* with [Boards and Commissions](boards-and-commissions-columns.md#links-and-columns-these-add). |
 | Taken Down Date | Date | For a sign |
 | How Many People | Whole number | |
 | Mailing List | Lookup to Core's Document | From the mapping system |

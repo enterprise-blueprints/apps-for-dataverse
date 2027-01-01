@@ -6,7 +6,7 @@
 
 It covers city councils, licensing boards, advisory committees, planning commissions and every other group that a law or an official sets up to decide or advise.
 
-*Added January 1, 2027:* the [columns for Boards and Commissions](boards-and-commissions-columns.md) are written and wait for review.
+*Added January 1, 2027:* the [columns for Boards and Commissions](boards-and-commissions-columns.md) are approved.
 
 ## In short
 

@@ -456,7 +456,7 @@ Every decision is approved.
 4. **Keep four things out:** home addresses, license numbers, full card numbers, and where a vehicle goes. *Approved.* Vermont wants to compare the fuel stop with the vehicle's location. Its tracking system can do that and send back only the question.
 5. **Let one flow hand out shared vehicles.** *Approved.* The other choice is a plug-in that refuses the save. It's safer, and it's code we'd have to keep up.
 6. **Leave three histories to Dataverse's change log:** parking place, billing code and mileage allotment. *Approved.* A table would make them easier to report on, and only Vermont asks.
-7. **Show the driver's name in Authorized Driver's name column.** *Approved.* It's the one exception to the [rule on names](property-columns.md#what-a-name-shows).
+7. **Show the driver's name in Authorized Driver's name column.** *Approved.* It's an exception to the [rule on names](property-columns.md#what-a-name-shows).
 8. **Add the 24 new choices.** *Approved.*
 
 ## What hasn't been checked

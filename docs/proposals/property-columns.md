@@ -26,6 +26,8 @@ Every table also has a Name, and each table below starts by saying what's in it.
 | **A number** | Requests, reports and jobs | Dataverse numbers it, and a rule [copies the number to the name](legal-matters-test.md#a-matters-name) |
 | **Parts** | Rows that only make sense with their parent, such as one item on a request | A rule puts it together from other columns |
 
+A name never holds a person's name, with two approved exceptions: [Authorized Driver](facilities-and-fleet-columns.md#authorized-driver) and [Board Member](boards-and-commissions-columns.md#board-member).
+
 This is a first try at the [check of name columns](../backlog.md#field-cleanup) in the backlog. Copying a number has been tested. Putting a name together from other records hasn't.
 
 ## The Property foundation: assets
