@@ -2,14 +2,14 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [Facilities maintenance and Fleet](facilities-maintenance-and-fleet.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. The Internal controls design left two things for this page: injuries, and the safety half of Operational Excellence's inspections. *Added December 31, 2026:* the [columns](workplace-safety-columns.md) are written and wait for review.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. The Internal controls design left two things for this page: injuries, and the safety half of Operational Excellence's inspections. *Added December 31, 2026:* the [columns](workplace-safety-columns.md) are approved.
 
 **Workplace safety** keeps an agency's own staff from getting hurt, and looks after them when they do. It covers unsafe conditions, accidents and close calls, the injury records the law requires, the compensation claim, and getting the person back to work. Inspecting other employers is [Inspections](regulatory.md).
 
 ## In short
 
 - **One new record in Core: Safety Incident.** When a city truck hits a car, the driver may be hurt, the truck needs repair and the other driver files a claim. Today three designs would each type in the same crash.
-- **Workplace Safety is a new module of 10 tables, in three rounds.** It needs only Core.
+- **Workplace Safety is a new module of 10 tables, in three rounds.** It needs only Core. *Changed December 31, 2026:* there are [11 now](workplace-safety-columns.md#where-this-differs-from-the-design).
 - **Fixing an unsafe condition is Core's Corrective Action,** with no change.
 - **It follows a claim and doesn't pay one.** Agencies use an insurer, an outside administrator or a claims system for that.
 - **The person's name and medical details stay narrow.** The law says so, and people won't report otherwise.
@@ -117,7 +117,7 @@ The module goes in `workforce/`.
 | 2 | Incident Review | One look at why something happened: who did it, what they looked at, and what they concluded |
 | 2 | Incident Cause | One cause from an agreed list, with the evidence. An incident can have several. |
 | 3 | Injury Claim | One claim: when the form was given, when it was filed, the administrator and their number, the decision and its reason, and the costs so far with the date they were true |
-| 3 | Work Restriction | What the person can't do for now, from when to when, as the doctor put it. It never holds the diagnosis. |
+| 3 | Work Restriction | What the person can't do for now, from when to when, as the doctor put it. It never holds the diagnosis. *Changed December 31, 2026:* it moves to round 1, because the log counts days from it. |
 | 3 | Modified Duty Offer | The work offered, the hours, the dates, and whether the person took it or why not |
 
 **Reused, not rebuilt:**
@@ -135,7 +135,7 @@ The module goes in `workforce/`.
 | Record | Who |
 | --- | --- |
 | Safety Incident | The person who reported it, their supervisor, and the safety, fleet and legal offices |
-| Hazard | Everyone at that workplace, without the name of a person who asked for privacy |
+| Hazard | Everyone at that workplace, without the name of a person who asked for privacy. *Changed December 31, 2026:* all staff, and the name is always hidden. |
 | Injury Case | The safety office and the injured person. The supervisor sees the dates. |
 | Injury Claim | The claims coordinator and the injured person only |
 | Work Restriction | The supervisor sees the limits and the dates, and nothing about the condition |

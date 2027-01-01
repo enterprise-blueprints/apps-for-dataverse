@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Workplace safety design](workplace-safety.md) · [Core's columns](core-columns.md) · [Internal Controls columns](internal-controls-columns.md) · [Staff without a license](staff-without-a-license.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 16 in the build order: all three rounds of Workplace Safety. That's 11 tables and 224 columns, with 31 new choices. What happened, when and where are in Core's [Safety Incident](core-columns.md#safety-incident), which is already approved.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 16 in the build order: all three rounds of Workplace Safety. That's 11 tables and 224 columns, with 31 new choices. What happened, when and where are in Core's [Safety Incident](core-columns.md#safety-incident), which is already approved.
 
 ## In short
 
@@ -433,19 +433,19 @@ The domain isn't in the library yet. Its outline gains five things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the first round,** four tables, with these columns. *Waiting for review.*
-2. **Build the second round,** five tables. *Waiting for review.*
-3. **Build the third round,** two tables. *Waiting for review.*
-4. **Move Work Restriction to the first round.** *Waiting for review.* This changes the approved design.
-5. **Add Workplace Violence Report,** in the second round. *Waiting for review.* This changes the approved design. An agency in California or New York would want it in the first round.
-6. **Let an injury case stand without an incident.** *Waiting for review.*
-7. **Let all staff read hazards,** with the reporter's name always hidden. *Waiting for review.* The safety office has to keep names out of the summary.
-8. **Keep the deadlines as settings,** and not as a table. *Waiting for review.*
-9. **Give Safety Incident a number, and use it as the name.** *Waiting for review.* This changes approved Core columns.
-10. **Add the other columns to Corrective Action, Risk Acceptance and Hazard.** *Waiting for review.*
-11. **Add the 31 new choices.** *Waiting for review.*
+1. **Build the first round,** four tables, with these columns. *Approved.*
+2. **Build the second round,** five tables. *Approved.*
+3. **Build the third round,** two tables. *Approved.*
+4. **Move Work Restriction to the first round.** *Approved.* This changes the approved design.
+5. **Add Workplace Violence Report,** in the second round. *Approved.* This changes the approved design. An agency in California or New York would want it in the first round.
+6. **Let an injury case stand without an incident.** *Approved.*
+7. **Let all staff read hazards,** with the reporter's name always hidden. *Approved.* The safety office has to keep names out of the summary.
+8. **Keep the deadlines as settings,** and not as a table. *Approved.*
+9. **Give Safety Incident a number, and use it as the name.** *Approved.* This changes approved Core columns.
+10. **Add the other columns to Corrective Action, Risk Acceptance and Hazard.** *Approved.*
+11. **Add the 31 new choices.** *Approved.*
 
 ## What hasn't been checked
 

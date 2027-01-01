@@ -350,6 +350,8 @@ Step 9. Your own rows.
 | Possible Severity | Core's Severity Level | How bad it could have been |
 | Safety Incident Status, R | New choice | Reported, Under Review, Closed |
 
+*Added December 31, 2026,* with [Workplace Safety](workplace-safety-columns.md#links-and-columns-these-add): Incident Number, which is also its name.
+
 ## Places, bonds and things on loan
 
 ### Subject Site
