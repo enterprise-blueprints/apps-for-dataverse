@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. This is the third of the four groups in [the remaining domains](remaining-domains.md#what-to-design-next). It also settles where a site lives, where public comments live, and what stands for a project.
 
+*Added December 31, 2026:* the [columns for Notice and Comment, Rulemaking, and Planning and Zoning](notice-rulemaking-zoning-columns.md) are written and wait for review.
+
 ## In short
 
 - **Sites move to Core,** with who owns or runs them. Modules in four areas need them.
