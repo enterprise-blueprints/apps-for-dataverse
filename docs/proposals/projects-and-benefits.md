@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [The remaining domains](remaining-domains.md) · [Capital projects](places-and-public-comment.md#capital-projects) · [Fees and Debts columns](fees-and-debts-columns.md) · [Rule for people](people.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. Both domains were [set to wait](remaining-domains.md#decisions). They move up because each already has a module that no design has looked at.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. Both domains were [set to wait](remaining-domains.md#decisions). They move up because each already has a module that no design has looked at. *Added December 31, 2026:* the columns for [projects](projects-columns.md) and [benefits](benefits-enrollment-columns.md) are written and wait for review.
 
 ## In short
 
