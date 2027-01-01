@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{a1818aae-0571-52ce-b4ee-3358f34b5cee}" Name="Workforce - Request the Personnel Action for an Adverse Action" Description="Requests the personnel action once an adverse action is decided and has a personnel action type and an effective date. A reprimand has no type, so it requests nothing." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Workforce-RequestthePersonnelActionforanAdverseAct-A1818AAE-0571-52CE-B4EE-3358F34B5CEE.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Workforce - Request the Personnel Action for an Adverse Action" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Requests the personnel action once an adverse action is decided and has a personnel action type and an effective date. A reprimand has no type, so it requests nothing." />
+  </Descriptions>
+</Workflow>

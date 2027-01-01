@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{68f49938-2106-f211-b017-000d3a343f56}" Name="Workforce - Keep the Proposing and Deciding Officials Apart" Description="Refuses an adverse action whose deciding official is the one who proposed it." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/Workforce-KeeptheProposingandDecidingOfficialsApar-68F49938-2106-F211-B017-000D3A343F56.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>0</Category>
+  <Mode>1</Mode>
+  <LanguageCode>1033</LanguageCode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnUpdateAttributeList>appbase_proposingofficialperson,appbase_decidingofficialperson</TriggerOnUpdateAttributeList>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <CreateStage>40</CreateStage>
+  <UpdateStage>40</UpdateStage>
+  <RunAs>0</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.4</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>appbase_AdverseAction</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Workforce - Keep the Proposing and Deciding Officials Apart" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Refuses an adverse action whose deciding official is the one who proposed it." />
+  </Descriptions>
+  <labels>
+    <steplabels id="{e225b8eb-20e4-45db-b8b9-d2d41c573c87}" />
+  </labels>
+</Workflow>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{6f60333b-4c70-5f34-bc68-7d3a894bb40f}" Name="Workforce - Share an Appeal With Its Action's Team" Description="Lets the people on an adverse action's team open its appeals. An appeal is in Core, so it can't follow the action by itself." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/Workforce-ShareanAppealWithItsActionsTeam-6F60333B-4C70-5F34-BC68-7D3A894BB40F.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Workforce - Share an Appeal With Its Action's Team" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Lets the people on an adverse action's team open its appeals. An appeal is in Core, so it can't follow the action by itself." />
+  </Descriptions>
+</Workflow>

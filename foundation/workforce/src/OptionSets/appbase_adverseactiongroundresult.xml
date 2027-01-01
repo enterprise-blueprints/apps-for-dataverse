@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adverseactiongroundresult" localizedName="Adverse Action Ground Result" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.4</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adverse Action Ground Result" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130081" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Pending" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130082" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Sustained" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130083" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Sustained In Part" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130084" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Not Sustained" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130085" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Withdrawn" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

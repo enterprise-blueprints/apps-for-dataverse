@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{c44fcf70-ef1d-452f-974e-dc37fdea2e11}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_adverseactionmaterials" jump="appbase_name" select="1" icon="1" preview="0">
+        <row name="appbase_adverseactionmaterial" id="appbase_adverseactionmaterialid">
+          <cell name="appbase_name" width="130" />
+          <cell name="appbase_document" width="160" />
+          <cell name="appbase_discloseddate" width="160" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adverseactionmaterial">
+          <attribute name="appbase_adverseactionmaterialid" />
+          <attribute name="appbase_name" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_document" />
+          <attribute name="appbase_discloseddate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.4</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Adverse Action Material Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

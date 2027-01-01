@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{4d5212a4-e58c-4661-83ca-d8db0dfa94a6}</formid>
+    <IntroducedVersion>1.0.0.4</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="general" id="{A65EAA7D-F980-4D41-B8ED-B2064D5A826C}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="reply" id="{E7A42E0C-DEF2-48C1-8090-B7970E6A7336}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Reply" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8B28FA0A-250A-4ABA-A019-4927EF0C758D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reply Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="true" />
+                      </cell>
+                      <cell id="{A80D2620-5777-4572-A7DC-A717011C162B}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adverse Action" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adverseaction" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adverseaction" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{09136314-0CB8-4E4B-91A7-5DF5280CF0CF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Representative Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_representativeperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_representativeperson" disabled="false" />
+                      </cell>
+                      <cell id="{A6408E89-9BA6-476B-B516-6AA0353D9627}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Designated Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_designateddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_designateddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9CDB6A9C-1CF8-4B36-A8D1-158E7100764A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Medical Condition Raised" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_medicalconditionraised" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_medicalconditionraised" disabled="false" />
+                      </cell>
+                      <cell id="{B13CBC75-DAB5-442D-B272-340F6CE5F6C8}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="refused" id="{0D731503-7B08-46A7-844D-00E3230226E9}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Representative refused" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7D467F31-9349-4203-9CEB-8D476A4F0610}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Representative Refused Reason" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_representativerefusedreason" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_representativerefusedreason" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="written" id="{8843FCA8-849F-4AA8-A287-0BC0AEF89EEF}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Written reply" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1AAE5154-1F13-4CB3-A011-1B3A3C9EEFD3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+                      </cell>
+                      <cell id="{47E8A584-0988-43FB-AAA2-F9E5A6614EA7}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="writtentext" id="{D77488E7-7022-4205-A7FA-A76BAEDE45E6}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="What the employee wrote" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{A82E83A0-88F7-497A-8DA1-64EC5E032CA0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Written Reply" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_writtenreply" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_writtenreply" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="oral" id="{C6EBE9D8-CC32-438C-A09C-2F2D2E84AAB2}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Oral reply" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0FC9CF96-27B1-4BFC-9279-F2E9D9FCD66F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Oral Reply Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_oralreplydate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_oralreplydate" disabled="false" />
+                      </cell>
+                      <cell id="{2926CF72-2018-44B6-A894-48A77DBD3B13}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Heard By Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_heardbyperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_heardbyperson" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="summary" id="{6FE34C82-C608-4ED8-99EE-FE5630E8D9C6}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Summary of the oral reply" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8E5EE0D8-1A19-47D3-A0B3-50805128F7FB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Oral Reply Summary" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_oralreplysummary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_oralreplysummary" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{81AA654F-BA2F-4A15-90BE-E3F9833215E3}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{6E880EC8-8D6B-465C-A6AA-F4B10824DF71}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{6E880EC8-8D6B-465C-A6AA-F4B10824DF71}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{6E880EC8-8D6B-465C-A6AA-F4B10824DF71}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{E2144675-6827-4F45-AD01-C916ED08719F}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{11C89FCB-D407-4D79-84E5-A39B68303400}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{11C89FCB-D407-4D79-84E5-A39B68303400}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{11C89FCB-D407-4D79-84E5-A39B68303400}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -36,6 +36,18 @@ def managed(value, name):
 
 # Tables
 
+def wait_for_table(dv, schema_name):
+    """Wait until a new table is found five times in a row. Its servers learn about it at different times, so one of them
+    can still answer 404 after another has found it."""
+    path = f"EntityDefinitions(LogicalName='{schema_name.lower()}')/Attributes(LogicalName='appbase_name')?$select=LogicalName"
+    found, end = 0, time.time() + 180
+    while found < 5:
+        if time.time() > end:
+            raise SystemExit(f"{schema_name} still isn't found everywhere after three minutes. Run the script again.")
+        found = found + 1 if dv.exists(path) else 0
+        time.sleep(2)
+
+
 def table(dv, schema_name, display, plural, access_teams=False, audit=True, activities=False, description="",
           organization_owned=False, notes=False):
     """A user-owned table with the conventional primary column, appbase_Name (text, 850). activities=True lets
@@ -58,6 +70,7 @@ def table(dv, schema_name, display, plural, access_teams=False, audit=True, acti
                         "IsPrimaryName": True, "RequiredLevel": required_level(True), "MaxLength": 850,
                         "FormatName": {"Value": "Text"}, "DisplayName": label("Name"), "Description": label("")}]})
     print(f"created: table {schema_name}")
+    wait_for_table(dv, schema_name)
 
 
 def rename_table(dv, table_name, display, plural):
@@ -195,8 +208,9 @@ def secure_column(dv, table_name, column_name):
             dv.call("PUT", path, {**md, "@odata.type": kind, "IsSecured": True}, {"MSCRM.MergeLabels": "true"})
             break
         except urllib.error.HTTPError as e:
-            if e.code != 404 or not wait:
-                raise
+            message = error_text(e)  # a 400 says the same thing as a 404 here: "not found in the MetadataCache"
+            if not wait or (e.code != 404 and "MetadataCache" not in message):
+                raise SystemExit(f"{table_name}.{column_name} isn't secured ({e.code}): {message}")
             time.sleep(wait)
     print(f"  secured: {table_name.lower()}.{column_name.lower()}")
 
@@ -307,6 +321,10 @@ def _option_action(dv, action, body):
 
 
 def add_option(dv, choice_name, value, text):
+    options = dv.get(f"GlobalOptionSetDefinitions(Name='{choice_name}')")["Options"]
+    if any(o["Value"] == value for o in options):
+        print(f"  exists: {choice_name} {value}")
+        return
     _option_action(dv, "InsertOptionValue", {"OptionSetName": choice_name, "Value": value, "Label": label(text)})
     print(f"  added: {choice_name} {value} {text}")
 

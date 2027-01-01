@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{1bb9f667-bd8e-495b-b544-f013599d2ba3}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_adverseactiongrounds" jump="appbase_name" select="1" icon="1" preview="0">
+        <row name="appbase_adverseactionground" id="appbase_adverseactiongroundid">
+          <cell name="appbase_name" width="130" />
+          <cell name="appbase_adverseaction" width="160" />
+          <cell name="appbase_firsteventdate" width="160" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>64</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adverseactionground">
+          <attribute name="appbase_adverseactiongroundid" />
+          <attribute name="appbase_name" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_adverseaction" />
+          <attribute name="appbase_firsteventdate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.4</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Adverse Action Ground Lookup View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

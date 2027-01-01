@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{fa1560d9-6ea9-46b6-bc11-2dc6b9c16975}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="DDEE2974-A2B0-4031-88F2-0861DA95BA36" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="1E3579DF-4F9E-4324-B6A1-3146CE97CD87" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Adverse Action Reply" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{16348509-6582-4AD4-8ED9-563C8C2EEA7E}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adverse Action" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adverseaction" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adverseaction" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5AB163DC-1F40-4189-BEEA-D5F12E4FF649}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Received Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_receiveddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_receiveddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{32BEE71A-54E0-4806-B0B4-D6C9E7DDA60A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Oral Reply Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_oralreplydate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_oralreplydate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4C1E4526-03F8-41EA-B477-A4EBF1EAA392}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Heard By Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_heardbyperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_heardbyperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B34C91E9-731D-4AC8-A151-27F7C93053AD}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Representative Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_representativeperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_representativeperson" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

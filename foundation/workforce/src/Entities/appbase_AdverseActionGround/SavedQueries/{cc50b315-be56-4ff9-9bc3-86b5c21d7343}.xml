@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{cc50b315-be56-4ff9-9bc3-86b5c21d7343}</savedqueryid>
+    <layoutxml>
+      <grid name="appbase_adverseactiongrounds" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="appbase_adverseactionground" id="appbase_adverseactiongroundid">
+          <cell name="appbase_name" width="130" />
+          <cell name="appbase_adverseaction" width="160" />
+          <cell name="appbase_firsteventdate" width="160" />
+          <cell name="appbase_lasteventdate" width="160" />
+          <cell name="appbase_adverseactiongroundresult" width="160" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_adverseactionground">
+          <attribute name="appbase_adverseactiongroundid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_adverseaction" />
+          <attribute name="appbase_firsteventdate" />
+          <attribute name="appbase_lasteventdate" />
+          <attribute name="appbase_adverseactiongroundresult" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.4</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Adverse Action Ground Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

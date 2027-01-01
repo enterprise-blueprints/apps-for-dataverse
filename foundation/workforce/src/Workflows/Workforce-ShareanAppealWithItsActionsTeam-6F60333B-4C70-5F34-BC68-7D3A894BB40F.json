@@ -1,0 +1,146 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_an_appeal_is_linked_to_an_adverse_action": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when an appeal is added or its adverse action changes.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_decisionappeal",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "appbase_adverseaction"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          }
+        }
+      },
+      "actions": {
+        "Is_it_about_an_adverse_action": {
+          "type": "If",
+          "runAfter": {},
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_appbase_adverseaction_value']",
+                "@null"
+              ]
+            }
+          },
+          "actions": {
+            "Get_the_action": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "appbase_adverseactions",
+                  "recordId": "@triggerOutputs()?['body/_appbase_adverseaction_value']",
+                  "$select": "appbase_name"
+                }
+              }
+            },
+            "Find_its_team": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Get_the_action": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "teams",
+                  "$select": "teamid",
+                  "$filter": "name eq 'Adverse Action @{outputs('Get_the_action')?['body/appbase_name']}' and teamtype eq 1",
+                  "$top": 1
+                }
+              },
+              "description": "The flow stops with an error here if the action has no team yet."
+            },
+            "Share_the_appeal": {
+              "type": "OpenApiConnection",
+              "runAfter": {
+                "Find_its_team": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "PerformUnboundAction"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "actionName": "GrantAccess",
+                  "item/Target": {
+                    "@@odata.type": "Microsoft.Dynamics.CRM.appbase_decisionappeal",
+                    "appbase_decisionappealid": "@triggerOutputs()?['body/appbase_decisionappealid']"
+                  },
+                  "item/PrincipalAccess": {
+                    "Principal": {
+                      "@@odata.type": "Microsoft.Dynamics.CRM.team",
+                      "teamid": "@first(outputs('Find_its_team')?['body/value'])['teamid']"
+                    },
+                    "AccessMask": "ReadAccess,AppendToAccess"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FieldSecurityProfile name="Workforce - Adverse Action Links" description="Shows which adverse action a personnel action or an appeal belongs to, and lets people record adverse actions. Add everyone who works adverse actions." fieldsecurityprofileid="{656db5f0-2006-f211-b015-000d3a3430be}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>appbase_personnelaction</EntityName>
+        <AttributeName>appbase_adverseaction</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+      <FieldPermission>
+        <EntityName>appbase_decisionappeal</EntityName>
+        <AttributeName>appbase_adverseaction</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+      <FieldPermission>
+        <EntityName>appbase_adverseaction</EntityName>
+        <AttributeName>appbase_actionnumber</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>0</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+</FieldSecurityProfiles>

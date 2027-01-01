@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_adverseactionstatus" localizedName="Adverse Action Status" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.4</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Adverse Action Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130064" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Proposed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130065" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Answered" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130066" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Decided" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130067" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Appealed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130068" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Withdrawn" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130069" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Closed" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

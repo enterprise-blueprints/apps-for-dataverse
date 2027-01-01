@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{5381a45c-2106-f211-b015-000d3a3430be}" name="Workforce - Employee Relations Specialist" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Works every adverse action and the records under it across the business unit. Hold it with Core - User. Add each person to the Workforce - Adverse Action Links field security profile too, or they can't record an action.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendappbase_AdverseAction" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdverseActionGround" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdverseActionMaterial" level="Local" />
+    <RolePrivilege name="prvAppendappbase_AdverseActionReply" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdverseAction" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdverseActionGround" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdverseActionMaterial" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_AdverseActionReply" level="Local" />
+    <RolePrivilege name="prvAppendToappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvAppendToappbase_Position" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdverseAction" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdverseActionGround" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdverseActionMaterial" level="Local" />
+    <RolePrivilege name="prvAssignappbase_AdverseActionReply" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdverseAction" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdverseActionGround" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdverseActionMaterial" level="Local" />
+    <RolePrivilege name="prvCreateappbase_AdverseActionReply" level="Local" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvDeleteappbase_AdverseAction" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AdverseActionGround" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AdverseActionMaterial" level="Local" />
+    <RolePrivilege name="prvDeleteappbase_AdverseActionReply" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdverseAction" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdverseActionGround" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdverseActionMaterial" level="Local" />
+    <RolePrivilege name="prvReadappbase_AdverseActionReply" level="Local" />
+    <RolePrivilege name="prvReadappbase_PersonnelActionType" level="Global" />
+    <RolePrivilege name="prvReadappbase_Position" level="Local" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvShareappbase_AdverseAction" level="Local" />
+    <RolePrivilege name="prvShareappbase_AdverseActionGround" level="Local" />
+    <RolePrivilege name="prvShareappbase_AdverseActionMaterial" level="Local" />
+    <RolePrivilege name="prvShareappbase_AdverseActionReply" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdverseAction" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdverseActionGround" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdverseActionMaterial" level="Local" />
+    <RolePrivilege name="prvWriteappbase_AdverseActionReply" level="Local" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

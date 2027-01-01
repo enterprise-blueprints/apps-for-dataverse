@@ -51,6 +51,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 
 ## Forms and views
 
+- **A form file is packed only when the table's `Entity.xml` has a `<FormXml />` line** before `<RibbonDiffXml />`. A table that came in only for a column doesn't have one. Without it the build and import both succeed, and the next sync deletes the form's files. `<SavedQueries />` does the same job for views.
 - **Two columns don't fit every form.** `forms.section()` makes two columns unless told otherwise, and Dataverse rejects that on quick create and card forms. Pass `columns=1` there.
 - **Every form has two files,** `<id>.xml` and `<id>_managed.xml`. Change both; the `forms.py` helpers do.
 - **A form rewritten under a new ID adds a second form** instead of replacing the first. `forms.quick_create()` keeps the existing ID, and `forms.main_form()` keeps the file.
@@ -65,11 +66,12 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 ## Rules that run inside a save
 
 - **A real-time workflow can refuse a save, and a cloud flow can't.** Its Stop Workflow step with the status Canceled gives a 400 with our message, and nothing is saved. That applies to administrators too. Set to run as its owner, it reads related records that the person saving can't open.
-- **A script can create one.** Post to `workflows` with `category` 0, `type` 1, `mode` 1, `scope` 4 and the XAML, then set `statecode` 1 and `statuscode` 2. `rule()` in `legal_test.py` does it. Turn the old one off before deleting it.
+- **A script can create one.** Post to `workflows` with `category` 0, `type` 1, `mode` 1, `scope` 4 and the XAML, then set `statecode` 1 and `statuscode` 2. `rules.rule()` does it. To change one, turn it off, update it and turn it on, so it keeps its ID. A new one would leave the old one behind in an environment that gets an upgrade.
 - **It sees only the record and the records that its lookups point to.** It can't look at child rows, so put the rule on the child, or stop the parent's column from changing.
 - **It runs when a file column changes,** if the column is in its list of columns. That can lock a file. A file column holds an ID, which changes with every upload, even of the same file.
-- **It can build a name from several columns,** and from a record that a lookup points to. `join()` in `name_test.py` writes the steps. A whole number over 999 comes out with a comma, a choice comes out as its words, and an empty column leaves a gap.
+- **It can build a name from several columns,** and from a record that a lookup points to. `rules.join()` writes the steps. A whole number over 999 comes out with a comma, a choice comes out as its words, and an empty column leaves a gap.
 - **Saving a column with the value it already has still starts it.** So a flow can make a rule run again on child rows, which the parent's rule can't reach.
+- **Importing a solution rewrites every rule, and can lose its text.** Plain text is cut at a comma, so `, ` became `"`. A message written straight into `TerminateWorkflow`'s `Reason` comes out empty. The rule still turns on and nothing fails. `rules.py` writes commas, apostrophes and other marks as character codes and lays the message out as Dataverse does, and both came through. Test a rule after an import, not only where it was made.
 - **It isn't in a solution until it's added,** as component type 29. An export without it gives no warning.
 - **A FetchXML filter can compare columns in two tables** with `valueof="alias.column"`. It refuses a text column against a file column: "are not supported for comparison".
 
@@ -94,7 +96,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 ## Roles and access teams
 
 - **`IsSecured` is ignored when a lookup is created with its relationship.** The call succeeds and the column is open to everyone. Secure it afterwards, and read `IsSecured` back. `schema.lookup(..., secure=True)` does both.
-- **A new or newly secured column takes a while to reach every server.** Until then an update gives 404, or a field security profile refuses the column as "NOT secured". `schema.secure_column()` and `schema.security_profile()` retry both.
+- **A new table, column or newly secured column takes a while to reach every server.** Until then a call can give 404, a 400 saying the attribute "was not found in the MetadataCache", or a field security profile that refuses the column as "NOT secured". One good answer isn't enough, because the next call can reach another server. `schema.table()` waits for five in a row, and `schema.secure_column()` and `schema.security_profile()` retry.
 - **A secured lookup gives no error to someone without the profile.** They read a blank, a filter on it finds nothing, and a list built on it is empty. Setting it does fail, with 403. A flow whose account lacks the profile can therefore miss a record that exists and make a second one. System administrators read every secured column, so test with an ordinary user: `TestUser.set_profiles()` in `test_user.py`.
 - **Access team templates are solution components.** They land in `src/Other/Customizations.xml`, and a form's access team grid refers to the template by ID. Removing a record's last team member deletes that record's team. That team works for its one record and what cascades from it: [Microsoft says](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/use-access-teams-owner-teams-collaborate-share-information) it can't be shared with other records, while a team you create can. Trying it gives "You can't share or unshare a record with a system-generated access team". A team you create also stays when its last member leaves.
 - **Only one relationship to a table can cascade.** Once one cascades Share, Assign or Reparent, no other can. When two modules share a table, their cases can't both cascade to it. One shared parent, business units, team ownership, or a flow that shares records are the other ways to give access. The limit comes from [Microsoft's documentation](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entity-relationships), and we haven't tried it.

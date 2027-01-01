@@ -1973,36 +1973,6 @@
     "icon_source": "tabler",
     "module": "workforce/misconduct"
   },
-  "appbase_DisciplinaryAction": {
-    "display_name": "Disciplinary Action",
-    "icon_name": "gavel",
-    "icon_source": "tabler",
-    "module": "workforce/misconduct"
-  },
-  "appbase_DisciplinaryCharge": {
-    "display_name": "Disciplinary Charge",
-    "icon_name": "list-numbers",
-    "icon_source": "tabler",
-    "module": "workforce/misconduct"
-  },
-  "appbase_DisciplinaryMaterial": {
-    "display_name": "Material Relied On",
-    "icon_name": "files",
-    "icon_source": "tabler",
-    "module": "workforce/misconduct"
-  },
-  "appbase_DisciplinaryReply": {
-    "display_name": "Disciplinary Reply",
-    "icon_name": "message-reply",
-    "icon_source": "tabler",
-    "module": "workforce/misconduct"
-  },
-  "appbase_DisciplinaryAppeal": {
-    "display_name": "Discipline Appeal",
-    "icon_name": "scale",
-    "icon_source": "tabler",
-    "module": "workforce/misconduct"
-  },
   "appbase_EEORequest": {
     "display_name": "Request For Resolution",
     "icon_name": "inbox",
@@ -2122,5 +2092,29 @@
     "icon_name": "scale",
     "icon_source": "tabler",
     "module": "core"
+  },
+  "appbase_AdverseAction": {
+    "display_name": "Adverse Action",
+    "icon_name": "gavel",
+    "icon_source": "tabler",
+    "module": "foundation/workforce"
+  },
+  "appbase_AdverseActionGround": {
+    "display_name": "Adverse Action Ground",
+    "icon_name": "list-numbers",
+    "icon_source": "tabler",
+    "module": "foundation/workforce"
+  },
+  "appbase_AdverseActionMaterial": {
+    "display_name": "Adverse Action Material",
+    "icon_name": "files",
+    "icon_source": "tabler",
+    "module": "foundation/workforce"
+  },
+  "appbase_AdverseActionReply": {
+    "display_name": "Adverse Action Reply",
+    "icon_name": "message-reply",
+    "icon_source": "tabler",
+    "module": "foundation/workforce"
   }
 }

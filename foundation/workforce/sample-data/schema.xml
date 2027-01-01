@@ -101,6 +101,7 @@
     <fields>
       <field displayname="Assignment Status" name="appbase_assignmentstatus" type="optionsetvalue" customfield="true" />
       <field displayname="Assignment Type" name="appbase_assignmenttype" type="optionsetvalue" customfield="true" />
+      <field displayname="Competitive" name="appbase_competitive" type="optionsetvalue" customfield="true" />
       <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
       <field displayname="Created On" name="createdon" type="datetime" />
       <field displayname="Employee" name="appbase_employee" type="entityreference" lookupType="contact" customfield="true" />
@@ -109,12 +110,14 @@
       <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
       <field displayname="Modified On" name="modifiedon" type="datetime" />
       <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Not To Exceed Date" name="appbase_nottoexceeddate" type="datetime" customfield="true" />
       <field displayname="Owner" name="ownerid" type="owner" />
       <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
       <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
       <field displayname="Position" name="appbase_position" type="entityreference" lookupType="appbase_position" customfield="true" />
       <field displayname="Position Assignment" name="appbase_positionassignmentid" type="guid" primaryKey="true" />
       <field displayname="Primary" name="appbase_primary" type="optionsetvalue" customfield="true" />
+      <field displayname="Reimbursable" name="appbase_reimbursable" type="optionsetvalue" customfield="true" />
       <field displayname="Start Date" name="appbase_startdate" type="datetime" customfield="true" />
       <field displayname="Started By Action" name="appbase_startedbyaction" type="entityreference" lookupType="appbase_personnelaction" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />

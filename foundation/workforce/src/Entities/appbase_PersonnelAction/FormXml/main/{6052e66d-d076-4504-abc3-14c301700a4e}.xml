@@ -22,9 +22,9 @@
                     <row>
                       <cell id="{BC8D8285-D112-4EED-B28E-6A81A94962C0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Name" languagecode="1033" />
+                          <label description="Personnel Action Number" languagecode="1033" />
                         </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="true" />
                       </cell>
                       <cell id="{15C09B22-28ED-44F2-BD8A-8861D3EB060E}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
@@ -87,6 +87,19 @@
                           <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{BE459FCD-9894-4FAB-ADFC-020D92420D19}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adverse Action" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adverseaction" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adverseaction" disabled="false" />
+                      </cell>
+                      <cell id="{50353B50-D4AD-4699-AA0E-1891ECE9F0A4}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
                       </cell>
                     </row>
                   </rows>

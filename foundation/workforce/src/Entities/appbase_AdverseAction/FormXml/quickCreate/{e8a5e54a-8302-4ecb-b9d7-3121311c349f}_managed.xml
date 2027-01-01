@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e8a5e54a-8302-4ecb-b9d7-3121311c349f}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="B2473C0A-3248-4FC6-984B-8179E4D3E3C8" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="241CE226-1AA0-4AC0-A36C-B5138083A128" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Adverse Action" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{542D2B07-5486-46E4-90C7-76BD67677828}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Employee" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_employee" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_employee" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B309EF3E-133A-4983-828D-0E1FEE7CF507}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Position" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_position" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_position" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8146BFEA-E024-411E-87EA-69B4A6875E2D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adverse Action Basis" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adverseactionbasis" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adverseactionbasis" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3F139DBF-1A64-4B00-8A52-1EC70A7A3BF2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adverse Action Status" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adverseactionstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_adverseactionstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6ABC1D35-59B5-42B6-A0C3-35367FC2CFFD}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Proposing Official Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_proposingofficialperson" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_proposingofficialperson" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{07769343-3E6A-4417-A853-BAAAB21845AB}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Proposed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_proposeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_proposeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5271BB8B-2540-4ED4-A8C9-EFCBCECB3B2D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Proposed Penalty" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_proposedpenalty" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_proposedpenalty" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

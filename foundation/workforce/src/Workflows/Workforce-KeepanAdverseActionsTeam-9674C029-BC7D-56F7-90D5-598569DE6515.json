@@ -1,0 +1,349 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "appbase_Dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_an_adverse_action_is_added_or_changes_hands": {
+          "type": "OpenApiConnectionWebhook",
+          "description": "Runs when an adverse action is added, or its owner or an official changes. One at a time, so two quick changes don't both make a team.",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "appbase_adverseaction",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "ownerid,appbase_proposingofficialperson,appbase_decidingofficialperson,appbase_concurringofficialperson"
+            }
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1,
+              "maximumWaitingRuns": 100
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_the_action": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "appbase_adverseactions",
+              "recordId": "@triggerOutputs()?['body/appbase_adverseactionid']",
+              "$select": "appbase_name,_ownerid_value,_createdby_value,_owningbusinessunit_value,_appbase_proposingofficialperson_value,_appbase_decidingofficialperson_value,_appbase_concurringofficialperson_value"
+            }
+          }
+        },
+        "List_who_works_on_it": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Get_the_action": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "systemusers",
+              "$select": "systemuserid",
+              "$filter": "isdisabled eq false and (systemuserid eq @{outputs('Get_the_action')?['body/_ownerid_value']} or _appbase_person_value eq @{coalesce(outputs('Get_the_action')?['body/_appbase_proposingofficialperson_value'],'00000000-0000-0000-0000-000000000000')} or _appbase_person_value eq @{coalesce(outputs('Get_the_action')?['body/_appbase_decidingofficialperson_value'],'00000000-0000-0000-0000-000000000000')} or _appbase_person_value eq @{coalesce(outputs('Get_the_action')?['body/_appbase_concurringofficialperson_value'],'00000000-0000-0000-0000-000000000000')})"
+            }
+          },
+          "description": "The owner, and the users whose contact is one of the officials."
+        },
+        "Find_its_team": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "List_who_works_on_it": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "teams",
+              "$select": "teamid",
+              "$filter": "name eq 'Adverse Action @{outputs('Get_the_action')?['body/appbase_name']}' and teamtype eq 1",
+              "$top": 1
+            }
+          }
+        },
+        "Does_it_have_a_team": {
+          "type": "If",
+          "runAfter": {
+            "Find_its_team": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "equals": [
+              "@length(outputs('Find_its_team')?['body/value'])",
+              0
+            ]
+          },
+          "actions": {
+            "Make_its_team": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "teams",
+                  "item/name": "Adverse Action @{outputs('Get_the_action')?['body/appbase_name']}",
+                  "item/teamtype": 1,
+                  "item/description": "The people who can open this adverse action, its parts and its appeals. A flow keeps the list.",
+                  "item/businessunitid@odata.bind": "/businessunits(@{outputs('Get_the_action')?['body/_owningbusinessunit_value']})",
+                  "item/administratorid@odata.bind": "/systemusers(@{outputs('Get_the_action')?['body/_createdby_value']})"
+                }
+              },
+              "description": "An access team. It holds no role, so it gives only what's shared with it."
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "The_team": {
+          "type": "Compose",
+          "runAfter": {
+            "Does_it_have_a_team": [
+              "Succeeded"
+            ]
+          },
+          "inputs": "@coalesce(first(outputs('Find_its_team')?['body/value'])?['teamid'], outputs('Make_its_team')?['body/teamid'])"
+        },
+        "Share_the_action_with_its_team": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "The_team": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "PerformUnboundAction"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "actionName": "GrantAccess",
+              "item/Target": {
+                "@@odata.type": "Microsoft.Dynamics.CRM.appbase_adverseaction",
+                "appbase_adverseactionid": "@triggerOutputs()?['body/appbase_adverseactionid']"
+              },
+              "item/PrincipalAccess": {
+                "Principal": {
+                  "@@odata.type": "Microsoft.Dynamics.CRM.team",
+                  "teamid": "@outputs('The_team')"
+                },
+                "AccessMask": "ReadAccess,AppendToAccess"
+              }
+            }
+          },
+          "description": "The action's grounds, material and replies follow it."
+        },
+        "List_the_team's_members": {
+          "type": "OpenApiConnection",
+          "runAfter": {
+            "Share_the_action_with_its_team": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            },
+            "authentication": "@parameters('$authentication')",
+            "parameters": {
+              "entityName": "systemusers",
+              "$select": "systemuserid",
+              "$filter": "teammembership_association/any(t:t/teamid eq @{outputs('The_team')})"
+            }
+          }
+        },
+        "Who_is_missing": {
+          "type": "Query",
+          "runAfter": {
+            "List_the_team's_members": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@outputs('List_who_works_on_it')?['body/value']",
+            "where": "@not(contains(string(outputs('List_the_team''s_members')?['body/value']), item()?['systemuserid']))"
+          }
+        },
+        "Who_no_longer_belongs": {
+          "type": "Query",
+          "runAfter": {
+            "Who_is_missing": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@outputs('List_the_team''s_members')?['body/value']",
+            "where": "@not(contains(string(outputs('List_who_works_on_it')?['body/value']), item()?['systemuserid']))"
+          }
+        },
+        "People_to_add": {
+          "type": "Select",
+          "runAfter": {
+            "Who_no_longer_belongs": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Who_is_missing')",
+            "select": {
+              "@@odata.type": "Microsoft.Dynamics.CRM.systemuser",
+              "systemuserid": "@item()?['systemuserid']"
+            }
+          }
+        },
+        "People_to_take_off": {
+          "type": "Select",
+          "runAfter": {
+            "People_to_add": [
+              "Succeeded"
+            ]
+          },
+          "inputs": {
+            "from": "@body('Who_no_longer_belongs')",
+            "select": {
+              "@@odata.type": "Microsoft.Dynamics.CRM.systemuser",
+              "systemuserid": "@item()?['systemuserid']"
+            }
+          }
+        },
+        "Is_anyone_missing": {
+          "type": "If",
+          "runAfter": {
+            "People_to_take_off": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(body('People_to_add'))",
+              0
+            ]
+          },
+          "actions": {
+            "Add_them": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "PerformBoundAction"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "teams",
+                  "actionName": "Microsoft.Dynamics.CRM.AddMembersTeam",
+                  "recordId": "@outputs('The_team')",
+                  "item/Members": "@body('People_to_add')"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Does_anyone_no_longer_belong": {
+          "type": "If",
+          "runAfter": {
+            "Is_anyone_missing": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@length(body('People_to_take_off'))",
+              0
+            ]
+          },
+          "actions": {
+            "Take_them_off": {
+              "type": "OpenApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "PerformBoundAction"
+                },
+                "authentication": "@parameters('$authentication')",
+                "parameters": {
+                  "entityName": "teams",
+                  "actionName": "Microsoft.Dynamics.CRM.RemoveMembersTeam",
+                  "recordId": "@outputs('The_team')",
+                  "item/Members": "@body('People_to_take_off')"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e3ebd69c-0b1a-4ba6-b021-d315cc7f2ef5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="09B2A35F-3372-4FD5-9FBB-71F379F5A4D5" name="tab_1" showlabel="false">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="80812EA0-867E-42FE-80FC-02526D5AF894" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130">
+                  <labels>
+                    <label description="New Adverse Action Material" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2BA56338-F2AD-4FC4-AED1-4447481309B3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Adverse Action" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_adverseaction" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_adverseaction" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4983A4BB-4A85-465A-B405-052388D4A3B8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Document" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_document" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_document" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{140CCA96-3CC1-4F2B-8E46-20E0DC849893}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Added Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_addeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_addeddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{F5D0BAD0-A85D-4271-8A8C-B1C9D71EAB9A}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disclosed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_discloseddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_discloseddate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>

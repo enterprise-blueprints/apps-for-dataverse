@@ -24,7 +24,7 @@
                         <labels>
                           <label description="Name" languagecode="1033" />
                         </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="true" />
                       </cell>
                       <cell id="{1660C3AD-3356-4417-AE1D-B2F47C93426C}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
@@ -87,6 +87,34 @@
                           <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{B51269A7-602A-49CF-8BF4-765722FC98EA}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Not To Exceed Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_nottoexceeddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_nottoexceeddate" disabled="false" />
+                      </cell>
+                      <cell id="{CA932C28-5242-4BD8-88E5-BABDF88347CE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Competitive" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_competitive" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_competitive" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{CC60F8D7-BEEA-4347-8008-03BAED763095}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Agreement" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_agreement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_agreement" disabled="false" />
+                      </cell>
+                      <cell id="{D1081EF3-17D8-47CB-88A8-E117DE934D75}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reimbursable" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_reimbursable" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_reimbursable" disabled="false" />
                       </cell>
                     </row>
                   </rows>

@@ -24,10 +24,14 @@ Each of these needs its own go-ahead: building, publishing library changes, push
 
 ## When building starts
 
-**Step 1 started on January 1, 2027.** Core's part is [built](proposals/public-records-columns.md#step-1-core): Holiday, Decision Appeal, and the link from a user to their own contact. These parts are left:
+**Step 1 started on January 1, 2027.** Two parts are built:
 
-- Move [Misconduct's other four disciplinary tables](proposals/performance.md#adverse-action-moved-from-misconduct) to the Workforce foundation. Its appeal table goes to Core instead. Do this before either solution's first release, because moving a table later means moving data too.
-- Fix [temporary assignments](backlog.md#open-items), which a personnel action always starts as permanent.
+- **Core:** [Holiday, Decision Appeal, and the link from a user to their own contact](proposals/public-records-columns.md#step-1-core).
+- **The Workforce foundation:** [Adverse Action](../foundation/workforce/DESIGN.md#adverse-actions) with its grounds, material and replies, and the fix for temporary assignments.
+
+This part is left:
+
+- Take Misconduct's five disciplinary tables out, and use the foundation's Adverse Action and Core's Decision Appeal instead. Do this before either solution's first release, because moving a table later means moving data too.
 
 **Fix the built modules at the same time.** These are approved too:
 

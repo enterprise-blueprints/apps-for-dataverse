@@ -20,6 +20,19 @@ def activity(kind, arguments="", properties="", name=None, key=""):
             + (f"<mxswa:ActivityReference.Properties>{properties}</mxswa:ActivityReference.Properties>" if properties else "") + "</mxswa:ActivityReference>")
 
 
+def literal(text, variable):
+    """Put some text in a variable. Importing a solution rewrites every rule, and cuts plain text at a comma, so anything
+    but letters, digits and a few safe marks is written as its character code, which comes through whole."""
+    coded = "".join(c if c.isascii() and (c.isalnum() or c in " .-:/") else f"&amp;#{ord(c)};" for c in text)
+    return evaluate("CreateCrmType", f"Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, &quot;{coded}&quot;, &quot;String&quot;", variable)
+
+
+def evaluate(operator, parameters, result):
+    return activity("EvaluateExpression", f'<InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">{operator}</InArgument>'
+                    f'<InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() {{ {parameters} }}]</InArgument>{TEXT.format(" x:Key=" + chr(34) + "TargetType" + chr(34))}'
+                    f'<OutArgument x:TypeArguments="x:Object" x:Key="Result">[{result}]</OutArgument>')
+
+
 def rule_xaml(conditions, then, other=None):
     """A classic real-time workflow: if every condition is true, do one thing. Conditions are (operator, column, table) or
     (operator, column, table, column to compare with on the same record). A table other than the first condition's is
@@ -75,8 +88,10 @@ def rule_xaml(conditions, then, other=None):
 
 
 def stop(message):
-    return ('<TerminateWorkflow DisplayName="StopWorkflowStep3" Exception="[New Microsoft.Xrm.Sdk.InvalidPluginExecutionException(Microsoft.Xrm.Sdk.OperationStatus.Canceled)]" '
-            f'Reason="{message}" />')
+    """Refuse the save and show the message. Laid out as Dataverse does it: an import empties a message written straight into Reason."""
+    return ('<Sequence DisplayName="StopWorkflowStep3"><Sequence.Variables><Variable x:TypeArguments="x:Object" Name="StopWorkflowStep3_1" /></Sequence.Variables>' + literal(message, "StopWorkflowStep3_1")
+            + '<TerminateWorkflow DisplayName="StopWorkflowStep3" Exception="[New Microsoft.Xrm.Sdk.InvalidPluginExecutionException(Microsoft.Xrm.Sdk.OperationStatus.Canceled)]" '
+            'Reason="[DirectCast(StopWorkflowStep3_1, System.String)]" /></Sequence>')
 
 
 def copy(table, source, target):
@@ -98,17 +113,12 @@ def join(table, *parts):
     """Set the record's name to some parts in a row. A part is some text, (column,) on the record, or (lookup, its table, column)."""
     temp, variables, steps, held = "CreatedEntities(&quot;primaryEntity#Temp&quot;)", ["UpdateStep3_1"], [], []
 
-    def evaluate(operator, parameters, result):
-        return activity("EvaluateExpression", f'<InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">{operator}</InArgument>'
-                          f'<InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() {{ {parameters} }}]</InArgument>{TEXT.format(" x:Key=" + chr(34) + "TargetType" + chr(34))}'
-                          f'<OutArgument x:TypeArguments="x:Object" x:Key="Result">[{result}]</OutArgument>')
-
     for p in parts:
         v = f"UpdateStep3_{len(variables) + 1}"
         variables.append(v)
         held.append(v)
         if isinstance(p, str):
-            steps.append(evaluate("CreateCrmType", f"Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, &quot;{p}&quot;, &quot;String&quot;", v))
+            steps.append(literal(p, v))
         else:
             entity, owner, column = ("primaryEntity", table, p[0]) if len(p) == 1 else (related(p[0], p[1]), p[1], p[2])
             steps.append(f'<mxswa:GetEntityProperty Attribute="{column}" Entity="[InputEntities(&quot;{entity}&quot;)]" EntityName="{owner}" Value="[{v}]">'
@@ -121,14 +131,19 @@ def join(table, *parts):
 
 
 def rule(dv, name, table, columns, conditions, then, on_create=True, other=None, description=""):
-    """Make a rule in the solution and turn it on, replacing one with the same name. columns are the ones whose changes start it."""
-    for r in dv.get(f"workflows?$select=workflowid,statecode&$filter=name eq '{name.replace(chr(39), chr(39) * 2)}' and type eq 1 and category eq 0")["value"]:
+    """Make a rule in the solution and turn it on. One with the same name is changed in place, so it keeps its ID and an upgrade
+    changes it too. columns are the ones whose changes start it."""
+    body = {"name": name, "description": description, "category": 0, "type": 1, "mode": 1, "primaryentity": table, "scope": 4, "runas": 0, "ondemand": False,
+            "subprocess": False, "triggeroncreate": on_create, "triggeronupdateattributelist": columns, "createstage": 40, "updatestage": 40, "languagecode": 1033,
+            "xaml": rule_xaml(conditions, then, other)}
+    found = dv.get(f"workflows?$select=workflowid,statecode&$filter=name eq '{name.replace(chr(39), chr(39) * 2)}' and type eq 1 and category eq 0")["value"]
+    if found:
+        r = found[0]
         if r["statecode"]:
             dv.patch(f"workflows({r['workflowid']})", {"statecode": 0, "statuscode": 1})
-        dv.delete(f"workflows({r['workflowid']})")
-    r = dv.post("workflows", {"name": name, "description": description, "category": 0, "type": 1, "mode": 1, "primaryentity": table, "scope": 4, "runas": 0, "ondemand": False,
-                              "subprocess": False, "triggeroncreate": on_create, "triggeronupdateattributelist": columns, "createstage": 40, "updatestage": 40, "languagecode": 1033,
-                              "xaml": rule_xaml(conditions, then, other)}, {"Prefer": "return=representation"})
+        dv.patch(f"workflows({r['workflowid']})", {k: v for k, v in body.items() if k not in ("category", "type", "primaryentity", "languagecode")})
+    else:
+        r = dv.post("workflows", body, {"Prefer": "return=representation"})
     dv.patch(f"workflows({r['workflowid']})", {"statecode": 1, "statuscode": 2})
     if dv.solution:
         schema.add_to_solution(dv, r["workflowid"], 29)  # a rule isn't in a solution until it's added
