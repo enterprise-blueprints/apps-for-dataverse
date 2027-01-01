@@ -30,7 +30,7 @@
                     <row>
                       <cell id="{8b5089f9-bd30-4bc8-b797-d6145aac0816}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Highlight From Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_highlightfromdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_highlightfromdate" disabled="false" />
                       </cell>
@@ -44,13 +44,13 @@
                     <row>
                       <cell id="{d87972d4-33b8-4cc0-8f95-bcba9703c298}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Highlight To Date" languagecode="1033" />
                         </labels>
                         <control id="appbase_highlighttodate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_highlighttodate" disabled="false" />
                       </cell>
                       <cell id="{73e70527-03dd-4df1-8cd0-a4949252c3c0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="KM Item Type Other" languagecode="1033" />
                         </labels>
                         <control id="appbase_kmitemtypeother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="appbase_kmitemtypeother" disabled="false" />
                       </cell>
@@ -143,7 +143,7 @@
                     <row>
                       <cell id="{e09d75f8-a8b3-49cc-ae6a-9684379ed68c}" locklevel="0" colspan="1" rowspan="6" auto="true" showlabel="false">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Content" languagecode="1033" />
                         </labels>
                         <control id="appbase_content" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_content" disabled="false" />
                       </cell>
@@ -315,7 +315,7 @@
             </cell>
             <cell id="{7db251a4-8274-4243-a4ea-ea3a63fccc87}" locklevel="0" colspan="1" rowspan="1">
               <labels>
-                <label description="" languagecode="1033" />
+                <label description="Publication Status" languagecode="1033" />
               </labels>
               <control id="header_appbase_publicationstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_publicationstatus" disabled="false" />
             </cell>

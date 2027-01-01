@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_publicreleases" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_publicrelease" id="appbase_publicreleaseid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_editionnumber" width="160" />
+          <cell name="appbase_publicreleasestatus" width="160" />
+          <cell name="appbase_document" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_publicrelease">
           <attribute name="appbase_publicreleaseid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_editionnumber" />
+          <attribute name="appbase_publicreleasestatus" />
+          <attribute name="appbase_document" />
         </entity>
       </fetch>
     </fetchxml>

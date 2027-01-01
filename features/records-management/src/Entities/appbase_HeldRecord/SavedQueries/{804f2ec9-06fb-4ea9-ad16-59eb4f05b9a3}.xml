@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_heldrecords" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_heldrecord" id="appbase_heldrecordid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_retentionrecord" width="160" />
+          <cell name="appbase_recordshold" width="160" />
+          <cell name="appbase_helddatetime" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_heldrecord">
           <attribute name="appbase_heldrecordid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_retentionrecord" />
+          <attribute name="appbase_recordshold" />
+          <attribute name="appbase_helddatetime" />
         </entity>
       </fetch>
     </fetchxml>
