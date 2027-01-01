@@ -122,7 +122,7 @@ Every decision is approved. The columns still go to the maintainer for review be
 
 ## What hasn't been checked
 
-- **The columns.** I compared what the designs say each table holds. Writing the columns may show another overlap.
+- **The columns.** I compared what the designs say each table holds. Writing the columns may show another overlap. *Added January 1, 2027:* a [review of every column](column-review.md) looked again, and found none to merge.
 - **The library.** *Changed December 30, 2026:* its records now match, including Public records' program review and Benefit claims' decision review. That change is published.
 - **The lookup to many tables.** I read Microsoft's page and tried nothing. It doesn't say what happens when one solution adds to another's lookup and is then removed.
 - **The domains that are waiting.** Fifteen aren't designed, so they aren't here.

@@ -10,7 +10,7 @@ Work happens at the table level first: which records each module has, compared w
 
 ## Next
 
-**Design first, for both projects.** Since December 29, 2026 the work is comparing and designing every domain, on both sides, before building or changing any app. The [full list of public sector domains](domain-list.md), for both projects, is approved, and the library's backlog has it too. That design is done, as of January 1, 2027, for every domain chosen for now. The [overview](overview.md) sums up the progress, and the [build order](proposals/patterns-and-build-order.md#a-build-order) has the steps. Building waits for the maintainer's go-ahead, so items 1, 2 and 5 below wait too.
+**Design first, for both projects.** Since December 29, 2026 the work is comparing and designing every domain, on both sides, before building or changing any app. The [full list of public sector domains](domain-list.md), for both projects, is approved, and the library's backlog has it too. That design is done, as of January 1, 2027, for every domain chosen for now. The [overview](overview.md) sums up the progress, and the [build order](proposals/patterns-and-build-order.md#a-build-order) has the steps. A [review of every column](proposals/column-review.md) is waiting for the maintainer, and comes before step 1. Building waits for the maintainer's go-ahead, so items 1, 2 and 5 below wait too.
 
 The maintainer picks from this list. When an item is finished, remove it here and update the sections below.
 
