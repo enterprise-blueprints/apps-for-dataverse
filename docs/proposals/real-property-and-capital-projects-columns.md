@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Real property and capital projects design](places-and-public-comment.md#real-property) · [Property foundation columns](property-columns.md) · [Facilities and Fleet columns](facilities-and-fleet-columns.md) · [Financial columns](financial-columns.md) · [Projects columns](projects-columns.md) · [Core's columns](core-columns.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers the last part of step 10 in the build order: two modules, each in two rounds. That's 15 tables and 330 columns, with 28 new choices. The land and buildings themselves are in the Property foundation's [Real Property](property-columns.md#real-property), and a project's estimates are in Core's [Initiative Estimate](core-columns.md#initiative-estimate). Both are already approved.
+**Written December 31, 2026.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built. It covers the last part of step 10 in the build order: two modules, each in two rounds. That's 15 tables and 330 columns, with 28 new choices. The land and buildings themselves are in the Property foundation's [Real Property](property-columns.md#real-property), and a project's estimates are in Core's [Initiative Estimate](core-columns.md#initiative-estimate). Both are already approved.
 
 ## In short
 
@@ -563,20 +563,20 @@ Neither domain is in the library yet. Their outlines gain six things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build Real Property's first round,** four tables, with these columns. *Waiting for review.*
-2. **Build its second round,** four tables. *Waiting for review.*
-3. **Add Lease Charge.** *Waiting for review.* This changes the approved design.
-4. **Add Property Appraisal.** *Waiting for review.* This changes the approved design.
-5. **Keep purchases and appraisals closed** to everyone but the real estate team and approvers. *Waiting for review.*
-6. **Build Capital Projects' first round,** three tables, and its second, four tables. *Waiting for review.*
-7. **Add Change Order Cost.** *Waiting for review.* This changes the approved design. It's more typing on every change order.
-8. **Treat an idea as a proposed project,** with no table of its own. *Waiting for review.*
-9. **Need a reason and an approval to bid before the design is done.** *Waiting for review.*
-10. **Leave out moving people from their homes,** and design it when an agency needs it. *Waiting for review.* An agency that buys homes with federal money would need it from the start.
-11. **Add the 11 columns to other tables.** *Waiting for review.*
-12. **Add the 28 new choices.** *Waiting for review.*
+1. **Build Real Property's first round,** four tables, with these columns. *Approved.*
+2. **Build its second round,** four tables. *Approved.*
+3. **Add Lease Charge.** *Approved.* This changes the approved design.
+4. **Add Property Appraisal.** *Approved.* This changes the approved design.
+5. **Keep purchases and appraisals closed** to everyone but the real estate team and approvers. *Approved.*
+6. **Build Capital Projects' first round,** three tables, and its second, four tables. *Approved.*
+7. **Add Change Order Cost.** *Approved.* This changes the approved design. It's more typing on every change order.
+8. **Treat an idea as a proposed project,** with no table of its own. *Approved.*
+9. **Need a reason and an approval to bid before the design is done.** *Approved.*
+10. **Leave out moving people from their homes,** and design it when an agency needs it. *Approved.* An agency that buys homes with federal money would need it from the start.
+11. **Add the 11 columns to other tables.** *Approved.*
+12. **Add the 28 new choices.** *Approved.*
 
 ## What hasn't been checked
 

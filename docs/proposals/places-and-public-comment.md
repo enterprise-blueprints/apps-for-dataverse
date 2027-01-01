@@ -238,7 +238,7 @@ The maintainer agreed to all 11 as recommended on December 30, 2026.
 
 ## What hasn't been checked
 
-- **The columns.** They come for review before anything is built. *Added December 31, 2026:* the [columns for Real Property and Capital Projects](real-property-and-capital-projects-columns.md) are written and wait for review.
+- **The columns.** They come for review before anything is built. *Added December 31, 2026:* the [columns for Real Property and Capital Projects](real-property-and-capital-projects-columns.md) are approved.
 - **Maps.** Zoning staff work on maps all day, and these modules only keep a parcel number and a point. An agency would need its mapping system alongside.
 - **Lease accounting.** Governments have to report leases in a set way in their financial statements. I haven't read those rules, and the finance system may do it.
 - **Moving people out.** Buying a home for a road means helping the family move, with its own federal rules. The design doesn't cover it.
