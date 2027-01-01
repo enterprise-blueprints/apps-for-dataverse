@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [System authorization](system-authorization.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. This page also checks something the System authorization design assumed: that an exception to a policy fits Core's Risk Acceptance. *Added December 31, 2026:* the [columns](policy-and-directives-columns.md) are written and wait for review.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. This page also checks something the System authorization design assumed: that an exception to a policy fits Core's Risk Acceptance. *Added December 31, 2026:* the [columns](policy-and-directives-columns.md) are approved.
 
 **A directive** is a written rule an agency sets for itself: a policy, an order, a manual or a procedure. The domain covers writing it, clearing it, issuing it, making sure people have read it, looking at it again on time, and ending it.
 
@@ -94,7 +94,7 @@ A policy matters to other modules when someone breaks it, relies on it or asks f
 | Investigations, five records in Personnel Security, and Service | A text box for the policy. Seven of the nine records also have a lookup to Legal Authority. | The lookup names the rule. The text box is for the section only. Investigation Finding and Investigation Issue gain the lookup. |
 | Core's Compliance Requirement | Looks up a Legal Authority | Nothing. A "shall" in a directive becomes a requirement here, if the agency wants to track it. |
 
-**Issuing is the handoff.** When a directive is issued, a flow writes or updates its Legal Authority. A new version also adds a Legal Amendment, with its date, what changed and the document. Other modules read those and never need to know this module is installed. [Performance](performance.md#performance-first-round-the-yearly-cycle) hands off its ratings the same way.
+**Issuing is the handoff.** When a directive is issued, a flow writes or updates its Legal Authority. A new version also adds a Legal Amendment, with its date, what changed and the document. *Changed December 31, 2026:* the first version adds one too. Other modules read those and never need to know this module is installed. [Performance](performance.md#performance-first-round-the-yearly-cycle) hands off its ratings the same way.
 
 **That answers "what did the rule say on the day?"** Someone looking into an allegation needs the version in force when it happened, not today's.
 
@@ -121,7 +121,7 @@ The module goes in `administrative/`.
 | Round | Record | What it holds |
 | --- | --- | --- |
 | 1 | Directive | One policy: its number, title, type, owner, who it applies to, the next review date, its status, and its entry in Core |
-| 1 | Directive Type | The agency's own kinds, such as order, policy or procedure: who signs, how many years between reviews, what happens when the date passes, which offices have to be asked, and whether silence counts as agreement |
+| 1 | Directive Type | The agency's own kinds, such as order, policy or procedure: who signs, how many years between reviews, what happens when the date passes, which offices have to be asked, and whether silence counts as agreement. *Changed December 31, 2026:* [two lists of offices](policy-and-directives-columns.md#directive-type) say that. |
 | 1 | Directive Version | One version, from draft to replaced: the document, what changed and why, whether the meaning changed, who signed, the dates it was in force, whether it's temporary, and a copy that's safe to publish |
 | 1 | Directive Review | One scheduled look: when it was due, who did it, and the answer: keep, edit, rewrite or cancel |
 | 2 | Directive Comment | One comment on a draft from staff, a union or anyone else, and how it was answered |

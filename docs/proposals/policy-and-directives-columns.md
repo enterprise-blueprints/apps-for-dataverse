@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Policy and directives design](policy-and-directives.md) · [Core's columns](core-columns.md) · [Strategic Planning columns](strategic-planning-columns.md) · [Staff without a license](staff-without-a-license.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 15 in the build order: both rounds of Policy and Directives. That's 7 tables and 121 columns, with 11 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 15 in the build order: both rounds of Policy and Directives. That's 7 tables and 121 columns, with 11 new choices.
 
 ## In short
 
@@ -295,17 +295,17 @@ The domain isn't in the library yet. Its outline gains four things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the first round,** four tables, with these columns. *Waiting for review.*
-2. **Build the second round,** three tables, after the emailed question test passes. *Waiting for review.*
-3. **Use two lists of offices:** those that must answer, and those whose silence counts as agreement. *Waiting for review.* This changes the approved design.
-4. **Add Must Answer and No Answer, Taken As Agreed to Review Request.** *Waiting for review.* This changes approved Core columns.
-5. **Add a Legal Amendment for every version,** the first one included. *Waiting for review.*
-6. **Get each group's members from Microsoft Entra.** *Waiting for review.* The other choice is to need the Workforce foundation, which knows each person's position.
-7. **Keep limited directives out of Core,** except for the number and title. *Waiting for review.*
-8. **Make a small edit a new version,** and don't ask people to confirm it again. *Waiting for review.*
-9. **Add the 11 new choices.** *Waiting for review.*
+1. **Build the first round,** four tables, with these columns. *Approved.*
+2. **Build the second round,** three tables, after the emailed question test passes. *Approved.*
+3. **Use two lists of offices:** those that must answer, and those whose silence counts as agreement. *Approved.* This changes the approved design.
+4. **Add Must Answer and No Answer, Taken As Agreed to Review Request.** *Approved.* This changes approved Core columns.
+5. **Add a Legal Amendment for every version,** the first one included. *Approved.*
+6. **Get each group's members from Microsoft Entra.** *Approved.* The other choice is to need the Workforce foundation, which knows each person's position.
+7. **Keep limited directives out of Core,** except for the number and title. *Approved.*
+8. **Make a small edit a new version,** and don't ask people to confirm it again. *Approved.*
+9. **Add the 11 new choices.** *Approved.*
 
 ## What hasn't been checked
 

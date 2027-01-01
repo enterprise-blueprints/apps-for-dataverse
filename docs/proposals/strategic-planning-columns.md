@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Strategic planning design](strategic-planning.md) · [Core's columns](core-columns.md) · [Internal Controls columns](internal-controls-columns.md) · [Staff without a license](staff-without-a-license.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 14 in the build order: all three rounds of Strategic Planning. That's 10 tables and 182 columns, with 19 new choices. The goals themselves are Core's [Strategic Goal](core-columns.md#strategic-goal), which is already approved.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 14 in the build order: all three rounds of Strategic Planning. That's 10 tables and 182 columns, with 19 new choices. The goals themselves are Core's [Strategic Goal](core-columns.md#strategic-goal), which is already approved.
 
 ## In short
 
@@ -371,17 +371,17 @@ The domain isn't in the library yet. Its outline gains four things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the first round,** six tables, with these columns. *Waiting for review.*
-2. **Build the second round,** two tables. *Waiting for review.*
-3. **Build the third round,** two tables. *Waiting for review.*
-4. **Let all staff see results that aren't approved yet,** clearly marked. *Waiting for review.* This changes the approved design. The other choice is to let only the planning office, the reporter and the approver read the table, and have everyone else see numbers in published reports.
-5. **Let a measure count toward several goals,** with one main goal. *Waiting for review.*
-6. **Make the rows for results and updates ahead of time,** so a missing one shows as late. *Waiting for review.* It means rows with nothing in them.
-7. **Rename Report Figure to Performance Report Figure.** *Waiting for review.*
-8. **Add the 4 columns to Core's tables.** *Waiting for review.* This changes approved Core columns.
-9. **Add the 19 new choices.** *Waiting for review.*
+1. **Build the first round,** six tables, with these columns. *Approved.*
+2. **Build the second round,** two tables. *Approved.*
+3. **Build the third round,** two tables. *Approved.*
+4. **Let all staff see results that aren't approved yet,** clearly marked. *Approved.* This changes the approved design. The other choice is to let only the planning office, the reporter and the approver read the table, and have everyone else see numbers in published reports.
+5. **Let a measure count toward several goals,** with one main goal. *Approved.*
+6. **Make the rows for results and updates ahead of time,** so a missing one shows as late. *Approved.* It means rows with nothing in them.
+7. **Rename Report Figure to Performance Report Figure.** *Approved.*
+8. **Add the 4 columns to Core's tables.** *Approved.* This changes approved Core columns.
+9. **Add the 19 new choices.** *Approved.*
 
 ## What hasn't been checked
 

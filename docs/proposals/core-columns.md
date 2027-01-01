@@ -134,6 +134,8 @@ Step 5. Your own rows. Has Source Module.
 | Answered Date | Date | |
 | Answer Expiration Date | Date | |
 
+*Added December 31, 2026,* with [Policy and Directives](policy-and-directives-columns.md#links-and-columns-these-add): Must Answer, and the answer No Answer, Taken As Agreed.
+
 ### Public Body
 
 Step 6. Everyone reads it.
@@ -430,6 +432,8 @@ Step 7. Everyone reads it.
 | Continues From Goal | Lookup | |
 | Is Public | Yes or no | |
 
+*Added December 31, 2026,* with [Strategic Planning](strategic-planning-columns.md#links-and-columns-these-add): How We'll Get There.
+
 ### Initiative Estimate
 
 Step 10. Your own rows. **It's locked once saved.**
@@ -457,6 +461,7 @@ Step 10. Your own rows. **It's locked once saved.**
 | Credential Assignment | Education Hours Earned | Nothing |
 | Program | A link to many Strategic Goals. Funding Source as a lookup. | Strategic Goals and Funding Source, the texts, and Annual Budget |
 | Organization Initiative | A link to many Strategic Goals | Nothing |
+| Action Item | Is Public. *Added December 31, 2026,* with [Strategic Planning](strategic-planning-columns.md#links-and-columns-these-add). | Nothing |
 | Risk Item | Risk Response (new choice: Accept, Reduce, Share, Avoid), Next Review Date, Strategic Goal, and Risk Marks (new choice, several allowed: Fraud, Improper Payments, Information Security, Change) | Analysis, and Identified By User |
 | Privacy Consent | Recipient Person and Account, Information Covered, Requesting Program | Nothing |
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Performance](performance.md) · [Internal controls](internal-controls.md) · [Financial](financial.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. Core has organization initiatives, which are closer to projects. This page also answers a question that the Performance and Internal controls designs left open: what a goal is. *Added December 31, 2026:* the [columns](strategic-planning-columns.md) are written and wait for review.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library, and no module covers it. Core has organization initiatives, which are closer to projects. This page also answers a question that the Performance and Internal controls designs left open: what a goal is. *Added December 31, 2026:* the [columns](strategic-planning-columns.md) are approved.
 
 **Strategic planning** is how an agency says what it wants to achieve, picks numbers that show whether it's getting there, and reports the results. It's about the agency. Rating an employee's work is [Performance](performance.md).
 
@@ -144,7 +144,7 @@ The module goes in `administrative/`, next to Executive Coordination.
 | 2 | Goal Review | Leadership's judgment of one goal on a date: how likely it is, what's in the way, and what was decided |
 | 2 | Measure Check | One test of a reported number: the recalculated value, the difference, whether the definition was followed, and the verdict |
 | 3 | Performance Report | One published report: the period, who approved it, and the document |
-| 3 | Report Figure | One number exactly as it was published |
+| 3 | Report Figure | One number exactly as it was published. *Renamed December 31, 2026,* to Performance Report Figure. |
 
 **Reused, not rebuilt:**
 
@@ -158,7 +158,7 @@ The module goes in `administrative/`, next to Executive Coordination.
 
 **A leader's update and leadership's review are two records.** The person running the work and the people judging it can disagree, and the review is where that shows.
 
-**Who sees it:** everyone in the agency sees goals, targets and approved results. A result waiting for approval is seen by the person who entered it, the approver and the planning office. Reviews are for leaders until someone decides to publish them.
+**Who sees it:** everyone in the agency sees goals, targets and approved results. A result waiting for approval is seen by the person who entered it, the approver and the planning office. *Changed December 31, 2026:* [all staff can see it](strategic-planning-columns.md#where-this-differs-from-the-design), marked as not approved. Reviews are for leaders until someone decides to publish them.
 
 ## Rules to build in
 
