@@ -208,7 +208,7 @@ The maintainer agreed to all 11 as recommended on December 30, 2026.
 
 ## What hasn't been checked
 
-- **The columns.** They come for review before anything is built.
+- **The columns.** They come for review before anything is built. *Added December 31, 2026:* the [columns for Time and Attendance, and Travel and Expenses](time-and-travel-columns.md) are written and wait for review.
 - **Stopping people from approving their own time.** The person is a contact and the approver is a user. I haven't checked how reliably an app can tell they're the same person.
 - **Yolo County's detailed rules.** Its labor cost rules are in an attachment I didn't read.
 - **Placer County, California's 2026 audit** of travel advances. Its site refused my request.
