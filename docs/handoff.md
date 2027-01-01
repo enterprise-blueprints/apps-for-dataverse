@@ -24,10 +24,8 @@ Each of these needs its own go-ahead: building, publishing library changes, push
 
 ## When building starts
 
-**Step 1 adds to Core and the Workforce foundation.** The [columns](proposals/public-records-columns.md#step-1-core) are approved:
+**Step 1 started on January 1, 2027.** Core's part is [built](proposals/public-records-columns.md#step-1-core): Holiday, Decision Appeal, and the link from a user to their own contact. These parts are left:
 
-- Link each user to their own contact. An app needs it to know who a supervisor's employees are, or to stop people from approving their own request.
-- Add Holiday and Decision Appeal to Core.
 - Move [Misconduct's other four disciplinary tables](proposals/performance.md#adverse-action-moved-from-misconduct) to the Workforce foundation. Its appeal table goes to Core instead. Do this before either solution's first release, because moving a table later means moving data too.
 - Fix [temporary assignments](backlog.md#open-items), which a personnel action always starts as permanent.
 

@@ -69,6 +69,30 @@ def rename_table(dv, table_name, display, plural):
     print(f"renamed: {table_name} to {display}")
 
 
+def number_the_name(dv, table_name, pattern, display):
+    """Make the table's name column number itself, such as AP-{SEQNUM:5}, and label it for what it is, such as Appeal Number.
+    Rows that are there keep the names they have, and a value that's sent is kept."""
+    path = f"EntityDefinitions(LogicalName='{table_name.lower()}')/Attributes(LogicalName='appbase_name')"
+    kind = "Microsoft.Dynamics.CRM.StringAttributeMetadata"
+    md = {k: v for k, v in dv.get(f"{path}/{kind}").items() if not k.startswith("@odata")}
+    if md.get("AutoNumberFormat") == pattern and md["DisplayName"]["UserLocalizedLabel"]["Label"] == display:
+        print(f"  already numbers itself: {table_name}")
+        return
+    md.update({"@odata.type": kind, "AutoNumberFormat": pattern, "DisplayName": label(display), "RequiredLevel": required_level(False)})
+    dv.call("PUT", path, md, {"MSCRM.MergeLabels": "true"})
+    print(f"  numbers itself: {table_name}, {display} {pattern}")
+
+
+def rule_fills_the_name(dv, table_name):
+    """Make the table's name column optional, because a rule in rules.py fills it in."""
+    path = f"EntityDefinitions(LogicalName='{table_name.lower()}')/Attributes(LogicalName='appbase_name')"
+    kind = "Microsoft.Dynamics.CRM.StringAttributeMetadata"
+    md = {k: v for k, v in dv.get(f"{path}/{kind}").items() if not k.startswith("@odata")}
+    md.update({"@odata.type": kind, "RequiredLevel": required_level(False)})
+    dv.call("PUT", path, md, {"MSCRM.MergeLabels": "true"})
+    print(f"  a rule names it: {table_name}")
+
+
 # Columns: build a body with one of these, then pass it to column()
 
 def text(schema_name, display, max_length=200, required=False, fmt="Text"):
@@ -177,9 +201,10 @@ def secure_column(dv, table_name, column_name):
     print(f"  secured: {table_name.lower()}.{column_name.lower()}")
 
 
-def security_profile(dv, name, description, columns):
+def security_profile(dv, name, description, columns, locked=()):
     """A field security profile in the solution that lets its members read, set and change the secured columns, given as
-    (table, column) pairs. An administrator adds the users or teams. System administrators read every secured column."""
+    (table, column) pairs. They can read the locked ones and not change them. A locked column that numbers itself has to
+    be one they can create, or they can't add rows at all. An administrator adds the users or teams. System administrators read every secured column."""
     found = dv.get(f"fieldsecurityprofiles?$select=fieldsecurityprofileid&$filter=name eq '{name}'")["value"]
     if not found:
         dv.post("fieldsecurityprofiles", {"name": name, "description": description})
@@ -188,13 +213,13 @@ def security_profile(dv, name, description, columns):
     pid = found[0]["fieldsecurityprofileid"]
     have = {(p["entityname"], p["attributelogicalname"]) for p in dv.get(
         f"fieldpermissions?$select=entityname,attributelogicalname&$filter=_fieldsecurityprofileid_value eq {pid}")["value"]}
-    for table_name, column_name in columns:
+    for table_name, column_name in [*columns, *locked]:
         pair = (table_name.lower(), column_name.lower())
         if pair not in have:
             for wait in (10, 20, 30, 0):  # a column that was just secured is refused as "NOT secured" for a while
                 try:
                     dv.post("fieldpermissions", {"entityname": pair[0], "attributelogicalname": pair[1], "canread": 4, "cancreate": 4,
-                                                 "canupdate": 4, "fieldsecurityprofileid@odata.bind": f"/fieldsecurityprofiles({pid})"})
+                                                 "canupdate": 0 if (table_name, column_name) in locked else 4, "fieldsecurityprofileid@odata.bind": f"/fieldsecurityprofiles({pid})"})
                     break
                 except urllib.error.HTTPError as e:
                     message = error_text(e)
@@ -238,7 +263,7 @@ def lookup(dv, table_name, schema_name, display, target, required=False, parenta
         if secure:
             secure_column(dv, table_name, schema_name)
         return
-    name = f"{tl}_{schema_name.replace('appbase_', '')}"
+    name = f"{tl if tl.startswith('appbase_') else 'appbase_' + tl}_{schema_name.replace('appbase_', '')}"  # a relationship on Microsoft's own table needs our prefix
     dv.post("RelationshipDefinitions", {
         "@odata.type": "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata", "SchemaName": name,
         "ReferencedEntity": target, "ReferencingEntity": tl,
@@ -343,18 +368,22 @@ def access_team_template(dv, table_name, name, rights, description):
     return dv.get(f"teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq '{name}'")["value"][0]["teamtemplateid"]
 
 
-def cascade_sharing(dv, relationship):
+def cascade_sharing(dv, relationship, owner=False):
     """Give the people who can reach a parent record, including through its access team, the related records too.
     Share and Unshare cascade to the related records that exist when the parent is shared. Reparent cascades to a
     record when it's linked to the parent later, so records added to a shared case are shared too. Assigning and
     deleting the parent still leave them alone. Dataverse records the result as inherited access, which the Share
-    dialog doesn't list."""
+    dialog doesn't list.
+
+    owner=True also passes the last owner's related records on when the parent gets a new owner. Other people keep theirs."""
     md = dv.get(f"RelationshipDefinitions(SchemaName='{relationship}')/Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata")
     cc = md["CascadeConfiguration"]
-    if cc["Share"] == cc["Unshare"] == cc["Reparent"] == "Cascade":
+    assign = "UserOwned" if owner else cc["Assign"]
+    if cc["Share"] == cc["Unshare"] == cc["Reparent"] == "Cascade" and cc["Assign"] == assign:
         print(f"  already cascades sharing: {relationship}")
         return
     cc["Share"] = cc["Unshare"] = cc["Reparent"] = "Cascade"
+    cc["Assign"] = assign
     md = {k: v for k, v in md.items() if not k.startswith("@odata")}
     md["@odata.type"] = "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata"
     dv.call("PUT", f"RelationshipDefinitions({md['MetadataId']})", md)
@@ -419,16 +448,20 @@ def remove_shells(dv):
     then sync again.
 
     It keeps a table that holds one of the solution's own columns, such as a module's lookup on Core's Document.
-    That lookup ships only while its table is in the solution.
+    That lookup ships only while its table is in the solution. It keeps a table whose views or forms are in the
+    solution too, such as Account in Core.
     """
     sol = dv.get(f"solutions?$select=solutionid&$filter=uniquename eq '{dv.solution}'")["value"][0]["solutionid"]
     shells = dv.all(f"solutioncomponents?$select=objectid&$filter=_solutionid_value eq {sol} "
                     f"and componenttype eq 1 and rootcomponentbehavior eq 1")
-    columns = {c["objectid"] for c in dv.all(f"solutioncomponents?$select=objectid&$filter=_solutionid_value eq {sol} and componenttype eq 2")}
+    parts = {c["objectid"] for c in dv.all(f"solutioncomponents?$select=objectid&$filter=_solutionid_value eq {sol} "
+                                           f"and (componenttype eq 2 or componenttype eq 26 or componenttype eq 60)")}
     for shell in shells:
         name = dv.get(f"EntityDefinitions({shell['objectid']})?$select=LogicalName")["LogicalName"]
         own = [a["LogicalName"] for a in dv.get(f"EntityDefinitions({shell['objectid']})/Attributes?$select=LogicalName,MetadataId")["value"]
-               if a["MetadataId"] in columns]
+               if a["MetadataId"] in parts]
+        own += [v["name"] for v in dv.get(f"savedqueries?$select=savedqueryid,name&$filter=returnedtypecode eq '{name}'")["value"] if v["savedqueryid"] in parts]
+        own += [v["name"] for v in dv.get(f"systemforms?$select=formid,name&$filter=objecttypecode eq '{name}'")["value"] if v["formid"] in parts]
         if own:
             print(f"kept {name}, which holds {', '.join(own)}")
             continue

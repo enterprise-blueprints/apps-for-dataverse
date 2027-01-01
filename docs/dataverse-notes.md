@@ -11,7 +11,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **Binding a global choice by name fails** with "Guid should contain 32 digits". Bind it by its MetadataId, which `schema.choice()` does.
 - **A table's name in a web address is its logical name plus an "s",** unless something else was set when it was created. `appbase_recordssearch` became `appbase_recordssearchs`, not "searches". A flow saved with the wrong name gives no error until it runs. Look the name up with `EntityDefinitions(LogicalName='...')?$select=EntitySetName`.
 - **`RemoveSolutionComponent` needs the table's MetadataId,** not the solution component's ID. `schema.remove_shells()` handles this.
-- **Removing a table from a solution takes the solution's own columns on it out too.** The columns stay in the environment, but the next sync drops them from the source. `schema.remove_shells()` keeps a table that holds one of the solution's own lookups, and `schema.add_lookup_to_solution()` puts one back.
+- **Removing a table from a solution takes the solution's own columns on it out too.** The columns stay in the environment, but the next sync drops them from the source. `schema.remove_shells()` keeps a table that holds one of the solution's own lookups, forms or views, and `schema.add_lookup_to_solution()` puts one back.
 - **Metadata calls time out now and then.** `dv.py` retries them. A retried call sometimes went through the first time, so make scripts safe to rerun. The `schema.py` helpers check before they create.
 - **A script that runs longer than an hour outlives its token,** and Dataverse answers 401. `dv.py` gets a new token after 45 minutes, and once more on a 401.
 - **A new choice value doesn't show in reads until it's published.** `GlobalOptionSetDefinitions` returns the published values, so a script that adds values with `schema.add_option()` and then orders them with `schema.order_options()` has to order them from the values it added, not from a fresh read.
@@ -38,6 +38,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **New choice values continue the module's series,** 147130xxx. Values only need to be unique within one choice, but continuing the series avoids confusion. Check `src/OptionSets` for the highest value in use.
 - **A table's name column can number itself.** Read the column's `StringAttributeMetadata`, set `AutoNumberFormat`, and PUT it back. `number_the_name()` in `name_test.py` does it. Rows keep the names they had, a value that's sent is kept, and the label can change in the same call, though Microsoft's page for makers says it can't.
 - **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.
+- **A lookup on one of Microsoft's tables needs a prefix in its relationship's name.** `systemuser_Person` failed with "must start with a valid customization prefix". `schema.lookup()` names it `appbase_systemuser_Person`.
 
 ## Dates
 

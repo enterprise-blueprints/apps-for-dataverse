@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_daycounttype" localizedName="Day Count Type" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.5.0.4</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Day Count Type" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130233" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Calendar Days" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130234" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Working Days" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

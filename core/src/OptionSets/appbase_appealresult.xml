@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_appealresult" localizedName="Appeal Result" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.5.0.4</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Appeal Result" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130248" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Pending" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130249" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Sustained" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130250" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Partly Reversed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130251" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Mitigated" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130252" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Reversed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130253" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Sent Back" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130254" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Settled" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130255" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Dismissed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130256" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Withdrawn" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

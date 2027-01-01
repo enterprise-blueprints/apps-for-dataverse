@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{427d1f01-d456-4d05-adb8-8084c9bb099b}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
+        <row name="result" id="appbase_holidayid">
+          <cell name="appbase_name" width="250" />
+          <cell name="appbase_holidaydate" width="150" />
+          <cell name="appbase_holidaycalendar" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="appbase_holiday">
+          <attribute name="appbase_holidayid" />
+          <attribute name="appbase_name" />
+          <order attribute="appbase_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="appbase_holidaydate" />
+          <attribute name="appbase_holidaycalendar" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.5.0.4</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Holidays" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -9,7 +9,7 @@
     python .scripts/dataverse/name_test.py cleanup    delete the records the tests made
 
 docs/proposals/name-columns-test.md has the results. It runs in the environment that access_test.py made, with the same two
-people, and uses the rules in legal_test.py, so run both of their setups first. The test groups can run at the same time.
+people, and reads records the way legal_test.py does, so run both of their setups first. The test groups can run at the same time.
 """
 import re
 import sys
@@ -21,6 +21,7 @@ import legal_test as l
 import schema as s
 from access_test import say, tried
 from legal_test import expect, new, read
+from rules import copy, join, related, rule
 
 LEGAL = l.ROLE
 t.SOLUTION, t.T = "appbase_nametest", "appbase_nt"
@@ -28,53 +29,21 @@ t.TABLES = {"request": "Request", "item": "Item", "step": "Step", "visit": "Visi
 ROLE = "Name Test - Staff"
 name = lambda k: "appbase_Nt" + k.title()
 SHOWN = "@OData.Community.Display.V1.FormattedValue"
-TEXT = '<InArgument x:TypeArguments="s:Type"{}><mxswa:ReferenceLiteral x:TypeArguments="s:Type" Value="x:String" /></InArgument>'
-
-
-def related(column, table):
-    return f"related_appbase_{column}#{table}"
-
-
-def join(table, *parts):
-    """Set the record's name to some parts in a row. A part is some text, (column,) on the record, or (lookup, its table, column)."""
-    temp, variables, steps, held = "CreatedEntities(&quot;primaryEntity#Temp&quot;)", ["UpdateStep3_1"], [], []
-
-    def evaluate(operator, parameters, result):
-        return l.activity("EvaluateExpression", f'<InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">{operator}</InArgument>'
-                          f'<InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() {{ {parameters} }}]</InArgument>{TEXT.format(" x:Key=" + chr(34) + "TargetType" + chr(34))}'
-                          f'<OutArgument x:TypeArguments="x:Object" x:Key="Result">[{result}]</OutArgument>')
-
-    for p in parts:
-        v = f"UpdateStep3_{len(variables) + 1}"
-        variables.append(v)
-        held.append(v)
-        if isinstance(p, str):
-            steps.append(evaluate("CreateCrmType", f"Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, &quot;{p}&quot;, &quot;String&quot;", v))
-        else:
-            entity, owner, column = ("primaryEntity", table, p[0]) if len(p) == 1 else (related(p[0], p[1]), p[1], p[2])
-            steps.append(f'<mxswa:GetEntityProperty Attribute="{column}" Entity="[InputEntities(&quot;{entity}&quot;)]" EntityName="{owner}" Value="[{v}]">'
-                         f"<mxswa:GetEntityProperty.TargetType>{TEXT.format('')}</mxswa:GetEntityProperty.TargetType></mxswa:GetEntityProperty>")
-    steps.append(evaluate("Add", ", ".join(held), variables[0]))
-    return ('<Sequence DisplayName="UpdateStep3"><Sequence.Variables>' + "".join(f'<Variable x:TypeArguments="x:Object" Name="{v}" />' for v in variables) + "</Sequence.Variables>"
-            f'<Assign x:TypeArguments="mxs:Entity" To="[{temp}]" Value="[New Microsoft.Xrm.Sdk.Entity(&quot;{table}&quot;)]" /><Assign x:TypeArguments="s:Guid" To="[{temp}.Id]" Value="[InputEntities(&quot;primaryEntity&quot;).Id]" />'
-            + "".join(steps) + f'<mxswa:SetEntityProperty Attribute="appbase_name" Entity="[{temp}]" EntityName="{table}" Value="[{variables[0]}]"><mxswa:SetEntityProperty.TargetType>{TEXT.format("")}</mxswa:SetEntityProperty.TargetType></mxswa:SetEntityProperty>'
-            f'<mxswa:UpdateEntity DisplayName="UpdateStep3" Entity="[{temp}]" EntityName="{table}" /></Sequence>')
 
 
 def rules(w=None):
     w = w or t.load()[0]
     item, step, visit, case, party = ("appbase_nt" + k for k in ("item", "step", "visit", "case", "party"))
     always = lambda table: [("NotNull", "createdon", table)]
-    l.rule(w, "Name Test - Name an item", item, "appbase_request,appbase_linenumber", always(item), join(item, ("request", "appbase_ntrequest", "appbase_name"), " line ", ("appbase_linenumber",)))
-    l.rule(w, "Name Test - Name a step", step, "appbase_item,appbase_discipline", always(step), join(step, ("item", item, "appbase_name"), ", ", ("appbase_discipline",)))
-    l.rule(w, "Name Test - Name a visit", visit, "appbase_kind,appbase_visitdate", always(visit), join(visit, ("appbase_kind",), ", ", ("appbase_visitdate",)))
-    l.RELATED = related("case", case)
+    rule(w.a, "Name Test - Name an item", item, "appbase_request,appbase_linenumber", always(item), join(item, ("request", "appbase_ntrequest", "appbase_name"), " line ", ("appbase_linenumber",)))
+    rule(w.a, "Name Test - Name a step", step, "appbase_item,appbase_discipline", always(step), join(step, ("item", item, "appbase_name"), ", ", ("appbase_discipline",)))
+    rule(w.a, "Name Test - Name a visit", visit, "appbase_kind,appbase_visitdate", always(visit), join(visit, ("appbase_kind",), ", ", ("appbase_visitdate",)))
     watch = "appbase_name,appbase_caption,appbase_limiteddate"
-    l.rule(w, "Name Test - Show the case number", case, watch, [("NotNull", "appbase_limiteddate", case), ("NotEqual", "appbase_name", case, "appbase_casenumber")], l.copy(case, "appbase_casenumber", "appbase_name"))
-    l.rule(w, "Name Test - Show the case caption", case, watch, [("Null", "appbase_limiteddate", case), ("NotEqual", "appbase_name", case, "appbase_caption")], l.copy(case, "appbase_caption", "appbase_name"))
+    rule(w.a, "Name Test - Show the case number", case, watch, [("NotNull", "appbase_limiteddate", case), ("NotEqual", "appbase_name", case, "appbase_casenumber")], copy(case, "appbase_casenumber", "appbase_name"))
+    rule(w.a, "Name Test - Show the case caption", case, watch, [("Null", "appbase_limiteddate", case), ("NotEqual", "appbase_name", case, "appbase_caption")], copy(case, "appbase_caption", "appbase_name"))
     watch = "appbase_case,appbase_person,appbase_role"
-    l.rule(w, "Name Test - Show the party name", party, watch, [("NotNull", "createdon", party), ("Null", "appbase_limiteddate", case)], join(party, ("person", "contact", "fullname"), ", ", ("appbase_role",)))
-    l.rule(w, "Name Test - Show the party number", party, watch, [("NotNull", "createdon", party), ("NotNull", "appbase_limiteddate", case)], join(party, ("appbase_role",), " ", ("appbase_partynumber",)))
+    rule(w.a, "Name Test - Show the party name", party, watch, [("NotNull", "createdon", party), ("Null", "appbase_limiteddate", case)], join(party, ("person", "contact", "fullname"), ", ", ("appbase_role",)), other=related("case", case))
+    rule(w.a, "Name Test - Show the party number", party, watch, [("NotNull", "createdon", party), ("NotNull", "appbase_limiteddate", case)], join(party, ("appbase_role",), " ", ("appbase_partynumber",)), other=related("case", case))
     for r in w.a.all("workflows?$select=workflowid&$filter=startswith(name,'Name Test -') and type eq 1"):  # a rule isn't in a solution until it's added
         s.add_to_solution(w.a, r["workflowid"], 29)
 

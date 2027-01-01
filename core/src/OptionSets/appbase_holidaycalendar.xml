@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="appbase_holidaycalendar" localizedName="Holiday Calendar" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.5.0.4</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Holiday Calendar" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="" languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="147130230" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Federal" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130231" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="State" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="147130232" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Local" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

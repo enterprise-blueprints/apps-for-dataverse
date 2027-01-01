@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{019af4bc-3d53-474c-a91b-17b7d0e463a9}</formid>
+    <IntroducedVersion>1.5.0.4</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="general" id="{51B97E11-2884-4859-91CD-F9E5C344845C}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="holiday" id="{6F0DEEC0-FF36-4B49-88FE-378071479A2A}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Holiday" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1AABEDD0-F168-4E77-9DC3-00342A4910C0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                      </cell>
+                      <cell id="{4C40E362-7D1C-4CCD-83F9-F540F35A4578}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Holiday Date" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_holidaydate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="appbase_holidaydate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{D5FD2695-D5E3-44AC-9061-3D9EFAAAA3FE}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Holiday Calendar" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_holidaycalendar" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_holidaycalendar" disabled="false" />
+                      </cell>
+                      <cell id="{97EA6FB9-965E-4AC8-8ABA-5CBF507EE7CE}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{523EA0CB-CBC5-406A-B27D-A243AD3B8D96}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{63812A9B-A8FF-40A0-83DC-272601054C3B}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{63812A9B-A8FF-40A0-83DC-272601054C3B}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{63812A9B-A8FF-40A0-83DC-272601054C3B}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{83C8B6D4-1E0B-4217-B803-883F374E5488}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{46A3A294-1AD7-4936-BF18-19293A22DA8C}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{46A3A294-1AD7-4936-BF18-19293A22DA8C}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{46A3A294-1AD7-4936-BF18-19293A22DA8C}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

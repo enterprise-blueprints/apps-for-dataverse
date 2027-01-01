@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{267c5c08-1b06-f211-b017-000d3a36fcb6}</formid>
+    <IntroducedVersion>1.5.0.5</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="general" id="{6E74C272-F558-478D-B10A-002DE0565D91}" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="user_contact" id="{1EADD082-8387-4DDB-BD3D-9A5D2CC5ECAC}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Account and contact" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{312F387F-DB6D-49C7-A602-38510CD98281}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Full Name" languagecode="1033" />
+                        </labels>
+                        <control id="fullname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="fullname" disabled="false" />
+                      </cell>
+                      <cell id="{8D370FED-C06D-4EDB-A370-64CCD251FF9F}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Person" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_person" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_person" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{DAA91645-AFD9-445E-AC44-D186D25467C6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Primary Email" languagecode="1033" />
+                        </labels>
+                        <control id="internalemailaddress" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="internalemailaddress" disabled="false" />
+                      </cell>
+                      <cell id="{1658DA99-5932-4006-AA26-23E9ADD0C977}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Business Unit" languagecode="1033" />
+                        </labels>
+                        <control id="businessunitid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="businessunitid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8C334BD5-D778-404F-B810-84B46D8BA9D1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Title" languagecode="1033" />
+                        </labels>
+                        <control id="title" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="title" disabled="false" />
+                      </cell>
+                      <cell id="{69BDDBF9-2327-4047-9CDA-A51EE7D44E44}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{6B55F9A0-472E-4BE1-97CD-098A64BBCEA1}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{090D2FD7-3AE1-468A-9169-D5FF5E0F6028}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{090D2FD7-3AE1-468A-9169-D5FF5E0F6028}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{090D2FD7-3AE1-468A-9169-D5FF5E0F6028}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{709F8655-2581-4DFC-8AD9-841C29BCB90B}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{93C6A3AE-CEC1-4DD3-9483-0C23D16A9461}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{93C6A3AE-CEC1-4DD3-9483-0C23D16A9461}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{93C6A3AE-CEC1-4DD3-9483-0C23D16A9461}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="User Contact" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Links an account to the person's contact." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

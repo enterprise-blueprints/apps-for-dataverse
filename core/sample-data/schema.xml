@@ -151,6 +151,21 @@
     </fields>
     <relationships />
   </entity>
+  <entity name="appbase_holiday" displayname="Holiday" etc="10653" primaryidfield="appbase_holidayid" primarynamefield="appbase_name" disableplugins="false">
+    <fields>
+      <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Holiday" name="appbase_holidayid" type="guid" primaryKey="true" />
+      <field displayname="Holiday Calendar" name="appbase_holidaycalendar" type="optionsetvalue" customfield="true" />
+      <field displayname="Holiday Date" name="appbase_holidaydate" type="datetime" customfield="true" />
+      <field displayname="Modified By" name="modifiedby" type="entityreference" lookupType="systemuser" />
+      <field displayname="Modified On" name="modifiedon" type="datetime" />
+      <field displayname="Name" name="appbase_name" type="string" customfield="true" />
+      <field displayname="Status" name="statecode" type="state" />
+      <field displayname="Status Reason" name="statuscode" type="status" />
+    </fields>
+    <relationships />
+  </entity>
   <entity name="appbase_language" displayname="Language" etc="10952" primaryidfield="appbase_languageid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />

@@ -46,6 +46,10 @@
   <EntityRelationship Name="appbase_credentialtype_IssuingAuthority" />
   <EntityRelationship Name="appbase_credentialtype_ParentCredentialType" />
   <EntityRelationship Name="appbase_credentialtype_RelatedCompetency" />
+  <EntityRelationship Name="appbase_decisionappeal_AppellantAccount" />
+  <EntityRelationship Name="appbase_decisionappeal_AppellantPerson" />
+  <EntityRelationship Name="appbase_decisionappeal_ForumAccount" />
+  <EntityRelationship Name="appbase_decisionappeal_RepresentativePerson" />
   <EntityRelationship Name="appbase_discussionitem_ParentDiscussionItem_appbase_discussionitem" />
   <EntityRelationship Name="appbase_discussionitem_RaisedBy" />
   <EntityRelationship Name="appbase_discussionitem_RelatedDecision" />
@@ -106,6 +110,7 @@
   <EntityRelationship Name="appbase_riskitem_OwningOrganizationUnit" />
   <EntityRelationship Name="appbase_riskitem_ParentRiskItem_appbase_riskitem" />
   <EntityRelationship Name="appbase_stateorprovince_Country_appbase_country" />
+  <EntityRelationship Name="appbase_systemuser_Person" />
   <EntityRelationship Name="business_unit_appbase_afteractionreport" />
   <EntityRelationship Name="business_unit_appbase_agreement" />
   <EntityRelationship Name="business_unit_appbase_analysis" />
@@ -119,6 +124,7 @@
   <EntityRelationship Name="business_unit_appbase_country" />
   <EntityRelationship Name="business_unit_appbase_credentialassignment" />
   <EntityRelationship Name="business_unit_appbase_credentialtype" />
+  <EntityRelationship Name="business_unit_appbase_decisionappeal" />
   <EntityRelationship Name="business_unit_appbase_discussionitem" />
   <EntityRelationship Name="business_unit_appbase_document" />
   <EntityRelationship Name="business_unit_appbase_fiscalperiod" />
@@ -174,6 +180,8 @@
   <EntityRelationship Name="lk_appbase_credentialassignment_modifiedby" />
   <EntityRelationship Name="lk_appbase_credentialtype_createdby" />
   <EntityRelationship Name="lk_appbase_credentialtype_modifiedby" />
+  <EntityRelationship Name="lk_appbase_decisionappeal_createdby" />
+  <EntityRelationship Name="lk_appbase_decisionappeal_modifiedby" />
   <EntityRelationship Name="lk_appbase_discussionitem_createdby" />
   <EntityRelationship Name="lk_appbase_discussionitem_modifiedby" />
   <EntityRelationship Name="lk_appbase_document_createdby" />
@@ -184,6 +192,8 @@
   <EntityRelationship Name="lk_appbase_formaldecision_modifiedby" />
   <EntityRelationship Name="lk_appbase_graderank_createdby" />
   <EntityRelationship Name="lk_appbase_graderank_modifiedby" />
+  <EntityRelationship Name="lk_appbase_holiday_createdby" />
+  <EntityRelationship Name="lk_appbase_holiday_modifiedby" />
   <EntityRelationship Name="lk_appbase_impact_createdby" />
   <EntityRelationship Name="lk_appbase_impact_modifiedby" />
   <EntityRelationship Name="lk_appbase_jobseries_createdby" />
@@ -230,6 +240,7 @@
   <EntityRelationship Name="mspp_redirect_appbase_ActionItems" />
   <EntityRelationship Name="mspp_shortcut_appbase_ActionItems" />
   <EntityRelationship Name="mspp_website_appbase_ActionItems" />
+  <EntityRelationship Name="organization_appbase_holiday" />
   <EntityRelationship Name="organization_appbase_language" />
   <EntityRelationship Name="owner_appbase_afteractionreport" />
   <EntityRelationship Name="owner_appbase_agreement" />
@@ -244,6 +255,7 @@
   <EntityRelationship Name="owner_appbase_country" />
   <EntityRelationship Name="owner_appbase_credentialassignment" />
   <EntityRelationship Name="owner_appbase_credentialtype" />
+  <EntityRelationship Name="owner_appbase_decisionappeal" />
   <EntityRelationship Name="owner_appbase_discussionitem" />
   <EntityRelationship Name="owner_appbase_document" />
   <EntityRelationship Name="owner_appbase_fiscalperiod" />
@@ -281,6 +293,7 @@
   <EntityRelationship Name="team_appbase_country" />
   <EntityRelationship Name="team_appbase_credentialassignment" />
   <EntityRelationship Name="team_appbase_credentialtype" />
+  <EntityRelationship Name="team_appbase_decisionappeal" />
   <EntityRelationship Name="team_appbase_discussionitem" />
   <EntityRelationship Name="team_appbase_document" />
   <EntityRelationship Name="team_appbase_fiscalperiod" />
@@ -324,6 +337,7 @@
   <EntityRelationship Name="user_appbase_country" />
   <EntityRelationship Name="user_appbase_credentialassignment" />
   <EntityRelationship Name="user_appbase_credentialtype" />
+  <EntityRelationship Name="user_appbase_decisionappeal" />
   <EntityRelationship Name="user_appbase_discussionitem" />
   <EntityRelationship Name="user_appbase_document" />
   <EntityRelationship Name="user_appbase_fiscalperiod" />

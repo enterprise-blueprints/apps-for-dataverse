@@ -96,7 +96,7 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | A question and its answer | Question Text, Asked By, Asked Date, Due Date, Answer Text, Answered By and Answered Date, in the module's own table. Leave out what it doesn't need. |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
-The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance, Strategic Goal and Safety Incident tables, the wider Formal Decision, and Staff Question and the other changes to Process Automation that these need are approved in principle and not built.
+The Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance, Strategic Goal and Safety Incident tables, the wider Formal Decision, and Staff Question and the other changes to Process Automation that these need are approved in principle and not built.
 
 ### New tables in Core
 
@@ -219,5 +219,5 @@ Core ships two roles:
 
 | Role | For |
 | --- | --- |
-| Core - User | Everyone who uses a module app. Reads Core's reference data, creates and updates contacts and accounts, and works on their own after action reports, analyses, discussion items, documents, decisions, impacts and risks. It grants nothing on personal information, privacy consents or credential assignments. |
-| Core - Reference Data Manager | Keeps Core's reference data, such as organization units, locations, programs, legal authorities, agreements, and pay and grade tables. |
+| Core - User | Everyone who uses a module app. Reads Core's reference data, creates and updates contacts and accounts, and works on their own after action reports, analyses, discussion items, documents, decisions, decision appeals, impacts and risks. It grants nothing on personal information, privacy consents or credential assignments. |
+| Core - Reference Data Manager | Keeps Core's reference data, such as organization units, locations, programs, legal authorities, agreements, holidays, and pay and grade tables. |

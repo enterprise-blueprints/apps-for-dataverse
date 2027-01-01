@@ -71,10 +71,11 @@ def created(status_and_body, key):
 def core():
     user = TestUser("CORE")
     temp = [("appbase_countries", "appbase_countryid"), ("appbase_documents", "appbase_documentid"), ("contacts", "contactid"),
-            ("appbase_conflictdeclarations", "appbase_conflictdeclarationid")]
+            ("appbase_conflictdeclarations", "appbase_conflictdeclarationid"), ("appbase_decisionappeals", "appbase_decisionappealid"),
+            ("appbase_holidaies", "appbase_holidayid")]
     cleanup(user, temp)
     total = {s: len(user.admin.all(f"{s}?$select=createdon")) for s in
-             ("appbase_countries", "appbase_locations", "appbase_documents", "appbase_personalinformations", "contacts")}
+             ("appbase_holidaies", "appbase_countries", "appbase_locations", "appbase_documents", "appbase_personalinformations", "contacts")}
     rep = {"Prefer": "return=representation"}
 
     print("\nBasic User only")
@@ -101,6 +102,20 @@ def core():
     s, _ = user.call("POST", "appbase_conflictdeclarations", {"appbase_name": TEMP})
     check("sign a conflict declaration", s, 204)
     check("conflict declarations, with its own", eventually(lambda: user.count("appbase_conflictdeclarations"), 1), 1)
+    appeal = {"appbase_appealforum": 147130235, "appbase_appealresult": 147130248}
+    a.post("appbase_decisionappeals", {"appbase_name": TEMP + " by someone else", **appeal})
+    check("someone else's decision appeal", eventually(lambda: user.count("appbase_decisionappeals"), 0), 0)
+    s, _ = user.call("POST", "appbase_decisionappeals", {"appbase_name": TEMP, **appeal})
+    check("record a decision appeal", s, 204)
+    check("decision appeals, with its own", eventually(lambda: user.count("appbase_decisionappeals"), 1), 1)
+    check("holidays (organization)", user.count("appbase_holidaies"), total["appbase_holidaies"])
+    holiday = {"appbase_name": TEMP, "appbase_holidaydate": "2027-01-04", "appbase_holidaycalendar": 147130232}
+    s, _ = user.call("POST", "appbase_holidaies", holiday)
+    check("create a holiday", s, 403)
+    me = user.call("GET", "WhoAmI")[1]["UserId"]
+    person = a.get(f"contacts?$select=contactid&$filter=lastname eq '{TEMP}'")["value"][0]["contactid"]
+    s, _ = user.call("PATCH", f"systemusers({me})", {"appbase_Person@odata.bind": f"/contacts({person})"})
+    check("link its own account to a contact", s, 403)
     s, _ = user.call("POST", "appbase_countries", {"appbase_name": TEMP})
     check("create a country", s, 403)
 
@@ -111,6 +126,8 @@ def core():
     if cid:
         s, _ = user.call("DELETE", f"appbase_countries({cid})")
         check("delete a country", s, 204)
+    s, _ = user.call("POST", "appbase_holidaies", holiday)
+    check("create a holiday", s, 204)
     check("documents", user.count("appbase_documents"), "denied")
 
     cleanup(user, temp)

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Public Records design](public-services.md#public-records-requests) · [Core review](core-review.md) · [The rule for people](people.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. It covers the new Core columns in step 1, and the nine tables in Public Records' first round. Fees and Debts, also in step 2, comes next.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Step 1 was built in Core on January 1, 2027. The rest isn't built. It covers the new Core columns in step 1, and the nine tables in Public Records' first round. Fees and Debts, also in step 2, comes next.
 
 **Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
 

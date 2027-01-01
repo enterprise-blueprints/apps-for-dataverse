@@ -14,6 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Table: Conflict Declaration, a signed statement that a person has, or doesn't have, a tie to the people in a matter. Each module adds a lookup to its own case. Core - User grants it at User depth. EEO and Misconduct use it; Investigations and the Adjudication foundation keep their own declarations until a later merge.
 - Columns on Contact: Preferred Language and Interpreter Needed, on the contact form's new Language section. The Adjudication foundation books interpreters from them.
 - Participation Mode value Telephone, between Virtual and Hybrid.
+- Table: Holiday, a day the office is closed, so a deadline counted in working days can skip it. Each holiday belongs to a federal, state or local calendar. Organization-owned reference data in the Core app, read by everyone with Core - User and kept by Core - Reference Data Manager.
+- Table: Decision Appeal, a challenge to a decision the agency made, whoever decides it. Its name numbers itself, such as AP-00001. Each module adds a lookup to its own decision. Core - User lets people create appeals and work on their own.
+- Column on User: Person, the contact for that account, so an app can tell that a user and a person in a record are the same. Only administrators change it. The Core app lists users with their contacts.
+- Choices: Holiday Calendar, Day Count Type, Appeal Forum, Appeal Result, While Pending and Notice Delivery Method. The Workforce foundation's adverse actions are the first to use Notice Delivery Method, and nothing uses Day Count Type yet.
+- Sample data: the federal holidays of 2027, on the days they're observed.
 - Sample data: 15 languages courts book most often, and Wei Zhang, Anna Wu and Daniel Albright, whom Court Case Management's sample cases use.
 
 ### Changed
