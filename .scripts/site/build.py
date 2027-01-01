@@ -51,6 +51,7 @@ AREAS = {
 
 # The docs the site shows, in menu order: path under docs/, then a one-line summary.
 DOCS = [
+    ("overview", "What the project is for, how we work on it and how far it has got."),
     ("design-conventions", "The rules for tables, columns, choices, people and how modules layer on each other."),
     ("building", "How to change a module: the build workflow and the helper scripts."),
     ("dataverse-notes", "What we've learned about how Dataverse and Power Automate behave."),
@@ -58,7 +59,7 @@ DOCS = [
     ("backlog", "What's planned next, module by module."),
     ("domain-list", "Every public sector domain the library and the modules have or might add, with priorities."),
     ("patterns", "Which domains are designed, and the shapes that repeat across them."),
-    ("handoff", "Where the work stood on December 29, 2026, and how to pick it up."),
+    ("handoff", "Where the work stands on January 1, 2027, and how to pick it up."),
 ]
 
 

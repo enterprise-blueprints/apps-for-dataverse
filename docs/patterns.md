@@ -2,7 +2,7 @@
 
 [Backlog](backlog.md) · [Design conventions](design-conventions.md) · [Domain alignment](proposals/domain-alignment.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-The library and these modules are being designed across all their domains before anything else is built. This page tracks how far that has got, and collects the shapes that keep coming back, so each one can be designed once.
+The library and these modules are being designed across all their domains before anything else is built. This page collects the shapes that keep coming back, so each one can be designed once. The table below covers the library's first 21 domains and six of the new ones. The [build order](proposals/patterns-and-build-order.md#pages-for-each-step) shows where every domain stands now.
 
 The library already shares twelve patterns, such as letters, tasks and conflict declarations. [Shared patterns](design-conventions.md#shared-patterns) says where each one lives here. The list below is what those twelve don't cover.
 
