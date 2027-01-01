@@ -188,7 +188,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 
 ### Core tables that move up
 
-Writing this table showed that five Core tables were planned for a step after the first one that uses them. *Waiting for review,* as [decision 12](#decisions).
+Writing this table showed that five Core tables were planned for a step after the first one that uses them. *Approved January 1, 2027,* as [decision 12](#decisions).
 
 | Core table | Planned for | First used in | By |
 | --- | --- | --- | --- |
@@ -198,7 +198,7 @@ Writing this table showed that five Core tables were planned for a step after th
 | Strategic Goal | Step 7 | Step 5 | Budget, for a [requested change](grants-and-budget-columns.md#requested-budget-change), and Grants Received |
 | Risk Acceptance | Step 12 | Step 10 | Fleet, for a vehicle with an [open recall](facilities-and-fleet-columns.md) |
 
-I'd build each one where it's first used. None of them needs anything outside Core, and their columns are already approved. The other way is to leave those lookups out and add them later.
+Each one gets built where it's first used. None of them needs anything outside Core, and their columns are already approved. The other way was to leave those lookups out and add them later.
 
 ### Pages for each step
 
@@ -299,7 +299,7 @@ Its foundation has 18 tables, and one of them is Regulatory Appeal. Core's Decis
 
 ## Decisions
 
-Decisions 1 to 11 are approved. Decision 12 is waiting for review. New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
 1. **Put a table in Core or a Shared feature only when three domains need the same fields and something gains from having the rows together.** *Approved.* Otherwise it's a rule for the design. Foundations keep their own test.
 2. **Make standard task lists with Process Automation,** and drop the planned Closeout Item. *Approved.*
@@ -312,7 +312,7 @@ Decisions 1 to 11 are approved. Decision 12 is waiting for review. New tables, c
 9. **Keep scoring, ranking and the smaller patterns as rules.** *Approved.*
 10. **Follow the build order above,** starting with the shared layers and then Public Records. *Approved.*
 11. **Change the library first for each domain,** right before its module is built. *Approved.*
-12. **Build five Core tables one or more steps sooner,** so each one exists when [something first points to it](#core-tables-that-move-up). *Waiting for review.*
+12. **Build five Core tables one or more steps sooner,** so each one exists when [something first points to it](#core-tables-that-move-up). *Approved.*
 
 The approval covers the order. Building still waits for the maintainer to say so.
 
