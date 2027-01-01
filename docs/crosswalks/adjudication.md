@@ -186,7 +186,7 @@ Columns of the matched tables that no library field found. Some are the module's
 | Module table | Columns |
 | --- | --- |
 | Adjudication Case (Adjudication Foundation) | Case Access, Case Relationship Type, Closed Date, Description, Disposition Date, Disposition Type, Docketed Date, Judicial District, Location, Organization Unit, Priority, Priority Reason, Related Case, Deciding Office, Deciding Organization, Decision Under Review Date, Program |
-| Case Party (Adjudication Foundation) | Account, Address Confidential, End Date, Is Primary Party, Is Self Represented, Notice Role, Service Email, Service Method, Substitution Order |
+| Case Party (Adjudication Foundation) | Account, Address Confidential, End Date, Is Primary Party, Is Self Represented, Notice Role, Party Number, Service Email, Service Method, Substitution Order |
 | Filing (Adjudication Foundation) | Acceptance Status, Description, Filed By Person, Filing Fee Amount, Filing Fee Amount (Base), Filing Number, Filing Type, Is Public, Page Count, Payment Status, Priority, Received Method, Rejection Reason, Replaces Filing, Responds To Motion |
 | Decision (Adjudication Foundation) | Decision Number, Decision Result, Decision Status, Decision Summary, Decision Type, Document, Hearing, Is Final Decision, Issued Date, Legal Authority, Prepared By, Returned Reason |
 | Delivery (Adjudication Foundation) | Adjudication Case, Case Order, Delivery Method, Details, Recipient Account, Tracking Reference |

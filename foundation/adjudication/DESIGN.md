@@ -16,7 +16,7 @@ All table names start with `appbase_Adjudication`. Every table has `appbase_Name
 | Table | Display name | What it holds |
 | --- | --- | --- |
 | `appbase_AdjudicationCaseType` | Case Type | The rules for one kind of case: the forum, its category, time standards, permitted results, filing fee and governing authority. Organization-owned reference data. |
-| `appbase_AdjudicationCase` | Adjudication Case | A matter before a board, office or court. Its name holds the caption. |
+| `appbase_AdjudicationCase` | Adjudication Case | A matter before a board, office or court. Its name holds the caption, or only its number once access to the case is limited. |
 | `appbase_AdjudicationParty` | Case Party | One person's or organization's role in a case, with how they want papers served |
 | `appbase_AdjudicationRepresentation` | Representation | Who acts for a party, from when to when, with their bar admission |
 | `appbase_AdjudicationFiling` | Filing | Something a party or the agency submits, with its receipt time and whether it was accepted |
@@ -131,7 +131,8 @@ A case's Records tab lists its retention records and records searches, and a dec
 
 - **The schedule item follows the case type.** The flow finds the item whose Default For is the case type's name, such as "Small Claims". A case type with no item gets a retention record with no item, and the Closed Files With No Schedule Item view lists it. The flow doesn't guess, because the wrong item could destroy a file too early.
 - **A judgment that's kept longer than its file** gets a retention record of its own, with the document in Document. The flow leaves that one alone.
-- **An access restriction doesn't reach these records.** A retention record or search shows a sealed case's name to anyone who can read it, such as a records officer.
+- **A limited case shows only its number here.** A rule changes a case's name to its number once Case Access is Masked, Confidential or Sealed, so a retention record or search no longer shows a sealed case's caption to everyone who can read it. A case with no number keeps its caption, so give it a number first. When access opens again, type the caption again.
+- **Its parties catch up when they're saved.** A rule can't reach the records under a case, so a party's name changes the next time someone saves the party. A flow will do it when the case's access changes. The same goes for a filing entered before its case has a number.
 
 ## Participation and confidentiality
 

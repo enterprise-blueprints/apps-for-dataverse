@@ -34,6 +34,10 @@
 ### Changed
 - The 33 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 - Case Order no longer tracks compliance itself. Its Compliance Details, Compliance Due Date, Compliance Status and Responsible Party columns are gone, and the order's conditions take their place. The sample order to pay the judgment in Johnson v. Chen is now a Payment condition.
+- Names no longer say more than a lookup should. Internal Note, Access Restriction, Accommodation Request, Appearance, Condition, Delivery, Interpreter Request and Representation number themselves, such as IN-00001. Rules name adjudicator assignments, orders, deadlines, decisions, docket entries, filings, hearings and motions after the case's number and what they are, such as "SC-2026-1547 Trial". Records that are there keep their names until someone saves them.
+- A case's name changes to its number once Case Access is Masked, Confidential or Sealed. A party is named after the person or organization and the role, or after only the role and its number when access to the case is limited.
+- Column on Case Party: Party Number, which numbers itself.
+- It requires Core 1.5.0.6.
 
 ### Fixed
 - Adjudication - Apply an Access Restriction, Adjudication - Cancel Interpreter Requests When a Hearing Is Called Off, and Adjudication - List Who's Expected at a New Hearing turn on. Apostrophes in their step names had broken their expressions.

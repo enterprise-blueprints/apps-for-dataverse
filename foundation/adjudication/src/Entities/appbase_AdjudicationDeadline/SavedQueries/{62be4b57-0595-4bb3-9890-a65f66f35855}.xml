@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_adjudicationdeadlines" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_adjudicationdeadline" id="appbase_adjudicationdeadlineid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_adjudicationcase" width="160" />
+          <cell name="appbase_deadlinetype" width="160" />
+          <cell name="appbase_duedate" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_adjudicationdeadline">
           <attribute name="appbase_adjudicationdeadlineid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_adjudicationcase" />
+          <attribute name="appbase_deadlinetype" />
+          <attribute name="appbase_duedate" />
         </entity>
       </fetch>
     </fetchxml>
