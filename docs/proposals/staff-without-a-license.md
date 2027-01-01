@@ -80,6 +80,8 @@ The cost column is for 548 people, to match South Dakota.
 
 *Changed December 30, 2026:* it also replaces Process Automation's [Interactive Prompt and Interactive Response](table-review.md#tables-a-shared-one-already-covers), which were never filled in.
 
+*Added December 31, 2026:* its [columns](internal-controls-columns.md#staff-question) are written and wait for review.
+
 **Staff Question** would hold one question sent to one person:
 
 - who was asked, what was asked, and what kind of answer it wants
