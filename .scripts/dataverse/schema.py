@@ -289,13 +289,23 @@ def lookup(dv, table_name, schema_name, display, target, required=False, parenta
         secure_column(dv, table_name, schema_name)
 
 
+def column_uses(dv, table_name, column_name):
+    """What Dataverse says still uses a column, as (kind, ID) pairs."""
+    kinds = {10: "relationship", 26: "view", 29: "rule or flow", 59: "chart", 60: "form"}
+    path = f"EntityDefinitions(LogicalName='{table_name.lower()}')/Attributes(LogicalName='{column_name.lower()}')?$select=MetadataId"
+    found = dv.get(f"RetrieveDependenciesForDelete(ObjectId={dv.get(path)['MetadataId']},ComponentType=2)")["value"]
+    return [(kinds.get(d["dependentcomponenttype"], f"component type {d['dependentcomponenttype']}"), d["dependentcomponentobjectid"]) for d in found]
+
+
 def delete_column(dv, table_name, column_name):
     """Delete a column and its data. Take it off every form and view and import that first, or the delete fails.
-    Deleting a lookup also deletes its relationship."""
+    Prints what still uses it. Deleting a lookup also deletes its relationship."""
     tl, ln = table_name.lower(), column_name.lower()
     if not dv.exists(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')?$select=LogicalName"):
         print(f"  already gone: {ln}")
         return
+    for kind, used_by in column_uses(dv, table_name, column_name):
+        print(f"  {ln} is still used by a {kind}: {used_by}")
     dv.delete(f"EntityDefinitions(LogicalName='{tl}')/Attributes(LogicalName='{ln}')")
     print(f"  deleted: {ln}")
 

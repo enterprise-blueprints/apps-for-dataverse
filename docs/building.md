@@ -47,7 +47,7 @@ Run every command from the module's folder, the one with the `.cdsproj`.
    pac solution sync --solution-folder . --packagetype Both --async --environment <url>
    ```
 
-   The sync writes the new tables, columns, choices and default forms and views into `src`.
+   The sync writes the new tables, columns, choices and default forms and views into `src`. Do it before editing any file, or the next import [puts old column settings back](dataverse-notes.md#solutions-syncs-and-imports).
 4. **Write forms, views and navigation in the repository.**
    - Use `forms.py` for forms, subgrids and views.
    - Add new tables to `src/AppModules/<app>/AppModule.xml` and to the site map in `src/AppModuleSiteMaps`. Both have a `_managed` copy to change too. A table that people only reach through a list on another record's form belongs in `AppModule.xml` too, but not in the site map.
@@ -61,6 +61,8 @@ Run every command from the module's folder, the one with the `.cdsproj`.
 
 6. **Sync again and read the diff.** The sync brings some changes that aren't ours, such as `IsHidden`, `ImeMode`, `AppDefaultValue` and new site map subarea IDs. Accept them. Look for anything you didn't mean: a shell table, a lost form section, a dependency on another domain module.
 7. **Update the sample data.** Use `sample_data.py`, then run `pac data import --data sample-data/data.zip --environment <url>`. Check a few records' lookups through the Web API afterwards.
+   - Give a record in a table that numbers itself a number with a year in it, such as `INV-2026-001`, so it can't match one that Dataverse gives out.
+   - When a rule makes the name, read the names back after the import and save them in the sample data, so the files match what people see.
 8. **Write it down and commit.**
    - Add the change under `## Unreleased` in the module's `CHANGELOG.md`, and mark it **Breaking:** if an upgrade removes something.
    - Leave the version in `Solution.xml` alone, because the release sets it; see [Versions and releases](releasing.md).
@@ -96,6 +98,7 @@ An administrator sees everything, so a role can only be tested as someone else. 
 - **Run one set of checks at a time.** They all share one test user, and each one changes its roles. Don't load sample data while they run either, because some checks count records.
 - **Dataverse can serve old privileges for a while** after a role changes, and the delay varies from call to call, so a check can be denied by a role that allows it. The old privileges can allow too much as well as too little. Wrap each check in `eventually()`, which retries it for up to 90 seconds and counts a denial only when three calls in a row give it, so one stale denial can't pass a role that allows too much. `set_roles` can also wait until a list of tables is readable.
 - **When a module's roles change,** add checks for it to `check_roles.py`. `test_user.py` sets the test user's roles, adds it to access teams, shares records with it, and calls the Web API as it.
+- **A table that numbers itself or has a rule for its name may not keep a test record's name.** Find the record by who created it, and find sample records by their number, not their title.
 - **To try out who can see what,** before a design depends on it, use `python .scripts/dataverse/access_test.py`. It has made-up tables, two offices and two test people in an environment of its own, `ACCESSTEST`. Add a group of tests to it for each new question. The second person needs an app registration but no secret, because the administrator acts as them.
 - **To try out rules, numbers and drafts for Legal Matters,** use `python .scripts/dataverse/legal_test.py` in the same environment. The [results](proposals/legal-matters-test.md) say what each group checks.
 - **To try out how names get filled in,** use `python .scripts/dataverse/name_test.py` there too. The [results](proposals/name-columns-test.md) say what it found.
@@ -121,6 +124,7 @@ Order matters, and getting it wrong either fails or loses data.
   1. Take it off every form and view with `forms.remove_field()`.
   2. Build, import and publish.
   3. Delete it with `schema.delete_column()`. Deleting a lookup also deletes its relationship.
+     It prints the forms, views and rules that still use the column. If the column was released and its value now lives somewhere else, the changelog should tell upgraders to copy it before they upgrade.
   4. Sync.
   5. Drop it from the sample data with `SampleData.drop_fields()`.
 - **A choice value:**

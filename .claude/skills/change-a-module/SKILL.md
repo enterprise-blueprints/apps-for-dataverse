@@ -27,7 +27,7 @@ Read these before starting, and follow them:
    - To put a list or a tab of a Shared feature's records on a case's form, use `forms.add_tab()` and `forms.subgrid_section()`, with the view's ID from the feature's own `src`. Do the same on every separate form other modules have for that case.
    - When the module has security roles (`src/Roles`), give each new table's privileges to the roles that need it with `schema.set_privileges()`. A new table under a case with an access team needs `schema.cascade_sharing()` on its relationship to the case. See "Security roles and access" in `docs/building.md`. After changing roles or cascades, run `python .scripts/dataverse/check_roles.py <module>` and add checks for anything new.
 4. **Publish and sync** from the module folder, never from inside `src`:
-   `pac solution publish` then `pac solution sync --solution-folder . --packagetype Both --async`.
+   `pac solution publish` then `pac solution sync --solution-folder . --packagetype Both --async`. Do this before editing any file in `src`, or the import in step 6 can turn automatic numbers back off.
 5. **Write forms, views and navigation** with `forms.py`. Add new tables to `AppModule.xml` and the site map, and to their `_managed` copies.
    - A table that only appears in a list on another record's form goes in `AppModule.xml` too, or New opens the full form instead of the quick create form.
    - Set each table's columns with `set_view_columns()`, for both the active view (0) and the associated view (2), which is the one lists on forms use.
@@ -39,7 +39,7 @@ Read these before starting, and follow them:
 8. **For removals, follow the order in `docs/building.md`.**
    - For a column: take it off forms and views, import, then delete.
    - For a choice value: add the new values, remap the records, then delete the old values.
-9. **Update the sample data** with `sample_data.py`, import it with `pac data import`, then spot-check the lookups.
+9. **Update the sample data** with `sample_data.py`, import it with `pac data import`, then spot-check the lookups. Where a rule makes the name, save the names it made back into the sample data.
 10. **Write it down in the same commit.**
     - Add a `## Unreleased` entry in the module's `CHANGELOG.md`, marked **Breaking:** with upgrade steps when something is removed.
     - Update the module's `DESIGN.md` and `design/data-models/*.yaml`, plus the crosswalk and backlog where they mention the change.

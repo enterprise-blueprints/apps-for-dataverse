@@ -30,13 +30,14 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **A table in one solution shows the columns every other solution adds to it.** To list a solution's own columns, read its source files, not the environment's table definition.
 - **Raise Revision in the environment, then sync.** Patch `version` on the solution's row in `solutions` where it's unmanaged. The sync writes it to `Solution.xml`.
 - **A sync writes what the environment has, even where it's behind the repository.** Read the whole diff before committing it. A full sync of the domain modules lowered Investigations' version from 3.0.0.0 to 2.1.0.0, brought back a table that had moved to Core, and saved flows as turned on, which would turn them on for everyone who installs. Restore those lines, or make a small change in the source by hand.
+- **An import can turn automatic numbers off.** It writes each column as the source has it. When a column was set to number itself in the environment and nobody synced before the next import, the import put the old setting back, with no error. Sync after changing the schema, before editing files. If it has happened, set the numbers again and sync.
 - **Moving a table to another solution doesn't take it out of the old one.** Where the old solution is unmanaged, remove the table, its choices and its icon with `RemoveSolutionComponent`, which takes them out without deleting them. First check in `solutioncomponents` that the new solution holds them. Otherwise the next sync brings the table's source back.
 - **A sync can drop one of Microsoft's own views,** such as Account's Active Accounts, when nothing in it changed. Restore the file with `git checkout`.
 
 ## Tables and choices
 
 - **New choice values continue the module's series,** 147130xxx. Values only need to be unique within one choice, but continuing the series avoids confusion. Check `src/OptionSets` for the highest value in use.
-- **A table's name column can number itself.** Read the column's `StringAttributeMetadata`, set `AutoNumberFormat`, and PUT it back. `number_the_name()` in `name_test.py` does it. Rows keep the names they had, a value that's sent is kept, and the label can change in the same call, though Microsoft's page for makers says it can't.
+- **A table's name column can number itself.** Read the column's `StringAttributeMetadata`, set `AutoNumberFormat`, and PUT it back. `schema.number_the_name()` does it. Rows keep the names they had, a value that's sent is kept, and the label can change in the same call, though Microsoft's page for makers says it can't.
 - **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.
 - **A lookup on one of Microsoft's tables needs a prefix in its relationship's name.** `systemuser_Person` failed with "must start with a valid customization prefix". `schema.lookup()` names it `appbase_systemuser_Person`.
 
