@@ -132,7 +132,7 @@ A case's Records tab lists its retention records and records searches, and a dec
 - **The schedule item follows the case type.** The flow finds the item whose Default For is the case type's name, such as "Small Claims". A case type with no item gets a retention record with no item, and the Closed Files With No Schedule Item view lists it. The flow doesn't guess, because the wrong item could destroy a file too early.
 - **A judgment that's kept longer than its file** gets a retention record of its own, with the document in Document. The flow leaves that one alone.
 - **A limited case shows only its number here.** A rule changes a case's name to its number once Case Access is Masked, Confidential or Sealed, so a retention record or search no longer shows a sealed case's caption to everyone who can read it. A case with no number keeps its caption, so give it a number first. When access opens again, type the caption again.
-- **Its parties catch up when they're saved.** A rule can't reach the records under a case, so a party's name changes the next time someone saves the party. A flow will do it when the case's access changes. The same goes for a filing entered before its case has a number.
+- **Its parties catch up when they're saved.** A rule can't reach the records under a case, so a party's name changes the next time its case, person, organization or role is saved. A flow will do it when the case's access changes. The same goes for a filing entered before its case has a number, until its case or kind is saved.
 
 ## Participation and confidentiality
 
