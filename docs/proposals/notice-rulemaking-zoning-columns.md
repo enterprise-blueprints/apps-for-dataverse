@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The approved design](places-and-public-comment.md) · [Regulatory columns](regulatory-columns.md) · [Policy and Directives columns](policy-and-directives-columns.md) · [Boards design](boards-and-commissions.md) · [Core's columns](core-columns.md) · [Modeling people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers one shared feature and two modules, all in step 6 of the build order. That's 16 tables and 306 columns, with 26 new choices.
+**Written December 31, 2026.** The maintainer approved its [decisions](#decisions) on January 1, 2027. Nothing here is built. It covers one shared feature and two modules, all in step 6 of the build order. That's 16 tables and 306 columns, with 26 new choices.
 
 ## In short
 
@@ -557,20 +557,20 @@ None of these is in the library yet. Their outlines gain five things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build Notice and Comment** as a shared feature, with these columns. *Waiting for review.*
-2. **Add Notice Rule.** *Waiting for review.* This changes the approved design, and takes the feature from four tables to five.
-3. **Refuse to mark a hearing Ready** until every required delivery is proven. *Waiting for review.*
-4. **Keep commenters out of contacts,** and hide their email and address. *Waiting for review.* In some states that information is public, so this could be a setting.
-5. **Lock a comment's words,** and make a separate public version. *Waiting for review.*
-6. **Build Rulemaking's first round,** three tables. *Waiting for review.*
-7. **Add Rule Section.** *Waiting for review.* This changes the approved design.
-8. **Build its second round,** three tables. *Waiting for review.*
-9. **Build Planning and Zoning,** four tables and then one. *Waiting for review.*
-10. **Build Notice and Comment before the Regulatory foundation.** *Waiting for review.*
-11. **Add the 11 columns to other tables,** and Test To Meet to Requirement Kind. *Waiting for review.*
-12. **Add the 26 new choices.** *Waiting for review.*
+1. **Build Notice and Comment** as a shared feature, with these columns. *Approved.*
+2. **Add Notice Rule.** *Approved.* This changes the approved design, and takes the feature from four tables to five.
+3. **Refuse to mark a hearing Ready** until every required delivery is proven. *Approved.*
+4. **Keep commenters out of contacts,** and hide their email and address. *Approved.* In some states that information is public, so this could be a setting.
+5. **Lock a comment's words,** and make a separate public version. *Approved.*
+6. **Build Rulemaking's first round,** three tables. *Approved.*
+7. **Add Rule Section.** *Approved.* This changes the approved design.
+8. **Build its second round,** three tables. *Approved.*
+9. **Build Planning and Zoning,** four tables and then one. *Approved.*
+10. **Build Notice and Comment before the Regulatory foundation.** *Approved.*
+11. **Add the 11 columns to other tables,** and Test To Meet to Requirement Kind. *Approved.*
+12. **Add the 26 new choices.** *Approved.*
 
 ## What hasn't been checked
 
