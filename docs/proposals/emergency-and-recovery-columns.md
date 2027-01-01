@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Emergency management design](emergency-management.md) · [Disaster recovery design](money-in-and-out.md#disaster-recovery) · [Core's columns](core-columns.md) · [Financial columns](financial-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 11 in the build order: all three rounds of Emergency Management, and both rounds of Disaster Recovery. That's 27 tables and 444 columns, with 37 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 11 in the build order: all three rounds of Emergency Management, and both rounds of Disaster Recovery. That's 27 tables and 444 columns, with 37 new choices.
 
 ## In short
 
@@ -783,18 +783,18 @@ The domain isn't in the library yet. Its outline gains four things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build Emergency Management's first round,** six tables, with these columns. *Waiting for review.*
-2. **Build its second round,** six tables, with Activation moved here. *Waiting for review.*
-3. **Build its third round,** ten tables. *Waiting for review.* It still needs its own test before anyone relies on it.
-4. **Add Evacuation Order, Declaration Extension and Function Status.** *Waiting for review.* They're counted in the rounds above.
-5. **Build Disaster Recovery's five tables with these columns.** *Waiting for review.*
-6. **Use Recovery Project Change for appeals to the funder.** *Waiting for review.* Core's Decision Appeal is for people questioning the agency's own decision.
-7. **Let the two modules stay apart,** and type mutual aid costs twice. *Waiting for review.* The other choice is a small foundation for one shared table.
-8. **Keep a log entry from being changed by giving no role that right.** *Waiting for review.* A system administrator still could, so turn on Dataverse's change history for that table.
-9. **Put "Emergency" in front of six names.** *Waiting for review.*
-10. **Add the 37 new choices,** and change the one that exists. *Waiting for review.*
+1. **Build Emergency Management's first round,** six tables, with these columns. *Approved.*
+2. **Build its second round,** six tables, with Activation moved here. *Approved.*
+3. **Build its third round,** ten tables. *Approved.* It still needs its own test before anyone relies on it.
+4. **Add Evacuation Order, Declaration Extension and Function Status.** *Approved.* They're counted in the rounds above.
+5. **Build Disaster Recovery's five tables with these columns.** *Approved.*
+6. **Use Recovery Project Change for appeals to the funder.** *Approved.* Core's Decision Appeal is for people questioning the agency's own decision.
+7. **Let the two modules stay apart,** and type mutual aid costs twice. *Approved.* The other choice is a small foundation for one shared table.
+8. **Keep a log entry from being changed by giving no role that right.** *Approved.* A system administrator still could, so turn on Dataverse's change history for that table.
+9. **Put "Emergency" in front of six names.** *Approved.*
+10. **Add the 37 new choices,** and change the one that exists. *Approved.*
 
 ## What hasn't been checked
 

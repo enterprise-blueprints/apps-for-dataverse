@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** *Added December 31, 2026:* the [columns](emergency-and-recovery-columns.md) are written and wait for review. Nothing here is built. The domain is new to the library. The apps have a start in the Operational Excellence module, which has exercises, and in Core, which has an after-action report. This page covers what the rules say, what goes wrong, what the library should cover and what the module would hold.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** *Added December 31, 2026:* the [columns](emergency-and-recovery-columns.md) are approved. Nothing here is built. The domain is new to the library. The apps have a start in the Operational Excellence module, which has exercises, and in Core, which has an after-action report. This page covers what the rules say, what goes wrong, what the library should cover and what the module would hold.
 
 The domain has three parts:
 
