@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Time and travel design](time-and-travel.md) · [Core's columns](core-columns.md) · [Personnel and Learning columns](personnel-and-learning-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Modeling people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers the two modules that replace Time, Travel & Expenses, each in two rounds. That's 14 tables and 300 columns, with 14 new choices. Hours themselves are in Core's [Time Entry](core-columns.md#time-entry), whose columns are already approved.
+**Written December 31, 2026.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built. It covers the two modules that replace Time, Travel & Expenses, each in two rounds. That's 14 tables and 300 columns, with 14 new choices. Hours themselves are in Core's [Time Entry](core-columns.md#time-entry), whose columns are already approved.
 
 ## In short
 
@@ -532,20 +532,20 @@ Neither domain is in the library yet. Their outlines gain six things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build Time and Attendance's first round,** four tables, with these columns. *Waiting for review.*
-2. **Build its second round,** two tables. *Waiting for review.*
-3. **Refuse a person's own approval,** with a server rule. *Waiting for review.* It only works once each user is linked to their contact.
-4. **Let someone enter hours for another person,** under their own name and with a reason. *Waiting for review.*
-5. **Warn about problems, and don't block for them.** *Waiting for review.* Blocking could hold up someone's pay.
-6. **Hide the kind of leave, and whether it's family leave,** on Time Entry. *Waiting for review.*
-7. **Build Travel and Expenses' first round,** six tables. *Waiting for review.*
-8. **Build its second round,** two tables. *Waiting for review.*
-9. **Put every trip cost on the report,** even what the agency's card paid. *Waiting for review.* It's more typing until card charges can load by themselves.
-10. **Have someone other than the approver check an expense report.** *Waiting for review.* A small office may only have one person for both, so this could be a setting.
-11. **Add the eight columns to Core's tables.** *Waiting for review.*
-12. **Add the 14 new choices.** *Waiting for review.*
+1. **Build Time and Attendance's first round,** four tables, with these columns. *Approved.*
+2. **Build its second round,** two tables. *Approved.*
+3. **Refuse a person's own approval,** with a server rule. *Approved.* It only works once each user is linked to their contact.
+4. **Let someone enter hours for another person,** under their own name and with a reason. *Approved.*
+5. **Warn about problems, and don't block for them.** *Approved.* Blocking could hold up someone's pay.
+6. **Hide the kind of leave, and whether it's family leave,** on Time Entry. *Approved.*
+7. **Build Travel and Expenses' first round,** six tables. *Approved.*
+8. **Build its second round,** two tables. *Approved.*
+9. **Put every trip cost on the report,** even what the agency's card paid. *Approved.* It's more typing until card charges can load by themselves.
+10. **Have someone other than the approver check an expense report.** *Approved.* A small office may only have one person for both, so this could be a setting.
+11. **Add the eight columns to Core's tables.** *Approved.*
+12. **Add the 14 new choices.** *Approved.*
 
 ## What hasn't been checked
 
