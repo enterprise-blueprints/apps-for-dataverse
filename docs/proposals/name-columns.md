@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md#field-cleanup) · [Build order](patterns-and-build-order.md#a-build-order) · [Design conventions](../design-conventions.md) · [The Legal Matters test](legal-matters-test.md#a-matters-name) · [The table review](table-review.md)
 
-**Written January 1, 2027.** The [decisions](#decisions) are waiting for review. Nothing here is built or changed.
+**Written January 1, 2027.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built or changed.
 
 Every Dataverse table has a name column. It's the text that every lookup shows, including to people who can't open the record. This page decides what goes in it, for every table we're keeping.
 
@@ -32,7 +32,7 @@ Every Dataverse table has a name column. It's the text that every lookup shows, 
 
 ## How a number gets there
 
-**The approved pages use a rule** that copies the number into the name after every save. We [tested that](legal-matters-test.md#a-matters-name) for legal matters, and it works. But it would mean a rule for nearly every table.
+**The earlier pages use a rule** that copies the number into the name after every save. We [tested that](legal-matters-test.md#a-matters-name) for legal matters, and it works. But it would mean a rule for nearly every table.
 
 **The name column can be the number instead.** Microsoft says [an existing text column can be changed to number itself](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/create-auto-number-attributes). Then there's one column, labeled "Request Number", and no rule. The form shows it locked. Someone could still type over it with a bulk edit, so it isn't enough for a sensitive case.
 
@@ -466,17 +466,17 @@ Columns: [Permits, Inspections and Licensing](regulatory-columns.md).
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Adopt the four kinds and the rules under them,** and add them to the design conventions. *Waiting for review.*
-2. **Let the name column number itself.** *Waiting for review.* This changes the approved pages, which copy the number with a rule.
-3. **Keep the locked number and the rule** for the 16 tables above. *Waiting for review.*
-4. **Skip the rule for a table nothing points to,** including 72 that the approved pages gave parts. *Waiting for review.*
-5. **Let five more tables show a person's name.** *Waiting for review.*
-6. **Take the names off a limited case and its parties.** *Waiting for review.*
-7. **Show identifying columns in every lookup view.** *Waiting for review.*
-8. **Add the 12 columns,** and change the six flows when their modules are next built. *Waiting for review.*
-9. **Use the names in the lists above.** *Waiting for review.*
+1. **Adopt the four kinds and the rules under them,** and add them to the design conventions. *Approved.*
+2. **Let the name column number itself.** *Approved.* This changes the approved pages, which copy the number with a rule.
+3. **Keep the locked number and the rule** for the 16 tables above. *Approved.*
+4. **Skip the rule for a table nothing points to,** including 72 that the approved pages gave parts. *Approved.*
+5. **Let five more tables show a person's name.** *Approved.*
+6. **Take the names off a limited case and its parties.** *Approved.*
+7. **Show identifying columns in every lookup view.** *Approved.*
+8. **Add the 12 columns,** and change the six flows when their modules are next built. *Approved.*
+9. **Use the names in the lists above.** *Approved.*
 
 ## What hasn't been checked
 

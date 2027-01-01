@@ -28,7 +28,7 @@ Every table also has a Name, and each table below starts by saying what's in it.
 
 A name never holds a person's name, with two approved exceptions: [Authorized Driver](facilities-and-fleet-columns.md#authorized-driver) and [Board Member](boards-and-commissions-columns.md#board-member).
 
-This is a first try at the [check of name columns](../backlog.md#field-cleanup) in the backlog. *Added January 1, 2027:* a [proposal for every table](name-columns.md) waits for review. Copying a number has been tested. Putting a name together from other records hasn't.
+This is a first try at the [check of name columns](../backlog.md#field-cleanup) in the backlog. *Added January 1, 2027:* the [page for every table](name-columns.md) is approved. It changes two things here. Most numbers don't need the rule, because the name column numbers itself. A table that nothing points to starts with a number, even if it says parts below. Copying a number has been tested. Putting a name together from other records hasn't.
 
 ## The Property foundation: assets
 
