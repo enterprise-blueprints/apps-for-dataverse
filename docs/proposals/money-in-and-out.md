@@ -149,7 +149,7 @@ The people, the rules and the privacy are different. The two jobs share the [Eme
 
 ### The Disaster Recovery module
 
-It goes in `safety/`, next to Emergency Management, and needs the Financial foundation.
+It goes in `safety/`, next to Emergency Management, and needs the Financial foundation. *Added December 31, 2026:* its [columns](emergency-and-recovery-columns.md#disaster-recovery-first-round) are written and wait for review.
 
 | Round | Table | What it holds |
 | --- | --- | --- |
