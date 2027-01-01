@@ -6,7 +6,9 @@ records that the person saving can't. docs/dataverse-notes.md says what it can't
     rules.rule(dv, "Workforce - Keep an Adverse Action's Number as Its Name", TABLE, "appbase_name",
                [("NotEqual", "appbase_name", TABLE, "appbase_actionnumber")], rules.copy(TABLE, "appbase_actionnumber", "appbase_name"))
 """
+import itertools
 import json
+import re
 
 import schema
 
@@ -27,25 +29,34 @@ def literal(text, variable):
     return evaluate("CreateCrmType", f"Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.String, &quot;{coded}&quot;, &quot;String&quot;", variable)
 
 
-def evaluate(operator, parameters, result):
+def evaluate(operator, parameters, result, kind="x:String"):
     return activity("EvaluateExpression", f'<InArgument x:TypeArguments="x:String" x:Key="ExpressionOperator">{operator}</InArgument>'
-                    f'<InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() {{ {parameters} }}]</InArgument>{TEXT.format(" x:Key=" + chr(34) + "TargetType" + chr(34))}'
+                    f'<InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() {{ {parameters} }}]</InArgument>{TEXT.format(" x:Key=" + chr(34) + "TargetType" + chr(34)).replace('Value="x:String"', f'Value="{kind}"')}'
                     f'<OutArgument x:TypeArguments="x:Object" x:Key="Result">[{result}]</OutArgument>')
 
 
-def rule_xaml(conditions, then, other=None):
-    """A classic real-time workflow: if every condition is true, do one thing. Conditions are (operator, column, table) or
-    (operator, column, table, column to compare with on the same record). A table other than the first condition's is
-    a record that a lookup points to: other says which, as related() writes it."""
+def rule_xaml(blocks, other=None):
+    """A classic real-time workflow with one or more (conditions, then) blocks, which run in order: if every condition is true, do one thing. Conditions are (operator, column, table) or
+    (operator, column, table, what to compare with): columns on the same record, or a choice's values as whole numbers. A table other
+    than the first condition's is a record that a lookup points to: other says which, as related() writes it, or as {table: related()}
+    when there are several."""
+    return _document("".join(_numbered(_block(conditions, then, blocks[0][0][0][2], other), i) for i, (conditions, then) in enumerate(blocks)))
+
+
+def _numbered(block, i):
+    """Every step in a rule needs its own number. A block uses three, so the second one's start at 4."""
+    return re.sub(r"(ConditionStep|ConditionBranchStep|UpdateStep|StopWorkflowStep)([123])(?!\d)", lambda m: f"{m[1]}{int(m[2]) + 3 * i}", block)
+
+
+def _block(conditions, then, primary, other):
     null_type = '<InArgument x:TypeArguments="s:Type"><mxswa:ReferenceLiteral x:TypeArguments="s:Type"><x:Null /></mxswa:ReferenceLiteral></InArgument>'
-    primary = conditions[0][2]
     variables, steps, n, last = ['<Variable x:TypeArguments="x:Boolean" Default="False" Name="ConditionBranchStep2_condition" />'], [], 0, None
 
     def get(column, table):
         nonlocal n
         n += 1
         variables.append(f'<Variable x:TypeArguments="x:Object" Name="ConditionBranchStep2_{n}" />')
-        entity = "primaryEntity" if table == primary else other
+        entity = "primaryEntity" if table == primary else other[table] if isinstance(other, dict) else other
         steps.append(f'<mxswa:GetEntityProperty Attribute="{column}" Entity="[InputEntities(&quot;{entity}&quot;)]" EntityName="{table}" Value="[ConditionBranchStep2_{n}]">'
                      f"<mxswa:GetEntityProperty.TargetType>{null_type}</mxswa:GetEntityProperty.TargetType></mxswa:GetEntityProperty>")
         return f"ConditionBranchStep2_{n}"
@@ -58,7 +69,16 @@ def rule_xaml(conditions, then, other=None):
 
     for operator, column, table, *against in conditions:
         operand = get(column, table)
-        parameters = f'<InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() {{ {get(against[0], table)} }}]</InArgument>' if against else '<x:Null x:Key="Parameters" />'
+        held = []
+        for a in against:
+            if isinstance(a, int):  # a choice's value
+                n += 1
+                variables.append(f'<Variable x:TypeArguments="x:Object" Name="ConditionBranchStep2_{n}" />')
+                held.append(f"ConditionBranchStep2_{n}")
+                steps.append(evaluate("CreateCrmType", f"Microsoft.Xrm.Sdk.Workflow.WorkflowPropertyType.OptionSetValue, &quot;{a}&quot;, &quot;Picklist&quot;", held[-1], "mxs:OptionSetValue"))
+            else:
+                held.append(get(a, table))
+        parameters = f'<InArgument x:TypeArguments="s:Object[]" x:Key="Parameters">[New Object() {{ {", ".join(held)} }}]</InArgument>' if held else '<x:Null x:Key="Parameters" />'
         result = flag()
         steps.append(activity("EvaluateCondition", f'<InArgument x:TypeArguments="mxsq:ConditionOperator" x:Key="ConditionOperator">{operator}</InArgument>{parameters}'
                               f'<InArgument x:TypeArguments="x:Object" x:Key="Operand">[{operand}]</InArgument><OutArgument x:TypeArguments="x:Boolean" x:Key="Result">[{result}]</OutArgument>'))
@@ -71,8 +91,11 @@ def rule_xaml(conditions, then, other=None):
     listed = lambda v, a: f'<sco:Collection x:TypeArguments="Variable" x:Key="Variables">{v}</sco:Collection><sco:Collection x:TypeArguments="Activity" x:Key="Activities">{a}</sco:Collection>'
     steps.append(activity("ConditionBranch", f'<InArgument x:TypeArguments="x:Boolean" x:Key="Condition">[{last}]</InArgument>',
                           activity("Composite", "", listed("", then), "ConditionBranchStep2", 'x:Key="Then" ') + '<x:Null x:Key="Else" />', "ConditionBranchStep2"))
-    body = activity("ConditionSequence", '<InArgument x:TypeArguments="x:Boolean" x:Key="Wait">False</InArgument>',
+    return activity("ConditionSequence", '<InArgument x:TypeArguments="x:Boolean" x:Key="Wait">False</InArgument>',
                     listed("".join(variables), "".join(steps)) + '<x:Boolean x:Key="ContainsElseBranch">False</x:Boolean>', "ConditionStep1")
+
+
+def _document(body):
     name = "XrmWorkflow00000000000000000000000000000000"
     clr = lambda prefix, space, assembly, version=SDK: f'xmlns:{prefix}="clr-namespace:{space};assembly={assembly}, {version}"'
     net = lambda key: f"Version=4.0.0.0, Culture=neutral, PublicKeyToken={key}"
@@ -130,12 +153,13 @@ def join(table, *parts):
             f'<mxswa:UpdateEntity DisplayName="UpdateStep3" Entity="[{temp}]" EntityName="{table}" /></Sequence>')
 
 
-def rule(dv, name, table, columns, conditions, then, on_create=True, other=None, description=""):
+def rule(dv, name, table, columns, conditions, then=None, on_create=True, other=None, description=""):
     """Make a rule in the solution and turn it on. One with the same name is changed in place, so it keeps its ID and an upgrade
-    changes it too. columns are the ones whose changes start it."""
+    changes it too. columns are the ones whose changes start it. For a rule that does one of several things, pass a list of
+    (conditions, then) blocks as the conditions, and no then."""
     body = {"name": name, "description": description, "category": 0, "type": 1, "mode": 1, "primaryentity": table, "scope": 4, "runas": 0, "ondemand": False,
             "subprocess": False, "triggeroncreate": on_create, "triggeronupdateattributelist": columns, "createstage": 40, "updatestage": 40, "languagecode": 1033,
-            "xaml": rule_xaml(conditions, then, other)}
+            "xaml": rule_xaml([(conditions, then)] if then else conditions, other)}
     found = dv.get(f"workflows?$select=workflowid,statecode&$filter=name eq '{name.replace(chr(39), chr(39) * 2)}' and type eq 1 and category eq 0")["value"]
     if found:
         r = found[0]
@@ -148,3 +172,21 @@ def rule(dv, name, table, columns, conditions, then, on_create=True, other=None,
     if dv.solution:
         schema.add_to_solution(dv, r["workflowid"], 29)  # a rule isn't in a solution until it's added
     print(f"  rule on: {name}")
+
+
+def named(table, parts, when=()):
+    """The blocks for rule() that make the record's name from parts, leaving out the ones that are empty. Each part is (text before it,
+    the part as in join(), whether it can be empty). The text before the first part that's there is dropped. when adds conditions to every block."""
+    blocks, loose = [], [i for i, p in enumerate(parts) if p[2]]
+    for mix in itertools.product((True, False), repeat=len(loose)):
+        there = dict(zip(loose, mix))
+        kept = [p for i, p in enumerate(parts) if there.get(i, True)]
+        empty = [("NotNull" if there[i] else "Null", parts[i][1][-1], table if len(parts[i][1]) == 1 else parts[i][1][1]) for i in loose]
+        if kept:
+            blocks.append(([("NotNull", "createdon", table), *when, *empty], join(table, *[x for n, (before, part, _) in enumerate(kept) for x in ([before] if n and before else []) + [part]])))
+    return blocks
+
+
+def name_from(dv, name, table, watch, parts, description=""):
+    """Keep the record's name made of parts, as in named()."""
+    rule(dv, name, table, watch, named(table, parts), other={p[1]: related(p[0], p[1]) for _, p, _ in parts if len(p) == 3}, description=description)

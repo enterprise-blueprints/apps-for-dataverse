@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 - The 35 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
+- Conflict Declaration, Credential Assignment, Privacy Consent and Legal Cross-Reference number themselves, such as CD-00001, because a typed name often gave away a person. Records that are there keep their names. A compliance requirement is named after its number and its framework by a new rule, Core - Name a Compliance Requirement. Their lookups and lists show the columns that identify each one.
 
 ### Fixed
 - Lists of Conflict Declaration and Language records inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.

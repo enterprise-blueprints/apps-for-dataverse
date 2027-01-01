@@ -60,6 +60,19 @@
                         </labels>
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{67C6DAD5-9188-4BEB-96A0-F75776C6B78D}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                      <cell id="{9D1F6FDB-EC51-4014-B100-11790550EEDB}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
                   </rows>
                 </section>
                 <section name="forum" id="{F56B06AB-3F6A-4C0B-9736-575408267FC2}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">

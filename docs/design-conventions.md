@@ -153,7 +153,7 @@ Before moving a choice out of Core, check that no other solution uses it. A choi
 - **A person's name needs an approved exception.** The page lists them.
 - **Never show** an accusation, a health condition, a kind of leave, or why something was refused.
 - **A number is the name column itself,** numbered by Dataverse and labeled for what it is, such as "Request Number". A sensitive case keeps a separate locked number, and a [rule copies it to the name](proposals/legal-matters-test.md#a-matters-name).
-- **Parts need a rule, so use them only when something points to the table.** Otherwise it's a number. Use the parent's number when it has one, because a title can change. Build the name from [required columns](proposals/name-columns-test.md#names-made-of-parts), because an empty one leaves a gap.
+- **Parts need a rule, so use them only when something points to the table.** Otherwise it's a number. Use the parent's number when it has one, because a title can change. Build the name from [required columns](proposals/name-columns-test.md#names-made-of-parts), because an empty one leaves a gap. When a part can be empty, `rules.name_from()` in `.scripts/dataverse` leaves it out.
 - **Every lookup view shows the columns that identify the row,** because a number alone says nothing.
 
 ### Rules and worked-out values

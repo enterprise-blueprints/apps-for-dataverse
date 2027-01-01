@@ -257,7 +257,7 @@ Columns: [Grants and Budget](grants-and-budget-columns.md).
 | Decision | The case's number and the kind |
 | Docket Entry | The case's number and the entry's |
 | Filing | The case's number and the kind |
-| Hearing | The case's number, the kind and the date |
+| Hearing | The case's number and the kind. Not the date, because [a rule writes times in its owner's time zone](../dataverse-notes.md#rules-that-run-inside-a-save). The lookup view shows it. *Changed January 1, 2027, while building.* |
 | Motion | The case's number and the kind |
 
 ### Court Case Management
