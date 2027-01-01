@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in IT Service Management.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in IT Service Management. *Added December 31, 2026:* the [columns](system-authorization-columns.md) are written and wait for review.
 
 **System authorization** is how an agency decides that a computer system is safe enough to use. Someone writes down how the system is protected and someone else tests it. Then a senior official accepts the risk that's left. After that, the agency keeps checking and fixes what it finds.
 
