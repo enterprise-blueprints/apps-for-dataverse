@@ -1,0 +1,162 @@
+# What agencies are buying
+
+[Backlog](../backlog.md) · [Domain list](../domain-list.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md)
+
+**Written January 1, 2027.** **Waiting for the maintainer's decisions.** Nothing here is approved or built.
+
+After approving the [everyday apps](everyday-apps.md), the maintainer asked what line of business applications agencies are asking vendors for. This page compares that with our list.
+
+## In short
+
+- **Most of what agencies ask for is already on our list.** Case management, permits, licensing, legal files, records requests, contracts and audits come up again and again.
+- **One clear gap: risk and insurance.** Seven local governments asked for a system that follows incidents, claims, insurance policies and insured property together. Our designs hold parts of it in four modules, and nothing brings it together.
+- **One thing may deserve a higher priority: booking places.** New York City's schools and a Philadelphia recreation center both describe the problem, and other cities are buying software for it.
+- **One variation is missing: event permits.** Tampa handles 300 to 400 events a year, and our Permits design doesn't mention them.
+- **Three of the everyday apps have buyers.** Agencies asked for partner tracking, event management and volunteer software in 2026.
+
+## How I looked
+
+| Source | What it gave | How far to trust it |
+| --- | --- | --- |
+| Open data from seven governments: New York City, Los Angeles, Cook County, San Diego County, Montgomery County (Maryland), Delaware and Baton Rouge | About 8,900 notices. I searched the titles since 2024 for software, and 159 matched. | The governments' own records. Many of the 159 are renewals of software they already have. |
+| Solicitations, read from the documents | Seven: three for risk, and one each for contracts, events, safety records and booking | The best evidence here. I read the parts on scope, not every page. |
+| Bid listing sites | About 130 titles, most still open | Leads only. They often leave out the agency's name, and their dates sometimes conflict. |
+| SAM.gov, the federal site | One search, which mostly returned aircraft and ship parts | **Federal demand is barely covered.** |
+
+**This shows what agencies ask for, not how often.** Large cities publish the most, so they're counted the most.
+
+## What's already on our list
+
+The audit and hotline rows come from the governments' own records, and so does the one with a link. The rest come mostly from bid listing sites.
+
+| What they're asking for | Examples | Where it goes |
+| --- | --- | --- |
+| Legal files | New Hampshire's Department of Justice, Providence, New Jersey's prison agency | Legal matters |
+| Permits and compliance | Georgia's environmental agency | Permits; Inspections |
+| Licensing | A Massachusetts agency | Licensing |
+| Adult protective services | Utah | Adult protective services |
+| Job training cases | New Jersey | Employment services |
+| Public records requests | The DC housing finance agency | Public records |
+| Letters to leaders | [New York City's water agency](https://a856-cityrecord.nyc.gov/RequestDetail/20240716126), on Microsoft Dynamics, to replace a system it calls outdated | Executive correspondence |
+| Audit management | New York City's school construction authority and its education retirement board | Audits |
+| Ethics hotline and its cases | San Diego County | Misconduct; Investigations |
+| Fleet, work orders, learning, time | Several | Fleet; Facilities maintenance; Learning; Time and attendance |
+
+**Two agencies asked for a set of apps, which is closest to what this project offers:**
+
+- [The Bronx District Attorney](https://a856-cityrecord.nyc.gov/RequestDetail/20250425001) is replacing disconnected old systems with a suite for over 1,000 users. It includes a request portal with tracking, inventory, and language access plans. That's the same need as [Request Tracker](everyday-apps.md#requests).
+- [A Florida agency](https://www.rfpmart.com/1083758-usa-florida-low-code-application-development-services-rfp.html) wanted six parts built on Power Apps and Dataverse, including a portal for fruit dealers, a log of mailed checks, and deposits. The listing doesn't name the agency.
+
+## The gap: risk and insurance
+
+**Many local governments pay their own claims up to a limit and buy insurance above it.** A small risk office runs that. It needs to know what happened, what it cost, which policy covers it, and who else should pay.
+
+### What they asked for
+
+I read the first three. The other four come from listings.
+
+| Agency | What it asked for |
+| --- | --- |
+| [Port of Corpus Christi, 2023](https://media.governmentnavigator.com/media/bid/1700516644_11-20-2023_23-505A.pdf) | Incidents, claims, policies, insured property and vehicles, and proof of insurance from others. Three staff use paper forms, Word, Excel and SharePoint today. Each year they handle about 150 incidents and 50 claims, with 29 policies, 192 properties and proof of insurance from about 300 others. |
+| [San Mateo County, 2024](https://media.governmentnavigator.com/media/bid/1727385945_2024-09-26_2024-RFP-00264.pdf) | Every kind of claim in one place, fed by the outside firms that handle them, with risks and the work to reduce them. It expects about 650 workers' compensation claims a year. |
+| [East Bay Municipal Utility District, 2025](https://media.governmentnavigator.com/media/bid/1750187742_6_17_2025-Risk_Management_Information_System_%28RMIS%29_Replacement_Project.pdf) | Liability claims, incidents, site inspections, and getting money back from whoever caused the damage, with demand letters and reminders |
+| [A Kentucky city, 2026](https://rfpplanet.com/sys-6417/risk-management-information-system) | Incidents, claims, assets, policies and insurance certificates. It makes some of its reports by hand. |
+| [Calcasieu Parish, Louisiana, 2026](https://www.highergov.com/sl/contract-opportunity/la-request-for-proposal-risk-management-in-67149107/) | Claims, incidents, lawsuits and analysis of losses, with 3,400 old claims to bring in |
+| [A Florida county, 2026](https://rfpplanet.com/sys-6985/risk-management-and-claims-administration) | Workers' compensation, liability claims and recovery |
+| [Austin, Texas, 2026](https://starbridge.ai/rfp/risk-management-information-system-rmis) | A request for information only |
+
+### What we have
+
+| Part of the work | Where it is | Missing |
+| --- | --- | --- |
+| What happened | Core's Safety Incident | Nothing |
+| A claim against the agency | [Legal Matters](correspondence-and-legal-columns.md#legal-claim) | The policy that covers it |
+| An injured employee's claim | [Workplace Safety](workplace-safety-columns.md) | The policy that covers it |
+| A vehicle crash | [Fleet](facilities-and-fleet-columns.md) | The policy that covers it |
+| A risk, and the work to reduce it | Core's Risk Item, and [Internal Controls](internal-controls-columns.md) | Nothing |
+| Proof of insurance from a contractor or tenant | Core's [Financial Assurance](core-columns.md#financial-assurance) | Which coverage is required, and who still owes proof |
+| The agency's own policies | Nothing | All of it |
+| The property each policy covers, and its value | Nothing | All of it |
+| Money to get back from whoever caused the damage | One amount, on a vehicle crash | The demand, the reminders and the payments |
+| What it all cost, by department and kind | Nothing | All of it |
+
+### A first sketch
+
+These are names only. Columns would come later.
+
+| Round | Table | What it holds |
+| --- | --- | --- |
+| 1 | Insurance Policy | One policy the agency buys: the insurer, the period, the limit, what the agency pays first, and the premium |
+| 1 | Insured Item | One building, vehicle or piece of equipment on a policy, and its value |
+| 1 | Loss | One incident's cost to the agency: the policy that may cover it, what's been paid and what's set aside |
+| 2 | Loss Recovery | One effort to get money back: from whom, how much, and what came in |
+| 2 | Insurance Requirement | The coverage an outside party must show, checked against Financial Assurance |
+
+**The hard part is the link to claims.** Domain modules can't depend on each other, so this one can't point to a claim in Legal Matters. A Loss could point to Core's Safety Incident, which three of our designs already use. A flow could then send it the amounts. That needs a proper design, because some claims don't come from any incident.
+
+**What stays out:** paying workers' compensation benefits, required filings to states and insurers, and forecasting losses. Outside firms and specialized systems do those.
+
+**It fails the tests for an [everyday app](everyday-apps.md),** because one office uses it and it needs several other modules' facts. So it would be a domain.
+
+## Smaller findings
+
+### Booking places
+
+- [New York City's schools](https://a856-cityrecord.nyc.gov/RequestDetail/20250522042) want one place to request space, get a permit and pay the fee, for about 1,800 schools. It would flag groups that owe money or broke the rules before.
+- [Philadelphia](https://www.phila.gov/media/20260814101830/rfi-oit-simons-rec-venue-management-solution-project-2026-08.pdf) runs bookings and permits at one recreation center with binders and spreadsheets.
+- Tulsa, Walnut Creek and Lathrop, California, and Lee County, North Carolina, also asked for recreation or booking software. I saw those only as search results.
+
+Recreation programs and reservations is at priority 3 and has only a sketch.
+
+### Event permits
+
+[Tampa](https://media.governmentnavigator.com/media/bid/1766104220_12_18_2025-_26-P-00042.pdf) has five coordinators for 300 to 400 events a year on city property. They handle site plans, road closures, insurance, police details and billing. Its current system covers only the last step, and applicants can't see where they stand.
+
+This is a permit with several offices reviewing it, so it belongs in Permits. [Event Management](everyday-apps.md#events) is for events the agency runs itself.
+
+### Partners
+
+These two support [Partner Relationships](everyday-apps.md#partners), which rested on one agency's request from 2018.
+
+- [A New York agency, 2026](https://rfpplanet.com/sys-6351/stakeholder-relationship-management-soluti) wanted to track its relationships in every region, separate from the Dynamics system it uses for customers. It asked for each one's role, influence, region and link to the agency's initiatives.
+- New York City Emergency Management asked for a shared database for its work with community coalitions [in March](https://a856-cityrecord.nyc.gov/RequestDetail/20260311023) and [again in September](https://a856-cityrecord.nyc.gov/RequestDetail/20260825021).
+
+**Our sketch leaves region to round 2,** in Partner Coverage, and doesn't say what kind of partner an organization is or which initiative it's part of. I'd put all three on the relationship in round 1. I'd leave out "influence". It's an opinion about a person or group, and it could be released under a public records law.
+
+### Volunteers and events
+
+- [Broward County, Florida](https://www.cleat.ai/government/contracts/volunteer-management-software-as-a-service-saas-zz1o) wanted volunteer software for just four staff and over 200 volunteers. Santa Clarita, California, also asked in 2026. This is small work, which fits priority 3.
+- Montana asked for one event system for all its agencies. New York City [renewed a custom one](https://a856-cityrecord.nyc.gov/RequestDetail/20250709027) for its preparedness talks, with controls against overbooking.
+
+### Contracts
+
+[Napa County, California](https://media.governmentnavigator.com/media/bid/1773065013_03-09-2026_ITS032601.pdf) tracks contracts in emails and shared drives. Agreements that bring in money, or cost nothing, stay with each department, so nobody sees them all. Contract Administration and Core's Agreement should cover the tracking, though I didn't test them against Napa's list. Nothing covers writing a contract from approved clauses, and I'd leave that to Word and specialized tools.
+
+### Safety records at schools
+
+[Prince George's County's schools](https://www.pgcps.org/contentassets/ffd6c2605ab4472a888c64f7db7996c2/rfp-pur-26-014-electronic-records-compliance-systems-final.pdf) track staff certificates, drills, inspections and badges mainly in Excel. We have a home for each, but in four modules. That's an argument for a page that shows what's about to expire across modules, not for a new app.
+
+### Ones to leave out for now
+
+| Work | Who asked | Why not |
+| --- | --- | --- |
+| Police officers' paid work for private clients | [New York City](https://a856-cityrecord.nyc.gov/RequestDetail/20260701043), for about 6,500 officers; Essex County, New Jersey | Scheduling, billing and pay, for one kind of agency. Vendors sell it. |
+| Lost and found | Broward County, for its airport | Too small for a module. It could be a request type. |
+| Police records, jails, health records, land records | Many | Already on the [left out](../domain-list.md#left-out) list |
+
+## Decisions
+
+The maintainer hasn't decided any of these yet.
+
+1. **Add Risk and insurance to the domain list,** at priority 2, for both projects. Design it before naming any columns.
+2. **Raise Recreation programs and reservations from priority 3 to 2,** and design it after Risk and insurance.
+3. **Add event permits to the Permits design** as a variation, and test the design against Tampa's request.
+4. **Put region, kind of partner and initiative on Partner Relationship** in round 1, when its columns are written. Leave out influence.
+5. **Leave out the rest:** officers' paid work, lost and found, and writing contracts from clauses.
+
+## What hasn't been checked
+
+- **Federal agencies.** One broad search isn't enough. Requests for information on SAM.gov would be the place to look.
+- **Whether the listed bids are still open,** or what most of them ask for. I saw only titles for most.
+- **Policy management, meeting agendas and public comment.** One search on policy management found no government request for it.
+- **The library.** Nobody has compared these requests with its domains.
