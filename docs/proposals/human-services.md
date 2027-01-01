@@ -66,7 +66,7 @@
 
 ## Privacy
 
-**Who can see what is a separate choice from the tables.** Each program's team would own its cases, and nothing would show one program that another has a case. How to do that in Dataverse stays open, along with [the same question for Oversight](oversight.md).
+**Who can see what is a separate choice from the tables.** Each program's team would own its cases, and nothing would show one program that another has a case. How to do that in Dataverse stays open, along with [the same question for Oversight](oversight.md). *Settled December 31, 2026:* each program gets [its own office in Dataverse](human-services-columns.md#keeping-programs-apart). It still needs a test.
 
 **What the design does settle:**
 
@@ -122,7 +122,7 @@ They'd go in a new `human-services/` folder. The foundation does most of the wor
 | 2 | Rent Share | What the family pays and what the agency pays, from when to when |
 | 2 | Unit Inspection | One check before move-in or later: the result, the repairs and the deadline |
 
-**Two stays for one person can't overlap,** and a stay can't end without saying where the person went, even if the answer is unknown.
+**Two stays for one person can't overlap** (*changed December 31, 2026:* they get [flagged, not blocked](protective-employment-housing-columns.md#housing-stay)), and a stay can't end without saying where the person went, even if the answer is unknown.
 
 **The household stays separate** from the one in Public Benefits, [as already decided](remaining-domains.md#decisions).
 
@@ -181,7 +181,7 @@ The maintainer agreed to all 11 as recommended on December 30, 2026.
 
 ## What hasn't been checked
 
-- **The columns.** They come for review before anything is built. *Added December 31, 2026:* the columns for the [foundation and Service Coordination](human-services-columns.md) and the [other three modules](protective-employment-housing-columns.md) are written and wait for review.
+- **The columns.** They come for review before anything is built. *Added December 31, 2026:* the columns for the [foundation and Service Coordination](human-services-columns.md) and the [other three modules](protective-employment-housing-columns.md) are approved.
 - **How to keep programs apart in Dataverse.** Nothing here has been tried, and it's the biggest risk. It needs a real test before any of these modules holds a real person's record.
 - **Health privacy law.** Some of these programs fall under it, and I haven't read it for this.
 - **State law.** States set their own rules on who has to report abuse and who can see a report.

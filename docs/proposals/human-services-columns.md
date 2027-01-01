@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Human services design](human-services.md) · [Adult Protective Services, Employment Services and Housing](protective-employment-housing-columns.md) · [Core's columns](core-columns.md) · [Public services columns](public-services-columns.md) · [Access test](access-test.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers the first half of step 18 in the build order: the foundation that four modules share, and the first of those modules. That's 17 tables and 348 columns, with 30 new choices. The other three modules have [their own page](protective-employment-housing-columns.md).
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the first half of step 18 in the build order: the foundation that four modules share, and the first of those modules. That's 17 tables and 348 columns, with 30 new choices. The other three modules have [their own page](protective-employment-housing-columns.md).
 
 ## In short
 
@@ -660,20 +660,20 @@ The domain isn't in the library yet. Its outline gains five things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the foundation,** 14 tables, with these columns. *Waiting for review.*
-2. **Add Program Service and Waiting List Preference** to it. *Waiting for review.* This changes the approved design.
-3. **Move Outside Notice to the foundation.** *Waiting for review.* This changes the approved design.
-4. **Keep programs apart by giving each its own office in Dataverse.** *Waiting for review.* This is the one to look at hardest, and it still needs a test.
-5. **Have a flow create contacts,** owned by a neutral team, and keep workers in these programs from editing them. *Waiting for review.* Somebody else has to fix a misspelled name.
-6. **Link a family's cases,** and leave a shared family plan for later. *Waiting for review.*
-7. **Use one table for a referral and an order.** *Waiting for review.*
-8. **Count a provider's yes as its signature.** *Waiting for review.* An agency should check that its state agrees.
-9. **Build Service Coordination's first round,** two tables, and its second, one table. *Waiting for review.*
-10. **Keep no Social Security numbers here.** *Waiting for review.* A state agency that has to report them needs a dedicated product anyway.
-11. **Add the six columns to other tables.** *Waiting for review.*
-12. **Add the 30 new choices,** and change the values in Service Case Stage. *Waiting for review.*
+1. **Build the foundation,** 14 tables, with these columns. *Approved.*
+2. **Add Program Service and Waiting List Preference** to it. *Approved.* This changes the approved design.
+3. **Move Outside Notice to the foundation.** *Approved.* This changes the approved design.
+4. **Keep programs apart by giving each its own office in Dataverse.** *Approved.* This is the one to look at hardest, and it still needs a test.
+5. **Have a flow create contacts,** owned by a neutral team, and keep workers in these programs from editing them. *Approved.* Somebody else has to fix a misspelled name.
+6. **Link a family's cases,** and leave a shared family plan for later. *Approved.*
+7. **Use one table for a referral and an order.** *Approved.*
+8. **Count a provider's yes as its signature.** *Approved.* An agency should check that its state agrees.
+9. **Build Service Coordination's first round,** two tables, and its second, one table. *Approved.*
+10. **Keep no Social Security numbers here.** *Approved.* A state agency that has to report them needs a dedicated product anyway.
+11. **Add the six columns to other tables.** *Approved.*
+12. **Add the 30 new choices,** and change the values in Service Case Stage. *Approved.*
 
 ## What hasn't been checked
 

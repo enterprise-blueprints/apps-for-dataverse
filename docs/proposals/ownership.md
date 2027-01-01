@@ -85,7 +85,7 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 | Oversight and Technology (15) | Evidence Type, Evidence Storage Location, Investigative Category, Investigative Issue, Investigative Party Role, Investigative Referral Type, Investigative Type, Engagement Template, Engagement Template Step, Disclosure Report Type, Control Baseline, IT Catalog Item, Service Target, Risk Level Rule and Weakness Fix Rule (*both added December 31, 2026*) |
 | Administrative (10) | Directive Type, Executive Item Type, Executive Item Review Rule, Legal Matter Type, Meeting Rules, Project Criterion, Project Work Item Type, Records Request Track, Records Exemption, Event Type |
 | Workforce (21) | Vetting Standard, Training Requirement, Training Requirement Item, Appraisal Program, Appraisal Cycle, Standard Element, Retirement Plan, Agreement Article, Grievance Procedure, Procedure Step, Unit Status Change, Pay Period, Travel Purpose, Travel Rate, Expense Category, HR Benefit Plan, HR Benefit Option, HR Benefit Coverage Level, HR Benefit Rate, HR Benefit Eligibility Rule, HR Benefit Enrollment Period |
-| Regulatory, Property and Public services (8) | Zone, Inspection Program, Maintenance Response Target, Vehicle Rate, Asset Disposal Rule, Eligibility Rule, Benefit Type, Civil Rights Rule |
+| Regulatory, Property, Public services and Human services (10) | Zone, Inspection Program, Maintenance Response Target, Vehicle Rate, Asset Disposal Rule, Eligibility Rule, Benefit Type, Civil Rights Rule. Also Program Service and Waiting List Preference, *both added December 31, 2026.* |
 | Operations (1) | Request Type |
 
 **Everything else is owned by a user or team.** Seven that look like lists aren't:

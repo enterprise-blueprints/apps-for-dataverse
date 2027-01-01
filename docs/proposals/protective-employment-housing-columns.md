@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Human services design](human-services.md) · [The foundation and Service Coordination](human-services-columns.md) · [Core's columns](core-columns.md) · [Regulatory columns](regulatory-columns.md) · [Legal Matters test](legal-matters-test.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers the second half of step 18 in the build order: three modules on top of the [Human Services foundation](human-services-columns.md). That's 16 tables and 290 columns, with 32 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the second half of step 18 in the build order: three modules on top of the [Human Services foundation](human-services-columns.md). That's 16 tables and 290 columns, with 32 new choices.
 
 ## In short
 
@@ -542,20 +542,20 @@ None of these three domains is in the library yet. Their outlines gain six thing
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build Adult Protective Services,** three tables and then one, with these columns. *Waiting for review.*
-2. **Hide the reporter's details,** and never make the reporter a contact. *Waiting for review.*
-3. **Need a second person to turn a report away.** *Waiting for review.* It adds work on a busy night, and a wrong no is the worst mistake this module can make.
-4. **Build Employment Services,** four tables and then two. *Waiting for review.*
-5. **Add Employment Check.** *Waiting for review.* This changes the approved design.
-6. **Build Housing,** three tables and then three. *Waiting for review.*
-7. **Make a stay one person.** *Waiting for review.* This changes the approved design.
-8. **Flag overlapping stays instead of blocking them.** *Waiting for review.* This changes the approved design.
-9. **Type the rent amounts, and don't calculate them.** *Waiting for review.*
-10. **Rename Case Evidence and Voucher.** *Waiting for review.*
-11. **Add the three columns to other tables.** *Waiting for review.*
-12. **Add the 32 new choices.** *Waiting for review.*
+1. **Build Adult Protective Services,** three tables and then one, with these columns. *Approved.*
+2. **Hide the reporter's details,** and never make the reporter a contact. *Approved.*
+3. **Need a second person to turn a report away.** *Approved.* It adds work on a busy night, and a wrong no is the worst mistake this module can make.
+4. **Build Employment Services,** four tables and then two. *Approved.*
+5. **Add Employment Check.** *Approved.* This changes the approved design.
+6. **Build Housing,** three tables and then three. *Approved.*
+7. **Make a stay one person.** *Approved.* This changes the approved design.
+8. **Flag overlapping stays instead of blocking them.** *Approved.* This changes the approved design.
+9. **Type the rent amounts, and don't calculate them.** *Approved.*
+10. **Rename Case Evidence and Voucher.** *Approved.*
+11. **Add the three columns to other tables.** *Approved.*
+12. **Add the 32 new choices.** *Approved.*
 
 ## What hasn't been checked
 
