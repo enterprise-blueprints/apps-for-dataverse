@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [What each table's name shows](name-columns.md) · [The Legal Matters test](legal-matters-test.md) · [Design conventions](../design-conventions.md#what-a-name-shows) · [Dataverse notes](../dataverse-notes.md)
 
-**Tested January 1, 2027.** The [decisions](#decisions) are waiting for review. Nothing was built in our modules.
+**Tested January 1, 2027.** The maintainer approved its [decisions](#decisions) the same day. Nothing was built in our modules.
 
 The [approved plan for names](name-columns.md) depended on two things that nobody had tried. I tried them on made-up tables, in the environment from the [access test](access-test.md), with the same two test people. The [script](../../.scripts/dataverse/name_test.py) can run them again.
 
@@ -49,12 +49,12 @@ A save took about 95 milliseconds without a rule, and about 133 with one. Nobody
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Add a flow that saves each party again** when a case's access changes. *Waiting for review.* A name can still show for the short time before the flow runs.
-2. **Build a name only from columns that are required.** *Waiting for review.* If one is optional, the rule leaves it out when it's empty.
-3. **Live with the comma.** *Waiting for review.* Few requests have a thousand lines, and changing the column to text would break sorting.
-4. **Give built tables the right label too,** such as "Case Number", now that we know it can change. *Waiting for review.*
+1. **Add a flow that saves each party again** when a case's access changes. *Approved.* A name can still show for the short time before the flow runs.
+2. **Build a name only from columns that are required.** *Approved.* If one is optional, the rule leaves it out when it's empty.
+3. **Live with the comma.** *Approved.* Few requests have a thousand lines, and changing the column to text would break sorting.
+4. **Give built tables the right label too,** such as "Case Number", now that we know it can change. *Approved.*
 
 ## What hasn't been checked
 
