@@ -181,7 +181,7 @@ The maintainer agreed to all 11 as recommended on December 30, 2026.
 
 ## What hasn't been checked
 
-- **The columns.** They come for review before anything is built.
+- **The columns.** They come for review before anything is built. *Added December 31, 2026:* the columns for the [foundation and Service Coordination](human-services-columns.md) and the [other three modules](protective-employment-housing-columns.md) are written and wait for review.
 - **How to keep programs apart in Dataverse.** Nothing here has been tried, and it's the biggest risk. It needs a real test before any of these modules holds a real person's record.
 - **Health privacy law.** Some of these programs fall under it, and I haven't read it for this.
 - **State law.** States set their own rules on who has to report abuse and who can see a report.
