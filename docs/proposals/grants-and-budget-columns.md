@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the second half of step 5 in the build order: the first rounds of Grants and Budget. That's 20 tables and 283 columns. Both modules sit on the [Financial foundation](financial-columns.md#the-financial-foundation), which comes first.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design mostly holds.** One table is new, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -40,7 +42,7 @@ Thirteen tables, one more than approved. There's no module today, so all of it i
 | Match Percent | Decimal | What the applicant has to add |
 | Posted Date | Date | |
 | Questions Due Date | Date | |
-| Closing DateTime, R | Date and time | |
+| Closing Date Time, R | Date and time | |
 | Short Notice Reason | Long text | Federal rules expect at least 60 days |
 | Expected Award Date | Date | |
 | The approval | Four columns | |
@@ -59,7 +61,7 @@ It can't change once a reviewer starts.
 | Criterion Description, R | Long text | |
 | Largest Score, R | Decimal | |
 | Criterion Weight | Decimal | |
-| Sequence Number | Whole number | |
+| Sort Order | Whole number | |
 
 ### Grant Document Requirement
 
@@ -71,7 +73,7 @@ It can't change once a reviewer starts.
 | Document Description, R | Long text | |
 | Is Required, R | Yes or no | |
 | Blank Form | Lookup to Core's Document | |
-| Sequence Number | Whole number | |
+| Sort Order | Whole number | |
 
 ### Grant Application
 
@@ -91,7 +93,7 @@ It can't change once a reviewer starts.
 | Requested Amount, R | Money | |
 | Match Amount | Money | |
 | Project Start Date, Project End Date | Date | |
-| Received DateTime, R | Date and time | |
+| Received Date Time, R | Date and time | |
 | Is Late | Yes or no | |
 | Meets Requirements | Core's Pass Fail Status | |
 | Screened By, P | Lookup to User | |
@@ -162,7 +164,7 @@ One look at how likely an applicant is to have trouble. It can be done again dur
 | Monitoring Level, R | New choice | Usual, More, Close |
 | Suggested Conditions | Long text | |
 | Reviewed By, R, P | Lookup to User | |
-| Review Date, R | Date | |
+| Reviewed Date, R | Date | |
 | Next Review Date | Date | |
 
 **Registration and exclusion checks are the foundation's Eligibility Checks,** which get a lookup to the application.
@@ -268,13 +270,13 @@ A flow makes each one from the award's report frequency.
 | Grant Report Type, R | New choice | Results, Spending, Both, Final |
 | Period Start Date, Period End Date, R | Date | |
 | Due Date, R | Date | |
-| Extended Due Date | Date | |
+| First Due Date | Date | The date first set, copied and locked |
 | Received Date | Date | |
 | Results Summary | Long text | |
 | Problems And Reasons | Long text | Why a goal wasn't met, or a cost went over |
 | Spent Amount, Match Amount | Money | For the period |
 | Reviewed By, P | Lookup to User | |
-| Review Date | Date | |
+| Reviewed Date | Date | |
 | Review Comments | Long text | |
 | Grant Report Status, R | New choice | Not Due, Late, Received, Sent Back, Accepted, Waived |
 | Document | Lookup to Core's Document | |

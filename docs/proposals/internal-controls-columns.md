@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 12 in the build order: all three rounds of Internal Controls, and the two shared tables that come with it. That's 13 tables and 238 columns, with 27 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** Its ten tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -116,7 +118,7 @@ It needs only Core. The risk is Core's [Risk Item](core-columns.md), which three
 | Start Date | Date | |
 | Next Review Date, R | Date | |
 | Last Self-Check Date, Last Self-Check Answer | Date, choice | Worked out |
-| Last Test Date, Last Test Result | Date, Core's Pass Fail Status | Worked out |
+| Last Tested Date, Last Test Result | Date, Core's Pass Fail Status | Worked out |
 | Control Status, R | New choice | Planned, In Use, Retired |
 | Document | Lookup to Core's Document | The written procedure |
 
@@ -275,7 +277,7 @@ It needs Process Automation, for the questions.
 | Told Leaders Date | Date | |
 | Told Inspector General Date | Date | |
 | Repeats Deficiency | Lookup to Control Deficiency | |
-| Deficiency Status, R, M | New choice | Open, Being Fixed, Fixed, Accepted, Not A Problem |
+| Deficiency Status, R, M | New choice in Core, Weakness Status | Open, Being Fixed, Fixed, Accepted, Not A Problem |
 | Closing Evidence, M | Long text | Required for Fixed |
 | Closed By, P | Lookup to User | Not its owner |
 | Closed Date, M | Date | |
@@ -366,7 +368,7 @@ New, in Process Automation. It replaces Interactive Prompt and Interactive Respo
 | Asked Person, R, P | Lookup to Contact | |
 | Sent To Email, P | Text | Copied when it's sent |
 | Question Text, R | Long text | It goes in an email, so nothing private |
-| Answer Kind, R | New choice | Yes Or No, One From A List, Number, Words |
+| Answer Kind, R | New choice, Staff Answer Kind | Yes Or No, One From A List, Number, Words |
 | Answer Choices | Long text | One on each line |
 | Source Module, R | Text | |
 | Source Record ID, R | Text | Each module's own record also has a lookup back |

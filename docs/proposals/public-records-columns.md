@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. It covers the new Core columns in step 1, and the nine tables in Public Records' first round. Fees and Debts, also in step 2, comes next.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **A request keeps what the requester typed.** *Changed December 30, 2026:* their name and address are on the request, and matching them to a contact is optional. It follows the [rule for people](people.md#what-the-record-keeps-for-itself).
@@ -89,7 +91,7 @@ A user or team owns it. It starts from Misconduct's Discipline Appeal. Columns m
 | Due Date | Date | A flow works it out from the track, the holidays and the pauses |
 | Estimated Finish Date | Date | A person's judgment |
 | Records Request Status, R | New choice | The [eight approved](public-services.md#one-status-in-two-wordings) |
-| Close Reason | New choice | Released In Full, Released In Part, Denied, No Records, Another Agency's Records, Withdrawn, Abandoned, Not Paid, Duplicate |
+| Close Reason | New choice, Records Request Close Reason | Released In Full, Released In Part, Denied, No Records, Another Agency's Records, Withdrawn, Abandoned, Not Paid, Duplicate |
 | Closed Date | Date | |
 | Reopened Date, Reopen Reason | Date, long text | |
 | Expedite Status | New choice | Not Asked, Pending, Granted, Denied |
@@ -110,7 +112,7 @@ The agency owns it.
 | Response Days, R | Whole number | |
 | Day Count Type, R | Core's new choice | |
 | Holiday Calendar | Core's new choice | |
-| Clock Start, R | New choice | Day Received, Next Day, Next Working Day |
+| Clock Start, R | New choice in Core, Clock Start | Day Received, Next Day, Next Working Day |
 | Extension Days | Whole number | The most the law allows |
 | Is Expedited | Yes or no | |
 | Legal Authority | Lookup to Legal Authority | |
@@ -122,7 +124,7 @@ The agency owns it.
 | --- | --- | --- |
 | Public Records Request, R | Lookup | |
 | Records Request Message | Lookup | The question that started it |
-| Pause Reason, R | New choice | Waiting For Details, Waiting For Payment |
+| Pause Reason, R | New choice, Records Request Pause Reason | Waiting For Details, Waiting For Payment |
 | Start Date, R | Date | |
 | End Date | Date | Blank while it's paused |
 

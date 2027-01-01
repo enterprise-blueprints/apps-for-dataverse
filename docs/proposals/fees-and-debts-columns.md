@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. With the [Public Records columns](public-records-columns.md), it completes step 2 of the build order.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **Seven tables, as approved.** Debt Person, for debts several people owe together, still waits for Public Benefits. *Added December 31, 2026:* its [columns](public-services-columns.md#debt-person) are approved.
@@ -38,6 +40,9 @@ The agency owns it, and everyone reads it. A price change is a new row with new 
 | Percent | Decimal | For a charge based on something else, such as a building's value |
 | Free Quantity | Decimal | Such as 100 pages |
 | Maximum Amount | Currency | |
+| Organization Unit | Lookup to Organization Unit | When an office has its own price |
+| Funding Source | Lookup to Core's Funding Source | Where the money goes. Added in step 3, when Core gets that table. |
+| Withdrawal Refund Percent | Decimal | How much comes back when someone withdraws |
 | Legal Authority | Lookup to Legal Authority | |
 | Effective Start Date, R | Date | |
 | Effective End Date | Date | |
@@ -59,6 +64,7 @@ A user or team owns it.
 | Deposit Amount | Currency | |
 | Deposit Due Date | Date | |
 | Billed Date | Date | |
+| Period Start Date, Period End Date | Date | For a monthly or yearly fee, or part of a term |
 | Bill Sent To, P | Text | The address used, copied and locked |
 | Due Date | Date | |
 | Fee Status, R | New choice | Estimated, Waiting For Agreement, Billed, Paid, Waived, Dropped, Moved To Debt |
@@ -97,7 +103,7 @@ A user or team owns it. Someone who owes money has rights and duties, so this on
 | Referred Date | Date | |
 | Payment Order | Whole number | Lower ones get paid first |
 | Debt Status, R | New choice | New, Notice Sent, On A Plan, Overdue, On Hold, Referred, Closed |
-| Close Reason | New choice | Paid, Waived, Settled For Less, Written Off, Not Owed |
+| Close Reason | New choice, Debt Close Reason | Paid, Waived, Settled For Less, Written Off, Not Owed |
 | Closed Date | Date | |
 | Principal Balance, Interest Balance, Penalty Balance, Cost Balance | Currency | Worked out from the entries |
 | Balance | Currency | The four added together |
@@ -110,15 +116,15 @@ A user or team owns it. It never holds a card or bank number.
 | --- | --- | --- |
 | Received Date Time, R | Date and time | |
 | Payment Amount, R | Currency | |
-| Payment Method, R | New choice | Cash, Check, Card, Bank Transfer, Money Order, Held From Benefits, Held From Pay, Treasury Offset, Other |
+| Payment Method, R | New choice, Received Payment Method | Cash, Check, Card, Bank Transfer, Money Order, Held From Benefits, Held From Pay, Treasury Offset, Other |
 | Payer Name, P | Text | As the payment service or the check gives it. It may not be the person who owes. |
 | Payer Person, P | Lookup to Contact | Optional |
 | Payer Account | Lookup to Account | Optional |
 | Service Reference | Text | The payment service's number, or the check number |
 | Receipt Number | Text, numbered automatically | |
-| Payment Status, R | New choice | Received, Returned, Refunded |
+| Payment Status, R | New choice, Received Payment Status | Received, Returned, Refunded |
 | Returned Date | Date | When a check bounced or a card was disputed |
-| Returned Reason | Text | |
+| Return Reason | Text | |
 | Unapplied Amount | Currency | What hasn't been put toward anything yet. Worked out. |
 
 ### Balance Entry
@@ -140,7 +146,8 @@ A user or team owns it. A row is never changed once it's saved.
 | Unit Amount | Currency | Copied from the schedule that day |
 | Waiver Request | Lookup to Waiver Request | For a waiver |
 | Reverses Entry | Lookup to Balance Entry | The mistake or bounced payment it undoes |
-| Finance Reference | Text | The finance system's number |
+| Finance Reference Number | Text | The finance system's number |
+| Refund Returned Date | Date | When a refund check comes back in the mail |
 | Entry Reason | Long text | Required for a reduction, a write-off or a reversal |
 
 ### Repayment Plan
@@ -168,7 +175,7 @@ A user or team owns it. A row is never changed once it's saved.
 | --- | --- | --- |
 | Fee | Lookup to Fee | One of these two is filled in |
 | Debt | Lookup to Debt | |
-| Request Date, R | Date | |
+| Requested Date, R | Date | |
 | Request Reason, R | Long text | As the person wrote it |
 | Amount Asked | Currency | Blank means all of it |
 | Decision Status, R | Core's Item Decision Status | |

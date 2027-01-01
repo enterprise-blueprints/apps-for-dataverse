@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the first half of step 5 in the build order: the Financial foundation, and the first rounds of Contract Administration and Acquisition. That's 34 tables and 475 columns. [Grants and Budget](grants-and-budget-columns.md) have their own page.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design mostly holds.** Four tables are new, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -86,7 +88,7 @@ It has 20 columns today. **The person asking owns it until they submit it.** The
 | Priority, M | Core's Priority | |
 | Depends On Funds, R | Yes or no | Next year's money isn't approved yet |
 | Submitted Date, M | Date | |
-| Complete Date | Date | The purchasing clock starts here |
+| Found Complete Date | Date | The purchasing clock starts here |
 | Return Reason | Long text | |
 | The approval, M | Four columns | |
 | Purchase Request Status, R, M | New choice | Draft, Submitted, Returned, Approved, With Purchasing, Filled, Canceled |
@@ -354,7 +356,7 @@ Who watches the contract for the contracting officer. The federal name is contra
 | Column | Type | Notes |
 | --- | --- | --- |
 | Contract, R | Lookup | |
-| Designated Person, R, P | Lookup to User | A flow shares the contract with them, and stops when it ends |
+| Designated User, R, P | Lookup to User | A flow shares the contract with them, and stops when it ends |
 | Designation Type, R | New choice | Main, Backup, Technical |
 | Allowed Duties, R | Long text | |
 | Limits, R | Long text | |
@@ -381,7 +383,7 @@ Who watches the contract for the contracting officer. The federal name is contra
 | Required Result, R | Long text | |
 | Measure, R | Long text | |
 | Acceptable Level, R | Text | |
-| Check Method, R | New choice | Check Everything, Random Sample, On A Schedule, Customer Complaints, Contractor's Own Report |
+| Check Method, R | New choice, Performance Check Method | Check Everything, Random Sample, On A Schedule, Customer Complaints, Contractor's Own Report |
 | Check Frequency | Text | |
 | Payment Effect | Long text | What's paid or taken off |
 | Is Active, R | Yes or no | |
@@ -565,7 +567,7 @@ It's Procurement Package today, with 20 columns. **The contract specialist owns 
 | Notice Posted Date | Date | |
 | Issued Date | Date | |
 | Questions Due Date | Date | |
-| Closing DateTime, R | Date and time | As changed by the last amendment |
+| Closing Date Time, R | Date and time | As changed by the last amendment |
 | Minimum Qualifications | Long text | |
 | Factor Importance | Long text | How price compares with the rest |
 | Public URL | Text | |
@@ -581,7 +583,7 @@ It's Procurement Package today, with 20 columns. **The contract specialist owns 
 | Amendment Changes, R | Long text | |
 | Issued By, P | Lookup to User | |
 | Issued Date | Date | It's locked from here on |
-| New Closing DateTime | Date and time | |
+| New Closing Date Time | Date and time | |
 | Document | Lookup to Core's Document | |
 
 ### Vendor Question
@@ -609,7 +611,7 @@ It can't change once an evaluator starts.
 | Parent Factor | Lookup | |
 | Factor Type, R | New choice | Scored, Rated, Pass Or Fail, Price |
 | Factor Weight, Largest Score | Decimal | Blank when it's rated in words |
-| Sequence Number | Whole number | |
+| Sort Order | Whole number | |
 
 ### Evaluation Team Member
 
@@ -635,7 +637,7 @@ One offer, bid or quote. **Nobody outside the team sees it, even after the award
 | Acquisition, R | Lookup | |
 | Offeror Name, R, P | Text | As typed |
 | Offeror Account, P | Lookup to Account | |
-| Received DateTime, R | Date and time | |
+| Received Date Time, R | Date and time | |
 | Is Late | Yes or no | |
 | Late Decision Reason | Long text | |
 | Meets Requirements | Core's Pass Fail Status | |

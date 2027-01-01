@@ -4,6 +4,8 @@
 
 **Written January 1, 2027.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built. This module replaces Member Organizations, in step 6 of the build order. It has 14 tables and 272 columns, with 31 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** Its 14 remaining tables are all here. Public Speaker and Required Report had already moved to shared tables.
@@ -42,7 +44,7 @@ Each table starts with who owns it and [what its name shows](property-columns.md
 | Minutes Posted Due Days | Whole number | After they're approved |
 | Vote Posted Due Days | Whole number | |
 | Day Count Type, R | Core's Day Count Type | |
-| Holiday Calendar | Lookup to Core's Holiday Calendar | |
+| Holiday Calendar | Core's Holiday Calendar | |
 | Stays Online Months | Whole number | |
 | Closed Session Record, R | New choice | Recording, Certified Agenda, Either One, Minutes Only, Recording And Minutes |
 | Closed Record Kept Months | Whole number | |
@@ -82,7 +84,7 @@ A many-to-many link to Notice Rule lists how its meetings have to be announced.
 | Most Terms | Whole number | |
 | May Stay Past Term, R | Yes or no | Until someone replaces them |
 | Board Member | Lookup | Worked out. Who's in it now. |
-| Empty Since | Date | Worked out |
+| Empty Since Date | Date | Worked out |
 | Applications Open Date, Applications Close Date | Date | |
 | Legal Authority | Lookup | |
 | Citation Section | Text | |
@@ -146,7 +148,8 @@ The board's clerk owns it.
 | Received Date, R, M | Date | |
 | First Name, R, P; Middle Name, P; Last Name, R, P; Name Suffix, P | Text | As they typed it |
 | Email, Phone, P | Text | |
-| Address Line 1, Address Line 2, City, State Or Province, Postal Code, P | Text | |
+| Address Line 1, Address Line 2, City, Postal Code, P | Text | |
+| State Or Province, P | Lookup to Core's State or Province | |
 | District | Text | Staff check it |
 | District Checked Date | Date | |
 | Person, P, M | Lookup to Contact | Empty until staff match them |
@@ -172,7 +175,7 @@ The same office owns it. One row is one board they'd serve on.
 | Public Body, R, M | Lookup to Core's Public Body | |
 | Board Seat | Lookup | When they want a certain seat |
 | Choice Order, R | Whole number | |
-| Meets The Qualifications | New choice | Yes, No, Needs Checking |
+| Meets The Qualifications | New choice in Core, Yes No Not Checked | Yes, No, Not Checked |
 | Qualification Notes | Long text | |
 | Reviewed By, P, M | Lookup to User | |
 | Reviewed Date, M | Date | |
@@ -199,7 +202,7 @@ The board's clerk owns it.
 | Good Until Date | Date | It makes the next row |
 | Reminder Sent Date | Date | |
 | Proof | Lookup to Core's Document | Never the disclosure itself |
-| Excused Reason | Long text | |
+| Excuse Reason | Long text | |
 | Requirement Result, R | New choice | Waiting, Done, Late, Excused |
 
 ## Second round: meetings and votes
@@ -223,7 +226,7 @@ The board's clerk owns it.
 | Called By | Text | For a special meeting |
 | Emergency Reason | Long text | Required for an emergency |
 | Items Due Date Time | Date and time | For staff |
-| Latest Agenda Post Time | Date and time | Worked out from the notice rules |
+| Latest Agenda Post Date Time | Date and time | Worked out from the notice rules |
 | Agenda Posted Date Time | Date and time | Worked out from Public Release |
 | Posted In Time | Yes or no | Worked out. Nobody can change it. |
 | Agenda Approved By, P | Lookup to User | |
@@ -236,7 +239,7 @@ The board's clerk owns it.
 | Had A Quorum | Yes or no | Worked out at the start |
 | Staff And Guests | Long text | Who else was there |
 | Continued To | Lookup to Board Meeting | |
-| Canceled Reason | Long text | |
+| Cancel Reason | Long text | |
 | Recording Link | Link | |
 | Minutes Document | Lookup to Core's Document | |
 | Draft Minutes Due Date | Date | Worked out |
@@ -356,8 +359,8 @@ The board's clerk owns it. One row is one member on one motion, even when they w
 | Session Number, R | Whole number | |
 | Closing Motion | Lookup to Board Motion | |
 | Started Date Time | Date and time | |
-| Announced End Time | Date and time | |
-| Extended To | Date and time | |
+| Announced End Date Time | Date and time | |
+| Extended To Date Time | Date and time | |
 | Ended Date Time | Date and time | |
 | Who Was There, P | Long text | |
 | Lawyer Certified Date | Date | |

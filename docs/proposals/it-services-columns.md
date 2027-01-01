@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 17 in the build order: all three rounds of IT Service Management. That's 12 tables and 217 columns, with 21 new choices. The systems, changes and connections it works on are in the [Technology foundation](system-authorization-columns.md#the-technology-foundation).
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All twelve tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -170,11 +172,11 @@ Five tables. It needs Core and the Technology foundation.
 | Must Be Off By Date Time | Date and time | Worked out |
 | Turned Off Date Time, M | Date and time | When it was really off |
 | Turned Off By, P, M | Lookup to User | |
-| Turn Off Reason | New choice | Left, Changed Jobs, Not Needed, End Date Came, Access Review, Security |
+| Turn Off Reason | New choice, IT Access Turn Off Reason | Left, Changed Jobs, Not Needed, End Date Came, Access Review, Security |
 | Turn Off Notes, M | Long text | |
 | Hours Late | Decimal | Worked out |
 | Last Used Date | Date | From the system, when it can say |
-| Last Review Date, Next Review Date, M | Date | Worked out |
+| Last Reviewed Date, Next Review Date, M | Date | Worked out |
 | Access Assignment Status, R, M | New choice | Active, Paused, Turn It Off, Off |
 
 **How it learns that someone left:**
@@ -236,7 +238,7 @@ Three tables.
 | Review Decision, R | New choice | Waiting, Keep, Change, Remove, Don't Know This Person |
 | Decision Comment | Long text | |
 | Decided By Person, P | Lookup to Contact | Never the person in this row |
-| Decided Date | Date | |
+| Decision Date | Date | |
 | IT Request Item | Lookup | The work that changes it |
 | Done Date | Date | Worked out |
 
@@ -268,7 +270,7 @@ Three tables.
 | Renewal Decision, R | New choice | Not Decided, Keep The Same, Buy Fewer, Buy More, End It |
 | Renewal Reason | Long text | |
 | Renewal Decided By, P | Lookup to User | |
-| Renewal Decided Date | Date | |
+| Renewal Decision Date | Date | |
 | Replaces Software License | Lookup | Last year's |
 | Document | Lookup to Core's Document | |
 
@@ -303,7 +305,7 @@ Four tables.
 | Column | Type | Notes |
 | --- | --- | --- |
 | IT Request, R | Lookup | |
-| Pause Reason, R | New choice | Waiting For The Person, Waiting For Approval, Waiting For A Company, Waiting For Parts, Planned For Later |
+| Pause Reason, R | New choice, IT Request Pause Reason | Waiting For The Person, Waiting For Approval, Waiting For A Company, Waiting For Parts, Planned For Later |
 | Stops The Clock, R | Yes or no | A wait for a company usually doesn't |
 | Start Date Time, R | Date and time | |
 | End Date Time | Date and time | Blank while it's paused |

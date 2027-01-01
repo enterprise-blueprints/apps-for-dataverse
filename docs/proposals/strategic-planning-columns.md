@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 14 in the build order: all three rounds of Strategic Planning. That's 10 tables and 182 columns, with 19 new choices. The goals themselves are Core's [Strategic Goal](core-columns.md#strategic-goal), which is already approved.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All ten tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -207,7 +209,7 @@ Two tables.
 | Strategic Goal, R | Lookup | |
 | Goal Review Kind, R | New choice | Quarterly, Yearly, Special |
 | Fiscal Period | Lookup | |
-| Review Date, R | Date | |
+| Reviewed Date, R | Date | |
 | Led By, R, P | Lookup to User | |
 | Goal Update | Lookup | What the goal's leader said |
 | Goal Outlook | The same choice as on Goal Update | Required to finish |

@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 11 in the build order: all three rounds of Emergency Management, and both rounds of Disaster Recovery. That's 27 tables and 444 columns, with 37 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All its tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -513,11 +515,11 @@ New. One row is one area told to leave or stay in. **The operations section owns
 | Evacuation Level, R | New choice | Get Ready, Leave Now, Stay Inside |
 | Asked For Date Time | Date and time | When someone in the field asked |
 | Asked For By Person, P | Lookup to Contact | |
-| Decided Date Time, R | Date and time | |
+| Decision Date Time, R | Date and time | |
 | Decided By, P | Lookup to User | |
 | People In Area | Whole number | An estimate |
 | Public Alert | Lookup | The first one sent to this area |
-| Alert Reached Area, R | New choice | Not Checked, Yes, No |
+| Alert Reached Area, R | New choice in Core, Yes No Not Checked | Yes, No, Not Checked |
 | Alert Reached Date Time | Date and time | From the alert system's own record |
 | Replaces Order | Lookup to Evacuation Order | |
 | Lifted Date Time | Date and time | |
@@ -575,7 +577,7 @@ Getting paid back for rebuilding. It needs Core and the [Financial foundation](f
 | Reported Date | Date | |
 | First Estimate | Money | |
 | Estimated By Person, P | Lookup to Contact | |
-| Insurance Cover, R | New choice | Yes, No, Don't Know |
+| Insurance Cover, R | New choice in Core, Yes No Not Sure | Yes, No, Not Sure |
 | Recovery Project | Lookup | Several items can share one |
 | Damage Item Status, R | New choice | New, Reported, On A Project, Not Covered, Fixed |
 | Document | Lookup to Core's Document | Photos from before and after |
@@ -687,7 +689,7 @@ Getting paid back for rebuilding. It needs Core and the [Financial foundation](f
 | Send By Date | Date | |
 | Sent Date | Date | |
 | Recovery Change Answer, R | New choice | Waiting, Approved, Approved In Part, Refused |
-| Answer Date | Date | |
+| Answered Date | Date | |
 | Answer Notes | Long text | |
 | Initiative Estimate | Lookup to Core's Initiative Estimate | What an approved one adds |
 | Document | Lookup to Core's Document | |

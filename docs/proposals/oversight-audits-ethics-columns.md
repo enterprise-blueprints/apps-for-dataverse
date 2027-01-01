@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved all twelve decisions the same day.** Nothing here is built. It covers step 4 of the build order: the Oversight foundation, and the first rounds of Audits and Ethics. That's 36 tables and 485 columns, counting what [writing the library's Ethics domain](#what-writing-ethics-adds) and [testing it](#what-testing-ethics-adds) added.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design mostly holds.** Three tables are new, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -63,7 +65,7 @@ It has 19 columns today. **The auditor who follows it up owns it.** The official
 | Settlement Decision | Long text | How the follow-up official settled a disagreement, and why |
 | Settled By, P | Lookup to User | |
 | Settled Date | Date | |
-| Recommendation Status, R, M | New choice | Draft, Waiting For Decision, In Disagreement, Fix Under Way, Closed |
+| Recommendation Status, R, M | New choice, Oversight Recommendation Status | Draft, Waiting For Decision, In Disagreement, Fix Under Way, Closed |
 | Closure Reason | New choice | Done, Done Another Way, Not Accepted, No Longer Applies, Partly Done And Stopping, Repeated Later |
 | Closure Evidence | Long text | Required for the first two |
 | Closed By, P | Lookup to User | |
@@ -135,7 +137,7 @@ It has 8 columns today. "Records Request" would be confused with Public Records,
 | Records Requested, R, M | Long text | |
 | Sent Date, M | Date | |
 | Due Date, R, M | Date | |
-| New Due Date | Date | |
+| First Due Date | Date | The date first set, copied and locked |
 | Delay Reason | Long text | |
 | Received Date, M | Date | |
 | Request Status, R, M | Choice, moved as it is | |
@@ -345,7 +347,7 @@ One audit, inspection or evaluation. **The audit manager owns it.**
 | Entrance Meeting Date, Exit Meeting Date | Date | |
 | Fieldwork Due Date, Fieldwork Ended Date | Date | |
 | Report Due Date | Date | |
-| Engagement Status, R | New choice | Planned, Announced, Fieldwork, On Hold, Reporting, Issued, Closed, Cancelled |
+| Engagement Status, R | New choice | Planned, Announced, Fieldwork, On Hold, Reporting, Issued, Closed, Canceled |
 | Hold Or Cancel Reason | Long text | |
 
 **Open Proceedings needs care.** It says what the agency may know. Anything about an open investigation stays in the referral.
@@ -420,10 +422,10 @@ Choosing a template makes an Action Item for each milestone and a work paper for
 | Column | Type | Notes |
 | --- | --- | --- |
 | Work Paper, R | Lookup | |
-| Review Comment, R | Long text | |
+| Question Text, R | Long text | |
 | Asked By, R, P | Lookup to User | |
 | Asked Date, R | Date | |
-| Note Answer | Long text | |
+| Answer Text | Long text | |
 | Answered By, P | Lookup to User | |
 | Answered Date | Date | |
 | Settled Date | Date | Set by the reviewer. A work paper can't be signed off with a note still open. |
@@ -441,7 +443,7 @@ Choosing a template makes an Action Item for each milestone and a work paper for
 | Legal Authority | Lookup | The rule behind the criteria |
 | Repeats Audit Finding | Lookup | |
 | Audit Finding Status, R | New choice | Draft, Reviewed, Reported, Dropped |
-| Dropped Reason | Long text | |
+| Drop Reason | Long text | |
 
 It links to as many work papers as it needs. Audits adds a lookup from Recommendation to the finding and to the report.
 
@@ -594,7 +596,7 @@ A flow makes each year's report from it.
 | Position Title, R | Text | Copied and locked |
 | Period Start Date, Period End Date | Date | |
 | Due Date, R | Date | |
-| Extended Due Date | Date | |
+| First Due Date | Date | The date first set, copied and locked |
 | Extension Reason | Long text | |
 | Extension Approved By, P | Lookup to User | |
 | Nothing To Report | Yes or no | |
@@ -630,7 +632,7 @@ The filer types these in.
 | --- | --- | --- |
 | Disclosure Report, R | Lookup | |
 | Disclosed Interest Type, R | New choice | Asset, Income, Debt, Outside Position, Agreement, Gift Or Travel, Real Estate, Lobbyist Connection |
-| Held By, R | New choice | Filer, Spouse, Child, Jointly, Other Family |
+| Held By, R | New choice, Interest Held By | Filer, Spouse, Child, Jointly, Other Family |
 | Source Name, R, P | Text | As typed |
 | Source Location | Text | |
 | Matched Account | Lookup to Account | Staff fill it in, to find companies the agency deals with |
@@ -657,8 +659,8 @@ The filer types these in.
 | Asked By, R, P | Lookup to User | |
 | Asked Date, R | Date | |
 | Due Date, R | Date | |
-| Extended Due Date | Date | |
-| Filer Answer | Long text | |
+| First Due Date | Date | The date first set, copied and locked |
+| Answer Text | Long text | |
 | Answered Date | Date | |
 
 ### Disclosure Review Note
@@ -687,7 +689,7 @@ One thing a person agreed to do.
 | Filer Response | Long text | They get to answer before a remedy is set |
 | Agreed Date | Date | |
 | Due Date, R | Date | Three months later, for a federal employee |
-| Extended Due Date | Date | |
+| First Due Date | Date | The date first set, copied and locked |
 | Extension Reason | Long text | |
 | Recusal | Lookup to Core's Recusal | For the first type |
 | How It's Enforced | Long text | Who screens the person's work |

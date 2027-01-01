@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved its recommendations the same day,** including [what the procurement test adds](#what-the-procurement-test-adds), which came later. Nothing here is built. It covers the first rounds in step 3 of the build order: 32 tables, changes to two more, and 416 columns in all.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved designs mostly hold.** Five things change, and they're [listed together](#where-this-differs-from-the-designs).
@@ -23,7 +25,7 @@ A user or team owns every table here, except the three marked as the agency's.
 
 | Column | Type | Notes |
 | --- | --- | --- |
-| Risk Level | New choice | Low, Moderate, High |
+| Risk Level | New choice, Position Risk Level | Low, Moderate, High |
 | Position Sensitivity | New choice | Not Sensitive, Noncritical, Critical, Special |
 | Funding Source | Lookup to Core's Funding Source | Replaces the Funding Code text |
 
@@ -46,7 +48,7 @@ New. Hiring or a contract's manager creates it, and Vetting answers it. **It nev
 | Requested By, P | Lookup to User | |
 | Requested Date, R | Date | |
 | Needed By Date | Date | |
-| Vetting Request Status, R | New choice | Requested, In Progress, May Start Early, May Start, May Not Start, Cancelled |
+| Vetting Request Status, R | New choice | Requested, In Progress, May Start Early, May Start, May Not Start, Canceled |
 | May Start Date | Date | |
 | Valid Until Date | Date | When the decision runs out |
 
@@ -127,7 +129,7 @@ One row for each position. Five identical new positions are five rows, because e
 | Classification Reason, R | New choice | New Position, Changed Duties, New Standard, Vacancy, Appeal Or Audit, Correction |
 | Requested By, P | Lookup to User | |
 | Received Date, R | Date | |
-| Complete Date | Date | When nothing was missing. The clock starts here. |
+| Found Complete Date | Date | When nothing was missing. The clock starts here. |
 | Finished Date | Date | |
 | Classification Status, R | New choice | Received, Waiting For Details, In Progress, Finished, Withdrawn |
 
@@ -196,7 +198,7 @@ One row for each position. Five identical new positions are five rows, because e
 | Salary Frequency | Core's Schedule Frequency | |
 | Work Location, M | Lookup to Location | |
 | Remote Eligible, M | Yes or no | |
-| Vacancy Status, R | New choice | Draft, Approved, Open, Closed, Rating, Referred, Filled, Cancelled |
+| Vacancy Status, R | New choice | Draft, Approved, Open, Closed, Rating, Referred, Filled, Canceled |
 | Cancel Reason | Long text | |
 
 **The hiring specialist is the owner.** Counts of applications come from views, so nobody types them.
@@ -259,7 +261,7 @@ One row for each position. Five identical new positions are five rows, because e
 | Current Employee, M | Yes or no | |
 | Resume Document, M | Lookup to Core's Document | |
 | Application Answers | Long text | |
-| Application Status, R | New choice | The library's nine: Received, Qualified, Not Qualified, Referred, Not Referred, Selected, Not Selected, Hired, Withdrawn |
+| Application Status, R | New choice, Hiring Application Status | The library's nine: Received, Qualified, Not Qualified, Referred, Not Referred, Selected, Not Selected, Hired, Withdrawn |
 | Status Reason, M | Long text | What the notice says |
 | Quality Category | New choice | Best Qualified, Well Qualified, Qualified |
 | Total Score, M | Decimal | Worked out from the ratings |
@@ -303,7 +305,7 @@ One rater's score for one requirement. It replaces three tables.
 | Second Reviewed By, P | Lookup to User | Required when the answer is no. Never the first reviewer. |
 | Second Review Date | Date | |
 | Second Review Agrees | Yes or no | |
-| Claim Result | New choice | Referred First, Not Well Qualified, Not Eligible, Exception Used, Vacancy Cancelled |
+| Claim Result | New choice | Referred First, Not Well Qualified, Not Eligible, Exception Used, Vacancy Canceled |
 | Exception Reason | Long text | |
 | Another Priority Hire | Yes or no | Someone else with priority got the job |
 | Notice Date | Date | |
@@ -389,7 +391,7 @@ One rater's score for one requirement. It replaces three tables.
 | Hiring Selection, R | Lookup | |
 | Reviewer Type, R | New choice | Personnel Office, Committee, Executive, Budget Office |
 | Sent Date | Date | |
-| Review Result | New choice | Approved, Returned, Declined |
+| Review Result | New choice, Selection Review Result | Approved, Returned, Declined |
 | Review Reason | Long text | |
 | Exception Reason | Long text | Why this one skipped the review |
 | Decided By, P | Lookup to User | Never the person in Selected By |
@@ -425,7 +427,7 @@ One rater's score for one requirement. It replaces three tables.
 | Pre-Employment Check Type, R, M | Choice, changed | Vetting, Drug Test, Medical Exam, License Or Credential, Education, Work Eligibility, Other |
 | Vetting Request | Lookup to the foundation's Vetting Request | Its status is all Hiring sees |
 | Completion Status, R, M | Core's Item Completion Status | |
-| Check Result, M | Choice, changed | Cleared, Cleared With Conditions, Not Cleared, Cancelled |
+| Check Result, M | Choice, changed | Cleared, Cleared With Conditions, Not Cleared, Canceled |
 | Needed Before Start, M | Yes or no | |
 | Started Date, Due Date, Completed Date, M | Date | |
 | Provider Account, M | Lookup to Account | |
@@ -509,7 +511,7 @@ This is the Personnel Security Review table, with 41 columns today.
 | Forms Received Date | Date | |
 | Privacy Consent | Lookup to Core's Privacy Consent | The person's signed permission |
 | Due Date, M | Date | |
-| Vetting Case Status, R, M | Choice, changed | Received, Waiting For Forms, Checks Under Way, Deciding, Closed, Cancelled |
+| Vetting Case Status, R, M | Choice, changed | Received, Waiting For Forms, Checks Under Way, Deciding, Closed, Canceled |
 | Closed Date, M | Date | |
 
 ### Vetting Check
@@ -595,7 +597,7 @@ This is the Personnel Adjudication table, with 44 columns today.
 | Decided By, P | Lookup to User | Never the person in Proposed By |
 | Decision Date | Date | |
 | Denial Result | New choice | Upheld, Upheld In Part, Dropped |
-| Decision Reasons | Long text | |
+| Decision Reason | Long text | |
 | Decision Sent Date | Date | |
 | Effective Date | Date | |
 | Bar End Date | Date | |

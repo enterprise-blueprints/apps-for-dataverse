@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 13 in the build order: the Technology foundation, and all three rounds of System Authorization. That's 18 tables and 289 columns, with 23 new choices. [IT services](it-services-columns.md), step 17, has its own page.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** Every table in it is here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -58,7 +60,7 @@ Nine tables. Seven come from IT Service Management. It needs only Core.
 | Confidentiality Level, Integrity Level, Availability Level | Core's Simple Degree | How much harm if it leaked, was changed, or was down |
 | Protection Level | Core's Simple Degree | Worked out as the highest of the three |
 | Provides Controls, R | Yes or no | Other systems rely on its protections |
-| AI Use, R | New choice | Not Checked, No, Yes |
+| AI Use, R | New choice in Core, Yes No Not Checked | Yes, No, Not Checked |
 | AI Use Description | Long text | Required for a yes |
 | AI Helps Decide About People | Yes or no | Required for a yes |
 | AI Assessment Date | Date | When someone last studied its effects |
@@ -197,7 +199,7 @@ A many-to-many link lists the other components it depends on. It replaces a text
 | Connection Direction, R | New choice | We Send, We Receive, Both |
 | What Is Shared, R | Long text | |
 | Shares Private Data, R | Yes or no | |
-| Needs Agreement, R | New choice | Not Decided, Yes, No |
+| Needs Agreement, R | New choice in Core, Yes No Not Checked | Yes, No, Not Checked |
 | Agreement | Lookup to Core's Agreement | |
 | Agreement End Date | Date | Worked out from the agreement |
 | The approval | Four columns | The official who answers for the system |
@@ -231,7 +233,7 @@ A many-to-many link lists the other components it depends on. It replaces a text
 | Expects Outage, R | Yes or no | |
 | People Told Date | Date | |
 | The approval | Four columns | Not the person making the change |
-| Affects Security, R | New choice | Not Checked, No, Yes |
+| Affects Security, R | New choice in Core, Yes No Not Checked | Yes, No, Not Checked |
 | Needs New Authorization | Yes or no | The security office's answer, when it does |
 | Done By, P | Lookup to User | |
 | Actual Start Date Time, Actual End Date Time | Date and time | |
@@ -280,7 +282,7 @@ Four tables. It needs Core's Corrective Action and Risk Acceptance.
 | Risk Acceptance | Lookup to Core's Risk Acceptance | The same |
 | Risk Item, M | Lookup to Core's Risk Item | |
 | Repeats Weakness | Lookup to Security Weakness | |
-| Weakness Status, R, M | New choice | Open, Being Fixed, Accepted, Fixed, Not A Problem |
+| Weakness Status, R, M | New choice in Core, Weakness Status | Open, Being Fixed, Accepted, Fixed, Not A Problem |
 | Closing Evidence, M | Long text | Required for the last two |
 | Closed By, P, M | Lookup to User | Not the person who did the fix |
 | Closed Date, M | Date | |
@@ -341,7 +343,7 @@ New. **The agency owns it.** One row says how fast one kind of weakness has to b
 | Expiration Date, M | Date | Required unless it's ongoing |
 | Next Look Date, M | Date | Required when it's ongoing |
 | Ended Date | Date | |
-| Ended Reason | Long text | |
+| End Reason | Long text | |
 | System Authorization Status, R, M | New choice | Being Prepared, Waiting For Decision, In Force, Ended, Refused |
 | Document, M | Lookup to Core's Document | The signed letter |
 
@@ -411,7 +413,7 @@ A many-to-many link lists its rules.
 | Responsible Person, P | Lookup to Contact | |
 | Is Critical Control, R | Yes or no | |
 | Test Every Months | Whole number | |
-| Last Test Date | Date | Worked out |
+| Last Tested Date | Date | Worked out |
 | Last Control Result | The choice below | Worked out |
 | Next Test Due Date | Date | Worked out |
 | Provider Has Failed, R | Yes or no | Worked out when the other system fails its test |

@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 16 in the build order: all three rounds of Workplace Safety. That's 11 tables and 224 columns, with 31 new choices. What happened, when and where are in Core's [Safety Incident](core-columns.md#safety-incident), which is already approved.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design mostly holds.** Its ten tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -197,7 +199,7 @@ Five tables.
 | Items Checked, Problems Found | Whole number | Worked out |
 | Inspection Notes | Long text | |
 | Next Inspection Due Date | Date | |
-| Canceled Reason | Long text | |
+| Cancel Reason | Long text | |
 | Safety Inspection Status, R | New choice | Planned, Late, Under Way, Finished, Canceled |
 
 ### Safety Inspection Result

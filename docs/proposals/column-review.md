@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Review of every table](table-review.md) · [Columns for the rest of Core](core-columns.md) · [Build order](patterns-and-build-order.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** **Waiting for review.** Nothing here is built, and no columns page has changed. Each page was checked against the others for table names only, so this compares the columns and choices, and looks at the tables once more now that their columns are written.
+**Written January 1, 2027.** **The maintainer approved all seven [decisions](#decisions) the same day,** and the columns pages and conventions now follow them. Nothing here is built. The tables below show each name as it was before. Each page had been checked against the others for table names only, so this compares the columns and choices, and looks at the tables once more now that their columns are written.
 
 ## In short
 
@@ -219,17 +219,23 @@ The times also include three pairs, each in one row on its page:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Give every choice a name of its own,** as listed, and make it a rule. *Waiting for review.*
-2. **Make Due Date the date that counts now,** everywhere, with First Due Date for the original. *Waiting for review.*
-3. **Move the six cost and schedule columns to Organization Initiative.** *Waiting for review.*
-4. **Build a column any module could use with the shared table,** and name the rest for their module. *Waiting for review.*
-5. **Use one set of names for questions and answers,** and keep the tables apart. *Waiting for review.*
-6. **Add three shared choices to Core,** use Referral Direction for contacts, and build Clock Start and Notice Delivery Method in Core from the start. *Waiting for review.*
-7. **Line up the names, dates and types,** as listed. *Waiting for review.*
+1. **Give every choice a name of its own,** as listed, and make it a rule. *Approved.*
+2. **Make Due Date the date that counts now,** everywhere, with First Due Date for the original. *Approved.*
+3. **Move the six cost and schedule columns to Organization Initiative.** *Approved.*
+4. **Build a column any module could use with the shared table,** and name the rest for their module. *Approved.*
+5. **Use one set of names for questions and answers,** and keep the tables apart. *Approved.*
+6. **Add three shared choices to Core,** use Referral Direction for contacts, and build Clock Start and Notice Delivery Method in Core from the start. *Approved.*
+7. **Line up the names, dates and types,** as listed. *Approved.*
 
-Once they're approved, I'd change the columns pages and the conventions together. Nothing in the build order moves.
+The columns pages and the conventions changed together on January 1, 2027. No step in the build order moves.
+
+**Applying them turned up a few more of the same kind:**
+
+- **Turn Off Reason** became the name of two choices once Fuel Access's column was renamed. They're now Fuel Access Turn Off Reason and IT Access Turn Off Reason.
+- **Five longer names** broke the same rules: Eligibility Decision Date, Renewal Decision Date, Challenge Decision Date, Hearing Cancel Reason and Voucher End Reason.
+- **The totals** on the columns pages are still the ones from before.
 
 ## What hasn't been checked
 

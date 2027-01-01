@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the first half of step 18 in the build order: the foundation that four modules share, and the first of those modules. That's 17 tables and 348 columns, with 30 new choices. The other three modules have [their own page](protective-employment-housing-columns.md).
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design mostly holds.** Its 11 foundation tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -99,7 +101,7 @@ One published reason to move up a list, such as being displaced by a fire. Audit
 | Eligibility Due Date | Date | Worked out |
 | Eligibility Status, M | Choice, kept as it is | |
 | Eligibility Decided By, P, M | Lookup to User | |
-| Eligibility Decided Date, M | Date | |
+| Eligibility Decision Date, M | Date | |
 | Eligibility Reason, M | Long text | |
 | Eligibility Letter Sent Date | Date | |
 | Priority, M | Core's Priority | |
@@ -313,7 +315,7 @@ The plan's owner owns it. One row is one service for one goal.
 | Sent Date Time | Date and time | |
 | Reply Due Date | Date | |
 | Service Referral Answer, R | New choice | Waiting, Accepted, On Their Waiting List, Refused, No Reply |
-| Answer Date | Date | |
+| Answered Date | Date | |
 | Answered By, P | Text | |
 | Refusal Reason | Long text | Required when they refuse |
 | First Service Due Date | Date | |

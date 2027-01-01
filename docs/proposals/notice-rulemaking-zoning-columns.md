@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** The maintainer approved its [decisions](#decisions) on January 1, 2027. Nothing here is built. It covers one shared feature and two modules, all in step 6 of the build order. That's 16 tables and 309 columns, with 26 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** Its 14 tables are here, with two more.
@@ -79,8 +81,8 @@ No module covers any of this today, so nothing moves. Each table starts with who
 | Getting Help | Long text | Interpreters, captions and access |
 | Hearing Led By, P | Lookup to User | |
 | Hearing Status, R | New choice | No Hearing, Planned, Ready, Held, Continued, Canceled |
-| Hearing Continued To | Date and time | |
-| Hearing Canceled Reason | Long text | |
+| Hearing Continued To Date Time | Date and time | |
+| Hearing Cancel Reason | Long text | |
 | Hearing Recording | Lookup to Core's Document | |
 | Hearing Summary | Long text | What the person who led it reports |
 | Hearing Requests Needed | Whole number | How many people it takes to force one |
@@ -214,7 +216,7 @@ It goes in the new `regulatory/` folder.
 | Emergency Reason | Long text | Required on that track |
 | Permanent Rule Project | Lookup to Rule Project | The one that follows an emergency rule |
 | Proposed Date | Date | Worked out from the notice |
-| Last Day To Adopt | Date | Worked out. In Washington, 180 days after it's published. |
+| Latest Adoption Date | Date | Worked out. In Washington, 180 days after it's published. |
 | Answers To Comments | Lookup to Core's Document | Made from the topics |
 | Formal Decision | Lookup to Core's Formal Decision | |
 | Adopted By, P | Lookup to User | |
@@ -265,7 +267,7 @@ The same person owns it as the project. One row is one version of the wording.
 | Document, R | Lookup to Core's Document | |
 | What Changed | Long text | Required after the first |
 | Why It Changed | Long text | |
-| Very Different | New choice | No, Yes, Not Sure |
+| Very Different | New choice in Core, Yes No Not Sure | Yes, No, Not Sure |
 | Why Or Why Not | Long text | Would people have known it affects them? |
 | Public Notice | Lookup | The notice that showed this version |
 | Is Locked | Yes or no | Worked out. Yes, once the notice is out. |
@@ -340,7 +342,7 @@ The project's owner owns it.
 | Organization Unit, R | Lookup | |
 | Due Date, R | Date | Every five years in Arizona |
 | Reminder Sent Date | Date | |
-| New Due Date | Date | When someone grants more time |
+| First Due Date | Date | The date first set, copied and locked |
 | More Time Reason | Long text | |
 | Still Allowed By Law | Yes or no | |
 | Does What It Should | Yes or no | |
@@ -354,7 +356,7 @@ The project's owner owns it.
 | The approval | Four columns | |
 | Sent Date | Date | To the council that checks reviews |
 | Returned Date | Date | |
-| Returned Reason | Long text | |
+| Return Reason | Long text | |
 | Change By Date | Date | |
 | Expires If Not Reviewed, R | Yes or no | |
 | Next Review Date | Date | It makes the next row |
@@ -470,11 +472,11 @@ The planner owns it until the vote. Then it's locked.
 | What Would End It, R | Long text | |
 | Months Unused Allowed | Whole number | Virginia lets a place end it after two years unused |
 | Last Known In Use Date | Date | |
-| May End On | Date | Worked out |
+| May End Date | Date | Worked out |
 | Last Checked Date | Date | |
 | Older Use Status, R | New choice | Legal, In Question, Ended |
 | Ended Date | Date | |
-| Ended Reason | Long text | |
+| End Reason | Long text | |
 | Decided By, P | Lookup to User | |
 
 ## Links and columns these add

@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the first part of step 10 in the build order: the Property foundation, and all three rounds of Asset Management. That's 28 tables and 466 columns, with 37 new choices. [Facilities Maintenance and Fleet](facilities-and-fleet-columns.md) have their own page.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** Every approved table is here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -75,7 +77,7 @@ These four tables come with Asset Management.
 | Warranty End Date | Date | |
 | Latest Meter Reading | Decimal | Worked out from the last accepted reading |
 | Latest Reading Date | Date | Worked out |
-| Out Of Service Since | Date and time | Worked out from the open work order |
+| Out Of Service Since Date Time | Date and time | Worked out from the open work order |
 | Last Counted Date, M | Date | Worked out from the last count that found it |
 | Replacement Due Date | Date | A flow suggests it from the type, and someone can change it |
 | Replacement Cost | Money | |
@@ -251,7 +253,7 @@ These nine tables come with Facilities Maintenance. Fleet uses them too.
 | Requested Date Time, R, M | Date and time | |
 | Respond By Date Time | Date and time | Worked out from the target, then kept |
 | Responded Date Time | Date and time | |
-| Original Due Date | Date | Copied when the work order is made, then locked |
+| First Due Date | Date | Copied when the work order is made, then locked |
 | Due Date, R | Date | |
 | Assigned To Person, P | Lookup to Contact | |
 | Service Provider Account, P, M | Lookup to Account | An outside shop |
@@ -265,7 +267,7 @@ These nine tables come with Facilities Maintenance. Fleet uses them too.
 | Start Date Time, M | Date and time | |
 | Work Done Date Time, M | Date and time | |
 | Work Done, M | Long text | |
-| Out Of Service From, Out Of Service Until | Date and time | The time the asset couldn't be used |
+| Out Of Service Start Date Time, Out Of Service End Date Time | Date and time | The time the asset couldn't be used |
 | Expected Return Date Time, M | Date and time | |
 | Meter Reading, M | Lookup to Meter Reading | A number today |
 | Confirmed By, P | Lookup to User | Not the person who did the work |
@@ -593,7 +595,7 @@ It's Asset Audit Item today. What was expected is copied when the list freezes, 
 | Asset Loss Report, R | Lookup | |
 | Asset, R | Lookup | Its status changes when the report opens |
 | Value At Loss | Money | |
-| Held Private Data, R | New choice | Yes, No, Don't Know |
+| Held Private Data, R | New choice in Core, Yes No Not Sure | Yes, No, Not Sure |
 | Data Was Locked | Yes or no | Encrypted, so nobody can read it |
 | Asset Loss Item Outcome, R | New choice | Still Missing, Found, Repaired, Written Off |
 | Found Date | Date | |

@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the second half of step 18 in the build order: three modules on top of the [Human Services foundation](human-services-columns.md). That's 16 tables and 290 columns, with 32 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design mostly holds,** and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -57,7 +59,7 @@ Three tables. Visits, the plan and notices to the police are in the foundation.
 | Abuse Report Decision, R | New choice | Waiting, Opened A Case, Added To An Open Case, Sent Elsewhere, Not For Us |
 | Decision Reason | Long text | |
 | Decided By, P | Lookup to User | |
-| Decided Date Time | Date and time | |
+| Decision Date Time | Date and time | |
 | Second Look By, P | Lookup to User | Required to turn a report away |
 | Service Case | Lookup | Several reports can lead to one case |
 
@@ -135,7 +137,7 @@ The person who gathered it owns it. The design called it Case Evidence. Our [nam
 | The Danger, R | Long text | |
 | Gentler Ways Considered, R | Long text | |
 | What The Adult Wants, R | Long text | |
-| Adult Can Decide, R | New choice | Yes, No, Not Sure |
+| Adult Can Decide, R | New choice in Core, Yes No Not Sure | Yes, No, Not Sure |
 | How We Know | Long text | |
 | The approval | Four columns | |
 | Asked For Date | Date | |
@@ -175,7 +177,7 @@ Four tables. The plan for work is the foundation's Service Plan, with the job th
 | Employment Eligibility Result, R | New choice | Waiting, Eligible, Not Eligible |
 | Decision Reason | Long text | |
 | Decided By, P | Lookup to User | |
-| Decided Date | Date | |
+| Decision Date | Date | |
 | Talked It Over Date | Date | Required before a no |
 | Letter Sent Date | Date | |
 | Service Referral | Lookup | Where we sent them instead |
@@ -402,7 +404,7 @@ The housing office owns it. The design called it Voucher.
 | Housing Voucher Status, R | New choice | Looking, Waiting For An Answer, In Use, Ran Out, Given Back, Ended |
 | Used Date | Date | |
 | Voucher Ended Date | Date | |
-| Voucher Ended Reason | Long text | |
+| Voucher End Reason | Long text | |
 
 ### Rent Share
 

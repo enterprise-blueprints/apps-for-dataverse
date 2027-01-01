@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built. It covers the two modules that replace Time, Travel & Expenses, each in two rounds. That's 14 tables and 300 columns, with 14 new choices. Hours themselves are in Core's [Time Entry](core-columns.md#time-entry), whose columns are already approved.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All 14 tables are here, and none is new.
@@ -62,7 +64,7 @@ New. **The person whose hours they are owns it.** An approver can open the ones 
 | Entered By, P | Lookup to User | |
 | Why Someone Else | Long text | Such as sick leave, or no computer in the field |
 | Certified By, P | Lookup to User | Only the person, unless the line above says why |
-| Certified Date | Date and time | |
+| Certified Date Time | Date and time | |
 | The approval | Four columns | Never the person, and never whoever entered it |
 | Sent Back Reason | Long text | |
 | Is Late | Yes or no | Worked out |
@@ -309,7 +311,7 @@ It has 49 columns today. **The traveler owns it,** or the office that books for 
 | Actual Total, M | Money | Worked out from every cost, however it was paid |
 | Trip Report, M | Long text | |
 | Proof Of Attendance | Lookup to Core's Document | |
-| Canceled Reason, M | Long text | |
+| Cancel Reason, M | Long text | |
 | Travel Request Status, R, M | New choice | Draft, Waiting, Approved, No, Canceled, Finished |
 
 **The extra days are the point.** [College Station's auditor](https://www.cstx.gov/media/ceshyzt1/24-01-travel-expense-reporting-and-reimbursement-process-audit-report.pdf) found cases where one person approved the trip and another approved the vacation. That made the whole absence hard to see.
@@ -332,7 +334,7 @@ It has 37 columns today. **The person claiming it owns it.**
 | Sent Date, M | Date | |
 | Is Late | Yes or no | Worked out from the claim's due date |
 | Late Reason | Long text | |
-| Statement Signed Date | Date and time | The person says it's true, and that nobody else paid |
+| Statement Signed Date Time | Date and time | The person says it's true, and that nobody else paid |
 | Total Cost, M | Money | Worked out. So are the next five. |
 | Paid By The Agency | Money | By card, or billed straight to it |
 | Paid By The Person, M | Money | |

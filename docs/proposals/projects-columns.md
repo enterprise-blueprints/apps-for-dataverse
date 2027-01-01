@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 19 in the build order: all three rounds of Projects and Portfolios, which reworks today's Project Tracking. That's 13 tables and 250 columns, with 11 new choices. What a project was expected to cost is in Core's [Initiative Estimate](core-columns.md#initiative-estimate), which is already approved.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All 13 tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -49,10 +51,6 @@ Six tables. It needs only Core.
 | Charter Document, Plan Document, M | Lookup to Core's Document | |
 | Project Site URL, Repository URL, M | Link | |
 | Actual Start Date, Actual End Date, M | Date | |
-| First Cost, Latest Cost | Money | Worked out from the estimates |
-| First Finish Date, Latest Finish Date | Date | Worked out from the estimates |
-| Cost Growth Percent | Decimal | Worked out |
-| Days Later Than First | Whole number | Worked out |
 | Cost So Far, M | Money | Worked out from the newest reviewed report |
 | Project Health, M | Core's Item Health Status | Worked out in the same way |
 | Current Project Phase, M | Lookup to Project Phase | Worked out. Text today. |
@@ -62,6 +60,8 @@ Six tables. It needs only Core.
 | Stop Reason | Long text | Required for Paused and Stopped |
 | Closing Summary, M | Long text | |
 | Lessons Learned, M | Long text | |
+
+The first and latest cost and finish date, and how far each has slipped, show from [Organization Initiative](core-columns.md#changes-to-tables-already-in-core). *Moved there January 1, 2027.*
 
 **A project can't be Finished** while a milestone is open or a benefit has no result date. Arizona's auditors [asked for that check](https://www.azauditor.gov/sites/default/files/23-104_Report.pdf).
 
@@ -164,7 +164,7 @@ Six tables. It needs only Core.
 | Change Description, R, M | Long text | |
 | Change Reason, R, M | Long text | It goes on the new estimate |
 | Requested By Person, P, M | Lookup to Contact | |
-| Request Date, R, M | Date | |
+| Requested Date, R, M | Date | |
 | Needed By Date, M | Date | |
 | Cost Change, M | Money | |
 | Yearly Cost Change | Money | After it's finished |
@@ -267,7 +267,7 @@ Three tables.
 | --- | --- | --- |
 | Criterion Question, R | Text | |
 | Scoring Guide, R | Long text | What a low, a middle and a high score look like |
-| Highest Score, R | Whole number | |
+| Highest Score, R | Decimal | |
 | Weight Percent, R | Decimal | All of them add up to 100 |
 | Sort Order | Whole number | |
 | Start Date, R | Date | |

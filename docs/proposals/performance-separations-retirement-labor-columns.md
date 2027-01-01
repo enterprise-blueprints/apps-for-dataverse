@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** That includes [what writing the library's Labor relations domain adds](#what-writing-labor-relations-adds), which comes on top of the counts below. Nothing here is built. It covers the second half of step 7 in the build order: the first rounds of four new modules. That's 29 tables and 389 columns. All four sit on the [Workforce foundation](personnel-and-learning-columns.md#the-workforce-foundation), which comes first.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved designs hold.** Every table is one the designs named, and [what differs](#where-this-differs-from-the-designs) is small.
@@ -122,7 +124,7 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | --- | --- | --- |
 | Appraisal, R | Lookup to Appraisal | |
 | Due Date | Date | |
-| Review Date | Date | |
+| Reviewed Date | Date | |
 | Held By Person, P | Lookup to Contact | |
 | Review Summary | Long text | |
 | Employee Comments | Long text | |
@@ -158,7 +160,7 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | Separation Type, R | New choice | Resignation, Transfer, Retirement, End Of Appointment, Probation Ended, Removal, Layoff, Disability, Job Abandoned, Death |
 | Separation Status, R | New choice | Notice Given, Being Cleared, Separated, Settled, Withdrawn |
 | Notice Date | Date | |
-| Last Day Worked | Date | |
+| Last Worked Date | Date | |
 | Effective Date, R | Date | |
 | Reason In Their Words | Long text | Kept as written |
 | Supervisor Person, P | Lookup to Contact | |
@@ -211,7 +213,7 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | --- | --- | --- |
 | Separation, R | Lookup to Separation | |
 | Work Description, R | Long text | |
-| Next Deadline | Date | |
+| Next Deadline Date | Date | |
 | Successor Person, P | Lookup to Contact | |
 | File Location | Long text | |
 | Key Contacts | Long text | |
@@ -339,7 +341,7 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | Column | Type | Notes |
 | --- | --- | --- |
 | Retirement Case, R | Lookup to Retirement Case | |
-| Service Type, R | New choice | This Agency, Another Agency, Military, Leave Without Pay, Other |
+| Service Type, R | New choice, Service Period Type | This Agency, Another Agency, Military, Leave Without Pay, Other |
 | Employer Name | Text | |
 | Start Date, End Date, R | Date | |
 | Work Share Percent | Decimal | For part-time work |
@@ -546,7 +548,7 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | Filed Date, R | Date | |
 | Meeting Due Date, Meeting Date | Date | |
 | Answer Due Date | Date | |
-| Extended Due Date | Date | |
+| First Answer Due Date | Date | The date first set, copied and locked |
 | Extension Agreed By | Text | Both sides have to agree |
 | Answered By Person, P | Lookup to Contact | |
 | Answer | Long text | |
@@ -716,14 +718,14 @@ These are lookups, on top of the columns counted above.
 | Table | New columns | Why |
 | --- | --- | --- |
 | Position, in the foundation | No Unit Reason (new choice: Supervisor Or Manager, Confidential Employee, Personnel Work, Labor Relations Work, National Security Work, Internal Investigations, No Union, Other) | A blank unit can mean "none" or "nobody checked". Federal law [lists who can't be in a unit](https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partIII-subpartF-chap71-subchapII-sec7112.htm). |
-| Agreement, in Core | End Reason (Long text) | Someone may end a contract early, and has to say why |
+| Agreement, in Core | End Reason (Long text) | Someone may end a contract early, and has to say why *Changed January 1, 2027:* built in Core with the table. |
 | Agreement Article | Replaces Article (Lookup to Agreement Article) | A side agreement can change one article |
 | Grievance Procedure | What It Leaves Out (Long text), Checked By (Lookup to User), Checked Date (Date) | One wrong number of days makes every deadline wrong, so a second person checks |
 | Grievance | Similar Grievance (Lookup to Grievance), Settled Date (Date) | The person who answers can see how a similar case ended |
 | Grievance Step | Extension Asked By (Text), Extension Agreed Date (Date), Meeting Skipped (Yes or no), Agreed Notes (Long text) | Both sides can agree to skip a meeting |
 | Arbitration | Names Came From (Text), Names Struck (Long text), No Stake Signed Date (Date) | How the arbitrator was chosen |
 | Arbitration | Served Date (Date), Served Method (Text) | The time to challenge an award [starts when it's served](https://www.govinfo.gov/content/pkg/CFR-2025-title5-vol3/xml/CFR-2025-title5-vol3-part2425.xml), not on the award's own date |
-| Arbitration | Challenge Goes To (new choice: Labor Board, Court), Challenge Advice (Long text), Challenge Decided By (Lookup to User), Challenge Decided Date (Date) | The agency decides whether to challenge, and has to do it in time |
+| Arbitration | Challenge Goes To (new choice: Labor Board, Court), Challenge Advice (Long text), Challenge Decided By (Lookup to User), Challenge Decision Date (Date) | The agency decides whether to challenge, and has to do it in time |
 | Arbitration | Challenged By Side (the choice on Procedure Step), Challenge Answer Due Date (Date), Challenge Answered Date (Date) | The union can challenge too, and the agency has to answer |
 
 **One status gets a wider name.** Core's approved list of agreement statuses adds Expired But Occupied, for leases. A union contract can also stay in effect after its end date, so one status, **Expired But Still In Effect,** would cover both.

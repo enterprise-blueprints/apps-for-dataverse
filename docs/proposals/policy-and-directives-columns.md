@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 15 in the build order: both rounds of Policy and Directives. That's 7 tables and 121 columns, with 11 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All seven tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -217,7 +219,7 @@ Three tables.
 | Reminder Count | Whole number | |
 | Last Reminder Date | Date | |
 | Told Supervisor Date | Date | |
-| Excused Reason | Long text | Such as long leave |
+| Excuse Reason | Long text | Such as long leave |
 | Acknowledgment Status, R | New choice | Not Sent, Sent, Late, Confirmed, Excused, Replaced |
 
 **Replaced** means a newer version went out before they answered, so they only have to read the new one.
@@ -226,7 +228,7 @@ Three tables.
 
 | Table | Gains |
 | --- | --- |
-| Review Request, in Core | Directive Version, from this module. Must Answer, and one more value for Review Answer: No Answer, Taken As Agreed. |
+| Review Request, in Core | Directive Version, from this module. Must Answer, and one more value for Review Answer: No Answer, Taken As Agreed. *Changed January 1, 2027:* Core builds Must Answer with the table. |
 | Corrective Action, in Core | Directive, from this module |
 | Investigation Finding and Investigation Issue | Legal Authority, as already approved in the [design](policy-and-directives.md#core-one-list-of-rules-to-cite) |
 

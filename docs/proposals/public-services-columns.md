@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 8 in the build order: the Public Contact feature, three modules, and one more table for Fees and Debts. That's 32 tables and 547 columns, with 56 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All 28 of its first-round tables are here, and so is Debt Person.
@@ -28,7 +30,7 @@ This is a Shared feature, so any module can use it.
 | Column | Type | Notes |
 | --- | --- | --- |
 | Reference Number, R, M | Text, numbered automatically | It's also the name, so lists don't show who called |
-| Contact Direction, R | New choice | Incoming, Outgoing |
+| Contact Direction, R | Core's Referral Direction | Incoming, Outgoing |
 | Interaction Type, R, M | Its choice, moved | Inquiry, Request, Complaint, Feedback, Report, Application / Submission, Referral, Other |
 | Method Of Contact, R, M | Core's choice | |
 | Contact Topic, M | Lookup to Contact Topic | Needed before it can close |
@@ -39,7 +41,8 @@ This is a Shared feature, so any module can use it.
 | First Name, Last Name, P, M | Text | As given. Both stay blank for someone who won't say. |
 | Organization Name, P | Text | |
 | Email, Phone, P, M | Text | One of each, in place of the five there today |
-| Address Line 1, Address Line 2, City, State Or Province, Postal Code, Country, P, M | Text | |
+| Address Line 1, Address Line 2, City, Postal Code, P, M | Text | |
+| State Or Province, Country, P, M | Lookups | To Core's State or Province and Country |
 | Calling For | New choice | Themself, Someone Else, An Organization |
 | Calling For Name, P | Text | |
 | Safe Contact Notes, P | Long text | Such as "never leave a message" |
@@ -86,7 +89,7 @@ This is a Shared feature, so any module can use it.
 | --- | --- | --- |
 | Public Contact, R | Lookup to Public Contact | |
 | Organization Unit, R | Lookup to Organization Unit | |
-| Question, R | Long text | |
+| Question Text, R | Long text | |
 | Case Number | Text | When the case is in another system |
 | Handed Off By, R, P | Lookup to User | |
 | Handed Off Date Time, R | Date and time | |
@@ -95,7 +98,7 @@ This is a Shared feature, so any module can use it.
 | New Date Reason | Long text | Needed when the date moves |
 | Handoff Status, R | New choice | Sent, Being Worked, Sent Back, Answered |
 | Sent Back Reason | Long text | Such as the wrong office |
-| Answer | Long text | |
+| Answer Text | Long text | |
 | Answered By, P | Lookup to User | |
 | Answered Date Time | Date and time | |
 | Person Told Date Time | Date and time | |
@@ -143,7 +146,7 @@ It uses Public Contact and keeps what only a contact center does.
 | Answer | Long text | |
 | Answered By, P | Lookup to User | |
 | Answered Date | Date | |
-| Complaint Status, R | New choice | Received, Being Looked Into, Answered, Closed |
+| Complaint Status, R | New choice, Service Complaint Status | Received, Being Looked Into, Answered, Closed |
 
 **Nobody answers a complaint about their own work.** A flow compares Staff Person with the contact linked to the user who answers.
 
@@ -155,7 +158,7 @@ It uses Public Contact and keeps what only a contact center does.
 | --- | --- | --- |
 | Public Contact, R | Lookup to Public Contact | |
 | Checked Role, R | New choice | The Person, Someone Acting For Them |
-| Check Method, R | New choice | One-Time Code, Website Sign-In, Call To The Number On File, Identification In Person, Other |
+| Check Method, R | New choice, Identity Check Method | One-Time Code, Website Sign-In, Call To The Number On File, Identification In Person, Other |
 | Identity Level Reached, R | Public Contact's choice | A flow copies the highest to the contact |
 | Permission Checked | Long text | What someone acting for the person may hear or do |
 | Not Passed Reason | Long text | |
@@ -216,7 +219,8 @@ The phone system sends these. An office without one never sees them.
 | First Name, Middle Name, Last Name, Name Suffix, P | Text | As typed |
 | Birth Date, P | Date | |
 | Email, Phone, P | Text | |
-| Address Line 1, Address Line 2, City, State Or Province, Postal Code, Country, P | Text | Where to send mail |
+| Address Line 1, Address Line 2, City, Postal Code, P | Text | Where to send mail |
+| State Or Province, Country, P | Lookups | To Core's State or Province and Country |
 | Home Address, P | Text | When it's different |
 | No Fixed Address | Yes or no | |
 | Safe Contact Notes, P | Long text | |
@@ -239,7 +243,7 @@ The phone system sends these. An office without one never sees them.
 | Change Date | Date | Only for a reported change |
 | Change Details | Long text | |
 | Missing Information | Long text | |
-| Complete Date | Date | |
+| Found Complete Date | Date | |
 | Withdrawn Date | Date | |
 | Filing Status, R | New choice | Started, Received, Incomplete, In Review, Finished, Withdrawn, Expired |
 
@@ -390,7 +394,7 @@ One person, for one kind of help. **The approved design didn't have it.** It put
 | Location | Lookup to Core's Location | When a county has its own limit |
 | Benefit Level | Text | What passing it gives, when there's more than one level |
 | Must Meet | Yes or no | No when it only sets who goes first |
-| Check Order | Whole number | |
+| Sort Order | Whole number | |
 | Legal Authority | Lookup to Legal Authority | |
 | Effective Start Date, R | Date | |
 | Effective End Date | Date | |
@@ -423,7 +427,7 @@ One person, for one kind of help. **The approved design didn't have it.** It put
 | Findings For The Person | Long text | What the agency agreed with, even in a denial |
 | Legal Authority | Lookup to Legal Authority | |
 | Decided By, R, P | Lookup to User | |
-| Decided Date, R | Date | |
+| Decision Date, R | Date | |
 | The approval | Four columns | Covers the award too. Never the person who decided. |
 | Notice Document | Lookup to Core's Document | |
 | Notice Sent Date | Date | |
@@ -480,7 +484,7 @@ One person, for one kind of help. **The approved design didn't have it.** It put
 | Continues During Appeal | Yes or no | |
 | Change Result | New choice | Made, Made Differently, Dropped |
 | Decided By, P | Lookup to User | |
-| Decided Date | Date | |
+| Decision Date | Date | |
 | Benefit Decision | Lookup to Benefit Decision | The decision that carries it out |
 
 ### Benefit Representative
@@ -564,12 +568,12 @@ One person, for one kind of help. **The approved design didn't have it.** It put
 | Other Complaint Elsewhere | Long text | The organization's own process, a court or another agency |
 | Missing Information | Long text | |
 | Information Due Date | Date | |
-| Complete Date | Date | |
+| Found Complete Date | Date | |
 | Opened Date | Date | |
 | Opening Letters Date | Date | To both sides |
 | Case Plan | Long text | |
 | Finding Due Date | Date | |
-| Pause Reason | New choice | Mediation, Negotiation, Court, Other |
+| Pause Reason | New choice, Civil Rights Pause Reason | Mediation, Negotiation, Court, Other |
 | Pause Start Date, Pause End Date | Date | |
 | Mediation Result | The mediation's choice | Worked out |
 | Mediation Ended Date | Date | Worked out |
@@ -577,7 +581,7 @@ One person, for one kind of help. **The approved design didn't have it.** It put
 | Negotiation Start Date, Negotiation Due Date | Date | |
 | Impasse Letter Date | Date | |
 | Civil Rights Case Status, R | New choice | Evaluating, In Mediation, Investigating, Negotiating, Monitoring, Enforcement, Closed |
-| Close Reason | New choice | Dismissed, Withdrawn, In Court Or At Another Agency, Can't Reach Them, Settled, No Violation Found, Agreement Carried Out, Enforcement Finished |
+| Close Reason | New choice, Civil Rights Close Reason | Dismissed, Withdrawn, In Court Or At Another Agency, Can't Reach Them, Settled, No Violation Found, Agreement Carried Out, Enforcement Finished |
 | Closed Date | Date | |
 | Closing Letter Date | Date | |
 | File Again By Date | Date | |
@@ -591,7 +595,8 @@ One person, for one kind of help. **The approved design didn't have it.** It put
 | Party Person, Party Account, P | Lookups | Blank until staff match them |
 | First Name, Last Name, Organization Name, P | Text | As typed |
 | Email, Phone, P | Text | |
-| Address Line 1, Address Line 2, City, State Or Province, Postal Code, Country, P | Text | |
+| Address Line 1, Address Line 2, City, Postal Code, P | Text | |
+| State Or Province, Country, P | Lookups | To Core's State or Province and Country |
 | Safe Contact Notes, P | Long text | |
 | Represents | Lookup to Civil Rights Party | |
 | Can Share Identity | Yes or no | No until they agree |
@@ -673,7 +678,7 @@ One row is one basis. Someone who says it was both race and sex has two, because
 | Received Date | Date | |
 | Missing Items | Long text | |
 | Sent Back Date | Date | |
-| Complete Date | Date | |
+| Found Complete Date | Date | |
 | Refusal Details | Long text | |
 | Refusal Letter Date | Date | |
 | Refusal End Date | Date | After it, the case can go to enforcement |
@@ -684,7 +689,7 @@ One row is one basis. Someone who says it was both race and sex has two, because
 | Column | Type | Notes |
 | --- | --- | --- |
 | Civil Rights Case, R | Lookup to Civil Rights Case | |
-| Evidence Kind, R | New choice | Interview, Site Visit, Document, Data, Statement |
+| Evidence Kind, R | New choice, Civil Rights Evidence Kind | Interview, Site Visit, Document, Data, Statement |
 | Evidence Description, R | Long text | |
 | Source Party, P | Lookup to Civil Rights Party | |
 | Source Name, P | Text | When the source isn't a party |
@@ -764,7 +769,7 @@ These are on top of the columns counted above.
 | Public Contact and Knowledge Management's articles | A many-to-many link, from Contact Center, for the articles used |
 | Corrective Action, in Core | Service Complaint, from Contact Center |
 | Quality Review, in Core | Public Contact, from Contact Center. Benefit Decision, from Public Benefits. |
-| Decision Appeal, in Core | Benefit Decision and Proposed Change, from Public Benefits. Conference Date Time comes with them. |
+| Decision Appeal, in Core | Benefit Decision and Proposed Change, from Public Benefits. Conference Date Time comes with them. *Changed January 1, 2027:* Core builds that date with the table. |
 | Disbursement, in Core | Benefit Award, from Public Benefits |
 | Debt, in Fees and Debts | Benefit Award, from Public Benefits |
 | Agreement, in Core | Civil Rights Case, from Civil Rights |
@@ -878,7 +883,7 @@ Its owner is the filing's owner.
 | --- | --- | --- |
 | Benefit Filing, R | Lookup to Benefit Filing | |
 | Bill Type, R | New choice | Heating, Electricity, Water, Rent, Property Tax, Repair, Other |
-| Fuel Type | New choice | Natural Gas, Electricity, Propane, Fuel Oil, Kerosene, Wood, Coal, Other |
+| Fuel Type | New choice, Household Fuel Type | Natural Gas, Electricity, Propane, Fuel Oil, Kerosene, Wood, Coal, Other |
 | Main Source | Yes or no | The main way the home is heated |
 | Benefit Supplier | Lookup to Benefit Supplier | |
 | Payee Account, P | Lookup to Account | When it has no agreement |
@@ -909,7 +914,7 @@ Its owner is the award's owner.
 | Service Back Date Time | Date and time | |
 | Amount Returned | Currency | |
 | Returned Date | Date | |
-| Returned Reason | Long text | |
+| Return Reason | Long text | |
 | Disbursement | Lookup to Core's Disbursement | |
 
 #### Benefit Season
@@ -954,7 +959,7 @@ Its owner is the calculation's owner.
 | Column | Type | Notes |
 | --- | --- | --- |
 | Benefit Calculation, R | Lookup to Benefit Calculation | |
-| Line Order, R | Whole number | |
+| Sort Order, R | Whole number | |
 | Line Type, R | New choice | Income Counted, Income Left Out, Deduction, Table Amount, Part Month, Added, Taken Back |
 | Line Text, R | Text | In words the person reads |
 | Amount, R | Currency | |

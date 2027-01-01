@@ -16,9 +16,9 @@ Where the work stands on January 1, 2027, for whoever picks it up next. Read the
 
 The maintainer picks. There are three ways to go, and they don't block each other.
 
-1. **Start building, with [step 1](#when-building-starts).** Only the column check in item 3 comes first. The library is ready for steps 1 to 4, so nothing has to be written there before those steps.
+1. **Start building, with [step 1](#when-building-starts).** Nothing has to come first. The library is ready for steps 1 to 4, so nothing has to be written there before those steps.
 2. **Write the library's next domain.** 26 are designed and not written. Steps 10 to 20 need all of theirs, and steps 5, 6 and 7 need some. The build order says [which](proposals/patterns-and-build-order.md#pages-for-each-step).
-3. **Review the [check of every column](proposals/column-review.md).** It compares all the columns pages, and has seven decisions waiting. Settle them before step 1, because some change columns it builds.
+3. **Match the library to the [review of every column](proposals/column-review.md).** The columns pages and conventions follow its seven decisions. The library's shared records may still use the older names for due dates, decisions and reasons. Nobody has compared them yet.
 
 Each of these needs its own go-ahead: building, publishing library changes, pushing, releasing and running a test in Dataverse.
 

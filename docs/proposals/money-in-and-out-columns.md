@@ -4,6 +4,8 @@
 
 **Written January 1, 2027.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built. It covers what was left of the [money design](money-in-and-out.md): two modules in step 5 of the build order, and two tables for Public Benefits in step 8. That's 10 tables and 187 columns, with 19 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **Much of this design already has columns.** Disbursement, Award Received, Reimbursement Claim, Core's Agreement and Disaster Recovery were all approved with other pages.
@@ -33,9 +35,9 @@ No module covers any of this today, so nothing moves. Each table starts with who
 | What They Expect, R | Long text | |
 | Where It Says So | Text | The section of the award |
 | How Often, R | Core's Schedule Frequency | |
-| First Due Date | Date | |
+| Repeats From Date | Date | |
 | Days After The Period | Whole number | 30 or 90, for most federal reports |
-| Last Due Date | Date | |
+| Repeats Until Date | Date | |
 | Proof Needed | Long text | |
 | Applies To Groups We Fund, R | Yes or no | They have to be told |
 | Organization Unit | Lookup | |
@@ -153,7 +155,7 @@ No module covers any of this today, so nothing moves. Each table starts with who
 | The approval | Four columns | Ours, before it's sent |
 | Sent Date | Date | |
 | Award Change Answer | New choice | Waiting, Yes, Partly, No, Not Needed |
-| Answer Date | Date | |
+| Answered Date | Date | |
 | Answer Notes | Long text | |
 | Document | Lookup to Core's Document | |
 | Applied Date | Date | When a flow updated the award and its lines |
@@ -197,8 +199,8 @@ The agreement itself is in [Core](money-in-and-out.md#what-changes-in-cores-agre
 | Financial Classification | Lookup | |
 | Funding Amount, R | Money | The most that can be billed |
 | Funding Confirmation | Lookup to Core's Funding Confirmation | The money was there |
-| Last Day To Commit | Date | |
-| Last Day To Bill | Date | |
+| Commit By Date | Date | |
+| Bill By Date | Date | |
 | Paid Ahead Amount | Money | |
 | Paid Ahead Reason | Long text | |
 | Billed Amount | Money | Worked out from the bills |
@@ -288,7 +290,7 @@ The person deciding the case owns it. One row is what one source paid, or might 
 | Claim Or Policy Number, P | Text | |
 | Asked Date | Date | |
 | Help Answer, R | New choice | Not Asked Yet, Waiting, Paid, Partly Paid, Refused, Can't Ask |
-| Answer Date | Date | |
+| Answered Date | Date | |
 | Expected Amount | Money | |
 | Paid Amount | Money | For this loss only |
 | Paid Date | Date | |
@@ -308,7 +310,7 @@ The person deciding the case owns it. One row is what one source paid, or might 
 | Reimbursement Claim, in the Financial foundation | Award Cost Line, Program Income Amount, Is Paid Ahead |
 | Financial Posting, in the Financial foundation | Award Cost Line |
 | Required Report, in Core | Award Received, Award Requirement |
-| Agreement, in Core | How It Ends, What Happens To Property, Filed With, Filed Date, Why This Agency, How Costs Are Set, Next Cost Check Date, Treasury Agreement Number, Closed Out Date |
+| Agreement, in Core | How It Ends, What Happens To Property, Filed With, Filed Date, Why This Agency, How Costs Are Set, Next Cost Check Date, Treasury Agreement Number, Closed Out Date *Changed January 1, 2027:* built in Core with the table. |
 | Benefit Filing, in Public Benefits | Emergency |
 | Benefit Issue, in Public Benefits | Promise To Repay Date |
 

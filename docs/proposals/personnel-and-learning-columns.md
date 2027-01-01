@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** Nothing here is built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 586 columns, including the ones that exist today.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved designs mostly hold.** [Everything that differs](#where-this-differs-from-the-designs) is listed together.
@@ -132,7 +134,7 @@ New since the design. **The agency owns it.**
 | Information Requested | Long text | |
 | Request Reason | Long text | Why it's needed |
 | Requested Date | Date | |
-| Due Date, Extended Due Date | Date | |
+| Due Date, First Due Date | Date | The first is copied and locked |
 | Received Date | Date | |
 | Medical File | File | **Not Core's Document,** which other staff can read |
 | Reviewed By, P | Lookup to User | |
@@ -163,11 +165,11 @@ Moved from Misconduct's Disciplinary Action. **The employee relations specialist
 | Notice Delivery Method | New choice in Core | In Person, Certified Mail, Registered Mail, Electronic, Other. *Changed December 31, 2026:* it goes in Core, because [Legal Matters](correspondence-and-legal-columns.md#links-these-modules-add) uses it too. |
 | Short Notice Reason | Long text | Such as a likely crime |
 | Work During Notice | New choice | Usual Duties, Other Duties, Paid Leave, Unpaid Leave |
-| Reply Due Date, Extended Reply Due Date, M | Date | |
+| Reply Due Date, First Reply Due Date, M | Date | The first is copied and locked. Extended Reply Due Date goes away. |
 | Decision Due Date | Date | |
 | Deciding Official Person, P, M | Lookup to Contact | Can't be the one who proposed it |
 | Concurring Official Person, P | Lookup to Contact | A higher official who must agree |
-| Decided Date, M | Date | |
+| Decision Date, M | Date | |
 | Decided Penalty, M | Choice, moved | The same list as Proposed Penalty |
 | Suspension Days, M | Whole number | |
 | Salary Reduction Amount | Currency | |
@@ -442,7 +444,7 @@ Accommodation Request today. **The accommodation coordinator owns it.**
 | The approval | | |
 | Service Agreement | Lookup to Service Agreement | Some retention pay needs none |
 | Start Date, End Date | Date | |
-| Last Review Date, Next Review Date | Date | |
+| Last Reviewed Date, Next Review Date | Date | |
 | Amount Paid | Currency | |
 | End Reason Explanation | Long text | |
 | Personnel Action | Lookup to Personnel Action | |
@@ -491,7 +493,7 @@ Accommodation Request today. **The accommodation coordinator owns it.**
 | Job Allows Telework | Yes or no | |
 | Not Eligible Reason | Long text | |
 | Telework Type, M | Choice | Its Full Time Remote value covers remote work |
-| Request Date, M | Date | |
+| Requested Date, M | Date | |
 | Start Date, End Date, M | Date | |
 | Schedule Description, M | Long text | |
 | Telework Address, P, M | Text | |
@@ -503,7 +505,7 @@ Accommodation Request today. **The accommodation coordinator owns it.**
 | Supervisor Person, P, M | Lookup to Contact | |
 | The approval, M | | |
 | Employee Signed Date, Supervisor Signed Date | Date | |
-| Last Review Date, Next Review Date | Date | |
+| Last Reviewed Date, Next Review Date | Date | |
 | Telework End Reason | New choice | Employee Asked, Work Changed, Terms Not Met, Left The Job, Other |
 | End Explanation | Long text | |
 
@@ -597,7 +599,7 @@ Qualification Requirement Item today. **The agency owns it.** It also takes over
 | Column | Type | Notes |
 | --- | --- | --- |
 | Person, R, P | Lookup to Contact | |
-| Training Request Status, R | New choice | With The Supervisor, With The Training Office, Waiting For The Agreement, Approved, Enrolled, Completed, Denied, Cancelled |
+| Training Request Status, R | New choice | With The Supervisor, With The Training Office, Waiting For The Agreement, Approved, Enrolled, Completed, Denied, Canceled |
 | Training Course | Lookup to Training Course | Blank for an outside course |
 | Course Title, R | Text | |
 | Provider Account | Lookup to Account | |
@@ -662,7 +664,7 @@ Qualification Requirement Item today. **The agency owns it.** It also takes over
 | Completion Date, R, M | Date | |
 | Training Hours, M | Decimal | Duration (Hours) today |
 | Education Hours Earned, M | Decimal | Continuing Education Units Earned today |
-| Score, M | Whole number | |
+| Score, M | Decimal | |
 | Pass Or Fail, M | Core's Pass Fail Status | Replaces three columns that say the same thing |
 | Actual Cost | Currency | Zero when it was free |
 | Is Self Reported | Yes or no | |
@@ -806,7 +808,7 @@ What someone needs before they take a course.
 | Learning Path, R, M | Lookup to Learning Path | |
 | Training Course, M | Lookup to Training Course | |
 | Other Activity | Text | Such as a detail or mentoring |
-| Sequence Order, M | Whole number | |
+| Sort Order, M | Whole number | |
 | Is Required, M | Yes or no | |
 | Course Notes, M | Long text | |
 

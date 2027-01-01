@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the rest of step 10 in the build order: two new modules on the [Property foundation](property-columns.md). That's 16 tables and 236 columns, with 24 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds, with no new tables.** All the rounds of both modules are here.
@@ -115,7 +117,7 @@ A many-to-many link to Location lists the places it covers.
 | Unit Number, R | Text | |
 | Vehicle Identification Number, R | Text | No two alike |
 | Model Year, R | Whole number | |
-| Fuel Type, R | New choice | Gasoline, Diesel, Hybrid, Plug-In Hybrid, Electric, Natural Gas Or Propane, Other |
+| Fuel Type, R | New choice, Vehicle Fuel Type | Gasoline, Diesel, Hybrid, Plug-In Hybrid, Electric, Natural Gas Or Propane, Other |
 | Seats | Whole number | |
 | Weight Rating | Whole number | Heavier ones have more rules |
 | Tank Size | Decimal | To question an odd fuel purchase |
@@ -342,7 +344,7 @@ A many-to-many link to Asset Type lists the kinds they may drive.
 | Last Used Date | Date | Worked out |
 | Fuel Access Status, R | New choice | On, Being Turned Off, Off, Lost |
 | Turned Off Date | Date | When the provider confirmed it |
-| Turned Off Reason | New choice | Person Left, Vehicle Gone, Lost Or Stolen, Misuse, Not Needed |
+| Turn Off Reason | New choice, Fuel Access Turn Off Reason | Person Left, Vehicle Gone, Lost Or Stolen, Misuse, Not Needed |
 | Item Held | Lookup to Core's Item Held | Worked out, when a person holds it |
 
 ### Fuel Purchase

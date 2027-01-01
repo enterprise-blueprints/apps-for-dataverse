@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built. It covers the last part of step 10 in the build order: two modules, each in two rounds. That's 15 tables and 330 columns, with 28 new choices. The land and buildings themselves are in the Property foundation's [Real Property](property-columns.md#real-property), and a project's estimates are in Core's [Initiative Estimate](core-columns.md#initiative-estimate). Both are already approved.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design mostly holds.** Its 12 tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -80,11 +82,11 @@ The office that manages leases owns it. One row is one date that matters.
 | --- | --- | --- |
 | Agreement, R | Lookup to Core's Agreement | |
 | Lease Date Kind, R | New choice | New Rent, Rent Review, Option To Renew, Last Day To Give Notice, Promised Work Due, Proof Of Insurance Due, Lease Ends, Other |
-| Date That Matters, R | Date | |
+| Key Date, R | Date | |
 | Start Work By Date, R | Date | Early enough to decide |
 | What Has To Happen, R | Long text | |
 | Who Has To Act, R | New choice | Us, Them, Both |
-| Responsible Person, R, P | Lookup to User | On our side |
+| Responsible User, R, P | Lookup to User | On our side |
 | Value | Money | Such as improvements the tenant promised |
 | Lease Date Result, R | New choice | Waiting, Done, Chose Not To, Missed |
 | Result Date | Date | |
@@ -215,7 +217,7 @@ The office that runs the building owns it. One row is one office or tenant using
 | Value | Money | |
 | Effect On The Rest | Money | What a partial purchase does to what's left |
 | Reviewed By, P | Lookup to Contact | Often an outside reviewer |
-| Review Date | Date | |
+| Reviewed Date | Date | |
 | Appraisal Review Result, R | New choice | Waiting, Recommended, Accepted, Not Accepted |
 | Review Notes | Long text | |
 | Replaces Appraisal | Lookup to Property Appraisal | When time or new facts make one stale |
@@ -293,10 +295,6 @@ Three tables. Estimates are in Core, and contracts, change orders and invoices a
 | Is Required By Law, R | Yes or no | |
 | First Year In The Plan | Lookup to Core's Fiscal Period | |
 | Building Method | New choice | Design Then Bid, One Team Designs And Builds, Construction Manager, Our Own Crews, Other |
-| First Cost, Latest Cost | Money | Worked out from the estimates |
-| Cost Growth Percent | Decimal | Worked out |
-| First Finish Date, Latest Finish Date | Date | Worked out from the estimates |
-| Days Later Than First | Whole number | Worked out |
 | Set Aside For Surprises | Money | |
 | Approved Funding, Spent So Far | Money | Worked out |
 | Current Phase | Lookup to Capital Project Phase | Worked out |
@@ -310,6 +308,8 @@ Three tables. Estimates are in Core, and contracts, change orders and invoices a
 | Warranty End Date | Date | |
 | Final Drawings | Lookup to Core's Document | What was really built |
 | Property Record Updated Date | Date | Required to finish |
+
+The first and latest cost and finish date, and how far each has slipped, show from [Organization Initiative](core-columns.md#changes-to-tables-already-in-core). *Moved there January 1, 2027.*
 
 **It can't be Finished** while a punch list item is open, the final drawings are missing, or the property's own record hasn't been updated.
 
@@ -414,13 +414,13 @@ The project manager owns it.
 | Contract, R | Lookup | |
 | Contractor Question Kind, R | New choice | Question, Drawing Or Sample To Approve, Something To Substitute, Other |
 | Plan Section | Text | The page or paragraph it's about |
-| Question, R | Long text | |
+| Question Text, R | Long text | |
 | Asked By Name, P | Text | |
 | Asked Date, R | Date | |
-| Answer Due Date, R | Date | |
+| Due Date, R | Date | |
 | Waiting On Account, P | Lookup to Account | Such as the outside designer |
 | Contractor Question Answer, R | New choice | Waiting, Answered, Approved, Approved With Notes, Send Again, No |
-| Answer | Long text | |
+| Answer Text | Long text | |
 | Answered By, P | Lookup to User | |
 | Answered Date | Date | |
 | Is Answer Late | Yes or no | Worked out |
@@ -477,7 +477,7 @@ The project manager owns it.
 | Check Result | Core's Pass Fail Status | |
 | Amount Held Back | Money | |
 | Punch List Status, R | New choice | Open, Fixed, Accepted, Dropped |
-| Dropped Reason | Long text | |
+| Drop Reason | Long text | |
 | Photo | Lookup to Core's Document | |
 
 ## Links and columns these add

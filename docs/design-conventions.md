@@ -83,8 +83,8 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | A list of work to do | Action Items made from a Process Automation template |
 | A list of things to prove | A table in the module: what's needed, whether it's required, when it came, who checked it, the result, and why it was waived |
 | A deadline set by a rule | The number of days, calendar or working days, what starts the clock, and the dates the rule is in force |
-| A deadline that moves once | The first date, the new date, the reason and who allowed it, on the record |
-| A deadline that can move many times | A record for each move: the reason, who allowed it and the new date |
+| A deadline that moves once | Due Date is always the date that counts now. First Due Date keeps the original, locked. Add the reason and who allowed it, on the record. |
+| A deadline that can move many times | A record for each move: Old Due Date, New Due Date, the reason and who allowed it. The main record still has Due Date and First Due Date. |
 | A clock that stops several times | A record for each stop, with the due date worked out from them |
 | Scoring against criteria | A record for each criterion, and each reviewer's own score with a reason. The combined result is worked out, never typed. |
 | A decision by a group | The body, the date, the result and the reason, on the request. A board that votes in public gets a Formal Decision in Core, and its [votes stay in the Boards module](proposals/boards-and-commissions.md#core-one-new-table-and-a-wider-one). |
@@ -93,6 +93,7 @@ Put a new table in Core or a Shared feature only when three domains need the sam
 | The disaster or emergency a cost belongs to | An [Emergency](proposals/emergency-management.md#core-one-new-table) in Core, with a lookup from each module's cost records |
 | A request for several things | Items from the start, if each can get its own answer |
 | Something an outside party has to do, such as a condition on a permit, a grant or a sentence | A table in the module: what's promised, by when or how often, the proof, who checked it, and what happened if it wasn't kept. Core's Corrective Action is only for what this agency has to fix. |
+| A question and its answer | Question Text, Asked By, Asked Date, Due Date, Answer Text, Answered By and Answered Date, in the module's own table. Leave out what it doesn't need. |
 | A review that repeats | A next review date and an Action Item. Add a record only when the review decides something. |
 
 The Holiday, Public Body, Review Request, Item Held, Emergency, Corrective Action, Risk Acceptance, Strategic Goal and Safety Incident tables, the wider Formal Decision, and Staff Question and the other changes to Process Automation that these need are approved in principle and not built.
@@ -105,6 +106,13 @@ The [Core review](proposals/core-review.md) set these rules, approved December 3
 - **Name an approval the same way each time:** Approval Status, Approved By, Approval Date and Approval Notes. A decision about someone outside the agency uses Decision Status and Decision Date.
 - **Give each role one lookup,** and use a lookup to Funding Source instead of text.
 - **Keep the title plain.** A lookup shows a record's name even to someone who can't open it. [What a name shows](#what-a-name-shows) has the rule.
+
+### Columns on a shared table
+
+*Approved January 1, 2027,* after the [review of every column](proposals/column-review.md#who-builds-a-column-on-a-shared-table).
+
+- **Build a column any module could use in the shared table's own solution.** If one module adds it, the others can't use it.
+- **A module adds only its lookups, and columns that mean nothing outside it.** Start those with the module's subject, such as Legal Charged Amount on Time Entry.
 
 ### Who owns a record
 
@@ -126,12 +134,15 @@ Global choices follow the same layering as tables. A choice that more than one f
 
 Before moving a choice out of Core, check that no other solution uses it. A choice in a foundation solution or a domain module must never be used by a column in another solution of the same layer or a lower one.
 
+**No two choices in the project share a name,** even in modules that may never be installed together, because Dataverse finds a global choice by its name. The column can keep the short name: a debt's Close Reason uses the choice Debt Close Reason. *Approved January 1, 2027,* with two small choices for Core: Yes No Not Sure and Yes No Not Checked.
+
 ### Column types
 
 - **Names:** schema names use the `appbase_` prefix followed by PascalCase words, such as `appbase_ReferredToAccount`; logical names are the same in lower case. Display names are the schema name's words, each capitalized: "Referred To Account". Tables in a domain module start with the module's subject, such as `appbase_InvestigationReferral`, and every table's primary column is `appbase_Name`. No two tables in the project share a display name, even in modules that may never be installed together.
-- **Dates:** use date only, unless the exact time could matter, such as when something was received. A date-only column uses Dataverse's Date Only behavior, which stores no time, so everyone sees the same date; `schema.date()` sets it. End the name with Date for a date-only column, such as `appbase_ResponseDueDate`, and with DateTime for one that keeps the time, such as `appbase_IntakeDateTime`.
+- **Dates:** use date only, unless the exact time could matter, such as when something was received. A date-only column uses Dataverse's Date Only behavior, which stores no time, so everyone sees the same date; `schema.date()` sets it. End the name with Date for a date-only column, such as `appbase_ResponseDueDate`, and with DateTime for one that keeps the time, such as `appbase_IntakeDateTime`. Its display name ends with Date Time.
+- **Words to use every time:** *Approved January 1, 2027.* A date says what happened, and a reason names the act: Returned Date, but Return Reason. Use Decision Date and Decision Reason, never Decided Date. Use Sort Order for the order things show in. Spell Canceled with one L.
 - **Long text:** use Description for what the record is, and Details for the narrative or working notes about it. When a long text column has one purpose, name it for that purpose, such as `appbase_DisclosureReason` or `appbase_DecisionRationale`. Long text is plain text with a 4,000-character limit, unless it's narrative people read and format, such as a summary or a section of a report, which uses rich text.
-- **Lookups to people:** name them for the role, such as Received By or Approved By. When a role can be a person or an organization, use a pair ending in Person and Account, such as Disclosed To Person and Disclosed To Account.
+- **Lookups to people:** name them for the role, such as Received By or Approved By. When a role can be a person or an organization, use a pair ending in Person and Account, such as Disclosed To Person and Disclosed To Account. Save Person for a contact: a lookup to a user is Responsible User, not Responsible Person.
 - **Yes or no:** use the global choice `appbase_yesno` rather than a true/false column. Use a more specific choice only when it says something Yes and No can't.
 
 ### What a name shows

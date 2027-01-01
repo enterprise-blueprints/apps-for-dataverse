@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 20 in the build order: both rounds of Benefits Enrollment, which reworks today's HR Benefits. That's 13 tables and 219 columns, with 24 new choices.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All 13 tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
@@ -164,7 +166,7 @@ One row is one thing that happened to one person.
 | Reported By Person, P, M | Lookup to Contact | |
 | How We Heard, R | New choice | The Person, Their Family, Personnel Action, Insurer, Death Records, Our Yearly Check, Other |
 | Personnel Action | Lookup to Personnel Action | |
-| Last Day To Act, M | Date | Worked out from the plan |
+| Act By Date, M | Date | Worked out from the plan |
 | Late Reason | Long text | Required to accept a late one |
 | What They Asked For | Long text | |
 | Change Fits The Event | Yes or no | Required for a plan taken before tax |
@@ -319,7 +321,7 @@ One row is one thing to tell an insurer or payroll. A flow makes it.
 | Effective Date, R | Date | |
 | Sent Date Time | Date and time | |
 | File Name | Text | |
-| Answer Date | Date | |
+| Answered Date | Date | |
 | Refused Reason | Long text | |
 | Replaces Update | Lookup to HR Benefit Carrier Update | When it's fixed and sent again |
 | Seen On Their List Date | Date | When the insurer's own list matched ours |
@@ -349,7 +351,7 @@ One row is one household's right to keep paying for coverage.
 | Not Offered Reason | Long text | Such as gross misconduct |
 | Answer By Date | Date | Worked out. At least 60 days. |
 | Continuation Answer | New choice | Yes, No, No Answer |
-| Answer Date | Date | |
+| Answered Date | Date | |
 | First Payment Due Date | Date | Worked out. 45 days after a yes. |
 | First Payment Date | Date | |
 | Longest End Date | Date | Worked out. 18 or 36 months. |

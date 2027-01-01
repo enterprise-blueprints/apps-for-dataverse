@@ -4,6 +4,8 @@
 
 **Written December 31, 2026.** **The maintainer approved every decision the same day,** including decision 8, on [what writing the library's Correspondence domain adds](#what-writing-correspondence-adds), and decision 9, on [what writing Legal matters adds](#what-writing-legal-matters-adds). Decision 10 covers [what testing Legal matters adds](#what-testing-legal-matters-adds). Nothing here is built. It covers step 9 in the build order: two modules, and one more table for Records Management. That's 19 tables and 357 columns, with 35 new choices. Decision 8 adds three more tables, and decision 9 adds another three. Decision 10 adds eight.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The approved design holds.** All its tables are here, for all three rounds of Legal Matters, because the money tables depend on each other.
@@ -62,7 +64,7 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | Missing Review Reason | Long text | Needed to go for signature without a review |
 | Missing Review Allowed By, P | Lookup to User | |
 | Executive Item Status, R | New choice | New, With The Lead Office, Being Reviewed, Ready To Sign, Signed, Closed, Canceled |
-| Closed Reason | New choice | Reply Sent, Answered By Phone Or In Person, Sent To Another Agency, Action Finished, No Reply Needed, Duplicate |
+| Close Reason | New choice | Reply Sent, Answered By Phone Or In Person, Sent To Another Agency, Action Finished, No Reply Needed, Duplicate |
 | Transferred To Account | Lookup to Account | |
 | Closed Date, M | Date | Actual Completion Date today |
 
@@ -134,7 +136,7 @@ A user or team owns every table here, except the ones marked as the agency's. A 
 | New Date Reason | Long text | Needed when the date moves |
 | New Date Allowed By, P | Lookup to User | |
 | Next Update Due Date | Date | For work that runs for months |
-| Item Assignment Status, R | New choice | Assigned, Accepted, Sent Back, Finished, Canceled |
+| Item Assignment Status, R | New choice, Executive Assignment Status | Assigned, Accepted, Sent Back, Finished, Canceled |
 | Accepted Date | Date | |
 | Sent Back Reason | Long text | |
 | Sent Back By, P | Lookup to User | So someone can ask them |
@@ -215,7 +217,7 @@ One row is one answer that went out.
 | Result Summary | Long text | |
 | Closed Date, First Closed Date | Date | The second is worked out, and it stays when a matter reopens |
 | Reopened Date | Date | |
-| Reopened Reason | Long text | |
+| Reopen Reason | Long text | |
 
 **The conflict check runs in a flow.** An attorney can't open other teams' matters, so they can't search them. The flow can, and it tells a supervisor what it found. The attorney only learns that there's a possible conflict.
 
@@ -259,8 +261,8 @@ One row is one deadline, hearing or deposition. **When a date moves, a new row r
 | Place | Text | |
 | Set By, R | New choice | Court Order, Court Rule, Law, Agreement, Our Own Plan |
 | Citation Section | Text | |
-| Responsible Person, R, P | Lookup to User | It isn't always the lead attorney |
-| Backup Person, P | Lookup to User | |
+| Responsible User, R, P | Lookup to User | It isn't always the lead attorney |
+| Backup User, P | Lookup to User | |
 | Confirmed By, P | Lookup to User | An attorney. The app only suggests a date. |
 | Confirmed Date | Date | |
 | Matter Date Status, R | New choice | Suggested, Confirmed, Done, Missed, Moved, Canceled |
@@ -275,7 +277,7 @@ One row is one deadline, hearing or deposition. **When a date moves, a new row r
 | Column | Type | Notes |
 | --- | --- | --- |
 | Legal Matter, R | Lookup to Legal Matter | |
-| Question, R | Long text | |
+| Question Text, R | Long text | |
 | Facts Relied On | Long text | If they change, the advice may too |
 | Short Answer | Long text | |
 | Reasoning | Long text, formatted | |
@@ -314,7 +316,7 @@ One row is one deadline, hearing or deposition. **When a date moves, a new row r
 | Safety Incident | Lookup to Core's Safety Incident | |
 | Organization Unit | Lookup to Organization Unit | Where it happened |
 | Amount Asked | Money | Blank when they gave no exact amount |
-| Last Day To Claim | Date | |
+| Claim By Date | Date | |
 | Is On Time | Yes or no | |
 | Changed Date | Date | When they last amended it. The clock starts again. |
 | Decide By Date | Date | |
@@ -325,12 +327,12 @@ One row is one deadline, hearing or deposition. **When a date moves, a new row r
 | Claim Decision | New choice | Pay In Full, Settle, Deny, Send To Another Agency, Withdrawn, Now A Lawsuit |
 | Decision Reason | Long text | |
 | Decided By, P | Lookup to User | |
-| Decided Date | Date | |
+| Decision Date | Date | |
 | Transferred To Account | Lookup to Account | |
 | Answer Sent Date | Date | |
 | Answer Sent Method | Notice Delivery Method, moved to Core | |
 | Mail Tracking Number | Text | Proof of the day that starts the time to sue |
-| Last Day To Sue | Date | |
+| Sue By Date | Date | |
 | Second Look Asked Date | Date | |
 | Second Look Due Date | Date | |
 | Second Look Result | New choice | Decision Stands, Changed |
@@ -498,7 +500,7 @@ The same owner as its engagement.
 
 **Every link to a matter is hidden from people outside the legal office.** Otherwise the name of a matter would tell them it exists.
 
-**Two choices in Core change.** Corrective Action Source gains Claim Or Lawsuit. Notice Delivery Method, planned for the Workforce foundation, moves to Core and gains Registered Mail.
+**Two choices in Core change.** Corrective Action Source gains Claim Or Lawsuit. Notice Delivery Method, planned for the Workforce foundation, moves to Core and gains Registered Mail. *Changed January 1, 2027:* step 7 builds it in Core, so nothing has to move.
 
 ## Tested against real rules
 
@@ -576,7 +578,7 @@ One row is one thing a letter asks. A letter with four questions can go to three
 | --- | --- | --- |
 | Executive Item, R | Lookup to Executive Item | |
 | Question Order | Whole number | |
-| Question, R | Long text | In the sender's own words |
+| Question Text, R | Long text | In the sender's own words |
 | Executive Item Assignment | Lookup to Executive Item Assignment | The office that answers it |
 | Where Answered | Text | Such as the paragraph. An empty one shows a warning before the draft goes to other offices. |
 | Not Answered Reason | Long text | When the agency won't answer it |
@@ -631,8 +633,8 @@ It's the same shape as Core's [Corrective Action Date Change](core-columns.md#co
 | Executive Reply | Executive Package | Lookup to Executive Package | It ties the reply to the version that was signed |
 | Executive Reply | Signing Authority | Lookup to Core's Signing Authority | It shows that the signer could sign |
 | Review Request, in Core | Executive Item Review Rule | Lookup to Executive Item Review Rule | Correspondence adds it, as it adds Executive Item |
-| Review Request, in Core | Settled By, P | Lookup to User | Who decided when an office disagreed. Any module can use it. |
-| Review Request, in Core | Settlement Notes | Long text | What they decided, and why |
+| Review Request, in Core | Settled By, P | Lookup to User | Who decided when an office disagreed. Any module can use it. *Changed January 1, 2027:* built in Core with the table. |
+| Review Request, in Core | Settlement Notes | Long text | What they decided, and why *Changed January 1, 2027:* built in Core with the table. |
 | Quality Review, in Core | Executive Reply | Lookup to Executive Reply | Correspondence adds it. A sample of replies is read each month. |
 
 **Six columns leave.** Four move from Executive Item to Executive Package, as marked above. New Date Reason and New Date Allowed By leave Executive Item Assignment, because the date change table holds them.
@@ -641,9 +643,9 @@ It's the same shape as Core's [Corrective Action Date Change](core-columns.md#co
 
 | Choice | Gains |
 | --- | --- |
-| Item Assignment Status | Handed In |
+| Executive Assignment Status | Handed In |
 | Reply Type | Correction |
-| Closed Reason on Executive Item | Passed To Another Process, such as a records request or a report of fraud |
+| Close Reason on Executive Item | Passed To Another Process, such as a records request or a report of fraud |
 | Signing Authority Type, in Core | Correspondence, and Office Review for the people who can answer for their office |
 | Quality Error Type, in Core | Question Not Answered |
 
@@ -726,7 +728,7 @@ One row is one paper that a claim needs. It has the same owner as its claim. The
 | Legal Claim | Recommended By, P | Lookup to User | They can't decide it too |
 | Legal Claim | Reserve Set Date | Date, a hidden column | |
 | Legal Claim | Signing Authority | Lookup to Core's Signing Authority | It shows that the person could decide this amount |
-| Legal Claim | Second Look Person, P | Lookup to User | Someone who had no part in the first answer |
+| Legal Claim | Second Look By, P | Lookup to User | Someone who had no part in the first answer |
 | Legal Settlement | Cost So Far | Money | Our hours and bills when it's recommended. The approver sees it next to the amount. |
 | Legal Settlement | Needs Court Approval | Yes or no | Such as a settlement for a child |
 | Legal Settlement | Paid Back To Fund Date | Date | Some payments from a [shared fund](https://fiscal.treasury.gov/payments-from-government/judgment-fund/faqs) have to be paid back |
@@ -744,7 +746,7 @@ One row is one paper that a claim needs. It has the same owner as its claim. The
 | Records Hold, in Records Management | Covers End Date | Date | |
 | Records Hold, in Records Management | Reminder Months | Whole number | A long hold needs repeating |
 | Records Hold, in Records Management | Systems On Hold | Long text | Such as email or cameras that delete by themselves |
-| Review Request, in Core | First Due Date | Date | Worked out. It shows whether advice came by the date first agreed. |
+| Review Request, in Core | First Due Date | Date | Worked out. It shows whether advice came by the date first agreed. *Changed January 1, 2027:* built in Core with the table. |
 | Recusal, in Core | Legal Matter | Lookup to Legal Matter | Legal Matters adds it, and a wall is a recusal. It never points to the check, because a recusal gives no reason. |
 
 **Four columns leave Legal Matter** for Legal Conflict Check, as marked above. The matter's status still shows that a check is open.
@@ -932,18 +934,18 @@ A statement shows a matter's number, and never its name.
 | Legal Matter Cost | Legal Statement | Lookup to Legal Statement | When an office pays for it |
 | Time Entry, in Core | Legal Office Rate | Lookup to Legal Office Rate | Legal Matters adds these seven |
 | Time Entry, in Core | Legal Statement | Lookup to Legal Statement | |
-| Time Entry, in Core | Is Chargeable | Yes or no | |
-| Time Entry, in Core | Charged Amount | Money | Copied when the statement goes out |
-| Time Entry, in Core | Held From Statement Date | Date | An attorney can hold a line back |
-| Time Entry, in Core | Charge Question | Long text | What the office asked about the line |
-| Time Entry, in Core | Charge Answer | Long text | |
+| Time Entry, in Core | Legal Chargeable | Yes or no | |
+| Time Entry, in Core | Legal Charged Amount | Money | Copied when the statement goes out |
+| Time Entry, in Core | Legal Held From Statement Date | Date | An attorney can hold a line back |
+| Time Entry, in Core | Legal Charge Question | Long text | What the office asked about the line |
+| Time Entry, in Core | Legal Charge Answer | Long text | |
 | Document, in Core | Legal Matter | Lookup to Legal Matter | Legal Matters adds these four, as EEO and Misconduct add theirs |
 | Document, in Core | Legal Filing | Lookup to Legal Filing | |
 | Document, in Core | Legal Evidence Set | Lookup to Legal Evidence Set | |
 | Document, in Core | Legal Matter Party, P | Lookup to Legal Matter Party | Such as a witness's statement |
-| Document, in Core | Final Date | Date | The final copy locks. Any module can use it. |
-| Document, in Core | Is Privileged | Yes or no | It can't go out by mistake. Any module can use it. |
-| Recusal, in Core | Recused Organization Unit | Lookup to Organization Unit | It keeps out a whole team. Then Recused Person isn't required. |
+| Document, in Core | Final Date | Date | The final copy locks. Any module can use it. *Changed January 1, 2027:* built in Core with the table. |
+| Document, in Core | Is Privileged | Yes or no | It can't go out by mistake. Any module can use it. *Changed January 1, 2027:* built in Core with the table. |
+| Recusal, in Core | Recused Organization Unit | Lookup to Organization Unit | It keeps out a whole team. Then Recused Person isn't required. *Changed January 1, 2027:* built in Core with the table. |
 
 **Two columns move, and one leaves.** What Was Held Back and Asked Back Date move from Legal Demand to Legal Evidence Set. One demand can be answered in several sets. Firm Account leaves Counsel Engagement, because the firm has a row of its own. Agreement stays there, so an old engagement keeps the contract that it started under.
 

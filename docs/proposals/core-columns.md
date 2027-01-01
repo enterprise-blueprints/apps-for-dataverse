@@ -4,6 +4,8 @@
 
 **Written December 30, 2026.** **The maintainer approved all seven decisions the same day,** and asked for a general rule about [who owns a record](ownership.md), which is now approved too. Nothing here is built. It covers the 24 new Core tables that don't have columns yet, and the changes to eight that exist. [Step 1's columns](public-records-columns.md#step-1-core) are already approved.
 
+**Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
+
 ## In short
 
 - **The designs hold up as columns.** No two of the 24 tables turned out to be the same.
@@ -133,6 +135,9 @@ Step 5. Your own rows. Has Source Module.
 | Answered By, P | Lookup to User | |
 | Answered Date | Date | |
 | Answer Expiration Date | Date | |
+| First Due Date | Date | Worked out. The date first agreed. |
+| Settled By, P | Lookup to User | Who decided when an office disagreed |
+| Settlement Notes | Long text | What they decided, and why |
 
 *Added December 31, 2026,* with [Policy and Directives](policy-and-directives-columns.md#links-and-columns-these-add): Must Answer, and the answer No Answer, Taken As Agreed.
 
@@ -252,7 +257,7 @@ Step 8. Your own rows. Has Source Module.
 | Organization Unit | Lookup | |
 | Work Done By, P | Lookup to User | So a flow can stop people from reviewing their own work |
 | Reviewer, P | Lookup to User | |
-| Review Date | Date | |
+| Reviewed Date | Date | |
 | Review Score | Decimal | |
 | Quality Result | Core's Pass Fail Status | |
 
@@ -275,6 +280,7 @@ Step 4. Only the people who handle it. It never says why.
 | --- | --- | --- |
 | Recused Person, R, P | Lookup to Contact | Some officials never sign in |
 | Conflicting Person and Account, P | Lookups | |
+| Recused Organization Unit | Lookup to Organization Unit | It keeps out a whole team. Then Recused Person isn't required. |
 | Conflicting Subject | Text | When it's a topic. At least one of the three is filled in. |
 | Start Date, R | Date | |
 | End Date | Date | |
@@ -390,10 +396,12 @@ Step 6. Your own rows. Has Source Module.
 | Covered Person and Account, P | Lookups | |
 | Covered Obligation | Text | What it guarantees |
 | Assurance Amount, R | Money | |
+| Cost To Cover | Money | What it has to pay for, beside what it pays |
 | Amount Still Held | Money | Some gets released as work is finished |
 | Start Date, Expiration Date | Date | |
 | Assurance Status, R | New choice | Active, Cancellation Notice, Expired, Claimed, Released |
 | Cancellation Date | Date | |
+| Holder Told Date | Date | When the holder heard it was ending |
 | Released Date | Date | |
 | Document | Lookup to Core's Document | |
 
@@ -411,7 +419,7 @@ Step 7. Your own rows. Has Source Module. Only flows write it.
 | Return By Date | Date | |
 | Returned Date | Date | Or turned off |
 | Held Item Status, R | New choice | Held, Returned, Missing, Excused |
-| Excused Reason | Long text | |
+| Excuse Reason | Long text | |
 
 *Added December 31, 2026,* with [IT services](it-services-columns.md#links-and-columns-these-add): Holder Job Changed Date. For an account, Return By Date is the last day worked.
 
@@ -457,17 +465,20 @@ Step 10. Your own rows. **It's locked once saved.**
 
 | Table | Gains | Loses |
 | --- | --- | --- |
-| Agreement | Who Pays (new choice: We Do, They Do, Nobody), Next Review Date, Our Signature Date, Their Signature Date, Legal Authority, Public URL, Source Module. Types: Interagency Agreement, Order, Amendment, Mutual Aid, Data Sharing. Status: Expired But Still In Effect. *Renamed December 31, 2026,* from Expired But Occupied, so it [covers union contracts too](performance-separations-retirement-labor-columns.md#columns-on-other-tables). | Nothing |
+| Agreement | Who Pays (new choice: We Do, They Do, Nobody), Next Review Date, Our Signature Date, Their Signature Date, Legal Authority, Public URL, Source Module, End Reason, How It Ends, What Happens To Property, Filed With, Filed Date, Why This Agency, How Costs Are Set, Next Cost Check Date, Treasury Agreement Number, Closed Out Date. Types: Interagency Agreement, Order, Amendment, Mutual Aid, Data Sharing. Status: Expired But Still In Effect. *Renamed December 31, 2026,* from Expired But Occupied, so it [covers union contracts too](performance-separations-retirement-labor-columns.md#columns-on-other-tables). | Nothing |
 | Formal Decision | Public Body, Requested By, Needed By Date, Staff Recommendation, Result Summary, Conditions, Source Module | Decision Body, the text |
 | Compliance Requirement | Nothing | Compliance Status |
 | Credential Assignment | Education Hours Earned | Nothing |
 | Program | A link to many Strategic Goals. Funding Source as a lookup. | Strategic Goals and Funding Source, the texts, and Annual Budget |
-| Organization Initiative | A link to many Strategic Goals | Nothing |
+| Organization Initiative | A link to many Strategic Goals. First Cost, Latest Cost, Cost Growth Percent, First Finish Date, Latest Finish Date and Days Later Than First, all worked out from its [estimates](#initiative-estimate) and built with them, in step 10. | Nothing |
+| Document | Final Date, when the final copy locks. Is Privileged, so it can't go out by mistake. | Nothing |
 | Action Item | Is Public. *Added December 31, 2026,* with [Strategic Planning](strategic-planning-columns.md#links-and-columns-these-add). | Nothing |
 | Risk Item | Risk Response (new choice: Accept, Reduce, Share, Avoid), Next Review Date, Strategic Goal, and Risk Marks (new choice, several allowed: Fraud, Improper Payments, Information Security, Change) | Analysis, and Identified By User |
 | Privacy Consent | Recipient Person and Account, Information Covered, Requesting Program | Nothing |
 
-**Two additions to [Decision Appeal](public-records-columns.md#decision-appeal),** which is already approved. It needs Source Module, like the others. Its Appeal Forum needs one more value, Senior Reviewer, because Public Benefits now uses it for a second look by the same agency.
+**Three additions to [Decision Appeal](public-records-columns.md#decision-appeal),** which is already approved. It needs Source Module, like the others. Its Appeal Forum needs one more value, Senior Reviewer, because Public Benefits now uses it for a second look by the same agency. *Added January 1, 2027:* Conference Date Time, for an appeal that starts with a conference.
+
+**Four shared choices,** *added January 1, 2027:* Yes No Not Sure, Yes No Not Checked, Weakness Status (Open, Being Fixed, Fixed, Accepted, Not A Problem) and Clock Start, each built in the step that first uses it.
 
 ## Tested against real rules
 
