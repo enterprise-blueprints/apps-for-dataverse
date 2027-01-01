@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Projects design](projects-and-benefits.md#projects-and-portfolios) · [Core's columns](core-columns.md) · [Benefits Enrollment columns](benefits-enrollment-columns.md) · [Strategic Planning columns](strategic-planning-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 19 in the build order: all three rounds of Projects and Portfolios, which reworks today's Project Tracking. That's 13 tables and 250 columns, with 11 new choices. What a project was expected to cost is in Core's [Initiative Estimate](core-columns.md#initiative-estimate), which is already approved.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 19 in the build order: all three rounds of Projects and Portfolios, which reworks today's Project Tracking. That's 13 tables and 250 columns, with 11 new choices. What a project was expected to cost is in Core's [Initiative Estimate](core-columns.md#initiative-estimate), which is already approved.
 
 ## In short
 
@@ -460,16 +460,16 @@ The domain isn't in the library yet. Its outline gains four things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the first round,** six tables, with these columns. *Waiting for review.*
-2. **Build the second round,** three tables. *Waiting for review.*
-3. **Build the third round,** four tables. *Waiting for review.*
-4. **Remove what's listed under [What goes away](#what-goes-away).** *Waiting for review.*
-5. **Keep a starting number for every benefit,** and don't start a project without one. *Waiting for review.* It's strict. Some projects won't have a number, and someone will type a guess.
-6. **Let everyone who uses the app read every project.** *Waiting for review.*
-7. **Add Project to Risk Item.** *Waiting for review.*
-8. **Add the 11 new choices,** and change the values in Project Stage. *Waiting for review.*
+1. **Build the first round,** six tables, with these columns. *Approved.*
+2. **Build the second round,** three tables. *Approved.*
+3. **Build the third round,** four tables. *Approved.*
+4. **Remove what's listed under [What goes away](#what-goes-away).** *Approved.*
+5. **Keep a starting number for every benefit,** and don't start a project without one. *Approved.* It's strict. Some projects won't have a number, and someone will type a guess.
+6. **Let everyone who uses the app read every project.** *Approved.*
+7. **Add Project to Risk Item.** *Approved.*
+8. **Add the 11 new choices,** and change the values in Project Stage. *Approved.*
 
 ## What hasn't been checked
 

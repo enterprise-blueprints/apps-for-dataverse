@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Benefits enrollment design](projects-and-benefits.md#benefits-enrollment) · [Projects columns](projects-columns.md) · [Personnel and Learning columns](personnel-and-learning-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Portals](portals.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 20 in the build order: both rounds of Benefits Enrollment, which reworks today's HR Benefits. That's 13 tables and 219 columns, with 24 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 20 in the build order: both rounds of Benefits Enrollment, which reworks today's HR Benefits. That's 13 tables and 219 columns, with 24 new choices.
 
 ## In short
 
@@ -444,17 +444,17 @@ The domain isn't in the library yet. Its outline gains four things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the first round,** 11 tables, with these columns. *Waiting for review.*
-2. **Build the second round,** two tables. *Waiting for review.*
-3. **Remove eight tables** and the columns listed under [What goes away](#what-goes-away). *Waiting for review.*
-4. **Keep a Social Security number for a dependent,** in one hidden column, and only when the plan has to report it. *Waiting for review.* This is the most sensitive column in the project. An agency whose insurer does the reporting should leave it empty.
-5. **Check the insurer's own list** before an ended enrollment counts as done. *Waiting for review.*
-6. **Include survivors and former spouses,** with a yearly check. *Waiting for review.*
-7. **Use numbers for names,** even for dependents. *Waiting for review.* Staff will see "DEP-00412" in a list, so each view also needs the name column.
-8. **Add HR Benefit Enrollment to Fee and Debt.** *Waiting for review.* Fee is a shared feature, and this lookup belongs to our module.
-9. **Add the 24 new choices.** *Waiting for review.*
+1. **Build the first round,** 11 tables, with these columns. *Approved.*
+2. **Build the second round,** two tables. *Approved.*
+3. **Remove eight tables** and the columns listed under [What goes away](#what-goes-away). *Approved.*
+4. **Keep a Social Security number for a dependent,** in one hidden column, and only when the plan has to report it. *Approved.* This is the most sensitive column in the project. An agency whose insurer does the reporting should leave it empty.
+5. **Check the insurer's own list** before an ended enrollment counts as done. *Approved.*
+6. **Include survivors and former spouses,** with a yearly check. *Approved.*
+7. **Use numbers for names,** even for dependents. *Approved.* Staff will see "DEP-00412" in a list, so each view also needs the name column.
+8. **Add HR Benefit Enrollment to Fee and Debt.** *Approved.* Fee is a shared feature, and this lookup belongs to our module.
+9. **Add the 24 new choices.** *Approved.*
 
 ## What hasn't been checked
 

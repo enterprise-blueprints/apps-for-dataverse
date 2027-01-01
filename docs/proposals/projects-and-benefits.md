@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [The remaining domains](remaining-domains.md) · [Capital projects](places-and-public-comment.md#capital-projects) · [Fees and Debts columns](fees-and-debts-columns.md) · [Rule for people](people.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. Both domains were [set to wait](remaining-domains.md#decisions). They move up because each already has a module that no design has looked at. *Added December 31, 2026:* the columns for [projects](projects-columns.md) and [benefits](benefits-enrollment-columns.md) are written and wait for review.
+**Written December 30, 2026.** **The maintainer approved its recommendations the same day.** Nothing here is built. Both domains were [set to wait](remaining-domains.md#decisions). They move up because each already has a module that no design has looked at. *Added December 31, 2026:* the columns for [projects](projects-columns.md) and [benefits](benefits-enrollment-columns.md) are approved.
 
 ## In short
 
@@ -184,7 +184,7 @@ The maintainer agreed to all nine as recommended on December 30, 2026.
 ## What hasn't been checked
 
 - **Full requests for either system.** Michigan's is a summary on another site. San Francisco's and the park district's ask for work on, or a purchase of, a larger system. I didn't date Williamson County's.
-- **Social Security numbers for dependents.** Insurers may need them. If so, they'd go in one protected column on Dependent, and I'd bring that with the columns.
+- **Social Security numbers for dependents.** Insurers may need them. If so, they'd go in one protected column on Dependent, and I'd bring that with the columns. *Settled December 31, 2026:* there's [one hidden column](benefits-enrollment-columns.md#hr-benefit-dependent), for plans that have to report them.
 - **Medical privacy rules.** I didn't read them. An employer's enrollment records may be treated differently from the plan's.
 - **The law on continued coverage** past its notice dates, such as how long it lasts and what it can cost.
 - **Whether agencies would enroll people here.** It's worth asking one before building step 20.
