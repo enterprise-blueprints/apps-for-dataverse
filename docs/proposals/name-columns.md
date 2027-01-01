@@ -9,9 +9,9 @@ Every Dataverse table has a name column. It's the text that every lookup shows, 
 ## In short
 
 - **795 tables are covered.** The later columns pages already decided 270. This page decides the other 525.
-- **Names give people away today.** Our sample data has an EEO complaint named "Okafor - Age", a party named "Nadia Osman - Accused Employee", and a hotline intake that shows who complained. They're invented people, but real users would copy the pattern.
+- **Names give people away today.** Our sample data has an EEO complaint named "Okafor - Age", a party named "Nadia Osman - Accused Employee", and an investigation record named after the person who complained. They're invented people, but real users would copy the pattern.
 - **Six flows do it too.** One names a personnel action after the suspension and the employee.
-- **Most tables can number themselves.** That takes about 161 small rules instead of about 598.
+- **Most tables can number themselves.** That takes about 160 small rules instead of about 600.
 - **Five more tables need to show a person's name.** Courts work by name, and staff pick people from the other tables.
 
 ## How to choose
