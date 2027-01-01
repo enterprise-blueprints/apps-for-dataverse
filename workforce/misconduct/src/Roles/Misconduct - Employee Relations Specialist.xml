@@ -2,44 +2,14 @@
 <Role id="{60d298b3-2003-f211-b015-70a8a5b12bf8}" name="Misconduct - Employee Relations Specialist" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <IsCustomizable>1</IsCustomizable>
   <IsAutoAssigned>0</IsAutoAssigned>
-  <Description>Works every disciplinary action and the records under it across the business unit. Sees a misconduct report only when given access to it.</Description>
+  <Description>Sees a misconduct report only when given access to it, and works the retention records and searches for discipline. Hold Workforce - Employee Relations Specialist too, which works every adverse action.</Description>
   <RolePrivileges>
-    <RolePrivilege name="prvAppendappbase_DisciplinaryAction" level="Local" />
-    <RolePrivilege name="prvAppendappbase_DisciplinaryAppeal" level="Local" />
-    <RolePrivilege name="prvAppendappbase_DisciplinaryCharge" level="Local" />
-    <RolePrivilege name="prvAppendappbase_DisciplinaryMaterial" level="Local" />
-    <RolePrivilege name="prvAppendappbase_DisciplinaryReply" level="Local" />
-    <RolePrivilege name="prvAppendToappbase_DisciplinaryAction" level="Local" />
-    <RolePrivilege name="prvAppendToappbase_DisciplinaryAppeal" level="Local" />
-    <RolePrivilege name="prvAppendToappbase_DisciplinaryCharge" level="Local" />
-    <RolePrivilege name="prvAppendToappbase_DisciplinaryMaterial" level="Local" />
-    <RolePrivilege name="prvAppendToappbase_DisciplinaryReply" level="Local" />
     <RolePrivilege name="prvAppendToappbase_MisconductAllegation" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_MisconductCorrectiveAction" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_MisconductInquiry" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_MisconductParty" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_MisconductReport" level="Basic" />
-    <RolePrivilege name="prvAssignappbase_DisciplinaryAction" level="Local" />
-    <RolePrivilege name="prvAssignappbase_DisciplinaryAppeal" level="Local" />
-    <RolePrivilege name="prvAssignappbase_DisciplinaryCharge" level="Local" />
-    <RolePrivilege name="prvAssignappbase_DisciplinaryMaterial" level="Local" />
-    <RolePrivilege name="prvAssignappbase_DisciplinaryReply" level="Local" />
-    <RolePrivilege name="prvCreateappbase_DisciplinaryAction" level="Local" />
-    <RolePrivilege name="prvCreateappbase_DisciplinaryAppeal" level="Local" />
-    <RolePrivilege name="prvCreateappbase_DisciplinaryCharge" level="Local" />
-    <RolePrivilege name="prvCreateappbase_DisciplinaryMaterial" level="Local" />
-    <RolePrivilege name="prvCreateappbase_DisciplinaryReply" level="Local" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
-    <RolePrivilege name="prvDeleteappbase_DisciplinaryAction" level="Local" />
-    <RolePrivilege name="prvDeleteappbase_DisciplinaryAppeal" level="Local" />
-    <RolePrivilege name="prvDeleteappbase_DisciplinaryCharge" level="Local" />
-    <RolePrivilege name="prvDeleteappbase_DisciplinaryMaterial" level="Local" />
-    <RolePrivilege name="prvDeleteappbase_DisciplinaryReply" level="Local" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryAction" level="Local" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryAppeal" level="Local" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryCharge" level="Local" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryMaterial" level="Local" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryReply" level="Local" />
     <RolePrivilege name="prvReadappbase_MisconductAllegation" level="Basic" />
     <RolePrivilege name="prvReadappbase_MisconductCorrectiveAction" level="Basic" />
     <RolePrivilege name="prvReadappbase_MisconductInquiry" level="Basic" />
@@ -54,16 +24,6 @@
     <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
     <RolePrivilege name="prvReadSharePointData" level="Global" />
     <RolePrivilege name="prvReadSharePointDocument" level="Global" />
-    <RolePrivilege name="prvShareappbase_DisciplinaryAction" level="Local" />
-    <RolePrivilege name="prvShareappbase_DisciplinaryAppeal" level="Local" />
-    <RolePrivilege name="prvShareappbase_DisciplinaryCharge" level="Local" />
-    <RolePrivilege name="prvShareappbase_DisciplinaryMaterial" level="Local" />
-    <RolePrivilege name="prvShareappbase_DisciplinaryReply" level="Local" />
-    <RolePrivilege name="prvWriteappbase_DisciplinaryAction" level="Local" />
-    <RolePrivilege name="prvWriteappbase_DisciplinaryAppeal" level="Local" />
-    <RolePrivilege name="prvWriteappbase_DisciplinaryCharge" level="Local" />
-    <RolePrivilege name="prvWriteappbase_DisciplinaryMaterial" level="Local" />
-    <RolePrivilege name="prvWriteappbase_DisciplinaryReply" level="Local" />
     <RolePrivilege name="prvWriteSharePointData" level="Global" />
   </RolePrivileges>
 </Role>

@@ -24,19 +24,16 @@ Each of these needs its own go-ahead: building, publishing library changes, push
 
 ## When building starts
 
-**Step 1 started on January 1, 2027.** Two parts are built:
+**Step 1 started on January 1, 2027.** The maintainer chose to put the tables, columns, forms and views in place first and come back to the cloud flows afterward. Small rules that fill in a name or a number go with their table. Three parts are built:
 
 - **Core:** [Holiday, Decision Appeal, and the link from a user to their own contact](proposals/public-records-columns.md#step-1-core).
 - **The Workforce foundation:** [Adverse Action](../foundation/workforce/DESIGN.md#adverse-actions) with its grounds, material and replies, and the fix for temporary assignments.
+- **Misconduct:** its discipline uses those tables and Core's Decision Appeal, and its own five tables are gone.
 
-This part is left:
+**These fixes to the built modules are left,** and approved. The names come first:
 
-- Take Misconduct's five disciplinary tables out, and use the foundation's Adverse Action and Core's Decision Appeal instead. Do this before either solution's first release, because moving a table later means moving data too.
-
-**Fix the built modules at the same time.** These are approved too:
-
-- **Add each new owner to the case's team.** Today, someone who's given a case [can't open the records already in it](proposals/access-test.md#a-new-owner-cant-open-whats-already-in-the-case). This affects Investigations, Misconduct, EEO and the Adjudication foundation.
 - **Change what the built tables' names show,** following the [names page](proposals/name-columns.md). Six flows put a person's name in a name today.
+- **Add each new owner to the case's team.** Today, someone who's given a case [can't open the records already in it](proposals/access-test.md#a-new-owner-cant-open-whats-already-in-the-case). This affects Investigations, Misconduct, EEO and the Adjudication foundation.
 
 **Then follow the build order.** For each domain, [the library goes first](proposals/patterns-and-build-order.md#for-each-domain-the-library-goes-first). Use the `change-a-module` skill for the steps.
 

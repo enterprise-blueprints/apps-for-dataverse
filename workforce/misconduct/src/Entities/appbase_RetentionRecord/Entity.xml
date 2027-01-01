@@ -13,10 +13,10 @@
         <Description description="How long one file is kept, whether it's on hold, and what happened to it in the end. Named by the file's number, never by a person." languagecode="1033" />
       </Descriptions>
       <attributes>
-        <attribute PhysicalName="appbase_DisciplinaryAction">
+        <attribute PhysicalName="appbase_AdverseAction">
           <Type>lookup</Type>
-          <Name>appbase_disciplinaryaction</Name>
-          <LogicalName>appbase_disciplinaryaction</LogicalName>
+          <Name>appbase_adverseaction</Name>
+          <LogicalName>appbase_adverseaction</LogicalName>
           <RequiredLevel>none</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
           <ImeMode>auto</ImeMode>
@@ -46,10 +46,10 @@
           <LookupStyle>single</LookupStyle>
           <LookupTypes />
           <displaynames>
-            <displayname description="Disciplinary Action" languagecode="1033" />
+            <displayname description="Adverse Action" languagecode="1033" />
           </displaynames>
           <Descriptions>
-            <Description description="The disciplinary action this file belongs to." languagecode="1033" />
+            <Description description="The adverse action whose file this keeps." languagecode="1033" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="appbase_MisconductReport">

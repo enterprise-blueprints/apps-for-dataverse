@@ -132,17 +132,17 @@
           <columns>
             <column width="100%">
               <sections>
-                <section name="secDisciplineDisciplinaryActions" id="{ADB16290-BA79-4688-91F3-FE0A3B286968}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                <section name="secDisciplineAdverseActions" id="{ADB16290-BA79-4688-91F3-FE0A3B286968}" IsUserDefined="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
                   <labels>
-                    <label description="Disciplinary Actions" languagecode="1033" />
+                    <label description="Adverse Actions" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
                       <cell id="{6F7701CD-CCA6-40C4-AED3-DC10A0E5AE2E}" locklevel="0" colspan="1" rowspan="4">
                         <labels>
-                          <label description="Disciplinary Actions" languagecode="1033" />
+                          <label description="Adverse Actions" languagecode="1033" />
                         </labels>
-                        <control id="subgrid_appbase_disciplinaryaction_CorrectiveActionDecision" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                        <control id="subgrid_appbase_adverseaction_CorrectiveActionDecision" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
                           <parameters>
                             <RecordsPerPage>4</RecordsPerPage>
                             <AutoExpand>Fixed</AutoExpand>
@@ -150,10 +150,10 @@
                             <EnableViewPicker>false</EnableViewPicker>
                             <EnableChartPicker>false</EnableChartPicker>
                             <ChartGridMode>Grid</ChartGridMode>
-                            <RelationshipName>appbase_disciplinaryaction_CorrectiveActionDecision</RelationshipName>
-                            <TargetEntityType>appbase_disciplinaryaction</TargetEntityType>
-                            <ViewId>{98297a60-e4d0-4a71-9a37-148d0e817b42}</ViewId>
-                            <ViewIds>{98297a60-e4d0-4a71-9a37-148d0e817b42}</ViewIds>
+                            <RelationshipName>appbase_adverseaction_CorrectiveActionDecision</RelationshipName>
+                            <TargetEntityType>appbase_adverseaction</TargetEntityType>
+                            <ViewId>{4e861b93-f796-494b-af45-698c9793034c}</ViewId>
+                            <ViewIds>{4e861b93-f796-494b-af45-698c9793034c}</ViewIds>
                           </parameters>
                         </control>
                       </cell>

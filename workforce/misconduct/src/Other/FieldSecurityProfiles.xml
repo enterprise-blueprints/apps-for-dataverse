@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <FieldSecurityProfile name="Misconduct - Case Links" description="Shows which misconduct report or disciplinary action a shared record belongs to, such as a document, a personnel action or a retention record. Add everyone who works these cases, because a lookup shows a case's name even to people who can't open it." fieldsecurityprofileid="{83ca99b1-dd03-f211-b015-000d3a3182d1}">
+  <FieldSecurityProfile name="Misconduct - Case Links" description="Shows which misconduct report or adverse action a shared record belongs to, such as a document or a retention record. Add everyone who works these cases, because a lookup shows a case's name even to people who can't open it." fieldsecurityprofileid="{83ca99b1-dd03-f211-b015-000d3a3182d1}">
     <FieldPermissions>
       <FieldPermission>
         <EntityName>appbase_document</EntityName>
@@ -19,24 +19,8 @@
         <CanReadUnmasked>0</CanReadUnmasked>
       </FieldPermission>
       <FieldPermission>
-        <EntityName>appbase_recordssearch</EntityName>
-        <AttributeName>appbase_disciplinaryaction</AttributeName>
-        <CanRead>4</CanRead>
-        <CanUpdate>4</CanUpdate>
-        <CanCreate>4</CanCreate>
-        <CanReadUnmasked>0</CanReadUnmasked>
-      </FieldPermission>
-      <FieldPermission>
-        <EntityName>appbase_personnelaction</EntityName>
-        <AttributeName>appbase_disciplinaryaction</AttributeName>
-        <CanRead>4</CanRead>
-        <CanUpdate>4</CanUpdate>
-        <CanCreate>4</CanCreate>
-        <CanReadUnmasked>0</CanReadUnmasked>
-      </FieldPermission>
-      <FieldPermission>
         <EntityName>appbase_retentionrecord</EntityName>
-        <AttributeName>appbase_disciplinaryaction</AttributeName>
+        <AttributeName>appbase_adverseaction</AttributeName>
         <CanRead>4</CanRead>
         <CanUpdate>4</CanUpdate>
         <CanCreate>4</CanCreate>
@@ -53,6 +37,30 @@
       <FieldPermission>
         <EntityName>appbase_retentionrecord</EntityName>
         <AttributeName>appbase_misconductreport</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+      <FieldPermission>
+        <EntityName>appbase_adverseaction</EntityName>
+        <AttributeName>appbase_correctiveactiondecision</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+      <FieldPermission>
+        <EntityName>appbase_adverseactionground</EntityName>
+        <AttributeName>appbase_misconductallegation</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+      <FieldPermission>
+        <EntityName>appbase_recordssearch</EntityName>
+        <AttributeName>appbase_adverseaction</AttributeName>
         <CanRead>4</CanRead>
         <CanUpdate>4</CanUpdate>
         <CanCreate>4</CanCreate>

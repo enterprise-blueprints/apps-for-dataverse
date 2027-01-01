@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{86aad763-de03-f211-b015-000d3a3182d1}" Name="Misconduct - Start a Closed Action's Retention" Description="When a disciplinary action is closed, starts its retention: makes its retention record, or updates the one a hold already made, with the closing date as the cutoff date and the schedule item whose Default For is &quot;Disciplinary Action&quot;. It never moves a cutoff date earlier. When the closing date is cleared, it opens the file again and clears the cutoff date. A retention record that names a document is for part of a file, so the flow leaves it alone." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Workflow WorkflowId="{86aad763-de03-f211-b015-000d3a3182d1}" Name="Misconduct - Start a Closed Action's Retention" Description="When an adverse action is closed, starts its retention: makes its retention record, or updates the one a hold already made, with the closing date as the cutoff date and the schedule item whose Default For is &quot;Adverse Action&quot;. It never moves a cutoff date earlier. When the closing date is cleared, it opens the file again and clears the cutoff date. A retention record that names a document is for part of a file, so the flow leaves it alone." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <JsonFileName>/Workflows/Misconduct-StartaClosedActionsRetention-86AAD763-DE03-F211-B015-000D3A3182D1.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
@@ -25,6 +25,6 @@
     <LocalizedName languagecode="1033" description="Misconduct - Start a Closed Action's Retention" />
   </LocalizedNames>
   <Descriptions>
-    <Description languagecode="1033" description="When a disciplinary action is closed, starts its retention: makes its retention record, or updates the one a hold already made, with the closing date as the cutoff date and the schedule item whose Default For is &quot;Disciplinary Action&quot;. It never moves a cutoff date earlier. When the closing date is cleared, it opens the file again and clears the cutoff date. A retention record that names a document is for part of a file, so the flow leaves it alone." />
+    <Description languagecode="1033" description="When an adverse action is closed, starts its retention: makes its retention record, or updates the one a hold already made, with the closing date as the cutoff date and the schedule item whose Default For is &quot;Adverse Action&quot;. It never moves a cutoff date earlier. When the closing date is cleared, it opens the file again and clears the cutoff date. A retention record that names a document is for part of a file, so the flow leaves it alone." />
   </Descriptions>
 </Workflow>

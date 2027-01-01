@@ -60,22 +60,22 @@
     },
     "Adverse action": {
       "tables": [
-        "appbase_disciplinaryaction"
+        "appbase_adverseaction"
       ]
     },
     "Material relied on": {
       "tables": [
-        "appbase_disciplinarymaterial"
+        "appbase_adverseactionmaterial"
       ]
     },
     "Reply": {
       "tables": [
-        "appbase_disciplinaryreply"
+        "appbase_adverseactionreply"
       ]
     },
     "Decision appeal": {
       "tables": [
-        "appbase_disciplinaryappeal"
+        "appbase_decisionappeal"
       ],
       "fields": {
         "caseNumber": "appbase_forumreferencenumber",
@@ -110,7 +110,7 @@
     },
     "Charge or reason": {
       "tables": [
-        "appbase_disciplinarycharge"
+        "appbase_adverseactionground"
       ]
     },
     "Medical documentation": {

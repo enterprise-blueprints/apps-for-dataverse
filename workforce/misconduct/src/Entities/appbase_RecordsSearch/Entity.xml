@@ -13,10 +13,10 @@
         <Description description="One custodian's search for the records a request names, with where they looked, the terms they used and what they found, even when that was nothing." languagecode="1033" />
       </Descriptions>
       <attributes>
-        <attribute PhysicalName="appbase_DisciplinaryAction">
+        <attribute PhysicalName="appbase_AdverseAction">
           <Type>lookup</Type>
-          <Name>appbase_disciplinaryaction</Name>
-          <LogicalName>appbase_disciplinaryaction</LogicalName>
+          <Name>appbase_adverseaction</Name>
+          <LogicalName>appbase_adverseaction</LogicalName>
           <RequiredLevel>none</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
           <ImeMode>auto</ImeMode>
@@ -46,10 +46,10 @@
           <LookupStyle>single</LookupStyle>
           <LookupTypes />
           <displaynames>
-            <displayname description="Disciplinary Action" languagecode="1033" />
+            <displayname description="Adverse Action" languagecode="1033" />
           </displaynames>
           <Descriptions>
-            <Description description="The disciplinary action whose records the search is for." languagecode="1033" />
+            <Description description="The adverse action the search is for." languagecode="1033" />
           </Descriptions>
         </attribute>
         <attribute PhysicalName="appbase_MisconductReport">

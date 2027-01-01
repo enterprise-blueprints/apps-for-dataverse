@@ -126,7 +126,7 @@ Columns of the matched tables that no library field found. Some are the module's
 | Position (Workforce Foundation) | Description, Employment Type, Grade Rank, Management, Personnel Type, Position Designation, Program, Required Clearance Level, Requires Clearance |
 | Position Description | Approved By, Description, Effective Date, Key Responsibilities, Physical Requirements, Preferred Qualifications, Purpose, Required Qualifications, Supervisory Responsibilities, Supporting Document, Working Conditions |
 | Person (Core) | Custom Page State, Interpreter Needed, Preferred Language |
-| Position Assignment (Workforce Foundation) | Assignment Status, Assignment Type, Ended By Action, Primary, Started By Action |
+| Position Assignment (Workforce Foundation) | Agreement, Assignment Status, Assignment Type, Competitive, Ended By Action, Not To Exceed Date, Primary, Reimbursable, Started By Action |
 | Action Item (Core) | (Deprecated) Process Stage, (Deprecated) Traversed Path, Activity Additional Parameters, Activity Type, Actual Duration, Actual End, Actual Start, BCC, Category, CC, Customers, Date Delivery Last Attempted, Date Sent, Delay activity processing until, Delivery Priority, Description, Exchange Item ID, Exchange WebLink, From, Is Billed, Is Private, Is Regular Activity, Is Workflow Created, Last On Hold Time, Last SLA applied, Left Voice Mail, On Hold Time (Minutes), Optional Attendees, Organizer, Outsource Vendors, Parent Action Item, Priority, Process, Recurring Instance Type, Regarding, Required Attendees, Resources, Scheduled Duration, Sender's Mailbox, Series Id, SLA, Social Channel, Sort Date, Start Date, To, Virtual Regarding ID, Virtual Regarding Type |
 
 ### Module tables with no library entity

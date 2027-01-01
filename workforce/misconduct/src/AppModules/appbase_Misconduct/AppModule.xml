@@ -11,12 +11,12 @@
   <NavigationType>0</NavigationType>
   <AppModuleComponents>
     <AppModuleComponent type="1" schemaName="appbase_actionitem" />
+    <AppModuleComponent type="1" schemaName="appbase_adverseaction" />
+    <AppModuleComponent type="1" schemaName="appbase_adverseactionground" />
+    <AppModuleComponent type="1" schemaName="appbase_adverseactionmaterial" />
+    <AppModuleComponent type="1" schemaName="appbase_adverseactionreply" />
     <AppModuleComponent type="1" schemaName="appbase_conflictdeclaration" />
-    <AppModuleComponent type="1" schemaName="appbase_disciplinaryaction" />
-    <AppModuleComponent type="1" schemaName="appbase_disciplinaryappeal" />
-    <AppModuleComponent type="1" schemaName="appbase_disciplinarycharge" />
-    <AppModuleComponent type="1" schemaName="appbase_disciplinarymaterial" />
-    <AppModuleComponent type="1" schemaName="appbase_disciplinaryreply" />
+    <AppModuleComponent type="1" schemaName="appbase_decisionappeal" />
     <AppModuleComponent type="1" schemaName="appbase_document" />
     <AppModuleComponent type="1" schemaName="appbase_heldrecord" />
     <AppModuleComponent type="1" schemaName="appbase_misconductaccessgrant" />
@@ -33,6 +33,10 @@
     <AppModuleComponent type="1" schemaName="appbase_recordsscheduleitem" />
     <AppModuleComponent type="1" schemaName="appbase_recordssearch" />
     <AppModuleComponent type="1" schemaName="appbase_retentionrecord" />
+    <AppModuleComponent type="60" id="{3d0208ee-14b1-516b-87ec-0a719e7b662e}" />
+    <AppModuleComponent type="60" id="{67a81ee2-4a8d-57bf-9bea-0dbac94024b0}" />
+    <AppModuleComponent type="60" id="{af299b85-7cf0-5d64-b075-220cd58c4041}" />
+    <AppModuleComponent type="60" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
     <AppModuleComponent type="62" schemaName="appbase_Misconduct" />
   </AppModuleComponents>
   <AppModuleRoleMaps>

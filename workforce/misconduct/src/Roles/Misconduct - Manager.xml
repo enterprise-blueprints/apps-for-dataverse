@@ -2,12 +2,12 @@
 <Role id="{d71bd29c-2003-f211-b015-000d3a3182d1}" name="Misconduct - Manager" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <IsCustomizable>1</IsCustomizable>
   <IsAutoAssigned>0</IsAutoAssigned>
-  <Description>Creates reports, works interim measures and corrective action decisions, and sees the reports and disciplinary actions they own or have been given access to.</Description>
+  <Description>Creates reports, works interim measures and corrective action decisions, and sees the reports, adverse actions and appeals they own or have been given access to.</Description>
   <RolePrivileges>
     <RolePrivilege name="prvAppendappbase_MisconductCorrectiveAction" level="Basic" />
     <RolePrivilege name="prvAppendappbase_MisconductInterimMeasure" level="Basic" />
     <RolePrivilege name="prvAppendappbase_MisconductReport" level="Basic" />
-    <RolePrivilege name="prvAppendToappbase_DisciplinaryAction" level="Basic" />
+    <RolePrivilege name="prvAppendToappbase_AdverseAction" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_MisconductCorrectiveAction" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_MisconductInquiry" level="Basic" />
     <RolePrivilege name="prvAppendToappbase_MisconductInterimMeasure" level="Basic" />
@@ -17,11 +17,11 @@
     <RolePrivilege name="prvCreateappbase_MisconductInterimMeasure" level="Basic" />
     <RolePrivilege name="prvCreateappbase_MisconductReport" level="Basic" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryAction" level="Basic" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryAppeal" level="Basic" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryCharge" level="Basic" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryMaterial" level="Basic" />
-    <RolePrivilege name="prvReadappbase_DisciplinaryReply" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdverseAction" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdverseActionGround" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdverseActionMaterial" level="Basic" />
+    <RolePrivilege name="prvReadappbase_AdverseActionReply" level="Basic" />
+    <RolePrivilege name="prvReadappbase_DecisionAppeal" level="Basic" />
     <RolePrivilege name="prvReadappbase_MisconductAllegation" level="Basic" />
     <RolePrivilege name="prvReadappbase_MisconductCorrectiveAction" level="Basic" />
     <RolePrivilege name="prvReadappbase_MisconductInquiry" level="Basic" />

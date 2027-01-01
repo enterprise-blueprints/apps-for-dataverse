@@ -11,7 +11,7 @@ A domain module connects its cases by adding a lookup from these tables to its o
 | [Investigations](../../oversight/investigations/DESIGN.md#records) | Investigation | Investigation Report | Investigation |
 | [Adjudication foundation](../../foundation/adjudication/DESIGN.md#records-and-public-copies), for Appeals and Court Case Management | Adjudication Case | Decision, Case Order | The case type's name, such as Small Claims |
 | [EEO](../../workforce/eeo/DESIGN.md#hidden-links-to-cases) | EEO Complaint, Request For Resolution | None | EEO Complaint, EEO Request |
-| [Misconduct](../../workforce/misconduct/DESIGN.md#hidden-links-to-cases) | Misconduct Report, Disciplinary Action | None | Misconduct Report, Disciplinary Action |
+| [Misconduct](../../workforce/misconduct/DESIGN.md#hidden-links-to-cases) | Misconduct Report, Adverse Action | None | Misconduct Report, Adverse Action |
 
 **A lookup shows a case's name to people who can't open the case.** EEO and Misconduct hide theirs with column security. Do the same in any other module whose case names are sensitive.
 

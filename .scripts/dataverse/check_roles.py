@@ -756,41 +756,54 @@ def case_links(user, profile, role, case_set, case_id, lookup, action_lookup):
 
 
 def misconduct():
-    """Misconduct's roles, on its sample data: who sees a report, and that disciplinary actions stay with employee relations."""
+    """Misconduct's roles and the foundation's employee relations role, on Misconduct's sample data: who sees a report, and that
+    adverse actions stay with employee relations and the officials they're shared with."""
     user = TestUser("DOMAINS")
     a = user.admin
-    M, D = "appbase_misconduct", "appbase_disciplinary"
+    M, D = "appbase_misconduct", "appbase_adverseaction"
     sets = {"report": M + "reports", "party": M + "parties", "allegation": M + "allegations", "access grant": M + "accessgrants", "interim measure": M + "interimmeasures",
             "inquiry": M + "inquiries", "statement": M + "statements", "corrective action": M + "correctiveactions",
-            "disciplinary action": D + "actions", "charge": D + "charges", "reply": D + "replies", "appeal": D + "appeals"}
+            "adverse action": D + "s", "ground": D + "grounds", "material": D + "materials", "reply": D + "replies", "appeal": "appbase_decisionappeals"}
     temp = [(M + "statements", M + "statementid"), (M + "inquiries", M + "inquiryid"), (M + "interimmeasures", M + "interimmeasureid"),
-            (M + "correctiveactions", M + "correctiveactionid"), (D + "charges", D + "chargeid"), (D + "actions", D + "actionid"), (M + "reports", M + "reportid")]
+            (M + "correctiveactions", M + "correctiveactionid"), (M + "reports", M + "reportid")]
+    def remove_actions():  # an adverse action numbers itself, so TEMP is in its appeal rights
+        for r in a.get(f"{D}s?$select={D}id&$filter=appbase_appealrights eq '{TEMP}'")["value"]:
+            a.delete(f"{D}s({r[D + 'id']})")
+
     cleanup(user, temp)
+    remove_actions()
     total = {k: len(a.all(f"{v}?$select=createdon")) for k, v in sets.items()}
     seen = lambda k: user.count(sets[k])
     template = lambda name: a.get(f"teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq '{name}'")["value"][0]["teamtemplateid"]
-    report_team, action_team = template("Misconduct Report Team"), template("Disciplinary Action Team")
+    report_team = template("Misconduct Report Team")
     report = one(a, sets["report"], "Time Records Falsified Over Two Pay Periods")
-    action = one(a, sets["disciplinary action"], "Five-day suspension - Kenneth Cox")
+    action = one(a, sets["adverse action"], "AA-2026-001")
     party = one(a, sets["party"], "Kenneth Cox - Accused Employee")
     inquiry_id = one(a, sets["inquiry"], "Management inquiry - MR-2026-007")
-    employee = a.get(f"{sets['disciplinary action']}({action})?$select=_appbase_employee_value")["_appbase_employee_value"]
+    employee = a.get(f"{sets['adverse action']}({action})?$select=_appbase_employee_value")["_appbase_employee_value"]
     on = lambda k, parent, rid: len(a.all(f"{sets[k]}?$select=createdon&$filter=_{parent}_value eq {rid}"))
     of_report = lambda k: on(k, M + "report", report)
     status = lambda method, path, body=None: user.call(method, path, body)[0]
     REPORT = f"/{M}reports({report})"
     new_report = {"appbase_name": TEMP, "appbase_reportnumber": "TEMP-1", "appbase_receiveddate": "2026-12-28", "appbase_reportstatus": option(a, M + "reportstatus", "Received")}
     under = {"appbase_name": TEMP, "appbase_MisconductReport@odata.bind": REPORT}
-    new_action = {"appbase_name": TEMP, "appbase_actionstatus": option(a, D + "actionstatus", "Proposed"), "appbase_Employee@odata.bind": f"/contacts({employee})"}
-    for table, rid, t in ((M + "report", report, report_team), (D + "action", action, action_team)):
+    new_action = {"appbase_appealrights": TEMP, "appbase_adverseactionbasis": option(a, D + "basis", "Conduct"),
+                  "appbase_adverseactionstatus": option(a, D + "status", "Proposed"), "appbase_Employee@odata.bind": f"/contacts({employee})"}
+    appeals = [r["appbase_decisionappealid"] for r in a.all(f"{sets['appeal']}?$select=appbase_decisionappealid&$filter=_{D}_value eq {action}")]
+    def share_action(grant=True):  # as the flow does through the action's team, which takes a while to reach a test
+        user.share(D, action, "ReadAccess,AppendToAccess", grant)
+        for appeal in appeals:
+            user.share("appbase_decisionappeal", appeal, "ReadAccess", grant)
+
+    for undo in (lambda: user.record_team(M + "report", report, report_team, join=False), lambda: share_action(False)):
         try:
-            user.record_team(table, rid, t, join=False)
+            undo()
         except Exception:
             pass  # wasn't on it
 
     print("\nBasic User only")
     user.set_roles(["Basic User"])
-    for k in ("report", "disciplinary action"):
+    for k in ("report", "adverse action"):
         check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
 
     print("\nMisconduct - Fact-Finder")
@@ -808,16 +821,16 @@ def misconduct():
     statement = {"appbase_name": TEMP, "appbase_MisconductInquiry@odata.bind": f"/{M}inquiries({mine})", "appbase_MisconductParty@odata.bind": f"/{M}parties({party})"}
     check("take a statement", eventually(lambda: status("POST", sets["statement"], statement), 204), 204)
     check("change someone else's inquiry", eventually(lambda: status("PATCH", f"{M}inquiries({inquiry_id})", {"appbase_name": "Management inquiry - MR-2026-007"}), 403), 403)
-    for k in ("corrective action", "access grant", "disciplinary action", "charge"):
+    for k in ("corrective action", "access grant", "adverse action", "ground"):
         check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
     user.record_team(M + "report", report, report_team, join=False)
     check("reports, once access ends", eventually(lambda: seen("report"), 0), 0)
     cleanup(user, temp)
 
     print("\nMisconduct - Manager")
-    user.set_roles(["Basic User", "Core - User", "Misconduct - Manager"], [sets["report"], sets["corrective action"], sets["disciplinary action"]])
+    user.set_roles(["Basic User", "Core - User", "Misconduct - Manager"], [sets["report"], sets["corrective action"], sets["adverse action"]])
     check("reports, on no team", eventually(lambda: seen("report"), 0), 0)
-    check("disciplinary actions, on no team", eventually(lambda: seen("disciplinary action"), 0), 0)
+    check("adverse actions, on no team", eventually(lambda: seen("adverse action"), 0), 0)
     check("create a report", eventually(lambda: status("POST", sets["report"], new_report), 204), 204)
     check("their own report", eventually(lambda: seen("report"), 1), 1)
     user.record_team(M + "report", report, report_team)
@@ -826,14 +839,14 @@ def misconduct():
     check("record a corrective action decision", eventually(lambda: status("POST", sets["corrective action"], under), 204), 204)
     check("statements", eventually(lambda: seen("statement"), "denied"), "denied")
     check("access grants", eventually(lambda: seen("access grant"), "denied"), "denied")
-    check("disciplinary actions, from the report's team", eventually(lambda: seen("disciplinary action"), 0), 0)
-    user.record_team(D + "action", action, action_team)
-    check("the disciplinary action they were given", eventually(lambda: seen("disciplinary action"), 1), 1)
-    for k in ("charge", "reply", "appeal"):
-        check(f"its {k} records", eventually(lambda: seen(k), on(k, D + "action", action)), on(k, D + "action", action))
-    check("change the disciplinary action", eventually(lambda: status("PATCH", f"{D}actions({action})", {"appbase_actionnumber": "DA-2026-001"}), 403), 403)
+    check("adverse actions, from the report's team", eventually(lambda: seen("adverse action"), 0), 0)
+    share_action()
+    check("the adverse action they were given", eventually(lambda: seen("adverse action"), 1), 1)
+    for k in ("ground", "material", "reply", "appeal"):
+        check(f"its {k} records", eventually(lambda: seen(k), on(k, D, action)), on(k, D, action))
+    check("change the adverse action", eventually(lambda: status("PATCH", f"{D}s({action})", {"appbase_suspensiondays": 5}), 403), 403)
     user.record_team(M + "report", report, report_team, join=False)
-    user.record_team(D + "action", action, action_team, join=False)
+    share_action(False)
     cleanup(user, temp)
 
     print("\nMisconduct - Anti-Harassment Coordinator")
@@ -841,24 +854,32 @@ def misconduct():
     for k in ("report", "party", "allegation", "access grant", "interim measure", "inquiry", "statement", "corrective action"):
         check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
     check("create a report", eventually(lambda: status("POST", sets["report"], new_report), 204), 204)
-    for k in ("disciplinary action", "charge", "reply", "appeal"):
+    for k in ("adverse action", "ground", "reply"):
         check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
+    check(f"appeals (only their own, of {total['appeal']})", eventually(lambda: seen("appeal"), 0), 0)  # Core - User reads the appeals someone owns
     cleanup(user, temp)
 
-    print("\nMisconduct - Employee Relations Specialist")
-    user.set_roles(["Basic User", "Core - User", "Misconduct - Employee Relations Specialist"], [sets["disciplinary action"], sets["report"]])
-    for k in ("disciplinary action", "charge", "reply", "appeal"):
+    print("\nEmployee Relations Specialist, in Workforce and Misconduct")
+    user.set_profiles([])
+    user.set_roles(["Basic User", "Core - User", "Workforce - Employee Relations Specialist", "Misconduct - Employee Relations Specialist"], [sets["adverse action"], sets["report"]])
+    for k in ("adverse action", "ground", "material", "reply"):
         check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
     check("reports, without a grant", eventually(lambda: seen("report"), 0), 0)
-    check("propose an action", eventually(lambda: status("POST", sets["disciplinary action"], new_action), 204), 204)
-    check("delete it", eventually(lambda: status("DELETE", f"{D}actions({one(a, sets['disciplinary action'], TEMP)})"), 204), 204)
+    check("propose an action, without the profile that numbers it", eventually(lambda: status("POST", sets["adverse action"], new_action), 403), 403)
+    user.set_profiles(["Workforce - Adverse Action Links"])
+    check("propose an action, with it", eventually(lambda: status("POST", sets["adverse action"], new_action), 204), 204)
+    made = a.get(f"{D}s?$select={D}id,appbase_name,appbase_actionnumber&$filter=appbase_appealrights eq '{TEMP}'")["value"]
+    check("its name is its number", [r["appbase_name"] == r["appbase_actionnumber"] != None for r in made], [True])
+    check("delete it", eventually(lambda: status("DELETE", f"{D}s({made[0][D + 'id']})"), 204), 204)
+    user.set_profiles([])
     user.record_team(M + "report", report, report_team)
     check("the report they were given", eventually(lambda: seen("report"), 1), 1)
     check("its corrective action decision", eventually(lambda: seen("corrective action"), of_report("corrective action")), of_report("corrective action"))
     user.record_team(M + "report", report, report_team, join=False)
 
     cleanup(user, temp)
-    case_links(user, "Misconduct - Case Links", "Misconduct - Anti-Harassment Coordinator", sets["report"], report, "appbase_MisconductReport", "appbase_disciplinaryaction")
+    remove_actions()
+    case_links(user, "Misconduct - Case Links", "Misconduct - Anti-Harassment Coordinator", sets["report"], report, "appbase_MisconductReport", D)
     user.set_roles(["Basic User"])
 
 

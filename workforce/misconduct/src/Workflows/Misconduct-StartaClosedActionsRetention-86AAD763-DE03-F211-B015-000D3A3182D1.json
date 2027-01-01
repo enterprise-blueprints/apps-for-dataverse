@@ -25,9 +25,9 @@
         }
       },
       "triggers": {
-        "When_a_disciplinary_action_is_closed_or_reopened": {
+        "When_an_adverse_action_is_closed_or_reopened": {
           "type": "OpenApiConnectionWebhook",
-          "description": "Runs when a disciplinary action is added, or its closing date changes. One at a time, so two quick changes don't both make a retention record.",
+          "description": "Runs when an adverse action is added, or its closing date changes. One at a time, so two quick changes don't both make a retention record.",
           "inputs": {
             "host": {
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
@@ -37,7 +37,7 @@
             "authentication": "@parameters('$authentication')",
             "parameters": {
               "subscriptionRequest/message": 4,
-              "subscriptionRequest/entityname": "appbase_disciplinaryaction",
+              "subscriptionRequest/entityname": "appbase_adverseaction",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "appbase_closeddate"
             }
@@ -62,9 +62,9 @@
             },
             "authentication": "@parameters('$authentication')",
             "parameters": {
-              "entityName": "appbase_disciplinaryactions",
-              "recordId": "@triggerOutputs()?['body/appbase_disciplinaryactionid']",
-              "$select": "appbase_actionnumber,appbase_closeddate"
+              "entityName": "appbase_adverseactions",
+              "recordId": "@triggerOutputs()?['body/appbase_adverseactionid']",
+              "$select": "appbase_name,appbase_closeddate"
             }
           },
           "description": "The trigger carries the case as it was, so read it again."
@@ -87,8 +87,8 @@
               "entityName": "appbase_retentionrecords",
               "$select": "appbase_retentionrecordid,appbase_retentionstatus,appbase_cutoffdate,_appbase_scheduleitem_value",
               "$top": 1,
-              "$orderby": "_appbase_disciplinaryaction_value desc,createdon asc",
-              "$filter": "(_appbase_disciplinaryaction_value eq @{triggerOutputs()?['body/appbase_disciplinaryactionid']} or (_appbase_disciplinaryaction_value eq null and appbase_name eq '@{replace(coalesce(outputs('Get_the_case')?['body/appbase_actionnumber'], ''), '''', '''''')}')) and _appbase_document_value eq null and appbase_retentionstatus ne 147130009 and statecode eq 0"
+              "$orderby": "_appbase_adverseaction_value desc,createdon asc",
+              "$filter": "(_appbase_adverseaction_value eq @{triggerOutputs()?['body/appbase_adverseactionid']} or (_appbase_adverseaction_value eq null and appbase_name eq '@{replace(coalesce(outputs('Get_the_case')?['body/appbase_name'], ''), '''', '''''')}')) and _appbase_document_value eq null and appbase_retentionstatus ne 147130009 and statecode eq 0"
             }
           },
           "description": "The one for the whole file. It may have been made early, for a hold, with only the file's number."
@@ -128,7 +128,7 @@
                   "$select": "appbase_recordsscheduleitemid",
                   "$top": 1,
                   "$orderby": "createdon asc",
-                  "$filter": "appbase_defaultfor eq 'Disciplinary Action' and statecode eq 0"
+                  "$filter": "appbase_defaultfor eq 'Adverse Action' and statecode eq 0"
                 }
               },
               "description": "An agency marks its own item for each kind of file in the item's Default For."
@@ -190,7 +190,7 @@
                           "recordId": "@first(outputs('Find_its_retention_record')?['body/value'])?['appbase_retentionrecordid']",
                           "item/appbase_retentionstatus": 147130007,
                           "item/appbase_cutoffdate": "@if(or(equals(first(outputs('Find_its_retention_record')?['body/value'])?['appbase_cutoffdate'], null), less(coalesce(first(outputs('Find_its_retention_record')?['body/value'])?['appbase_cutoffdate'], '1900-01-01'), outputs('Get_the_case')?['body/appbase_closeddate'])), outputs('Get_the_case')?['body/appbase_closeddate'], first(outputs('Find_its_retention_record')?['body/value'])?['appbase_cutoffdate'])",
-                          "item/appbase_DisciplinaryAction@odata.bind": "/appbase_disciplinaryactions(@{triggerOutputs()?['body/appbase_disciplinaryactionid']})",
+                          "item/appbase_AdverseAction@odata.bind": "/appbase_adverseactions(@{triggerOutputs()?['body/appbase_adverseactionid']})",
                           "item/appbase_ScheduleItem@odata.bind": "@if(empty(first(outputs('Find_its_retention_record')?['body/value'])?['_appbase_scheduleitem_value']), if(empty(first(outputs('Find_its_default_schedule_item')?['body/value'])?['appbase_recordsscheduleitemid']), null, concat('/appbase_recordsscheduleitems(', first(outputs('Find_its_default_schedule_item')?['body/value'])?['appbase_recordsscheduleitemid'], ')')), concat('/appbase_recordsscheduleitems(', first(outputs('Find_its_retention_record')?['body/value'])?['_appbase_scheduleitem_value'], ')'))"
                         }
                       },
@@ -216,10 +216,10 @@
                       "authentication": "@parameters('$authentication')",
                       "parameters": {
                         "entityName": "appbase_retentionrecords",
-                        "item/appbase_name": "@if(empty(outputs('Get_the_case')?['body/appbase_actionnumber']), concat('Disciplinary action ', substring(triggerOutputs()?['body/appbase_disciplinaryactionid'], 0, 8)), outputs('Get_the_case')?['body/appbase_actionnumber'])",
+                        "item/appbase_name": "@if(empty(outputs('Get_the_case')?['body/appbase_name']), concat('Adverse action ', substring(triggerOutputs()?['body/appbase_adverseactionid'], 0, 8)), outputs('Get_the_case')?['body/appbase_name'])",
                         "item/appbase_retentionstatus": 147130007,
                         "item/appbase_cutoffdate": "@outputs('Get_the_case')?['body/appbase_closeddate']",
-                        "item/appbase_DisciplinaryAction@odata.bind": "/appbase_disciplinaryactions(@{triggerOutputs()?['body/appbase_disciplinaryactionid']})",
+                        "item/appbase_AdverseAction@odata.bind": "/appbase_adverseactions(@{triggerOutputs()?['body/appbase_adverseactionid']})",
                         "item/appbase_ScheduleItem@odata.bind": "@if(empty(first(outputs('Find_its_default_schedule_item')?['body/value'])?['appbase_recordsscheduleitemid']), null, concat('/appbase_recordsscheduleitems(', first(outputs('Find_its_default_schedule_item')?['body/value'])?['appbase_recordsscheduleitemid'], ')'))"
                       }
                     }

@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <EntityRelationship Name="appbase_disciplinaryaction_CorrectiveActionDecision">
+  <EntityRelationship Name="appbase_adverseaction_CorrectiveActionDecision">
     <EntityRelationshipType>OneToMany</EntityRelationshipType>
     <IsCustomizable>1</IsCustomizable>
     <IntroducedVersion>1.0.0.0</IntroducedVersion>
     <IsHierarchical>0</IsHierarchical>
-    <ReferencingEntityName>appbase_DisciplinaryAction</ReferencingEntityName>
+    <ReferencingEntityName>appbase_AdverseAction</ReferencingEntityName>
     <ReferencedEntityName>appbase_MisconductCorrectiveAction</ReferencedEntityName>
     <CascadeAssign>NoCascade</CascadeAssign>
     <CascadeDelete>RemoveLink</CascadeDelete>
@@ -30,7 +30,7 @@
         <RelationshipRoleType>1</RelationshipRoleType>
       </EntityRelationshipRole>
       <EntityRelationshipRole>
-        <NavigationPropertyName>appbase_disciplinaryaction_CorrectiveActionDecision</NavigationPropertyName>
+        <NavigationPropertyName>appbase_adverseaction_CorrectiveActionDecision</NavigationPropertyName>
         <RelationshipRoleType>0</RelationshipRoleType>
       </EntityRelationshipRole>
     </EntityRelationshipRoles>

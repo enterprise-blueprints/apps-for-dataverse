@@ -6,7 +6,7 @@
       <LocalizedName description="App Base - Misconduct" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="Workplace misconduct and discipline: reports, allegations, interim measures, inquiries and corrective action decisions, and the disciplinary actions that follow, with their charges, replies and appeals." languagecode="1033" />
+      <Description description="Workplace misconduct: reports, allegations, interim measures, inquiries and corrective action decisions. The discipline that follows is an adverse action in the Workforce foundation." languagecode="1033" />
     </Descriptions>
     <Version>1.0.0.0</Version>
     <Managed>2</Managed>
@@ -82,12 +82,9 @@
       </Addresses>
     </Publisher>
     <RootComponents>
+      <RootComponent type="1" schemaName="appbase_adverseaction" behavior="1" />
+      <RootComponent type="1" schemaName="appbase_adverseactionground" behavior="1" />
       <RootComponent type="1" schemaName="appbase_conflictdeclaration" behavior="1" />
-      <RootComponent type="1" schemaName="appbase_disciplinaryaction" behavior="0" />
-      <RootComponent type="1" schemaName="appbase_disciplinaryappeal" behavior="0" />
-      <RootComponent type="1" schemaName="appbase_disciplinarycharge" behavior="0" />
-      <RootComponent type="1" schemaName="appbase_disciplinarymaterial" behavior="0" />
-      <RootComponent type="1" schemaName="appbase_disciplinaryreply" behavior="0" />
       <RootComponent type="1" schemaName="appbase_document" behavior="1" />
       <RootComponent type="1" schemaName="appbase_misconductaccessgrant" behavior="0" />
       <RootComponent type="1" schemaName="appbase_misconductallegation" behavior="0" />
@@ -97,7 +94,6 @@
       <RootComponent type="1" schemaName="appbase_misconductparty" behavior="0" />
       <RootComponent type="1" schemaName="appbase_misconductreport" behavior="0" />
       <RootComponent type="1" schemaName="appbase_misconductstatement" behavior="0" />
-      <RootComponent type="1" schemaName="appbase_personnelaction" behavior="1" />
       <RootComponent type="1" schemaName="appbase_recordssearch" behavior="1" />
       <RootComponent type="1" schemaName="appbase_retentionrecord" behavior="1" />
       <RootComponent type="20" id="{60d298b3-2003-f211-b015-70a8a5b12bf8}" behavior="0" />
@@ -107,14 +103,8 @@
       <RootComponent type="29" id="{72aad763-de03-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="29" id="{795a43f6-2003-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="29" id="{86aad763-de03-f211-b015-000d3a3182d1}" behavior="0" />
-      <RootComponent type="29" id="{96f9770f-2103-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="29" id="{c93be10c-2103-f211-b015-6045bd094974}" behavior="0" />
       <RootComponent type="29" id="{fc2e9cf3-2003-f211-b015-70a8a5b12bf8}" behavior="0" />
-      <RootComponent type="61" schemaName="appbase_disciplinaryactionicon" behavior="0" />
-      <RootComponent type="61" schemaName="appbase_disciplinaryappealicon" behavior="0" />
-      <RootComponent type="61" schemaName="appbase_disciplinarychargeicon" behavior="0" />
-      <RootComponent type="61" schemaName="appbase_disciplinarymaterialicon" behavior="0" />
-      <RootComponent type="61" schemaName="appbase_disciplinaryreplyicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_misconductaccessgranticon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_misconductallegationicon" behavior="0" />
       <RootComponent type="61" schemaName="appbase_misconductcorrectiveactionicon" behavior="0" />
@@ -126,11 +116,6 @@
       <RootComponent type="62" schemaName="appbase_Misconduct" behavior="0" />
       <RootComponent type="70" id="{83ca99b1-dd03-f211-b015-000d3a3182d1}" behavior="0" />
       <RootComponent type="80" schemaName="appbase_Misconduct" behavior="0" />
-      <RootComponent type="9" schemaName="appbase_disciplinaryactionstatus" behavior="0" />
-      <RootComponent type="9" schemaName="appbase_disciplinaryappealforum" behavior="0" />
-      <RootComponent type="9" schemaName="appbase_disciplinaryappealresult" behavior="0" />
-      <RootComponent type="9" schemaName="appbase_disciplinarychargeresult" behavior="0" />
-      <RootComponent type="9" schemaName="appbase_disciplinarypenalty" behavior="0" />
       <RootComponent type="9" schemaName="appbase_misconductcorrectiveactiontype" behavior="0" />
       <RootComponent type="9" schemaName="appbase_misconducthandling" behavior="0" />
       <RootComponent type="9" schemaName="appbase_misconductinquirystatus" behavior="0" />
@@ -143,19 +128,55 @@
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.4)" />
+        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.5)" />
         <Dependent type="62" schemaName="appbase_Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.4)" />
+        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.5)" />
         <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" solution="appbase_core (1.5.0.4)" />
+        <Required type="1" schemaName="appbase_adverseaction" displayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="1" schemaName="appbase_adverseaction" displayName="Adverse Action" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adverseactionground" displayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="1" schemaName="appbase_adverseactionground" displayName="Adverse Action Ground" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adverseactionmaterial" displayName="Adverse Action Material" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adverseactionmaterial" displayName="Adverse Action Material" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adverseactionreply" displayName="Adverse Action Reply" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_adverseactionreply" displayName="Adverse Action Reply" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" solution="appbase_core (1.5.0.5)" />
         <Dependent type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_document" displayName="Document" solution="appbase_core (1.5.0.4)" />
+        <Required type="1" schemaName="appbase_decisionappeal" displayName="Decision Appeal" solution="appbase_core (1.5.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_decisionappeal" displayName="Decision Appeal" solution="appbase_core (1.5.0.5)" />
+        <Dependent type="62" schemaName="appbase_Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_decisionappeal" displayName="Decision Appeal" solution="appbase_core (1.5.0.5)" />
+        <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_document" displayName="Document" solution="appbase_core (1.5.0.5)" />
         <Dependent type="1" schemaName="appbase_document" displayName="Document" />
       </MissingDependency>
       <MissingDependency>
@@ -163,19 +184,23 @@
         <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.4)" />
-        <Dependent type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" />
+        <Required type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
-        <Dependent type="29" displayName="Misconduct - Request the Personnel Action for Discipline" id="{96f9770f-2103-f211-b015-000d3a3182d1}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="62" schemaName="appbase_Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="62" schemaName="appbase_Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
       </MissingDependency>
       <MissingDependency>
@@ -203,60 +228,300 @@
         <Dependent type="1" schemaName="appbase_retentionrecord" displayName="Retention Record" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" />
-        <Dependent type="10" schemaName="appbase_disciplinarymaterial_Document" displayName="appbase_disciplinarymaterial_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
+        <Required type="10" schemaName="appbase_adverseaction_ConcurringOfficialPerson" displayName="appbase_adverseaction_ConcurringOfficialPerson" parentSchemaName="contact" parentDisplayName="Person" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" />
+        <Required type="10" schemaName="appbase_adverseaction_DecidingOfficialPerson" displayName="appbase_adverseaction_DecidingOfficialPerson" parentSchemaName="contact" parentDisplayName="Person" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseaction_Employee" displayName="appbase_adverseaction_Employee" parentSchemaName="contact" parentDisplayName="Person" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseaction_LegalAuthority" displayName="appbase_adverseaction_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseaction_PersonnelActionType" displayName="appbase_adverseaction_PersonnelActionType" parentSchemaName="appbase_personnelactiontype" parentDisplayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseaction_Position" displayName="appbase_adverseaction_Position" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseaction_ProposingOfficialPerson" displayName="appbase_adverseaction_ProposingOfficialPerson" parentSchemaName="contact" parentDisplayName="Person" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseactionground_AdverseAction" displayName="appbase_adverseactionground_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Ground Quick Create" parentDisplayName="Adverse Action Ground" id="{3d0208ee-14b1-516b-87ec-0a719e7b662e}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseactionground_AdverseAction" displayName="appbase_adverseactionground_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action Ground" parentDisplayName="Adverse Action Ground" id="{67a81ee2-4a8d-57bf-9bea-0dbac94024b0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseactionground_AdverseAction" displayName="appbase_adverseactionground_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseactionmaterial_AdverseAction" displayName="appbase_adverseactionmaterial_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_adverseactionreply_AdverseAction" displayName="appbase_adverseactionreply_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_decisionappeal_AdverseAction" displayName="appbase_decisionappeal_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="appbase_personnelaction_AdverseAction" displayName="appbase_personnelaction_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_actionnumber" displayName="Action Number" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_adverseaction" displayName="Adverse Action" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Ground Quick Create" parentDisplayName="Adverse Action Ground" id="{3d0208ee-14b1-516b-87ec-0a719e7b662e}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_adverseaction" displayName="Adverse Action" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action Ground" parentDisplayName="Adverse Action Ground" id="{67a81ee2-4a8d-57bf-9bea-0dbac94024b0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_adverseactionbasis" displayName="Adverse Action Basis" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_adverseactiongroundresult" displayName="Adverse Action Ground Result" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action Ground" parentDisplayName="Adverse Action Ground" id="{67a81ee2-4a8d-57bf-9bea-0dbac94024b0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_adverseactionstatus" displayName="Adverse Action Status" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_appealrights" displayName="Appeal Rights" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_closeddate" displayName="Closed Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="29" displayName="Misconduct - Start a Closed Action's Retention" id="{86aad763-de03-f211-b015-000d3a3182d1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_closeddate" displayName="Closed Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_concurringofficialperson" displayName="Concurring Official Person" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_decidedpenalty" displayName="Decided Penalty" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_decidingofficialperson" displayName="Deciding Official Person" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_decisiondate" displayName="Decision Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_decisionduedate" displayName="Decision Due Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_decisionreason" displayName="Decision Reason" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_effectivedate" displayName="Effective Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_employee" displayName="Employee" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_firsteventdate" displayName="First Event Date" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Ground Quick Create" parentDisplayName="Adverse Action Ground" id="{3d0208ee-14b1-516b-87ec-0a719e7b662e}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_firsteventdate" displayName="First Event Date" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action Ground" parentDisplayName="Adverse Action Ground" id="{67a81ee2-4a8d-57bf-9bea-0dbac94024b0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_firstreplyduedate" displayName="First Reply Due Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_lasteventdate" displayName="Last Event Date" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Ground Quick Create" parentDisplayName="Adverse Action Ground" id="{3d0208ee-14b1-516b-87ec-0a719e7b662e}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_lasteventdate" displayName="Last Event Date" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action Ground" parentDisplayName="Adverse Action Ground" id="{67a81ee2-4a8d-57bf-9bea-0dbac94024b0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_legalauthority" displayName="Legal Authority" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="10" schemaName="appbase_recordssearch_AdverseAction" displayName="appbase_recordssearch_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="10" schemaName="appbase_retentionrecord_AdverseAction" displayName="appbase_retentionrecord_AdverseAction" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Ground Number" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action Ground" parentDisplayName="Adverse Action Ground" id="{67a81ee2-4a8d-57bf-9bea-0dbac94024b0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.5)" />
         <Dependent type="10" schemaName="appbase_misconductstatement_Document" displayName="appbase_misconductstatement_Document" parentSchemaName="appbase_document" parentDisplayName="Document" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.4)" />
-        <Dependent type="10" schemaName="appbase_disciplinaryaction_LegalAuthority" displayName="appbase_disciplinaryaction_LegalAuthority" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.4)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" solution="appbase_core (1.5.0.5)" />
         <Dependent type="10" schemaName="appbase_misconductallegation_PolicyViolated" displayName="appbase_misconductallegation_PolicyViolated" parentSchemaName="appbase_legalauthority" parentDisplayName="Legal Authority" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.4)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_location" parentDisplayName="Location" solution="appbase_core (1.5.0.5)" />
         <Dependent type="10" schemaName="appbase_misconductallegation_Location" displayName="appbase_misconductallegation_Location" parentSchemaName="appbase_location" parentDisplayName="Location" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.4)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.5)" />
         <Dependent type="10" schemaName="appbase_misconductparty_OrganizationUnit" displayName="appbase_misconductparty_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.4)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" solution="appbase_core (1.5.0.5)" />
         <Dependent type="10" schemaName="appbase_misconductreport_OrganizationUnit" displayName="appbase_misconductreport_OrganizationUnit" parentSchemaName="appbase_organizationunit" parentDisplayName="Organization Unit" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_personnelactiontype" parentDisplayName="Personnel Action Type" solution="appbase_workforcefoundation (1.0.0.4)" />
-        <Dependent type="10" schemaName="appbase_disciplinaryaction_PersonnelActionType" displayName="appbase_disciplinaryaction_PersonnelActionType" parentSchemaName="appbase_personnelactiontype" parentDisplayName="Personnel Action Type" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.4)" />
-        <Dependent type="10" schemaName="appbase_disciplinaryaction_Position" displayName="appbase_disciplinaryaction_Position" parentSchemaName="appbase_position" parentDisplayName="Position" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="10" schemaName="appbase_misconductparty_Position" displayName="appbase_misconductparty_Position" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Conflict Declaration Associated View" displayName="Conflict Declaration Associated View" parentSchemaName="appbase_conflictdeclaration" parentDisplayName="Conflict Declaration" solution="appbase_core (1.5.0.4)" id="{67e030cd-da69-48a1-be1a-2d0184588e46}" />
+        <Required type="2" schemaName="appbase_noticedelivereddate" displayName="Notice Delivered Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_noticedeliverymethod" displayName="Notice Delivery Method" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_paidinsteadofnotice" displayName="Paid Instead Of Notice" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_penaltyfactors" displayName="Penalty Factors" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_personnelactiontype" displayName="Personnel Action Type" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_position" displayName="Position" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_proposeddate" displayName="Proposed Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_proposedpenalty" displayName="Proposed Penalty" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_proposingofficialperson" displayName="Proposing Official Person" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_replyduedate" displayName="Reply Due Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_reprimandremovaldate" displayName="Reprimand Removal Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_salaryreductionamount" displayName="Salary Reduction Amount" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_salaryreductionenddate" displayName="Salary Reduction End Date" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_shortnoticereason" displayName="Short Notice Reason" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_specifications" displayName="Specifications" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Ground Quick Create" parentDisplayName="Adverse Action Ground" id="{3d0208ee-14b1-516b-87ec-0a719e7b662e}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_specifications" displayName="Specifications" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action Ground" parentDisplayName="Adverse Action Ground" id="{67a81ee2-4a8d-57bf-9bea-0dbac94024b0}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_suspensiondays" displayName="Suspension Days" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_withdrawalreason" displayName="Withdrawal Reason" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_workduringnotice" displayName="Work During Notice" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ownerid" displayName="Owner" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="Active" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Adverse Action Associated View" displayName="Adverse Action Associated View" parentSchemaName="appbase_adverseaction" parentDisplayName="Adverse Action" solution="appbase_workforcefoundation (1.0.0.5)" id="{4e861b93-f796-494b-af45-698c9793034c}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Corrective Action Decision" id="{f44c0073-9521-44fc-a2d3-cb6582789f87}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Adverse Action Ground Associated View" displayName="Adverse Action Ground Associated View" parentSchemaName="appbase_adverseactionground" parentDisplayName="Adverse Action Ground" solution="appbase_workforcefoundation (1.0.0.5)" id="{cc50b315-be56-4ff9-9bc3-86b5c21d7343}" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Adverse Action Material Associated View" displayName="Adverse Action Material Associated View" parentSchemaName="appbase_adverseactionmaterial" parentDisplayName="Adverse Action Material" solution="appbase_workforcefoundation (1.0.0.5)" id="{11963e01-f7c9-48b2-aa39-ee969b797a84}" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Adverse Action Reply Associated View" displayName="Adverse Action Reply Associated View" parentSchemaName="appbase_adverseactionreply" parentDisplayName="Adverse Action Reply" solution="appbase_workforcefoundation (1.0.0.5)" id="{725f9eff-2aed-4413-bc03-604df43622f0}" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Conflict Declaration Associated View" displayName="Conflict Declaration Associated View" parentSchemaName="appbase_conflictdeclaration" parentDisplayName="Conflict Declaration" solution="appbase_core (1.5.0.5)" id="{67e030cd-da69-48a1-be1a-2d0184588e46}" />
         <Dependent type="60" displayName="Information" parentDisplayName="Misconduct Report" id="{a4edc3e9-a359-4a4c-8a95-7eb79c65d90b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Document Associated View" displayName="Document Associated View" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" id="{1bb491c3-2415-408d-8457-57b5af2f5369}" />
+        <Required type="26" schemaName="Decision Appeal Associated View" displayName="Decision Appeal Associated View" parentSchemaName="appbase_decisionappeal" parentDisplayName="Decision Appeal" solution="appbase_core (1.5.0.5)" id="{fa040821-760d-4fd2-ba93-cc92e0173cdc}" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Document Associated View" displayName="Document Associated View" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.5)" id="{1bb491c3-2415-408d-8457-57b5af2f5369}" />
         <Dependent type="60" displayName="Information" parentDisplayName="Misconduct Report" id="{a4edc3e9-a359-4a4c-8a95-7eb79c65d90b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="26" schemaName="Personnel Action Associated View" displayName="Personnel Action Associated View" parentSchemaName="appbase_personnelaction" parentDisplayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.4)" id="{2b263776-ad74-426d-bf2b-5b80f42eff46}" />
-        <Dependent type="60" displayName="Information" parentDisplayName="Disciplinary Action" id="{0f47e0f7-1220-4f5d-9eb5-9f41e17ae3aa}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="26" schemaName="Records Search Associated View" displayName="Records Search Associated View" parentSchemaName="appbase_recordssearch" parentDisplayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" id="{b08701b0-e6cd-4371-a040-0f5e66bf146a}" />
-        <Dependent type="60" displayName="Information" parentDisplayName="Disciplinary Action" id="{0f47e0f7-1220-4f5d-9eb5-9f41e17ae3aa}" />
+        <Required type="26" schemaName="Personnel Action Associated View" displayName="Personnel Action Associated View" parentSchemaName="appbase_personnelaction" parentDisplayName="Personnel Action" solution="appbase_workforcefoundation (1.0.0.5)" id="{2b263776-ad74-426d-bf2b-5b80f42eff46}" />
+        <Dependent type="60" displayName="Misconduct Adverse Action" parentDisplayName="Adverse Action" id="{f3ccdd42-d399-5d17-90f3-59f3740f0c8b}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="26" schemaName="Records Search Associated View" displayName="Records Search Associated View" parentSchemaName="appbase_recordssearch" parentDisplayName="Records Search" solution="appbase_recordsmanagement (1.0.0.2)" id="{b08701b0-e6cd-4371-a040-0f5e66bf146a}" />
@@ -264,23 +529,27 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="26" schemaName="Retention Record Associated View" displayName="Retention Record Associated View" parentSchemaName="appbase_retentionrecord" parentDisplayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" id="{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}" />
-        <Dependent type="60" displayName="Information" parentDisplayName="Disciplinary Action" id="{0f47e0f7-1220-4f5d-9eb5-9f41e17ae3aa}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="26" schemaName="Retention Record Associated View" displayName="Retention Record Associated View" parentSchemaName="appbase_retentionrecord" parentDisplayName="Retention Record" solution="appbase_recordsmanagement (1.0.0.2)" id="{cafb2bd2-258f-4f3e-88e6-8bfe31f05e7c}" />
         <Dependent type="60" displayName="Information" parentDisplayName="Misconduct Report" id="{a4edc3e9-a359-4a4c-8a95-7eb79c65d90b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="61" schemaName="appbase_conflictdeclarationicon" displayName="appbase_conflictdeclarationicon" solution="appbase_core (1.5.0.4)" />
+        <Required type="60" displayName="Adverse Action Appeal" parentDisplayName="Decision Appeal" solution="appbase_workforcefoundation (1.0.0.5)" id="{af299b85-7cf0-5d64-b075-220cd58c4041}" />
+        <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_adverseactiongroundicon" displayName="appbase_adverseactiongroundicon" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="1" schemaName="appbase_adverseactionground" displayName="Adverse Action Ground" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_adverseactionicon" displayName="appbase_adverseactionicon" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="1" schemaName="appbase_adverseaction" displayName="Adverse Action" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="appbase_conflictdeclarationicon" displayName="appbase_conflictdeclarationicon" solution="appbase_core (1.5.0.5)" />
         <Dependent type="1" schemaName="appbase_conflictdeclaration" displayName="Conflict Declaration" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="61" schemaName="appbase_documenticon" displayName="appbase_documenticon" solution="appbase_core (1.5.0.4)" />
+        <Required type="61" schemaName="appbase_documenticon" displayName="appbase_documenticon" solution="appbase_core (1.5.0.5)" />
         <Dependent type="1" schemaName="appbase_document" displayName="Document" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="61" schemaName="appbase_personnelactionicon" displayName="appbase_personnelactionicon" solution="appbase_workforcefoundation (1.0.0.4)" />
-        <Dependent type="1" schemaName="appbase_personnelaction" displayName="Personnel Action" />
       </MissingDependency>
       <MissingDependency>
         <Required type="61" schemaName="appbase_recordssearchicon" displayName="appbase_recordssearchicon" solution="appbase_recordsmanagement (1.0.0.2)" />
@@ -297,55 +566,47 @@
         <Dependent type="80" schemaName="appbase_Misconduct" displayName="Misconduct" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_findingresult" displayName="Finding Result" solution="appbase_core (1.5.0.4)" />
+        <Required type="9" schemaName="appbase_findingresult" displayName="Finding Result" solution="appbase_core (1.5.0.5)" />
         <Dependent type="2" schemaName="appbase_findingresult" displayName="Finding Result" parentSchemaName="appbase_misconductallegation" parentDisplayName="Misconduct Allegation" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_participationmode" displayName="Participation Mode" solution="appbase_core (1.5.0.4)" />
+        <Required type="9" schemaName="appbase_participationmode" displayName="Participation Mode" solution="appbase_core (1.5.0.5)" />
         <Dependent type="2" schemaName="appbase_interviewmode" displayName="Interview Mode" parentSchemaName="appbase_misconductstatement" parentDisplayName="Misconduct Statement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
-        <Dependent type="2" schemaName="appbase_medicaldocumentationreceived" displayName="Medical Documentation Received" parentSchemaName="appbase_disciplinaryreply" parentDisplayName="Disciplinary Reply" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.5)" />
         <Dependent type="2" schemaName="appbase_consentgiven" displayName="Consent Given" parentSchemaName="appbase_misconductinterimmeasure" parentDisplayName="Interim Measure" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.5)" />
         <Dependent type="2" schemaName="appbase_bargainingunitemployee" displayName="Bargaining Unit Employee" parentSchemaName="appbase_misconductparty" parentDisplayName="Misconduct Party" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.5)" />
         <Dependent type="2" schemaName="appbase_significant" displayName="Significant" parentSchemaName="appbase_misconductreport" parentDisplayName="Misconduct Report" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.4)" />
+        <Required type="9" schemaName="appbase_yesno" displayName="Yes No" solution="appbase_core (1.5.0.5)" />
         <Dependent type="2" schemaName="appbase_rightsgiven" displayName="Rights Given" parentSchemaName="appbase_misconductstatement" parentDisplayName="Misconduct Statement" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.5)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Start a Closed Report's Retention" id="{72aad763-de03-f211-b015-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.5)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Ask the Manager for a Decision" id="{795a43f6-2003-f211-b015-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.5)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Start a Closed Action's Retention" id="{86aad763-de03-f211-b015-000d3a3182d1}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
-        <Dependent type="29" displayName="Misconduct - Request the Personnel Action for Discipline" id="{96f9770f-2103-f211-b015-000d3a3182d1}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.5)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Give Access to a Report" id="{c93be10c-2103-f211-b015-6045bd094974}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.4)" id.connectionreferencelogicalname="appbase_Dataverse" />
+        <Required type="connectionreference" displayName="appbase_Dataverse" solution="appbase_core (1.5.0.5)" id.connectionreferencelogicalname="appbase_Dataverse" />
         <Dependent type="29" displayName="Misconduct - Set a Report's Deadlines" id="{fc2e9cf3-2003-f211-b015-70a8a5b12bf8}" />
       </MissingDependency>
       <MissingDependency>
