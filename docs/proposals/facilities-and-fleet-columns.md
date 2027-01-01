@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [The design](facilities-maintenance-and-fleet.md) · [Property foundation and Asset Management columns](property-columns.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers the rest of step 10 in the build order: two new modules on the [Property foundation](property-columns.md). That's 16 tables and 236 columns, with 24 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the rest of step 10 in the build order: two new modules on the [Property foundation](property-columns.md). That's 16 tables and 236 columns, with 24 new choices.
 
 ## In short
 
@@ -448,16 +448,16 @@ A many-to-many link to Asset Type lists the kinds they may drive.
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build Facilities Maintenance's four tables with these columns.** *Waiting for review.*
-2. **Build Fleet's 12 tables with these columns.** *Waiting for review.*
-3. **Add four columns to Asset Type from Fleet,** and two lookups to Work Order from Facilities Maintenance. *Waiting for review.*
-4. **Keep four things out:** home addresses, license numbers, full card numbers, and where a vehicle goes. *Waiting for review.* Vermont wants to compare the fuel stop with the vehicle's location. Its tracking system can do that and send back only the question.
-5. **Let one flow hand out shared vehicles.** *Waiting for review.* The other choice is a plug-in that refuses the save. It's safer, and it's code we'd have to keep up.
-6. **Leave three histories to Dataverse's change log:** parking place, billing code and mileage allotment. *Waiting for review.* A table would make them easier to report on, and only Vermont asks.
-7. **Show the driver's name in Authorized Driver's name column.** *Waiting for review.* It's the one exception to the [rule on names](property-columns.md#what-a-name-shows).
-8. **Add the 24 new choices.** *Waiting for review.*
+1. **Build Facilities Maintenance's four tables with these columns.** *Approved.*
+2. **Build Fleet's 12 tables with these columns.** *Approved.*
+3. **Add four columns to Asset Type from Fleet,** and two lookups to Work Order from Facilities Maintenance. *Approved.*
+4. **Keep four things out:** home addresses, license numbers, full card numbers, and where a vehicle goes. *Approved.* Vermont wants to compare the fuel stop with the vehicle's location. Its tracking system can do that and send back only the question.
+5. **Let one flow hand out shared vehicles.** *Approved.* The other choice is a plug-in that refuses the save. It's safer, and it's code we'd have to keep up.
+6. **Leave three histories to Dataverse's change log:** parking place, billing code and mileage allotment. *Approved.* A table would make them easier to report on, and only Vermont asks.
+7. **Show the driver's name in Authorized Driver's name column.** *Approved.* It's the one exception to the [rule on names](property-columns.md#what-a-name-shows).
+8. **Add the 24 new choices.** *Approved.*
 
 ## What hasn't been checked
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. *Added December 31, 2026:* its [columns](property-columns.md) are written and wait for review. The domain is new to the library. The apps have the Asset Management module, which was released before the library had anything to compare it with. This page covers what the rules say, what goes wrong, what the library should cover and how the module should change.
+**Written December 29, 2026, for the backlog.** **The maintainer approved its recommendations on December 29, 2026.** Nothing here is built. *Added December 31, 2026:* its [columns](property-columns.md) are approved. The domain is new to the library. The apps have the Asset Management module, which was released before the library had anything to compare it with. This page covers what the rules say, what goes wrong, what the library should cover and how the module should change.
 
 **Agency property** means equipment and other things an agency can move: laptops, radios, lab instruments, weapons, furniture, vehicles. It follows each one from the day it arrives to the day it leaves. Land and buildings are a separate domain, Real property and space.
 

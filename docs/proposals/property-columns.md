@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Agency property design](agency-property.md) · [Facilities maintenance and Fleet design](facilities-maintenance-and-fleet.md) · [Facilities and Fleet columns](facilities-and-fleet-columns.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers the first part of step 10 in the build order: the Property foundation, and all three rounds of Asset Management. That's 28 tables and 466 columns, with 37 new choices. [Facilities Maintenance and Fleet](facilities-and-fleet-columns.md) have their own page.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers the first part of step 10 in the build order: the Property foundation, and all three rounds of Asset Management. That's 28 tables and 466 columns, with 37 new choices. [Facilities Maintenance and Fleet](facilities-and-fleet-columns.md) have their own page.
 
 ## In short
 
@@ -793,16 +793,16 @@ New. **The agency owns it.** Each row is one group that has to be asked, and for
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the Property foundation's 13 tables with these columns.** *Waiting for review.*
-2. **Build Asset Management's 13 approved tables with these columns.** *Waiting for review.*
-3. **Add Asset Loss Notice and Asset Disposal Rule.** *Waiting for review.* Without the first, the loss report would need dates and numbers for each office. Without the second, staff would have to remember the days.
-4. **Say what each table's name shows,** and keep people's names out of it. *Waiting for review.* I'd make this the rule for every module, once the backlog's check is done.
-5. **Hide labor cost on a work order,** and show the hours. *Waiting for review.*
-6. **Leave who holds an item off the asset.** *Waiting for review.* People who may see assignments can still see it.
-7. **Put "Asset" in front of the loss and disposal tables.** *Waiting for review.*
-8. **Add the 37 new choices,** and change the three that exist. *Waiting for review.*
+1. **Build the Property foundation's 13 tables with these columns.** *Approved.*
+2. **Build Asset Management's 13 approved tables with these columns.** *Approved.*
+3. **Add Asset Loss Notice and Asset Disposal Rule.** *Approved.* Without the first, the loss report would need dates and numbers for each office. Without the second, staff would have to remember the days.
+4. **Say what each table's name shows,** and keep people's names out of it. *Approved.* I'd make this the rule for every module, once the backlog's check is done.
+5. **Hide labor cost on a work order,** and show the hours. *Approved.*
+6. **Leave who holds an item off the asset.** *Approved.* People who may see assignments can still see it.
+7. **Put "Asset" in front of the loss and disposal tables.** *Approved.*
+8. **Add the 37 new choices,** and change the three that exist. *Approved.*
 
 ## What hasn't been checked
 
