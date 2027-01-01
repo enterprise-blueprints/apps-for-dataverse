@@ -200,6 +200,8 @@ Step 4. Your own rows. Has Source Module. **The owner is the person who has to f
 | Next Check Date | Date | |
 | Is Public | Yes or no | |
 
+*Added December 31, 2026:* each check has its own row in [Corrective Action Check](internal-controls-columns.md#corrective-action-check), which gets built in the same step. The check columns above show the latest one. Two more columns are approved with it: Control Deficiency and Times Reopened.
+
 ### Corrective Action Date Change
 
 | Column | Type | Notes |

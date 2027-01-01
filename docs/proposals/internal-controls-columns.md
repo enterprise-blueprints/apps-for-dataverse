@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Internal controls design](internal-controls.md) · [Core's columns](core-columns.md) · [Oversight foundation columns](oversight-audits-ethics-columns.md#the-oversight-foundation) · [Staff without a license](staff-without-a-license.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 12 in the build order: all three rounds of Internal Controls, and the two shared tables that come with it. That's 13 tables and 238 columns, with 27 new choices.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 12 in the build order: all three rounds of Internal Controls, and the two shared tables that come with it. That's 13 tables and 238 columns, with 27 new choices.
 
 ## In short
 
@@ -471,17 +471,17 @@ The domain isn't in the library yet. Its outline gains three things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the first round,** one table, with these columns. *Waiting for review.*
-2. **Build the second round,** four tables. *Waiting for review.*
-3. **Build the third round,** six tables. *Waiting for review.*
-4. **Add Corrective Action Check to Core,** and build it with Corrective Action in step 4. *Waiting for review.* This changes approved Core columns. The other choice is to rely on Dataverse's change history, which people can't easily report on.
-5. **Add Risk Level Rule,** owned by the agency. *Waiting for review.* The other choice is to let each person pick the level.
-6. **Build Staff Question with these columns,** once its [test](staff-without-a-license.md#a-test-for-you-to-approve-later) passes. *Waiting for review.*
-7. **Ask one question for each control, with four answers.** *Waiting for review.* This changes the approved design.
-8. **Add the 12 columns to other tables.** *Waiting for review.*
-9. **Add the 27 new choices.** *Waiting for review.*
+1. **Build the first round,** one table, with these columns. *Approved.*
+2. **Build the second round,** four tables. *Approved.*
+3. **Build the third round,** six tables. *Approved.*
+4. **Add Corrective Action Check to Core,** and build it with Corrective Action in step 4. *Approved.* This changes approved Core columns. The other choice is to rely on Dataverse's change history, which people can't easily report on.
+5. **Add Risk Level Rule,** owned by the agency. *Approved.* The other choice is to let each person pick the level.
+6. **Build Staff Question with these columns,** once its [test](staff-without-a-license.md#a-test-for-you-to-approve-later) passes. *Approved.*
+7. **Ask one question for each control, with four answers.** *Approved.* This changes the approved design.
+8. **Add the 12 columns to other tables.** *Approved.*
+9. **Add the 27 new choices.** *Approved.*
 
 ## What hasn't been checked
 

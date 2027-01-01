@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Oversight](oversight.md) · [Emergency management](emergency-management.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** *Added December 31, 2026:* the [columns](internal-controls-columns.md) are written and wait for review. Nothing here is built. The domain is new to the library. The apps have a start in Operational Excellence and in Core's risks and compliance requirements. This page also answers two questions earlier designs left open: whether modules should share one record for fixing what a review found, and where the rest of Operational Excellence goes.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** *Added December 31, 2026:* the [columns](internal-controls-columns.md) are approved. Nothing here is built. The domain is new to the library. The apps have a start in Operational Excellence and in Core's risks and compliance requirements. This page also answers two questions earlier designs left open: whether modules should share one record for fixing what a review found, and where the rest of Operational Excellence goes.
 
 **Internal controls** are the checks an agency builds into its own work so that money, data and services don't go wrong. A second person approving a payment is one. The domain covers three jobs: answering auditors, knowing the risks and the controls that cover them, and telling the agency head each year whether those controls work.
 
