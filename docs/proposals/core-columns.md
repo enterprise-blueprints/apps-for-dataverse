@@ -110,6 +110,8 @@ Step 5. **Everyone reads it,** because anyone may need to check who can sign.
 | Document | Lookup to Core's Document | The signed appointment |
 | Effective Start Date, R; Effective End Date | Date | |
 
+*Added December 31, 2026,* with [System Authorization](system-authorization-columns.md#links-and-columns-these-add): Highest Risk Level, and the type Accepting Risk.
+
 ## Asking, deciding and reporting
 
 ### Review Request
@@ -233,6 +235,8 @@ Step 12. Your own rows. Has Source Module.
 | Expiration Date, R | Date | |
 | Ended Date | Date | When it stopped early |
 | Extends Risk Acceptance | Lookup | |
+
+*Added December 31, 2026,* with [System Authorization](system-authorization-columns.md#links-and-columns-these-add): What It Covers, Expected Fix Date and Extension Count.
 
 ### Quality Review
 
@@ -404,6 +408,8 @@ Step 7. Your own rows. Has Source Module. Only flows write it.
 | Returned Date | Date | Or turned off |
 | Held Item Status, R | New choice | Held, Returned, Missing, Excused |
 | Excused Reason | Long text | |
+
+*Added December 31, 2026,* with [IT services](it-services-columns.md#links-and-columns-these-add): Holder Job Changed Date. For an account, Return By Date is the last day worked.
 
 ## Goals and projects
 

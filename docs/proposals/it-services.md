@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [System authorization](system-authorization.md) · [Agency property](agency-property.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in IT Service Management. The System authorization design split that module and left eight tables for this page. *Added December 31, 2026:* the [columns](it-services-columns.md) are written and wait for review.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in IT Service Management. The System authorization design split that module and left eight tables for this page. *Added December 31, 2026:* the [columns](it-services-columns.md) are approved.
 
 **IT services** is the work an IT office does for the agency's own staff. It covers asking for equipment, software or help, giving and removing access to systems, counting software licenses, and dealing with outages.
 

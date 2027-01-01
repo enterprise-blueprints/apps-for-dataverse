@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [System authorization design](system-authorization.md) · [IT services columns](it-services-columns.md) · [Core's columns](core-columns.md) · [Internal Controls columns](internal-controls-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 13 in the build order: the Technology foundation, and all three rounds of System Authorization. That's 18 tables and 289 columns, with 23 new choices. [IT services](it-services-columns.md), step 17, has its own page.
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 13 in the build order: the Technology foundation, and all three rounds of System Authorization. That's 18 tables and 289 columns, with 23 new choices. [IT services](it-services-columns.md), step 17, has its own page.
 
 ## In short
 
@@ -588,19 +588,19 @@ The domain isn't in the library yet. Its outline gains four things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the Technology foundation,** nine tables, with these columns. *Waiting for review.*
-2. **Move System Connection to the foundation.** *Waiting for review.* This changes the approved design. The other choice is to let IT services do without it.
-3. **Build System Authorization's first round,** four tables. *Waiting for review.*
-4. **Build its second round,** three tables. *Waiting for review.*
-5. **Build its third round,** two tables. *Waiting for review.*
-6. **Add Weakness Fix Rule,** owned by the agency. *Waiting for review.* The other choice is to have people type each due date.
-7. **Hold who can accept how much risk on Core's Signing Authority.** *Waiting for review.* This changes approved Core columns.
-8. **Turn a missed yearly test into a weakness,** with a flow the agency can turn off. *Waiting for review.*
-9. **Take network addresses off the list of hosting locations.** *Waiting for review.*
-10. **Add the 15 columns to other tables,** and the link between rules. *Waiting for review.*
-11. **Add the 23 new choices.** *Waiting for review.*
+1. **Build the Technology foundation,** nine tables, with these columns. *Approved.*
+2. **Move System Connection to the foundation.** *Approved.* This changes the approved design. The other choice is to let IT services do without it.
+3. **Build System Authorization's first round,** four tables. *Approved.*
+4. **Build its second round,** three tables. *Approved.*
+5. **Build its third round,** two tables. *Approved.*
+6. **Add Weakness Fix Rule,** owned by the agency. *Approved.* The other choice is to have people type each due date.
+7. **Hold who can accept how much risk on Core's Signing Authority.** *Approved.* This changes approved Core columns.
+8. **Turn a missed yearly test into a weakness,** with a flow the agency can turn off. *Approved.*
+9. **Take network addresses off the list of hosting locations.** *Approved.*
+10. **Add the 15 columns to other tables,** and the link between rules. *Approved.*
+11. **Add the 23 new choices.** *Approved.*
 
 ## What hasn't been checked
 

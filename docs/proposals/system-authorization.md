@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Internal controls](internal-controls.md) · [Shared patterns and build order](patterns-and-build-order.md) · [Patterns across domains](../patterns.md) · [List of domains](../domain-list.md)
 
-**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in IT Service Management. *Added December 31, 2026:* the [columns](system-authorization-columns.md) are written and wait for review.
+**Written December 30, 2026, for the backlog.** **The maintainer approved its recommendations on December 30, 2026.** Nothing here is built. The domain is new to the library. The apps have a start in IT Service Management. *Added December 31, 2026:* the [columns](system-authorization-columns.md) are approved.
 
 **System authorization** is how an agency decides that a computer system is safe enough to use. Someone writes down how the system is protected and someone else tests it. Then a senior official accepts the risk that's left. After that, the agency keeps checking and fixes what it finds.
 
@@ -114,7 +114,7 @@ IT services and System Authorization both work on the same systems, so the list 
 - **Technology,** its type, and which systems use it.
 - **Hosting Location.**
 
-*Changed December 30, 2026:* the [IT services design](it-services.md#the-technology-foundation-gains-one-table) adds an eighth, System Change, and a few columns on IT System.
+*Changed December 30, 2026:* the [IT services design](it-services.md#the-technology-foundation-gains-one-table) adds an eighth, System Change, and a few columns on IT System. *Changed December 31, 2026:* System Connection [moves here too](system-authorization-columns.md#system-connection), which makes nine.
 
 Privacy could sit on it later. Emergency Management wouldn't need to, because its Function Need can name a system in words.
 
@@ -128,7 +128,7 @@ Privacy could sit on it later. Emergency Management wouldn't need to, because it
 | 2 | Control Baseline | A set of requirements for a level of protection, linked to Core's Compliance Requirements | New |
 | 2 | System Control | How one system meets one requirement: who's responsible, the other system that provides it, and when it was last tested | New |
 | 2 | System Information Type | A kind of information the system holds, and the harm if it leaked, changed or vanished | New |
-| 2 | System Connection | A link to another system, the agreement behind it, and when that ends | New |
+| 2 | System Connection | A link to another system, the agreement behind it, and when that ends. *Changed December 31, 2026:* it moves to the foundation. | New |
 | 3 | Security Assessment | One round of testing: the scope, the assessor and the report | Compliance Assessment |
 | 3 | Control Assessment Result | One control tested: how, the evidence, and the result | New |
 | 3 | System Change Review | *Changed December 30, 2026:* not built. The foundation's [System Change](it-services.md#the-technology-foundation-gains-one-table) replaces it, which leaves nine tables here. | New |

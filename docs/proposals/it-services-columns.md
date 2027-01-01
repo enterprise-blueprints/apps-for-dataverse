@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [IT services design](it-services.md) · [Technology foundation and System Authorization columns](system-authorization-columns.md) · [Core's columns](core-columns.md) · [Staff without a license](staff-without-a-license.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 31, 2026.** The [decisions](#decisions) are waiting for review. Nothing here is built. It covers step 17 in the build order: all three rounds of IT Service Management. That's 12 tables and 217 columns, with 21 new choices. The systems, changes and connections it works on are in the [Technology foundation](system-authorization-columns.md#the-technology-foundation).
+**Written December 31, 2026.** **The maintainer approved every decision the same day.** Nothing here is built. It covers step 17 in the build order: all three rounds of IT Service Management. That's 12 tables and 217 columns, with 21 new choices. The systems, changes and connections it works on are in the [Technology foundation](system-authorization-columns.md#the-technology-foundation).
 
 ## In short
 
@@ -453,17 +453,17 @@ The domain isn't in the library yet. Its outline gains four things:
 
 ## Decisions
 
-Every decision is waiting for review.
+Every decision is approved.
 
-1. **Build the first round,** five tables, with these columns. *Waiting for review.*
-2. **Build the second round,** three tables. *Waiting for review.*
-3. **Build the third round,** four tables. *Waiting for review.*
-4. **Make Return By Date the last day worked,** for accounts. *Waiting for review.* The approved design has Separations fill it in, and doesn't say with which date.
-5. **Add Holder Job Changed Date to Item Held.** *Waiting for review.* This changes approved Core columns.
-6. **Start each access review from the system's own list.** *Waiting for review.* Someone has to get that list, and that's more work.
-7. **Ask the person before closing a request.** *Waiting for review.* Each one sends an email, so an agency can limit it to problems.
-8. **Add the 8 columns to other tables and rounds.** *Waiting for review.*
-9. **Add the 21 new choices.** *Waiting for review.*
+1. **Build the first round,** five tables, with these columns. *Approved.*
+2. **Build the second round,** three tables. *Approved.*
+3. **Build the third round,** four tables. *Approved.*
+4. **Make Return By Date the last day worked,** for accounts. *Approved.* The approved design has Separations fill it in, and doesn't say with which date.
+5. **Add Holder Job Changed Date to Item Held.** *Approved.* This changes approved Core columns.
+6. **Start each access review from the system's own list.** *Approved.* Someone has to get that list, and that's more work.
+7. **Ask the person before closing a request.** *Approved.* Each one sends an email, so an agency can limit it to problems.
+8. **Add the 8 columns to other tables and rounds.** *Approved.*
+9. **Add the 21 new choices.** *Approved.*
 
 ## What hasn't been checked
 
