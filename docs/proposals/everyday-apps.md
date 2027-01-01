@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [List of domains](../domain-list.md) · [Design conventions](../design-conventions.md) · [IT services](it-services.md) · [Staff without a license](staff-without-a-license.md) · [Shared patterns and build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **Waiting for the maintainer's decisions.** Nothing here is approved or built. These are first sketches, so they name tables but not columns.
+**Written January 1, 2027.** **The maintainer approved all ten decisions the same day.** Nothing here is built. These are first sketches, so they name tables but not columns.
 
 The domains cover work that belongs to government, such as permits, grants and appeals. But any department also takes requests, keeps up with other organizations, puts out news and runs events. This page asks which of that work deserves an app, and sketches six: requests, partners, communications, events, volunteers and ideas.
 
@@ -296,18 +296,18 @@ Some states run this by law, and pay for savings:
 
 ## Decisions
 
-The maintainer hasn't decided any of these yet. New tables, columns and choices also need their own review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Accept the five tests** for an everyday app.
-2. **Keep them as ordinary modules** in `administrative/`, and out of the library.
-3. **Improve Request Tracker,** and build it first. This changes the December 29 decision to leave it as it is.
-4. **Add Partner Relationships,** with five tables in two rounds.
-5. **Let everyone who uses that app see which relationships exist** and who looks after them, but not the notes. This is an exception to our security rules.
-6. **Add Communications,** with five tables in two rounds. This takes press and publishing work out of Contact center. Answering the public stays there.
-7. **Improve Event Management,** and keep it for good. This settles the December 30 decision to keep it for now.
-8. **Add Volunteer programs to the list of domains** at priority 3, for both projects.
-9. **Start Ideas as a request type,** and build a module only when an agency with an award program wants it.
-10. **Fit them between steps** of the build order.
+1. **Accept the five tests** for an everyday app. *Approved.*
+2. **Keep them as ordinary modules** in `administrative/`, and out of the library. *Approved.*
+3. **Improve Request Tracker,** and build it first. *Approved.* This changes the December 29 decision to leave it as it is.
+4. **Add Partner Relationships,** with five tables in two rounds. *Approved.*
+5. **Let everyone who uses that app see which relationships exist** and who looks after them, but not the notes. *Approved.* This is an exception to our security rules.
+6. **Add Communications,** with five tables in two rounds. *Approved.* This takes press and publishing work out of Contact center. Answering the public stays there.
+7. **Improve Event Management,** and keep it for good. *Approved.* This settles the December 30 decision to keep it for now.
+8. **Add Volunteer programs to the list of domains** at priority 3, for both projects. *Approved.*
+9. **Start Ideas as a request type,** and build a module only when an agency with an award program wants it. *Approved.*
+10. **Fit them between steps** of the build order. *Approved.*
 
 ## What hasn't been checked
 

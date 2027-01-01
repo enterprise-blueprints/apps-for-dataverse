@@ -6,7 +6,7 @@
 
 The levels, priorities and suggested homes are judgments, not findings, and can change. None of the new domains has been researched or tested against a procurement yet.
 
-**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only. *Changed December 30, 2026:* the library's Personnel vetting, Ethics, Permits and Inspections domains are written, so it has 25, and 50 are left to add.
+**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only. *Changed December 30, 2026:* the library's Personnel vetting, Ethics, Permits and Inspections domains are written, so it has 25, and 50 are left to add. *Changed January 1, 2027:* Volunteer programs joined the list, so 55 to add in all, with 21 at priority 3.
 
 ## How to read it
 
@@ -156,6 +156,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | --- | --- | --- | --- | --- | --- |
 | Community service requests (311) | A resident reports a pothole or missed pickup; a crew fixes it and the resident hears back | Local | Contact Center, for the contact | Both | 2 |
 | Recreation programs and reservations | Classes, camps, facility bookings, fees and waiting lists | Local, state | Event Management | Both | 3 |
+| Volunteer programs | Volunteers and unpaid interns apply, are checked, are placed and log hours. *Added January 1, 2027,* with a [first sketch](proposals/everyday-apps.md#volunteers-and-interns). | All | Nothing | Both | 3 |
 | Vital records | Birth, death and marriage records, corrections and certified copies | State, local | Nothing | Library | 3 |
 
 ## Part of another domain
@@ -173,7 +174,8 @@ These came up in the outside lists, but they fit inside a domain or a shared fea
 | Code enforcement, environmental cleanup orders, and food, farm, fire and workplace safety inspections | Inspections and compliance enforcement, as variations |
 | Child care, health facility, alcohol, cannabis, gaming, hunting and fishing licenses | Professional and business licensing, as variations |
 | Complaints about police conduct | Investigations and Misconduct, as a variation |
-| Language access; public information | Contact center |
+| Language access; answering the public | Contact center |
+| Press questions and publishing | Communications, an [everyday app](proposals/everyday-apps.md#communications) |
 | Records management; debts and fees; conflicts of interest; public releases | Shared features and Core, as [already decided](proposals/domain-alignment.md#3-shared-patterns) |
 | Events; shift schedules; knowledge articles; process automation | Tools that several domains use, not domains |
 | AI governance | On hold, with AI Assistance |
@@ -228,8 +230,9 @@ Checked December 29, 2026 against the tables in all 24 domain modules, plus Core
 | IT Service Management | Splits into System authorization, and IT services |
 | Project Tracking | Projects and portfolios, and a start for Capital projects |
 | Programs and Services | Replaced by Public Benefits and the [Human Services foundation](proposals/human-services.md), and retired once both are built. |
-| Event Management | No domain. Keep it as a tool, or fold it into Recreation programs. |
-| Request Tracker, Gamification | No domain. The maintainer decided on December 29, 2026 to keep both for now. |
+| Event Management | No domain. Kept as an [everyday app](proposals/everyday-apps.md#events). |
+| Request Tracker | No domain. Kept and improved as an [everyday app](proposals/everyday-apps.md#requests). |
+| Gamification | No domain. The maintainer decided on December 29, 2026 to keep it for now. |
 
 ## How it was checked
 

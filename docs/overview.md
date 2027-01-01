@@ -51,7 +51,7 @@ A few rules hold everywhere. A person is a Contact unless there's a good reason.
 
 - **Shared layers:** Core, Process Automation, Knowledge Management, Records Management, Shift Scheduling, and the Adjudication and Workforce foundations.
 - **Built or rebuilt to match the library:** Investigations, Appeals, Court Case Management, EEO, Misconduct, Positions and Personnel.
-- **Older modules, mostly as Microsoft left them:** the other 17. The approved designs rework, split or replace most of them. Event Management, Gamification and Request Tracker stay as they are for now.
+- **Older modules, mostly as Microsoft left them:** the other 17. The approved designs rework, split or replace most of them. Event Management and Request Tracker stay as [everyday apps](proposals/everyday-apps.md), with approved changes that aren't built. Gamification stays as it is for now.
 
 ### What's designed and not built
 
