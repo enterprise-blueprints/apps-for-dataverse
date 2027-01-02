@@ -43,7 +43,7 @@ def setup():
     columns = {"employment": [s.text("appbase_EmployeeNumber", "Employee Number", 50), s.text("appbase_WorkEmail", "Work Email"), s.text("appbase_Office", "Office"),
                               s.date("appbase_LastDay", "Last Day"), s.text("appbase_HiddenNumber", "Hidden Number", 50)],
                "leavetype": [s.text("appbase_LeaveCode", "Leave Code", 50)],
-               "balance": [s.date("appbase_BalanceDate", "Balance Date"), s.decimal("appbase_HoursLeft", "Hours Left")],
+               "balance": [s.date("appbase_BalanceDate", "Balance Date"), s.decimal("appbase_HoursLeft", "Hours Left"), s.text("appbase_PeriodCode", "Period Code", 50)],
                "incoming": [s.text("appbase_LineNumber", "Line Number", 50), s.text("appbase_EmployeeNumber", "Employee Number", 50), s.text("appbase_LeaveCode", "Leave Code", 50),
                             s.date("appbase_BalanceDate", "Balance Date"), s.text("appbase_HoursLeft", "Hours Left"), s.text("appbase_Office", "Office")],
                "difference": [s.text("appbase_RowKey", "Row Key"), s.text("appbase_Ours", "Ours"), s.text("appbase_Theirs", "Theirs")]}
@@ -54,11 +54,12 @@ def setup():
         s.lookup(a, SCHEMA["balance"], "appbase_" + c, c, t.T + target)
     for k, cols in KEYS.items():
         make_key(w, k, "appbase_Ld" + k.title() + "Key", cols)
+    make_key(w, "balance", "appbase_LdPeriodKey", ["appbase_employment", "appbase_leavetype", "appbase_periodcode"])  # a dataflow can't use a key with a date in it
     a.publish_all()
     everyday = {r: s.ORGANIZATION for r in ("Create", "Read", "Write", "Append", "AppendTo")}
     s.set_privileges(a, s.role(a, ROLE), {SCHEMA["balance"]: everyday, SCHEMA["employment"]: {r: s.ORGANIZATION for r in ("Read", "AppendTo")},
                                           SCHEMA["leavetype"]: {r: s.ORGANIZATION for r in ("Read", "AppendTo")}})
-    say("keys:", settle(lambda: str(states(w)), str(dict.fromkeys(KEYS, ["Active"])), 300))
+    say("keys:", settle(lambda: str({x for v in states(w).values() for x in v}), str({"Active"}), 300))
 
 
 def make_key(w, kind, name, cols):
@@ -192,14 +193,15 @@ def file():
     say(f"{count(w, 'incoming')} lines in the file, {count(w, 'employment')} people, {count(w, 'balance')} balances")
 
 
-BALANCES = """let
-  Source = CommonDataService.Database("HOST"),
-  File = Source{[Schema = "dbo", Item = "appbase_ldincoming"]}[Data],
-  Kept = Table.SelectColumns(File, {"appbase_linenumber", "appbase_employeenumber", "appbase_leavecode", "appbase_hoursleft", "appbase_balancedate"}),
-  Typed = Table.TransformColumnTypes(Kept, {{"appbase_hoursleft", type number}, {"appbase_balancedate", type date}}, "en-US"),
-  Named = Table.AddColumn(Typed, "Balance Name", each [appbase_employeenumber] & " " & [appbase_leavecode], type text)
-in
-  Named"""
+PERIOD = "2031-09"
+
+
+def balances():
+    """Payroll's file, typed into the query, so it needs no connection."""
+    rows = ", ".join(f'{{"{n} {c}", "{n}", "{c}", {h}, #date({", ".join(str(int(x)) for x in DAY.split("-"))}), "{PERIOD}"}}' for _, n, c, h, _ in FILE)
+    return f"#table(type table [Balance Name = text, Number = text, Code = text, Hours = number, Day = date, PeriodCode = text], {{{rows}}})"
+
+
 DIFFERENCES = """let
   Source = CommonDataService.Database("HOST"),
   File = Table.Distinct(Table.SelectColumns(Source{[Schema = "dbo", Item = "appbase_ldincoming"]}[Data], {"appbase_employeenumber", "appbase_office"}), {"appbase_employeenumber"}),
@@ -214,9 +216,9 @@ in
 
 
 def query():
-    """The two queries to paste into the dataflow's advanced editor, with this environment's address filled in."""
+    """The two queries to paste into a dataflow. Balances ran. Differences reads Dataverse, needs a connection, and hasn't run."""
     host = t.Dataverse(t.ENV).url.split("/")[2]
-    for name, text in (("Balances", BALANCES), ("Differences", DIFFERENCES)):
+    for name, text in (("Balances", balances()), ("Differences", DIFFERENCES)):
         say(f"--- {name}\n{text.replace('HOST', host)}\n")
 
 

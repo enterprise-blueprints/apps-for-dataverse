@@ -2,20 +2,21 @@
 
 [Backlog](../backlog.md) · [Data from other systems](data-from-other-systems.md) · [Access test](access-test.md) · [Dataverse notes](../dataverse-notes.md)
 
-**Run January 1, 2027. The first half is done, and the dataflow hasn't run.** The maintainer [approved this test](data-from-other-systems.md#decisions) the same day. Two new [decisions](#decisions) wait for the maintainer.
+**Run January 1, 2027, and it worked, with one change to make.** A script and a dataflow both loaded balances. One question is [left](#whats-left). The maintainer [approved this test](data-from-other-systems.md#decisions) the same day, and three new [decisions](#decisions) wait for the maintainer.
 
-I used five made-up tables in the test environment. A [script](../../.scripts/dataverse/load_test.py) saved each row by its key. A dataflow should do the same, and that's the half still to come.
+I used five made-up tables in the test environment. A [script](../../.scripts/dataverse/load_test.py) saved each row by its key. Then a dataflow did the same.
 
 ## In short
 
 - **Matching on an employee number works,** and a number nobody has is refused.
+- **A dataflow can't use a key with a date in it.** Leave Balance was going to have one.
 - **Loading the same file twice adds nothing.** But every row gets marked as changed, even when nothing did.
 - **Someone who comes back can't have a second record** if they keep their number. The design said they would, so it needs a fix.
 - **A dataflow can't set who owns a row.** Microsoft's page [leaves the owner out](https://learn.microsoft.com/en-us/power-query/dataflows/get-best-of-standard-dataflows). The design's guess that a flow has to do it was right.
 
 ## What we found
 
-All 20 checks came out as expected.
+The script came first. All 20 checks came out as expected.
 
 | Question | Answer |
 | --- | --- |
@@ -33,18 +34,35 @@ All 20 checks came out as expected.
 
 **Every row looks changed.** I loaded the same six balances twice. There were still six, and all six had a new changed date. So a flow that watches balances would run for every person after every load, and the date wouldn't say when a balance last moved.
 
+## The dataflow
+
+I gave it seven made-up lines: five good ones, one for a number nobody has, and one for a leave code that doesn't exist. I typed them into the query, so it needed no connection. I started each run by hand.
+
+| Question | Answer |
+| --- | --- |
+| Can it fill the two lookups through their keys? | Yes, in all five good rows |
+| Does it keep the leading zero in `0500004`? | Yes |
+| What does it do with a number or a code nobody has? | It leaves out that row and saves the rest |
+| Who owns the rows? | The account that made the dataflow |
+| Does loading the same file again add anything? | No. It marked all five rows as changed, as the script did. |
+| Can people see what went wrong? | Only partly. See below. |
+| Can it write only the differences? | [Not tried](#whats-left) |
+
+**A key with a date in it doesn't work.** The mapping page wants text or a number for every part of a key. It stopped me when the day was a date. When the day was text, the page let it through, and then the run failed because the column holds a date. Nothing was saved. The design gives Leave Balance a key like that, so it needs a [change](#decisions).
+
+I added a pay period code to the made-up table and used that in the key. Then it worked.
+
+**One bad row makes the whole run say "Failed".** The other five were saved. So the word doesn't say whether the load worked, and the counts do: 5 added and 2 refused.
+
+**The reason for a refused row is hard to read.** It says `Sequence contains no elements`, and never that the number is unknown. It also shows values under the wrong column names. I could only tell which row it was from the balance's name.
+
+**It guesses which columns match, and it guesses wrong.** It put the employee number in the name, and marked that as mapped. Columns with the same name matched correctly. So our file layouts should use our column names, and someone should check every line.
+
+**After the first publish, the key is locked.** "Reset load settings" frees it, and then all the columns have to be matched again.
+
 ## What's left
 
-These need a real dataflow, and only the maintainer can sign in to make one:
-
-- Can it fill the two lookups through their keys?
-- What does it do with a number or a code nobody has? The made-up file has one of each.
-- Does it keep the leading zero in `0500004`?
-- Can it write only the differences?
-- Which account owns the rows?
-- What does its history say about a row that failed?
-
-`load_test.py query` prints the two queries to paste in, and `load_test.py look` shows what came out.
+**Can a dataflow write only the differences?** That query has to read our own tables, so it needs a connection to Dataverse. Only the maintainer can approve one. `load_test.py query` prints the query.
 
 ## Decisions
 
@@ -52,6 +70,7 @@ These wait for the maintainer.
 
 1. **Keep one Employment Record for each employee number.** I recommend it. Someone who returns with the same number reopens their record with a new hire date. Their earlier time stays in their position assignments and personnel actions. They get a second record only with a new number.
 2. **Load only the rows that changed.** I recommend it. The load compares the file with what's here first, for balances too. It takes more work to set up, and then a changed date means something and flows stay quiet.
+3. **Give Leave Balance a Pay Period, and use it in the key in place of the date.** I recommend it. The key becomes the Employment Record, the leave type and the pay period. Balance Date stays as a column. It's one new required lookup, and the load would match it by the period's own code. The test used a code typed on the balance, so I haven't tried the lookup.
 
 ## What hasn't been checked
 
@@ -59,4 +78,4 @@ These wait for the maintainer.
 - **A real file.** These columns are my guess at what payroll sends.
 - **A load on a schedule.**
 
-The tables and a few records are still in the test environment, for the second half.
+The tables, a few records and the dataflow are still in the test environment. The dataflow runs only when someone starts it.

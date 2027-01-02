@@ -117,6 +117,8 @@ They go in Process Automation, which modules can already depend on.
 
 **All three use the same tables and keys,** so an agency can change tools later.
 
+**A dataflow's own word for how it went isn't enough.** One bad row makes the run say "Failed", though [the rest are saved](data-load-test.md#the-dataflow). So Data Load keeps the counts.
+
 **A dataflow can't set who owns a row.** Microsoft [leaves the owner out](https://learn.microsoft.com/en-us/power-query/dataflows/get-best-of-standard-dataflows). So a flow sets it after a load.
 
 ## Rules to build in
@@ -150,7 +152,7 @@ They go in Process Automation, which modules can already depend on.
 | Where | Change |
 | --- | --- |
 | Workforce foundation | Employment Record, two settings, and a check in the flow that applies an action |
-| [Leave Balance](time-and-travel-columns.md#leave-balance) | Gains a lookup to Employment Record. Its key is that, the leave type and the date. |
+| [Leave Balance](time-and-travel-columns.md#leave-balance) | Gains a lookup to Employment Record. Its key is that, the leave type and the date. A dataflow [can't use a date in a key](data-load-test.md#the-dataflow), so a [change](data-load-test.md#decisions) waits for the maintainer. |
 | Pay Period, Leave Type, Bargaining Unit and Time Code | Their codes become keys |
 | [Service Milestone](personnel-and-learning-columns.md#service-milestone) | The date someone can retire comes from Employment Record |
 | [Time Entry](time-and-travel-columns.md#what-time-and-attendance-adds-to-time-entry) | Nothing. Hours go out on the timesheet. |
@@ -193,10 +195,8 @@ Every decision is approved.
 
 ## What hasn't been checked
 
-- **A real dataflow.** The [test](data-load-test.md#whats-left) lists what's left to try.
-- **Which account a scheduled dataflow runs as.** Microsoft's pages didn't say.
-- **What a failed row looks like.** A dataflow has a history file to download. I don't know how much it says.
+- **A dataflow that writes only the differences.** The [test](data-load-test.md#whats-left) loaded balances, and this is what it has left.
+- **Which account a scheduled dataflow runs as.** Microsoft's pages didn't say. Started by hand, its rows belong to the account that made it.
 - **Government clouds.** I couldn't find whether Power Apps dataflows are in all of them. The page I read points to a separate list that I didn't open.
-- **The test environment's license.** Dataflows don't come with the free developer plan.
 - **A real personnel or payroll file.** An agency would have to show us one.
 - **How long differences have to be kept.** A records officer should say.
