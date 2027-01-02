@@ -62,6 +62,7 @@ Employee relations specialists who also process the personnel action hold Workfo
 A lookup shows a record's name even to people who can't open it. The lookups this module adds to shared tables are secured columns, and only people with the **Misconduct - Case Links** field security profile read or set them.
 
 - **Add everyone who holds a Misconduct role to the profile,** or a team they're all in. Without it, they can't add a document or conflict declaration to a report, and its lists of those look empty.
+- **The profile also covers a report's number.** Dataverse fills it in and nobody can change it, and a rule copies it to the name. Without the profile, people can't start a report or see its number. What the report is about goes in Short Title.
 - **Add the account the flows run as,** unless it's a system administrator. Otherwise the retention flows can't see the records they already made. It needs the foundation's **Workforce - Adverse Action Links** profile too.
 - **A personnel action's own name and type still say it's a suspension,** because HR has to process it. What's hidden is the link to the adverse action, by the Workforce foundation's own profile.
 - **The profile covers reports and adverse actions together.** Someone who works only one kind can see the names of the other through a shared record.

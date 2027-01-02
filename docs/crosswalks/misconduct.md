@@ -71,11 +71,11 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 | --- | --- | --- | --- | --- |
 | Misconduct report | Misconduct Report | confirmed | reportNumber → Report Number; receivedAt → Received Date; receivedBy → Received By; forwardedAt → Forwarded Date; handling → Handling; reason → Handling Reason ~; status → Report Status ~; closedAt → Closed Date; significant → Significant; referenceNumber → External Reference Number ~; responseDueAt → Response Due Date | route, kind, office, stageHistory, respondedAt |
 | Person in a report | Misconduct Party | confirmed | reportId → Misconduct Report; role → Party Role; name → Person; office → Organization Unit; supervisorId → Supervisor Person; bargainingUnit → Bargaining Unit Employee | – |
-| Allegation | Misconduct Allegation | confirmed | reportId → Misconduct Report; partyId → Accused Party; finding → Finding Rationale ~; policyViolated → Policy Violated | number, allegation, happenedAt, place, inquiryId, facts, evidenceForAccused |
+| Allegation | Misconduct Allegation | confirmed | reportId → Misconduct Report; partyId → Accused Party; number → Allegation Number ~; finding → Finding Rationale ~; policyViolated → Policy Violated | allegation, happenedAt, place, inquiryId, facts, evidenceForAccused |
 | Access grant | Misconduct Access Grant | confirmed | reportId → Misconduct Report; grantedTo → Granted To; reason → Access Reason ~; grantedBy → Granted By; grantedAt → Granted Date | – |
-| Interim measure | Interim Measure | confirmed | reportId → Misconduct Report; measure → Measure Type ~; affects → Affected Party; consented → Consent Given; startedAt → Start Date ~; reviewedAt → Next Review Date; endedAt → End Date | – |
+| Interim measure | Interim Measure | confirmed | reportId → Misconduct Report; measure → Measure Number ~; affects → Affected Party; consented → Consent Given; startedAt → Start Date ~; reviewedAt → Next Review Date; endedAt → End Date | – |
 | Inquiry | Misconduct Inquiry | confirmed | reportId → Misconduct Report; factFinderId → Fact Finder; startedAt → Start Date ~; dueAt → Due Date; reportedAt → Reported Date; reviewedBy → Reviewed By; sentAt → Sent To Manager Date ~; escalatedAt → Escalated Date; checkInAt → Plan Check In Date ~; summary → Findings Summary ~ | sentTo, depth, extendedTo |
-| Statement | Misconduct Statement | confirmed | inquiryId → Misconduct Inquiry; partyId → Misconduct Party; representative → Representative Person ~; rightsGiven → Rights Given; statement → Statement Text ~; corrections → Corrections; signedAt → Signed Date | – |
+| Statement | Misconduct Statement | confirmed | inquiryId → Misconduct Inquiry; partyId → Misconduct Party; representative → Representative Person ~; rightsGiven → Rights Given; statement → Statement Number ~; corrections → Corrections; signedAt → Signed Date | – |
 | Corrective action decision | Corrective Action Decision | confirmed | inquiryId → Misconduct Inquiry; decidedBy → Decided By Person ~; action → Corrective Action Type; reason → Decision Reason ~; officeSteps → Office Steps; dueAt → Due Date; decidedAt → Decided Date | supportingFacts, comparison |
 
 ### Shared records
@@ -111,13 +111,13 @@ Columns of the matched tables that no library field found. Some are the module's
 
 | Module table | Columns |
 | --- | --- |
-| Misconduct Report | Description, Forward Due Date, Identity Disclosure Reason, Misconduct Type, Organization Unit, Report Source, Response Date |
-| Misconduct Party | Position |
+| Misconduct Report | Description, Forward Due Date, Identity Disclosure Reason, Misconduct Type, Organization Unit, Report Source, Response Date, Short Title |
+| Misconduct Party | Party Number, Position |
 | Misconduct Allegation | Alleged Date, Description, Finding Result, Location, Misconduct Type |
 | Misconduct Access Grant | Ended Date |
-| Interim Measure | Description |
+| Interim Measure | Description, Measure Type |
 | Misconduct Inquiry | Deciding Manager Person, Extended Due Date, Fact Finder Person, Inquiry Status, Inquiry Type, Reviewed Date |
-| Misconduct Statement | Document, Interview DateTime, Interview Mode |
+| Misconduct Statement | Document, Interview DateTime, Interview Mode, Statement Text |
 | Corrective Action Decision | Confirmed By, Misconduct Party, Misconduct Report |
 | Adverse Action (Workforce Foundation) | Concurring Official Person, Deciding Official Person, Decision Date, Decision Reason, First Reply Due Date, Personnel Action Type, Proposing Official Person, Salary Reduction Amount (Base) |
 | Adverse Action Ground (Workforce Foundation) | Specifications |

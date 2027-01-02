@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_misconductstatements" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_misconductstatement" id="appbase_misconductstatementid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_misconductparty" width="160" />
+          <cell name="appbase_interviewdatetime" width="160" />
+          <cell name="appbase_interviewmode" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_misconductstatement">
           <attribute name="appbase_misconductstatementid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_misconductparty" />
+          <attribute name="appbase_interviewdatetime" />
+          <attribute name="appbase_interviewmode" />
         </entity>
       </fetch>
     </fetchxml>

@@ -24,7 +24,7 @@
                         <labels>
                           <label description="Name" languagecode="1033" />
                         </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="true" />
                       </cell>
                       <cell id="{E6BCB2A1-1234-4129-B5CB-58B036ACF135}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
@@ -83,6 +83,19 @@
                         <control id="appbase_bargainingunitemployee" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_bargainingunitemployee" disabled="false" />
                       </cell>
                       <cell id="{546A439B-D1F6-4ED0-A010-AC98014B36EC}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{F700DEA7-587A-40A0-B146-BF31DC99B7AF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Party Number" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_partynumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_partynumber" disabled="true" />
+                      </cell>
+                      <cell id="{8C555B73-B4FB-4F12-847F-A98436FA387E}">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>

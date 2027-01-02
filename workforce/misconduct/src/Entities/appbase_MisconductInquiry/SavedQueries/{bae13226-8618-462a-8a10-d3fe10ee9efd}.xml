@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_misconductinquiries" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_misconductinquiry" id="appbase_misconductinquiryid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_inquirytype" width="160" />
+          <cell name="appbase_inquirystatus" width="160" />
+          <cell name="appbase_factfinderperson" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_misconductinquiry">
           <attribute name="appbase_misconductinquiryid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_inquirytype" />
+          <attribute name="appbase_inquirystatus" />
+          <attribute name="appbase_factfinderperson" />
         </entity>
       </fetch>
     </fetchxml>

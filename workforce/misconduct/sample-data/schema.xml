@@ -127,6 +127,7 @@
   <entity name="appbase_misconductallegation" displayname="Misconduct Allegation" etc="11160" primaryidfield="appbase_misconductallegationid" primarynamefield="appbase_name" disableplugins="false">
     <fields>
       <field displayname="Accused Party" name="appbase_accusedparty" type="entityreference" lookupType="appbase_misconductparty" customfield="true" />
+      <field displayname="Allegation Number" name="appbase_allegationnumber" type="string" customfield="true" />
       <field displayname="Alleged Date" name="appbase_allegeddate" type="datetime" customfield="true" />
       <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
       <field displayname="Created On" name="createdon" type="datetime" />
@@ -238,6 +239,7 @@
       <field displayname="Owner" name="ownerid" type="owner" />
       <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
       <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Party Number" name="appbase_partynumber" type="string" customfield="true" />
       <field displayname="Party Role" name="appbase_partyrole" type="optionsetvalue" customfield="true" />
       <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
@@ -271,6 +273,7 @@
       <field displayname="Report Status" name="appbase_reportstatus" type="optionsetvalue" customfield="true" />
       <field displayname="Response Date" name="appbase_responsedate" type="datetime" customfield="true" />
       <field displayname="Response Due Date" name="appbase_responseduedate" type="datetime" customfield="true" />
+      <field displayname="Short Title" name="appbase_shorttitle" type="string" customfield="true" />
       <field displayname="Significant" name="appbase_significant" type="optionsetvalue" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />

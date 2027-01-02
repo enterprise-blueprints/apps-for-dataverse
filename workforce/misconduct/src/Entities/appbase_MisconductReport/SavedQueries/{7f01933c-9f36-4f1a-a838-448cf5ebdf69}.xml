@@ -10,14 +10,14 @@
     <layoutxml>
       <grid name="appbase_misconductreports" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_misconductreport" id="appbase_misconductreportid">
-          <cell name="appbase_name" width="220" />
-          <cell name="appbase_reportnumber" width="130" />
-          <cell name="appbase_reportstatus" width="130" />
-          <cell name="appbase_misconducttype" width="130" />
-          <cell name="appbase_receiveddate" width="110" />
-          <cell name="appbase_reportsource" width="130" />
-          <cell name="appbase_handling" width="130" />
-          <cell name="appbase_organizationunit" width="180" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_shorttitle" width="300" />
+          <cell name="appbase_reportstatus" width="160" />
+          <cell name="appbase_misconducttype" width="160" />
+          <cell name="appbase_receiveddate" width="160" />
+          <cell name="appbase_reportsource" width="160" />
+          <cell name="appbase_handling" width="160" />
+          <cell name="appbase_organizationunit" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -31,7 +31,7 @@
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
-          <attribute name="appbase_reportnumber" />
+          <attribute name="appbase_shorttitle" />
           <attribute name="appbase_reportstatus" />
           <attribute name="appbase_misconducttype" />
           <attribute name="appbase_receiveddate" />

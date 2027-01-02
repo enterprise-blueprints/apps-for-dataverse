@@ -22,9 +22,9 @@
                     <row>
                       <cell id="{4B7533D3-C904-4F07-860C-41D46E1F6515}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Name" languagecode="1033" />
+                          <label description="Short Title" languagecode="1033" />
                         </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                        <control id="appbase_shorttitle" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_shorttitle" disabled="false" />
                       </cell>
                       <cell id="{464BC829-CAEC-449E-9796-52BEC7E2957C}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
@@ -38,7 +38,7 @@
                         <labels>
                           <label description="Report Number" languagecode="1033" />
                         </labels>
-                        <control id="appbase_reportnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_reportnumber" disabled="false" />
+                        <control id="appbase_reportnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_reportnumber" disabled="true" />
                       </cell>
                       <cell id="{4FAAFA79-E576-4C5D-BEC4-2841FA0A8B20}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
