@@ -74,6 +74,10 @@ Every role reads the module's reference tables, such as evidence types and inves
 
 Evidence custody records and access logs can be added to but never changed or deleted, by any of these roles, so the chain of custody can't be edited.
 
+### Case numbers
+
+An investigation and an intake number themselves, and a rule copies the number to the name. The number is a locked column, so that nobody can change it. Dataverse lets people start a case, or see its number, only with the **Investigations - Case Numbers** field security profile. Add everyone who uses the app to it, and the account the flows run as unless it's a system administrator.
+
 ### Who sees a case
 
 An agent sees a case they own, or one whose Case Team they're on. Assigning an agent to the case puts them on the Case Team, through the flow described in [Running a case](#running-a-case). A supervisor can also add people on the Case Team grid on the investigation's General tab. The Investigation Case Team template gives read, write, append and append to, but not delete, share or assign.
@@ -139,7 +143,7 @@ A **Records Search** is this office looking through its own files for someone el
 
 An investigation report's public copies are Public Releases, listed on the report. The report's own Is Public and External Release Authorized columns stay for now.
 
-A retention record or search shows the investigation's name to anyone who can read it, so don't name an investigation after its subject.
+A retention record or search shows the investigation's name to anyone who can read it, so the name is only its number. What the case is about goes in Short Title, which only people who can open the case see.
 
 ### The assignment flow
 

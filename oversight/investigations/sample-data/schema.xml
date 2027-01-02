@@ -103,7 +103,6 @@
       <field displayname="Description" name="appbase_description" type="string" customfield="true" />
       <field displayname="Digital Hash" name="appbase_digitalhash" type="string" customfield="true" />
       <field displayname="Evidence Item" name="appbase_evidenceitemid" type="guid" primaryKey="true" />
-      <field displayname="Evidence Number" name="appbase_evidencenumber" type="string" customfield="true" />
       <field displayname="Evidence Status" name="appbase_evidencestatus" type="optionsetvalue" customfield="true" />
       <field displayname="Evidence Storage Location" name="appbase_evidencestoragelocation" type="entityreference" lookupType="appbase_evidencestoragelocation" customfield="true" />
       <field displayname="Evidence Type" name="appbase_evidencetype" type="entityreference" lookupType="appbase_evidencetype" customfield="true" />
@@ -283,6 +282,7 @@
       <field displayname="Reporting Organization Unit" name="appbase_reportingorganizationunit" type="entityreference" lookupType="appbase_organizationunit" customfield="true" />
       <field displayname="Security Classification" name="appbase_securityclassification" type="optionsetvalue" customfield="true" />
       <field displayname="Severity Level" name="appbase_severitylevel" type="optionsetvalue" customfield="true" />
+      <field displayname="Short Title" name="appbase_shorttitle" type="string" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
       <field displayname="Subject Summary" name="appbase_subjectsummary" type="string" customfield="true" />
@@ -321,6 +321,7 @@
       <field displayname="Modified On" name="modifiedon" type="datetime" />
       <field displayname="Name" name="appbase_name" type="string" customfield="true" />
       <field displayname="Notes" name="appbase_notes" type="string" customfield="true" />
+      <field displayname="Number" name="appbase_allegationnumber" type="string" customfield="true" />
       <field displayname="Owner" name="ownerid" type="owner" />
       <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
       <field displayname="Owning Team" name="owningteam" type="entityreference" lookupType="team" />
@@ -526,6 +527,7 @@
       <field displayname="Monetary Impact (Base)" name="appbase_monetaryimpact_base" type="money" customfield="true" />
       <field displayname="Name" name="appbase_name" type="string" customfield="true" />
       <field displayname="Notes" name="appbase_notes" type="string" customfield="true" />
+      <field displayname="Number" name="appbase_findingnumber" type="string" customfield="true" />
       <field displayname="Owner" name="ownerid" type="owner" />
       <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
       <field displayname="Owning Team" name="owningteam" type="entityreference" lookupType="team" />
@@ -605,6 +607,7 @@
       <field displayname="Screened By" name="appbase_screenedby" type="entityreference" lookupType="contact" customfield="true" />
       <field displayname="Screening Date" name="appbase_screeningdate" type="datetime" customfield="true" />
       <field displayname="Screening Notes" name="appbase_screeningnotes" type="string" customfield="true" />
+      <field displayname="Short Title" name="appbase_shorttitle" type="string" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
       <field displayname="Subject Account" name="appbase_subjectaccount" type="entityreference" lookupType="account" customfield="true" />
@@ -666,6 +669,7 @@
       <field displayname="Modified On" name="modifiedon" type="datetime" />
       <field displayname="Name" name="appbase_name" type="string" customfield="true" />
       <field displayname="Notes" name="appbase_notes" type="string" customfield="true" />
+      <field displayname="Number" name="appbase_interviewnumber" type="string" customfield="true" />
       <field displayname="Owner" name="ownerid" type="owner" />
       <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
       <field displayname="Owning Team" name="owningteam" type="entityreference" lookupType="team" />
@@ -1392,7 +1396,6 @@
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
       <field displayname="Subpoena" name="appbase_investigationsubpoenaid" type="guid" primaryKey="true" />
-      <field displayname="Subpoena Number" name="appbase_subpoenanumber" type="string" customfield="true" />
       <field displayname="Subpoena Status" name="appbase_subpoenastatus" type="optionsetvalue" customfield="true" />
     </fields>
     <relationships />

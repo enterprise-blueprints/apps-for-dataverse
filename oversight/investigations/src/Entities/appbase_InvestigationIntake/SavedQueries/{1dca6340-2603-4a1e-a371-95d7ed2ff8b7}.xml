@@ -10,8 +10,19 @@
     <layoutxml>
       <grid name="appbase_investigationintakes" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationintake" id="appbase_investigationintakeid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_shorttitle" width="300" />
+          <cell name="appbase_priority" width="160" />
+          <cell name="appbase_intakedatetime" width="160" />
+          <cell name="appbase_incidentdate" width="160" />
+          <cell name="appbase_incidentlocation" width="160" />
+          <cell name="appbase_intakestatus" width="160" />
+          <cell name="appbase_isanonymous" width="160" />
+          <cell name="appbase_methodofcontact" width="160" />
+          <cell name="appbase_potentialinvestigativetype" width="160" />
+          <cell name="appbase_reporteddate" width="160" />
+          <cell name="appbase_screeningdate" width="160" />
+          <cell name="appbase_disposition" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,11 +32,22 @@
         <entity name="appbase_investigationintake">
           <attribute name="appbase_investigationintakeid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <order attribute="appbase_name" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_shorttitle" />
+          <attribute name="appbase_priority" />
+          <attribute name="appbase_intakedatetime" />
+          <attribute name="appbase_incidentdate" />
+          <attribute name="appbase_incidentlocation" />
+          <attribute name="appbase_intakestatus" />
+          <attribute name="appbase_isanonymous" />
+          <attribute name="appbase_methodofcontact" />
+          <attribute name="appbase_potentialinvestigativetype" />
+          <attribute name="appbase_reporteddate" />
+          <attribute name="appbase_screeningdate" />
+          <attribute name="appbase_disposition" />
         </entity>
       </fetch>
     </fetchxml>

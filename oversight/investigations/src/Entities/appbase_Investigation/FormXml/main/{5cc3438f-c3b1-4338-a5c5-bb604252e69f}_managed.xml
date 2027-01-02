@@ -23,9 +23,9 @@
                     <row>
                       <cell id="{B0D0B717-8CBD-4C36-BAD7-DE6E01B5BD0B}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Name" languagecode="1033" />
+                          <label description="Short Title" languagecode="1033" />
                         </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                        <control id="appbase_shorttitle" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_shorttitle" disabled="false" />
                       </cell>
                       <cell id="{637BB8C5-BC9E-418B-9D4E-B25AF8E7BAD6}">
                         <labels>
@@ -51,7 +51,7 @@
                         <labels>
                           <label description="Case Number" languagecode="1033" />
                         </labels>
-                        <control id="appbase_casenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_casenumber" disabled="false" />
+                        <control id="appbase_casenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_casenumber" disabled="true" />
                       </cell>
                       <cell id="{C4F0DD09-4AD8-40BF-94E4-7F5DA6B2F0E4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>

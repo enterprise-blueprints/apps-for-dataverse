@@ -11,7 +11,6 @@
       <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="result" id="appbase_evidenceitemid">
           <cell name="appbase_name" width="198" />
-          <cell name="appbase_evidencenumber" width="142" />
           <cell name="appbase_evidencetype" width="124" />
           <cell name="appbase_evidencestoragelocation" width="192" />
           <cell name="appbase_evidencestatus" width="130" />
@@ -45,7 +44,6 @@
           <attribute name="appbase_collectiondate" />
           <attribute name="appbase_currentcustodian" />
           <attribute name="appbase_digitalhash" />
-          <attribute name="appbase_evidencenumber" />
           <attribute name="appbase_investigation" />
           <attribute name="appbase_securityclassification" />
         </entity>

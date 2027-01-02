@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_evidencelinks" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_evidencelink" id="appbase_evidencelinkid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_linktype" width="160" />
+          <cell name="appbase_investigation" width="160" />
+          <cell name="appbase_investigationallegation" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_evidencelink">
           <attribute name="appbase_evidencelinkid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_linktype" />
+          <attribute name="appbase_investigation" />
+          <attribute name="appbase_investigationallegation" />
         </entity>
       </fetch>
     </fetchxml>

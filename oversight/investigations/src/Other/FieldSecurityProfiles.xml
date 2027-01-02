@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FieldSecurityProfile name="Investigations - Case Numbers" description="Shows the numbers of investigations and intakes, and lets people start them. Add everyone who uses the Investigations app. Nobody can change a number." fieldsecurityprofileid="{0caac305-3e06-f211-b015-70a8a5b12bf8}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>appbase_investigation</EntityName>
+        <AttributeName>appbase_casenumber</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>0</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+      <FieldPermission>
+        <EntityName>appbase_investigationintake</EntityName>
+        <AttributeName>appbase_intakenumber</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>0</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+</FieldSecurityProfiles>

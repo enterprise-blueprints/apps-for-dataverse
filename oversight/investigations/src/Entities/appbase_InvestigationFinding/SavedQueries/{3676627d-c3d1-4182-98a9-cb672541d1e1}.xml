@@ -10,8 +10,17 @@
     <layoutxml>
       <grid name="appbase_investigationfindings" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_investigationfinding" id="appbase_investigationfindingid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_findingtype" width="160" />
+          <cell name="appbase_findingnumber" width="160" />
+          <cell name="appbase_findingstatus" width="160" />
+          <cell name="appbase_severitylevel" width="160" />
+          <cell name="appbase_requiresreferral" width="160" />
+          <cell name="appbase_requirescorrectiveaction" width="160" />
+          <cell name="appbase_determinedby" width="160" />
+          <cell name="appbase_findingdate" width="160" />
+          <cell name="appbase_findingresult" width="160" />
+          <cell name="appbase_investigation" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,11 +30,20 @@
         <entity name="appbase_investigationfinding">
           <attribute name="appbase_investigationfindingid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <order attribute="appbase_name" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_findingtype" />
+          <attribute name="appbase_findingnumber" />
+          <attribute name="appbase_findingstatus" />
+          <attribute name="appbase_severitylevel" />
+          <attribute name="appbase_requiresreferral" />
+          <attribute name="appbase_requirescorrectiveaction" />
+          <attribute name="appbase_determinedby" />
+          <attribute name="appbase_findingdate" />
+          <attribute name="appbase_findingresult" />
+          <attribute name="appbase_investigation" />
         </entity>
       </fetch>
     </fetchxml>

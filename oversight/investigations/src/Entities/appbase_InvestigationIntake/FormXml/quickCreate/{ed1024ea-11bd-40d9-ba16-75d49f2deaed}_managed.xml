@@ -22,17 +22,9 @@
                     <row>
                       <cell id="{2DB86D3E-2CFC-479A-B68A-49D170C696B2}" locklevel="0" colspan="1" rowspan="1" labelid="{9928B3AE-2C7A-41F6-B11B-EC86EB775AF8}">
                         <labels>
-                          <label description="Name" languagecode="1033" />
+                          <label description="Short Title" languagecode="1033" />
                         </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{F3BFC2FD-ECD5-408E-8033-C76661971E4E}" locklevel="0" colspan="1" rowspan="1" labelid="{9EA63FBB-C480-4031-BFAB-10029C43DDD4}">
-                        <labels>
-                          <label description="Intake Number" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_intakenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_intakenumber" disabled="false" />
+                        <control id="appbase_shorttitle" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_shorttitle" disabled="false" />
                       </cell>
                     </row>
                     <row>

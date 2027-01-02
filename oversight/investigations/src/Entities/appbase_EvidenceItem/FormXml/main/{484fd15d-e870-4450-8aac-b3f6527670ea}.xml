@@ -23,9 +23,9 @@
                     <row>
                       <cell id="{DEBB893A-B49B-4DF0-AA25-5B7DB5BFAC95}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Name" languagecode="1033" />
+                          <label description="Evidence Number" languagecode="1033" />
                         </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="true" />
                       </cell>
                       <cell id="{DE2567B2-96B8-42C3-9EC3-A687138FDE51}">
                         <labels>
@@ -47,11 +47,10 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{7C5D396E-0ECC-42D7-BACE-E132D938F054}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{7C5D396E-0ECC-42D7-BACE-E132D938F054}">
                         <labels>
                           <label description="Evidence Number" languagecode="1033" />
                         </labels>
-                        <control id="appbase_evidencenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_evidencenumber" disabled="false" />
                       </cell>
                       <cell id="{DA3A2F07-FAC3-4DDA-8ED9-BFC884353743}" locklevel="0" colspan="1" rowspan="1">
                         <labels>

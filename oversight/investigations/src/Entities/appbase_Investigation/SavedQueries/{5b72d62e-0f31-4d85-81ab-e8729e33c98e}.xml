@@ -10,17 +10,17 @@
     <layoutxml>
       <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="result" id="appbase_investigationid">
-          <cell name="appbase_name" width="178" />
-          <cell name="appbase_severitylevel" width="123" />
-          <cell name="appbase_securityclassification" width="168" />
-          <cell name="appbase_priority" width="100" />
-          <cell name="appbase_investigativetype" width="144" />
-          <cell name="appbase_investigativecategory" width="168" />
-          <cell name="appbase_investigationstartdate" width="173" />
-          <cell name="appbase_casestatus" width="105" />
-          <cell name="appbase_casenumber" width="117" />
-          <cell name="appbase_actualcompletiondate" width="177" />
-          <cell name="appbase_overalldisposition" width="151" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_shorttitle" width="300" />
+          <cell name="appbase_severitylevel" width="160" />
+          <cell name="appbase_securityclassification" width="160" />
+          <cell name="appbase_priority" width="160" />
+          <cell name="appbase_investigativetype" width="160" />
+          <cell name="appbase_investigativecategory" width="160" />
+          <cell name="appbase_investigationstartdate" width="160" />
+          <cell name="appbase_casestatus" width="160" />
+          <cell name="appbase_actualcompletiondate" width="160" />
+          <cell name="appbase_overalldisposition" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -34,6 +34,7 @@
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_shorttitle" />
           <attribute name="appbase_severitylevel" />
           <attribute name="appbase_securityclassification" />
           <attribute name="appbase_priority" />
@@ -41,7 +42,6 @@
           <attribute name="appbase_investigativecategory" />
           <attribute name="appbase_investigationstartdate" />
           <attribute name="appbase_casestatus" />
-          <attribute name="appbase_casenumber" />
           <attribute name="appbase_actualcompletiondate" />
           <attribute name="appbase_overalldisposition" />
         </entity>

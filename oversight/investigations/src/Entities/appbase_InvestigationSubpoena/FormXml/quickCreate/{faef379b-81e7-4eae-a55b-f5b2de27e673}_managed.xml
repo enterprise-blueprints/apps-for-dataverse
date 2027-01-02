@@ -20,14 +20,6 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{54EC7917-EA1E-4D41-B71B-E1F084AD313A}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Name" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
                       <cell id="{C6E4AFEC-AC0D-4586-B550-0559BCFA8EF2}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Investigation" languagecode="1033" />
@@ -36,11 +28,10 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{B0EA44F1-A411-4B31-AF6B-D1B7088CE149}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{B0EA44F1-A411-4B31-AF6B-D1B7088CE149}">
                         <labels>
                           <label description="Subpoena Number" languagecode="1033" />
                         </labels>
-                        <control id="appbase_subpoenanumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_subpoenanumber" disabled="false" />
                       </cell>
                     </row>
                     <row>

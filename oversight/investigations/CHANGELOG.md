@@ -3,12 +3,19 @@
 ## Unreleased
 
 ### Added
-- Investigations' records work with the Records Management Shared feature. It requires Records Management 1.0.0.2, so install that first.
+- Investigations' records work with the Records Management Shared feature. It requires Records Management 1.0.0.3, so install that first.
 - Lookups: Investigation on Records Management's Retention Record and Records Search, and Investigation Report on its Public Release.
 - A Records tab on the Investigation form, with its retention records and records searches. The Investigation Report form lists its public releases.
 - Flow, saved off: Investigations - Start a Closed Case's Retention, which starts an investigation's retention period when it's closed and stops it when it's reopened.
 
 ### Changed
+- **Breaking:** Evidence Item's Evidence Number (`appbase_evidencenumber`) and Subpoena's Subpoena Number (`appbase_subpoenanumber`) are gone. The record's name is now that number. To upgrade an installation that has records:
+  1. Before upgrading, copy each Evidence Number and Subpoena Number to the record's Name, because the upgrade deletes both columns. Keep the old names in the evidence item's Description or the subpoena's Records Requested if you need them.
+  2. After upgrading, add everyone who uses the app to the Investigations - Case Numbers field security profile.
+  3. Copy each investigation's and intake's Name to its Short Title, before anyone changes either the name or the number. That change turns the name into the number.
+- An investigation's and an intake's number fills itself in, such as INV-2027-1000, and nobody can change it. A rule copies it to the name, because other records show the name to people who can't open the case. The old name's words go in the new Short Title column.
+- Field security profile: Investigations - Case Numbers, which shows the numbers and lets people start cases. Everyone who uses the app needs it.
+- Twenty-two tables, such as evidence items, subpoenas, parties and referrals, number themselves, such as PT-01000, so a list on another record no longer shows a person. Rules name allegations, findings, interviews and reports after the investigation's number and their own number or version, and those allegations, findings and interviews number themselves. Records that are there keep their names until someone changes a column the name comes from.
 - The 83 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 
 ### Fixed
