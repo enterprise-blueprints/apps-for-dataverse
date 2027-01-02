@@ -24,7 +24,7 @@ CSV = ROOT / "docs" / "tracker.csv"
 PAGE = ROOT / "docs" / "tracker.md"
 LIBRARY = Path(os.environ.get("BLUEPRINTS_DATA", ROOT.parent / "enterprise-blueprints.github.io" / "data"))
 SHOW = {"yes": "Done", "some": "Started", "old": "Older module", "sketch": "Sketch", "no": "–", "": ""}
-OPEN_ITEMS = "Open items are left."  # phase 1's other half, listed in the library's backlog. Change it when they're settled.
+OPEN_ITEMS = "The records and links the apps had are added. Questions and tests are left."  # phase 1's other half, listed in the library's backlog. Change it when they're settled.
 ALLOWED = {
     "tested": {"yes", "no", ""}, "matched": {"yes", "no", ""}, "design": {"yes", "sketch"},
     "structure": {"yes", "some", "old", "no", ""}, "functionality": {"yes", "some", "no", ""}, "released": {"yes", "some", "no", ""},

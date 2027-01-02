@@ -347,7 +347,7 @@
         "appbase_retentionrecord"
       ],
       "fields": {
-        "item": "appbase_scheduleitem",
+        "scheduleItemId": "appbase_scheduleitem",
         "disposeAfter": "appbase_disposeafterdate",
         "action": "appbase_dispositioncompleted"
       }
@@ -360,6 +360,39 @@
     },
     "Quality review error": {
       "tables": []
+    },
+    "Records schedule item": {
+      "tables": [
+        "appbase_recordsscheduleitem"
+      ],
+      "fields": {
+        "schedule": "appbase_recordsschedule",
+        "period": "appbase_retentionperiod",
+        "periodUnit": "appbase_retentionperiodunit",
+        "disposition": "appbase_recordsdisposition",
+        "replacedByItemId": "appbase_supersededbyitem"
+      }
+    },
+    "Records hold": {
+      "tables": [
+        "appbase_recordshold"
+      ],
+      "fields": {
+        "kind": "appbase_recordsholdtype",
+        "requestedBy": "appbase_requestedbyperson",
+        "placedAt": "appbase_placeddatetime",
+        "releasedAt": "appbase_releaseddatetime"
+      }
+    },
+    "Held record": {
+      "tables": [
+        "appbase_heldrecord"
+      ],
+      "fields": {
+        "retentionId": "appbase_retentionrecord",
+        "heldAt": "appbase_helddatetime",
+        "releasedAt": "appbase_releaseddatetime"
+      }
     }
   }
 }

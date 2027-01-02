@@ -10,7 +10,7 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Phase | Where | What | Done |
 | --- | --- | --- | --- |
-| 1 | Library | Match the published domains to the [column review](proposals/column-review.md) and settle open items | 29 of 29 matched. Open items are left. |
+| 1 | Library | Match the published domains to the [column review](proposals/column-review.md) and settle open items | 29 of 29 matched. The records and links the apps had are added. Questions and tests are left. |
 | 2 | Library | Write the designed domains, test them, and update their app columns | 29 of 57 written, 28 to go |
 | 3 | Apps | Build Fees and Debts and Public Records all the way through, to test the shared patterns | 0 of 2 |
 | 4 | Apps | Structure: tables, columns, forms, views, numbers, names, ownership and basic roles | 0 of 76, and 14 started |

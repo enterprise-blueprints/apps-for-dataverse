@@ -13,7 +13,8 @@
         "channel": "appbase_methodofcontact",
         "reason": "appbase_dispositionrationale",
         "decidedBy": "appbase_screenedby",
-        "decidedAt": "appbase_screeningdate"
+        "decidedAt": "appbase_screeningdate",
+        "whatHappened": "appbase_allegationsummary"
       }
     },
     "Data lead": {
@@ -35,10 +36,8 @@
       ],
       "fields": {
         "office": "appbase_referredtoorganizationunit",
-        "allegations": "appbase_referralsummary",
         "dueAt": "appbase_responseduedate",
         "sentAt": "appbase_referraldate",
-        "findings": "appbase_responsesummary",
         "respondedAt": "appbase_responsereceiveddate",
         "reviewedAt": "appbase_sufficiencydecisiondate",
         "independenceSignedAt": "appbase_independencestatementsigned"
@@ -89,13 +88,11 @@
     },
     "Evidence item": {
       "tables": [
-        "appbase_evidenceitem",
-        "appbase_evidencecustodyrecord"
+        "appbase_evidenceitem"
       ],
       "fields": {
         "obtainedBy": "appbase_collectedby",
-        "obtainedAt": "appbase_collectiondate",
-        "custodyLog": null
+        "obtainedAt": "appbase_collectiondate"
       }
     },
     "Subpoena": {
@@ -228,7 +225,7 @@
         "appbase_retentionrecord"
       ],
       "fields": {
-        "item": "appbase_scheduleitem",
+        "scheduleItemId": "appbase_scheduleitem",
         "disposeAfter": "appbase_disposeafterdate",
         "action": "appbase_dispositioncompleted"
       }
@@ -297,6 +294,89 @@
     },
     "Required report": {
       "tables": []
+    },
+    "Allegation": {
+      "tables": [
+        "appbase_investigationallegation"
+      ],
+      "fields": {
+        "allegation": "appbase_description",
+        "category": "appbase_allegationtype",
+        "office": "appbase_subjectorganizationunit",
+        "happenedAt": "appbase_allegeddate",
+        "possibleViolation": "appbase_legalauthority",
+        "estimatedLoss": "appbase_estimatedmonetaryimpact",
+        "personId": "appbase_subjectperson"
+      }
+    },
+    "Custody entry": {
+      "tables": [
+        "appbase_evidencecustodyrecord"
+      ],
+      "fields": {
+        "kind": "appbase_custodyeventtype",
+        "happenedAt": "appbase_eventdatetime",
+        "fromPerson": "appbase_fromcustodian",
+        "toPerson": "appbase_tocustodian",
+        "fromPlace": "appbase_fromlocation",
+        "toPlace": "appbase_tolocation",
+        "condition": "appbase_conditionafter"
+      }
+    },
+    "Finding": {
+      "tables": [
+        "appbase_investigationfinding"
+      ],
+      "fields": {
+        "facts": "appbase_basis",
+        "ruleBroken": "appbase_legalstandardapplied",
+        "reasoning": "appbase_analysis",
+        "amountLost": "appbase_monetaryimpact",
+        "madeBy": "appbase_determinedby",
+        "madeAt": "appbase_findingdate"
+      }
+    },
+    "Evidence for a finding": {
+      "tables": [
+        "appbase_evidencelink"
+      ],
+      "fields": {
+        "interviewId": "appbase_investigationinterview",
+        "whatItShows": "appbase_relevance"
+      }
+    },
+    "Records schedule item": {
+      "tables": [
+        "appbase_recordsscheduleitem"
+      ],
+      "fields": {
+        "schedule": "appbase_recordsschedule",
+        "period": "appbase_retentionperiod",
+        "periodUnit": "appbase_retentionperiodunit",
+        "disposition": "appbase_recordsdisposition",
+        "replacedByItemId": "appbase_supersededbyitem"
+      }
+    },
+    "Records hold": {
+      "tables": [
+        "appbase_recordshold"
+      ],
+      "fields": {
+        "kind": "appbase_recordsholdtype",
+        "requestedBy": "appbase_requestedbyperson",
+        "placedAt": "appbase_placeddatetime",
+        "releasedAt": "appbase_releaseddatetime"
+      }
+    },
+    "Held record": {
+      "tables": [
+        "appbase_heldrecord"
+      ],
+      "fields": {
+        "retentionId": "appbase_retentionrecord",
+        "heldAt": "appbase_helddatetime",
+        "releasedAt": "appbase_releaseddatetime"
+      }
     }
   }
 }

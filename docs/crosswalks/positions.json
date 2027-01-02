@@ -125,6 +125,21 @@
     },
     "Position request item": {
       "tables": []
+    },
+    "Personnel action": {
+      "tables": [
+        "appbase_personnelaction"
+      ],
+      "fields": {
+        "source": "appbase_actionsource",
+        "natureOfAction": "appbase_actiontype",
+        "authority": "appbase_legalauthority",
+        "effectiveAt": "appbase_effectivedate",
+        "requestedAt": "appbase_requestedon",
+        "approvedAt": "appbase_approvedon",
+        "status": "appbase_actionstatus",
+        "actionId": null
+      }
     }
   }
 }

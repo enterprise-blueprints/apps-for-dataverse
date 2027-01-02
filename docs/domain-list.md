@@ -39,7 +39,7 @@ All 21 are in the library. "Module" says where the app stands.
 | | Grants management (awarding them) | All | None yet |
 | Oversight | Inspector General investigations | All | Investigations |
 | | Audits, inspections and evaluations | All | None yet |
-| Adjudication | Board of Appeals (to become Appeals) | All | Appeals |
+| Adjudication | Appeals | All | Appeals |
 | | Court case management | State, local | Court Case Management |
 | Public services | Contact center | All | Contact Center |
 | | Benefit claims (to become Public Benefits) | All | Programs and Services, to be replaced |

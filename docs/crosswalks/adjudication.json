@@ -323,7 +323,7 @@
         "appbase_retentionrecord"
       ],
       "fields": {
-        "item": "appbase_scheduleitem",
+        "scheduleItemId": "appbase_scheduleitem",
         "disposeAfter": "appbase_disposeafterdate",
         "action": "appbase_dispositioncompleted"
       }
@@ -349,6 +349,92 @@
     },
     "Quality review error": {
       "tables": []
+    },
+    "Calendar session": {
+      "tables": [
+        "appbase_adjudicationsession"
+      ],
+      "fields": {
+        "startsAt": "appbase_startdatetime",
+        "endsAt": "appbase_enddatetime",
+        "officialId": "appbase_presidingofficial",
+        "office": "appbase_organizationunit",
+        "remoteLink": "appbase_conferencelink",
+        "kind": "appbase_sessiontype",
+        "status": "appbase_sessionstatus",
+        "openToPublic": "appbase_ispublicsession"
+      }
+    },
+    "Docket entry": {
+      "tables": [
+        "appbase_adjudicationdocketentry"
+      ],
+      "fields": {
+        "number": "appbase_entrynumber",
+        "kind": "appbase_entrytype",
+        "text": "appbase_entrytext",
+        "enteredAt": "appbase_entrydatetime",
+        "happenedAt": null,
+        "orderId": "appbase_caseorder",
+        "correctsDocketEntryId": "appbase_correctsentry"
+      }
+    },
+    "Condition": {
+      "tables": [
+        "appbase_adjudicationcondition"
+      ],
+      "fields": {
+        "orderId": "appbase_caseorder",
+        "partyId": "appbase_responsibleparty",
+        "status": "appbase_conditionstatus",
+        "metAt": "appbase_metdate",
+        "proofFilingId": "appbase_prooffiling",
+        "excusedReason": "appbase_outcomenotes"
+      }
+    },
+    "Program": {
+      "tables": [
+        "appbase_program"
+      ],
+      "fields": {
+        "office": "appbase_administeringorganizationunit",
+        "authority": "appbase_legalauthority",
+        "startsAt": "appbase_effectivestartdate",
+        "endsAt": "appbase_effectiveenddate"
+      }
+    },
+    "Records schedule item": {
+      "tables": [
+        "appbase_recordsscheduleitem"
+      ],
+      "fields": {
+        "schedule": "appbase_recordsschedule",
+        "period": "appbase_retentionperiod",
+        "periodUnit": "appbase_retentionperiodunit",
+        "disposition": "appbase_recordsdisposition",
+        "replacedByItemId": "appbase_supersededbyitem"
+      }
+    },
+    "Records hold": {
+      "tables": [
+        "appbase_recordshold"
+      ],
+      "fields": {
+        "kind": "appbase_recordsholdtype",
+        "requestedBy": "appbase_requestedbyperson",
+        "placedAt": "appbase_placeddatetime",
+        "releasedAt": "appbase_releaseddatetime"
+      }
+    },
+    "Held record": {
+      "tables": [
+        "appbase_heldrecord"
+      ],
+      "fields": {
+        "retentionId": "appbase_retentionrecord",
+        "heldAt": "appbase_helddatetime",
+        "releasedAt": "appbase_releaseddatetime"
+      }
     }
   }
 }

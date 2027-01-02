@@ -4,9 +4,9 @@
 
 **December 21, 2026** · Library domain `us.federal.investigations`, release 0.19.0-draft.1 · Module `appbase_investigations` 1.2.1.0
 
-This crosswalk compares the data model in the library's Inspector General investigations domain with the tables in the Investigations module. The library describes 32 entities, 3 lifecycles and 38 requirements. The module has 28 tables. This first pass compares records and their fields. It doesn't yet test the module against the library's 38 requirements. The [generated comparison](#appendix-generated-comparison) at the end lists the facts field by field, for the module as it is now; see [Crosswalks](../building.md#crosswalks).
+This crosswalk compares the data model in the library's Inspector General investigations domain with the tables in the Investigations module. The library describes 48 entities, 3 lifecycles and 41 requirements. The module has 28 tables. This first pass compares records and their fields. It doesn't yet test the module against the library's 38 requirements. The [generated comparison](#appendix-generated-comparison) at the end lists the facts field by field, for the module as it is now; see [Crosswalks](../building.md#crosswalks).
 
-In short, the two agree on the core case file: the complaint, the investigation, the people in it, interviews, evidence and the report. The module goes deeper on evidence custody and on how allegations, findings, recommendations and recoveries connect. The library covers the work an Office of Inspector General must do around the case. That includes protecting complainants' identities, reprisal complaints, subpoenas and supervisory reviews, which the module has added since, and the semiannual report to Congress, which it doesn't have yet.
+In short, the two agree on the core case file: the complaint, the investigation, the people in it, interviews, evidence and the report. Since January 2, 2027 the library also keeps each allegation, finding and change of custody as a record, as the module does. The library covers the work an Office of Inspector General must do around the case. That includes protecting complainants' identities, reprisal complaints, subpoenas and supervisory reviews, which the module has added since, and the semiannual report to Congress, which it doesn't have yet.
 
 ## Records that match
 
@@ -14,13 +14,17 @@ In short, the two agree on the core case file: the complaint, the investigation,
 
 | Library entity | Module table | Fit | Differences |
 | --- | --- | --- | --- |
-| Complaint | Investigation Intake | Close | The module has the anonymous flag, contact method, priority, disposition with a rationale, and who screened it and when. It lacks a confidentiality flag, category, program, estimated loss, a link to a data lead and a reprisal flag. Allegations stay a text summary at intake. They become records only once a case opens. |
+| Complaint | Investigation Intake | Close | The module has the anonymous flag, contact method, priority, disposition with a rationale, and who screened it and when. It lacks a confidentiality flag, category, program, estimated loss, a link to a data lead and a reprisal flag. In the library an allegation is a record from the complaint on. In the module it stays a text summary until a case opens. |
 | Investigation | Investigation | Close | Case number, category, judicial district, lead agent, priority, status, and open and close dates all match. The module lacks a litigation hold, a retention date, what the case is waiting on and its last activity. |
 | Person in a case | Investigation Party | Close | Both record a person's role in one case. The module uses a role table. It lacks the library's employee, senior employee and bargaining unit flags, which drive notices and semiannual reporting. |
 | Interview | Investigation Interview, Investigation Interview Participant | Partial | Scheduling, location, recording, transcript and summary all match. The module lacks the warning given to the person (Miranda, Garrity or Kalkines) and when it was signed, and whether the person asked for confidentiality. |
-| Evidence item | Evidence Item, Evidence Custody Record | Close | The module is richer: it records custody as separate events rather than one log field. It lacks the library's disposition, disposal date and barcode. |
+| Evidence item | Evidence Item | Close | What it is, where it came from, who obtained it and where it's kept match. It lacks the library's disposition, disposal date and barcode. |
+| Custody entry | Evidence Custody Record | Close | Both sides of each transfer, the seal, the purpose, the condition and the witness match. The module lacks a link from a correction to the entry it corrects. |
+| Allegation | Investigation Allegation | Partial | The number, kind, person, date, rule and estimated loss match. The module lacks links to the complaint and the referral, the proposed disposition, and the agency's answer. |
+| Finding | Investigation Finding | Close | The allegation, result, facts, rule, reasoning and amount match. The module lacks the report it's in, the subject's response and the answer to it. |
+| Evidence for a finding | Evidence Link | Close | The finding, the exhibit or interview and why it matters match. The module lacks a link to a document, the place in it, and whether it helps the subject. It can also support an allegation or an issue. |
 | Report of investigation | Investigation Report | Partial | Versions, approval, distribution and security classification match. The module lacks exculpatory information, control weaknesses and the record of drafts returned for changes. |
-| Agency referral | Investigation Referral (Agency Referral) | Close | Built in 2.0.0.0: the referral starts from the intake, with an optional investigation, and has the inquiry official, independence statement and sufficiency review. It lacks the list of allegations the agency must address; Referral Summary holds them as text. |
+| Agency referral | Investigation Referral (Agency Referral) | Close | Built in 2.0.0.0: the referral starts from the intake, with an optional investigation, and has the inquiry official, independence statement and sufficiency review. The library links each allegation the agency must address and its answer. The module has no such link, so Referral Summary and Response Summary hold them as text. |
 | Prosecutive referral | Investigation Prosecutive Referral, Investigation Judicial Action | Close | Built in 2.0.0.0: the prosecutor, district, consultation, presentation, decision and declination reason, with each indictment, plea, conviction and sentence as a judicial action. Restitution and fines are recovery records linked to the referral. The module lacks the date the Department of Justice received a case, which the semiannual report needs. |
 | Reprisal complaint | Reprisal Complaint (`appbase_InvestigationReprisalComplaint`) | Close | Built in 2.1.0.0, with every field the library lists. It links to the complainant, which carries the intake, rather than to the complaint directly, and it's a child of the complainant so it shares the complainant's protection. Its deadlines are plain dates, and a Legal Authority lookup names the law that sets them, so state and local whistleblower laws fit too. It adds the date of the disclosure, which the contributing factor test weighs. |
 | Subpoena | Subpoena (`appbase_InvestigationSubpoena`) | Close | Built in 3.0.0.0, with every field the library lists. The recipient is a person or an organization, following the convention's pair of lookups. It adds a number, a status from draft to compliance, and a flag for a financial institution, which means each customer whose records are sought is owed a notice. |
@@ -72,9 +76,8 @@ These are candidates to add to the module. The groups are a suggested order.
 
 These are candidates to offer the library's investigations domain.
 
-- **Evidence custody in detail.** Evidence Custody Record records each transfer, with the custodians and locations on both sides, the seal number, whether the seal was intact, the condition before and after, and a witness. Evidence Access Log records each time someone viewed or downloaded an item. Evidence Storage Location describes the places evidence is kept. The library compresses all of this into one "custody log" field.
-- **Evidence links.** Evidence Link ties an item to the allegations, findings, interviews and issues it supports. That's how a report can show its evidence for each finding.
-- **Allegations and findings as records.** Investigation Allegation, Investigation Finding and Investigation Issue break a case into individual allegations, the questions each one raises, and a finding for each. The library keeps allegations and violations as fields.
+- **Evidence access and storage.** Evidence Access Log records each time someone viewed or downloaded an item. Evidence Storage Location describes the places evidence is kept.
+- **Issues.** Investigation Issue breaks an allegation into the questions it raises.
 - **The investigation plan.** Investigation Plan records scope, objectives, methodology, resources, risks and approval. The library has only the plan's approval date on the case.
 - **Related cases and locations.** Investigation Related Cases and Investigation Location link a case to other cases and places.
 - **The case outcome.** Investigation Outcome counts substantiated, unsubstantiated and inconclusive allegations, with lessons learned.
@@ -102,7 +105,7 @@ The library calls the intake a Complaint. Its display name can follow; renaming 
 
 Generated by `.scripts/crosswalk.py` from library domain `us.federal.investigations` release 0.19.0-draft.1 and module `appbase_investigations` 3.0.0.0. Don't edit this part: confirm or correct a match in [investigations.json](investigations.json) and run `python .scripts/crosswalk.py investigations` again.
 
-The library describes 41 entities, 22 of them from its shared patterns, with 3 lifecycles and 41 requirements. The module has 45 tables. 32 entities have a matching table: 32 confirmed in the .json file and 0 suggested from names and columns.
+The library describes 48 entities, 25 of them from its shared patterns, with 3 lifecycles and 41 requirements. The module has 45 tables. 39 entities have a matching table: 39 confirmed in the .json file and 0 suggested from names and columns.
 
 A field is found by a pin in the .json file, by a lookup to the table that matches the entity it names, or by its name. "~" marks a name that is only similar.
 
@@ -110,24 +113,28 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 
 | Library entity | Module table | Match | Fields found | Library fields not found |
 | --- | --- | --- | --- | --- |
-| Complaint | Investigation Intake | confirmed | referenceCode → Intake Number; receivedAt → Intake Date Time; channel → Method of Contact; anonymous → Is Anonymous; allegations → Allegation Summary ~; priority → Priority; disposition → Disposition; reason → Disposition Rationale; decidedBy → Screened By; decidedAt → Screening Date | confidential, complainantId, category, program, estimatedLoss, leadId, reprisalAlleged, weaknessCaseId, oversightReferralId |
+| Complaint | Investigation Intake | confirmed | referenceCode → Intake Number; receivedAt → Intake Date Time; channel → Method of Contact; anonymous → Is Anonymous; whatHappened → Allegation Summary; priority → Priority; disposition → Disposition; reason → Disposition Rationale; decidedBy → Screened By; decidedAt → Screening Date | confidential, complainantId, program, leadId, reprisalAlleged, weaknessCaseId, oversightReferralId |
+| Allegation | Investigation Allegation | confirmed | caseId → Investigation; personId → Subject Person; number → Allegation Number ~; allegation → Description; category → Allegation Type; office → Subject Organization Unit; happenedAt → Alleged Date; possibleViolation → Legal Authority; estimatedLoss → Estimated Monetary Impact | complaintId, referralId, proposedDisposition, agencyFinding, agencyFacts |
 | Complainant | Investigation Complainant | confirmed | name → Complainant Number; employee → Is Employee; confidentialityRequested → Confidentiality Requested; consentToDisclose → Consent To Disclose | contact |
 | Identity disclosure | Investigation Identity Disclosure | confirmed | complainantId → Complainant; disclosedTo → Disclosed To Account ~; reason → Disclosure Reason ~; consented → Complainant Consented ~; approvedBy → Approved By; disclosedAt → Disclosure Date ~ | – |
-| Agency referral | Agency Referral | confirmed | complaintId → Intake; office → Referred To Organization Unit; responseRequired → Response Required; allegations → Referral Summary; dueAt → Response Due Date; sentAt → Referral Date; inquiryOfficial → Inquiry Official; findings → Response Summary; respondedAt → Response Received Date; sufficiency → Sufficiency Decision ~; reviewedAt → Sufficiency Decision Date; independenceSignedAt → Independence Statement Signed | method, reviewedBy |
+| Agency referral | Agency Referral | confirmed | complaintId → Intake; office → Referred To Organization Unit; responseRequired → Response Required; dueAt → Response Due Date; sentAt → Referral Date; inquiryOfficial → Inquiry Official; respondedAt → Response Received Date; sufficiency → Sufficiency Decision ~; reviewedAt → Sufficiency Decision Date; independenceSignedAt → Independence Statement Signed | method, reviewedBy |
 | Reprisal complaint | Reprisal Complaint | confirmed | complaintId → (no column, confirmed); complainantId → Complainant; caseId → Investigation; employer → Employer; contractOrGrant → Contract Or Grant; disclosure → Protected Disclosure ~; disclosedTo → Disclosed To; harm → Alleged Harm ~; reprisalAt → Reprisal Date; receivedAt → Received Date; firstDueAt → Findings Due Date; dueAt → Extended Due Date; agreedAt → Extension Agreed Date ~; screening → Screening Rationale ~; findings → Findings; reportedAt → Findings Reported Date ~; decisionDueAt → Decision Due Date; decision → Decision Rationale ~; relief → Relief Ordered; decidedAt → Decision Date; compliedAt → Employer Complied Date ~; enforcementFiledAt → Enforcement Filed Date; courtOpenFrom → Court Access Date; suitDeadline → Last Court Filing Date | – |
-| Investigation | Investigation | confirmed | caseNumber → Case Number; kind → Investigative Type; category → Investigative Category ~; district → Judicial District ~; leadAgentId → Lead Agent; priority → Priority; status → Case Status ~; openedAt → Investigation Start Date; closedAt → Closure Date ~ | complaintId, violations, coordination, planApprovedAt, results, waitingOn, lastActivityAt, retentionUntil, litigationHold |
+| Investigation | Investigation | confirmed | caseNumber → Case Number; kind → Investigative Type; category → Investigative Category ~; district → Judicial District ~; leadAgentId → Lead Agent; priority → Priority; status → Case Status ~; openedAt → Investigation Start Date; closedAt → Closure Date ~ | complaintId, coordination, planApprovedAt, results, waitingOn, lastActivityAt |
 | Person in a case | Investigation Party | confirmed | caseId → Investigation; role → Investigative Party Role ~; name → Party Number | employee, seniorEmployee, bargainingUnit |
 | Interview | Investigation Interview, Investigation Interview Participant | confirmed | caseId → Investigation; personId → Person; recording → Recording Authorized ~; memorandum → Interview Summary; interviewedAt → Actual Date Time | warning, warningSignedAt, present, confidentialityRequested |
 | Case document | Document (Core) | confirmed | version → Version | caseId, purpose, title, format, hash, confidential, namedReaders, addedBy, addedAt, restriction |
-| Evidence item | Evidence Item, Evidence Custody Record | confirmed | caseId → Investigation; description → Description; source → Source Account ~; obtainedBy → Collected By; obtainedAt → Collection Date; location → Evidence Storage Location ~; hash → Digital Hash ~; custodyLog → (no column, confirmed) | disposition, disposedAt, barcode |
+| Evidence item | Evidence Item | confirmed | caseId → Investigation; description → Description; source → Source Account ~; obtainedBy → Collected By; obtainedAt → Collection Date; location → Evidence Storage Location ~; hash → Digital Hash ~ | disposition, disposedAt, barcode |
+| Custody entry | Evidence Custody Record | confirmed | evidenceId → Evidence Item; kind → Custody Event Type; happenedAt → Event Date Time; fromPerson → From Custodian; toPerson → To Custodian; fromPlace → From Location; toPlace → To Location; purpose → Purpose; sealNumber → Seal Number; sealIntact → Seal Intact; condition → Condition After; witness → Witness; recordedBy → Recorded By | correctsCustodyEntryId |
 | Subpoena | Subpoena | confirmed | caseId → Investigation; recipient → Recipient Account ~; records → Records Requested ~; signedBy → Signed By; servedAt → Served Date; dueAt → Due Date; compliedAt → Complied Date | – |
 | Customer notice | Customer Notice | confirmed | subpoenaId → Subpoena; customer → Customer; sentAt → Sent Date; method → Delivery Method ~; objectionDueAt → Objection Due Date; challenge → Challenge Filed ~; challengeResult → Challenge Result; delayedUntil → Delayed Until Date; delayOrder → Delay Order; sharedWith → Shared With; certifiedBy → Certified By; shareNoticeAt → Share Notice Date | – |
 | FBI notice | Law Enforcement Notice | confirmed | caseId → Investigation; fieldOffice → Agency Office; direction → Direction; subjects → Subjects; allegation → Allegation Summary ~; reason → Notice Reason ~; dueAt → Due Date; sentAt → Notice Date | – |
 | Case review | Case Review | confirmed | caseId → Investigation; reviewedBy → Reviewed By; reviewedAt → Review Date ~; decision → Review Decision ~; nextSteps → Next Steps; nextReviewAt → Next Review Date | – |
 | Assignment | Assignment | confirmed | caseId → Investigation; agentId → Agent; assignedBy → Assigned By; assignedAt → Start Date; endedAt → End Date; reason → Reassignment Reason ~ | – |
-| Report of investigation | Investigation Report | confirmed | caseId → Investigation; version → Version Number ~; approvedBy → Approved By; approvedAt → Approval Date; copies → Distribution List; draftedAt → Prepared Date | findings, exculpatory, controlWeaknesses, returns |
+| Report of investigation | Investigation Report | confirmed | caseId → Investigation; version → Version Number ~; approvedBy → Approved By; approvedAt → Approval Date; copies → Distribution List; draftedAt → Prepared Date | exculpatory, controlWeaknesses, returns |
+| Finding | Investigation Finding | confirmed | caseId → Investigation; allegationId → Investigation Allegation; number → Finding Number ~; result → Finding Result ~; facts → Basis; ruleBroken → Legal Standard Applied; reasoning → Analysis; amountLost → Monetary Impact; madeBy → Determined By; madeAt → Finding Date | reportId, subjectResponse, answerToSubject |
+| Evidence for a finding | Evidence Link | confirmed | findingId → Investigation Finding; evidenceId → Evidence Item; interviewId → Investigation Interview; whatItShows → Relevance | documentId, whereInIt, helpsSubject |
 | Prosecutive referral | Investigation Prosecutive Referral, Investigation Judicial Action | confirmed | caseId → Investigation; office → Prosecutor Account; presentedAt → Presented Date; decision → Prosecution Decision ~; decidedAt → Decision Date; reason → Declination Reason ~; consultedAt → Consultation Date | indictments, convictions, advice |
-| Agency action | Investigation Corrective Action | confirmed | caseId → Investigation; finding → Investigation Finding ~; action → Action Number ~; dueAt → Due Date; reprisalId → Reprisal Complaint | reportId, referralId, decidedBy, reportedAt, appealed, appealResult |
+| Agency action | Investigation Corrective Action | confirmed | caseId → Investigation; findingId → Investigation Finding; action → Action Number ~; dueAt → Due Date; reprisalId → Reprisal Complaint | reportId, referralId, allegationId, decidedBy, reportedAt, appealed, appealResult |
 
 ### Shared records
 
@@ -139,16 +146,19 @@ These entities come from the library's shared patterns, which most domains use. 
 | Time entry | Investigation | confirmed | caseId → (the record itself); hours → Actual Hours ~; category → Investigative Category ~ | workedOn, activity, approvedBy, approvedAt, correctsTimeId, personnelId |
 | Recommendation | Investigation Recommendation | confirmed | caseId → Investigation; text → Recommended Action; addressee → Recommended To; issuedAt → Recommendation Date; decision → Recommendation Status; decidedAt → Response Date; status → Implementation Status | reportId, number, firstTargetDate, targetDate, questionedCosts, unsupportedCosts, betterUse, disallowed, betterUseAgreed, closureReason, closureEvidence, closedBy, closedAt |
 | Recovery | Investigation Recovery Record | confirmed | caseId → Investigation; prosecutionId → Prosecutive Referral; debtor → Recovered From Person; kind → Recovery Type; amount → Recovery Amount ~; status → Recovery Status ~ | actionId, agreedAt, receivableNumber, recordedAt, collected, offset, writtenOff, closedAt |
-| Conflict declaration | Conflict Declaration | confirmed | caseId → Investigation; agentId → Agent; signedAt → Signed Date; conflicts → Has Conflict ~ | – |
-| Public release | Public Release (Records Management) | confirmed | reportId → Investigation Report; summary → Summary; edition → Edition Number ~; approvedBy → Approved By; publishedAt → Published DateTime; address → Public Address ~; replacesId → Replaces Release; correction → Correction Details ~ | – |
+| Conflict declaration | Conflict Declaration | confirmed | caseId → Investigation; agentId → Agent; signedAt → Signed Date; conflicts → Has Conflict ~ | recusalsCheckedAt, recusalResult |
+| Public release | Public Release (Records Management) | confirmed | reportId → Investigation Report; summary → Summary; edition → Edition Number ~; approvedBy → Approved By; publishedAt → Published DateTime; address → Public Address ~; replacesId → Replaces Release; correction → Correction Details ~; withdrawnAt → Withdrawn Date | – |
 | Serious problem report | Serious Problem Report | confirmed | caseId → Investigation; problem → Description; facts → Supporting Facts ~; draftedBy → Drafted By; sentToHeadAt → Sent To Agency Head Date; headComments → Agency Head Comments ~; sendBy → Congress Due Date; sentToCongressAt → Sent To Congress Date; officeReportId → Semiannual Report | – |
 | Office report | Semiannual Report | confirmed | status → Report Status ~; retaliationOutcomes → Retaliation Accountability; peerReviewId → Peer Review; signedAt → Signed Date; dueToHeadAt → Agency Head Due Date; sentToHeadAt → Sent To Agency Head Date; headComments → Agency Head Comments ~ | requiredReportId, mainProblems, signedBy |
 | Interference with the office | Interference | confirmed | caseId → Investigation; kind → Interference Type; description → Description; agencyReason → Agency Reason; oversightRequestId → Records Request; startedAt → Start Date ~; endedAt → End Date; recordedBy → Recorded By; officeReportId → Semiannual Report | – |
 | Peer review | Peer Review | confirmed | otherOffice → Reviewing Office; periodStart → Review Period Start Date ~; periodEnd → Review Period End Date ~; closedFiles → Cases Closed; sampledFiles → Cases Sampled; exceptions → Exceptions Found ~; rating → Peer Review Rating; issuedAt → Issued Date | direction, kind, openRecommendations |
 | Peer review case | Peer Review Case | confirmed | caseId → Investigation; peerReviewId → Peer Review; exception → Exception Details ~ | details |
 | Corrective action | Investigation Corrective Action | confirmed | problem → Description; office → Assigned Organization Unit; plan → Implementation Plan; ownerId → Assigned To; dueAt → Due Date; status → Action Status ~; completedAt → Completion Date; checkedBy → Verified By; checkedAt → Verification Date; checkResult → Verification Notes | peerReviewId, cause, source, firstDueAt, completedBy |
-| Retention | Retention Record (Records Management) | confirmed | schedule → Schedule Item ~; item → Schedule Item; cutoffAt → Cutoff Date; disposeAfter → Dispose After Date; action → Disposition Completed; hold → On Hold; approvedBy → Approved By; disposedAt → Disposed Date; caseId → Investigation | holdReason |
-| Records search | Records Search (Records Management) | confirmed | request → Request Number ~; kind → Records Search Type; requestedBy → Requested By Account ~; scope → Scope; dueAt → Due Date; custodian → Custodian; locations → Locations Searched ~; terms → Search Terms ~; result → Result Details ~; returnedAt → Returned Date; caseId → Investigation | holdPlacedAt, holdReleasedAt |
+| Retention | Retention Record (Records Management) | confirmed | scheduleItemId → Schedule Item; cutoffAt → Cutoff Date; disposeAfter → Dispose After Date; action → Disposition Completed; onHold → On Hold; approvedBy → Approved By; disposedAt → Disposed Date; caseId → Investigation | – |
+| Records schedule item | Records Schedule Item (Records Management) | confirmed | schedule → Records Schedule; itemNumber → Item Number; authorityNumber → Authority Number; description → Description; cutoffEvent → Cutoff Event; period → Retention Period; periodUnit → Retention Period Unit; disposition → Records Disposition; replacedByItemId → Superseded By Item | – |
+| Records hold | Records Hold (Records Management) | confirmed | kind → Records Hold Type; referenceNumber → Reference Number; scope → Scope; requestedBy → Requested By Person; placedBy → Placed By; placedAt → Placed DateTime; releasedBy → Released By; releasedAt → Released DateTime; releaseReason → Release Reason | – |
+| Held record | Held Record (Records Management) | confirmed | recordsHoldId → Records Hold; retentionId → Retention Record; heldAt → Held DateTime; releasedAt → Released DateTime | – |
+| Records search | Records Search (Records Management) | confirmed | request → Request Number ~; kind → Records Search Type; requestedBy → Requested By Account ~; scope → Scope; dueAt → Due Date; custodian → Custodian; recordsHoldId → Records Hold; locations → Locations Searched ~; terms → Search Terms ~; result → Result Details ~; returnedAt → Returned Date; caseId → Investigation | – |
 
 No table: Oversight referral (Shared record); Review request (Shared record); Recommendation response (Shared record); Task (Staff tasks); Message (Letters); Office report figure (Shared record); Required report (Shared record); Suggestion (AI assistance).
 
@@ -167,9 +177,10 @@ Columns of the matched tables that no library field found. Some are the module's
 | Module table | Columns |
 | --- | --- |
 | Investigation Intake | Incident Date, Incident Description, Incident Location, Intake Status, Notes, Potential Investigative Type, Received By, Related Investigation, Reported Date, Screening Notes, Short Title, Subject Account, Subject Organization Unit, Subject Person, Supporting Document |
+| Investigation Allegation | Allegation Status, Estimated Monetary Impact (Base), Impacted Account, Impacted Person, Notes, Policy Violated, Regulation Violated, Severity Level, Subject Account |
 | Investigation Complainant | Account, Details, Intake, Person |
 | Investigation Identity Disclosure | Complainant Notified, Details, Disclosed To Person, Investigation |
-| Agency Referral | Investigation, Investigative Referral Type, Justification, Notes, Referral Status, Referred By, Referred To Account, Referred To Contact, Steps Still Needed, Supporting Document |
+| Agency Referral | Investigation, Investigative Referral Type, Justification, Notes, Referral Status, Referral Summary, Referred By, Referred To Account, Referred To Contact, Response Summary, Steps Still Needed, Supporting Document |
 | Reprisal Complaint | Complaint Status, Decline Reason, Disclosure Date, Finding Result, Legal Authority, Relief Amount, Relief Amount (Base), Reprisal Found |
 | Investigation | Actual Completion Date, Assigned Organization Unit, Background, Closure Rationale, Compliance Framework, Estimated Hours, Intake Date, Investigation Budget, Investigation Budget (Base), Investigation Team, Is Confidential, Legal Authority, Notes, Overall Disposition, Parent Investigation, Primary Location, Related Investigation, Reporting Organization Unit, Security Classification, Severity Level, Short Title, Subject Summary, Target Completion Date, Total Allegations, Total Findings, Visibility |
 | Investigation Party | Account, Confidentiality Level, Contact Information, Cooperation Status, First Contact Date, Is Protected, Last Contact Date, Notes, Organization Unit, Party Type, Person |
@@ -177,33 +188,34 @@ Columns of the matched tables that no library field found. Some are the module's
 | Investigation Interview Participant | Attendance Confirmed, Attendance Status, Cooperation Status, Investigation Interview, Notes, Participant Role |
 | Document (Core) | Author, Description, Document Number, External Author, File Name, File Size, File URL, General Category, Owning Organization Unit, Publication Date, Publication Status, Security Classification |
 | Evidence Item | Chain of Custody Verified, Current Custodian, Evidence Status, Evidence Type, File Format, File Size (MB), Is Copy, Is Original, Notes, Physical Description, Potential Evidentiary Value, Relevance, Security Classification, Serial Number, Source Location, Source Person, Supporting Document |
-| Evidence Custody Record | Condition After, Condition Before, Custody Event Type, Event Date Time, Evidence Item, From Custodian, From Location, Notes, Purpose, Recorded By, Seal Intact, Seal Number, To Custodian, To Location, Witness |
+| Evidence Custody Record | Condition Before, Notes |
 | Subpoena | Financial Institution, Recipient Person, Reviewed By, Signed Date, Subpoena Status |
 | Assignment | Assignment Role |
 | Investigation Report | Approval Status, Distribution Date, External Release Authorized, Is Public, Notes, Prepared By, Report Document, Report Number, Report Status, Report Summary, Report Type, Security Classification |
+| Investigation Finding | Evidence Summary, Finding Status, Finding Type, Investigative Issue, Monetary Impact (Base), Notes, Policy Reference, Requires Corrective Action, Requires Referral, Severity Level, Supporting Document |
+| Evidence Link | Investigation, Investigation Allegation, Investigative Issue, Link Type, Notes |
 | Investigation Prosecutive Referral | Adjudication Type, Details, Judicial District, Prosecutor Person |
 | Investigation Judicial Action | Action Date, Action Type, Details, Prosecutive Referral, Subject Person |
 | Investigation Corrective Action | Action Type, Investigation Recommendation, Notes, Priority, Progress Notes, Verification Required |
 | Investigation Recommendation | Estimated Cost, Estimated Cost (Base), Expected Benefit, Investigation Finding, Management Response, Notes, Priority, Rationale, Recommendation Type, Recommended By, Related Corrective Action, Response By, Response Required By Date |
 | Investigation Recovery Record | Asset Description, Current Value, Current Value (Base), Disposition, Investigation Finding, Notes, Payment Reference, Recorded By, Recovered From Account, Recovery Amount (Base), Recovery Date, Recovery Method, Supporting Document |
 | Conflict Declaration | Declared Conflicts, Recused |
-| Public Release (Records Management) | Approved DateTime, Document, Information Omitted, Public Release Status, Withdrawal Reason, Withdrawn Date |
+| Public Release (Records Management) | Approved DateTime, Document, Information Omitted, Public Release Status, Withdrawal Reason |
 | Semiannual Report | Congress Due Date, Convictions, Counting Method, Indictments, Justice Referrals, Period End Date, Period Start Date, Records Refusals Reported, Recoveries, Recoveries (Base), Report Document, Reports Issued, Retaliation Findings, Senior Employee Cases Not Disclosed, Senior Employee Cases Substantiated, Sent To Congress Date, Serious Problem Reports, State And Local Referrals |
 | Peer Review | Report Document |
 | Peer Review Case | Exception Found |
 | Retention Record (Records Management) | Approved DateTime, Description, Disposed By, Document, Organization Unit, Retention Status, Return Reason, Storage Location, Transfer Reference |
-| Records Search (Records Management) | Organization Unit, Records Found, Records Hold, Records Search Status, Requested By Person |
+| Records Schedule Item (Records Management) | Default For, Organization Id |
+| Records Hold (Records Management) | Requested By Account |
+| Records Search (Records Management) | Organization Unit, Records Found, Records Search Status, Requested By Person |
 
 ### Module tables with no library entity
 
 | Module table | Columns | Description |
 | --- | --- | --- |
 | Evidence Access Log (`appbase_evidenceaccesslog`) | 11 |  |
-| Evidence Link (`appbase_evidencelink`) | 10 |  |
 | Evidence Storage Location (`appbase_evidencestoragelocation`) | 11 |  |
 | Evidence Type (`appbase_evidencetype`) | 6 |  |
-| Investigation Allegation (`appbase_investigationallegation`) | 19 |  |
-| Investigation Finding (`appbase_investigationfinding`) | 22 |  |
 | Investigation Issue (`appbase_investigationissue`) | 12 |  |
 | Investigation Location (`appbase_investigationlocation`) | 8 |  |
 | Investigation Outcome (`appbase_investigationoutcome`) | 21 |  |
@@ -217,7 +229,7 @@ Columns of the matched tables that no library field found. Some are the module's
 
 ### Relationships
 
-Of the library's 41 relationships between two matched entities, the module has 31 as lookups, 2 as lookups the other way round, and lacks 8.
+Of the library's 59 relationships between two matched entities, the module has 43 as lookups, 2 as lookups the other way round, and lacks 14.
 
 | Library relationship | In the module |
 | --- | --- |
@@ -231,6 +243,12 @@ Of the library's 41 relationships between two matched entities, the module has 3
 | Recommendation → Report of investigation (`reportId`) | missing: Investigation Recommendation has no lookup to Investigation Report |
 | Recovery → Agency action (`actionId`) | missing: Investigation Recovery Record has no lookup to Investigation Corrective Action |
 | Corrective action → Peer review (`peerReviewId`) | missing: Investigation Corrective Action has no lookup to Peer Review |
+| Allegation → Complaint (`complaintId`) | missing: Investigation Allegation has no lookup to Investigation Intake |
+| Allegation → Agency referral (`referralId`) | missing: Investigation Allegation has no lookup to Agency Referral |
+| Allegation → Person in a case (`personId`) | missing: Investigation Allegation has no lookup to Investigation Party |
+| Finding → Report of investigation (`reportId`) | missing: Investigation Finding has no lookup to Investigation Report |
+| Evidence for a finding → Case document (`documentId`) | missing: Evidence Link has no lookup to Document (Core) |
+| Agency action → Allegation (`allegationId`) | missing: Investigation Corrective Action has no lookup to Investigation Allegation |
 
 ### Lifecycles
 

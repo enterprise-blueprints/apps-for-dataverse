@@ -16,7 +16,7 @@ Where the work stands on January 2, 2027, for whoever picks it up next. The [ext
 
 **The maintainer approved a plan in six phases on January 2, 2027.** The library comes first, then the apps in layers. The [tracker](tracker.md) shows the phases and how far each domain and app has got.
 
-**Phase 1 is under way.** The library's 29 published domains now follow the [review of every column](proposals/column-review.md). What's left is to settle the open items in [its backlog](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/backlog.md).
+**Phase 1 is under way.** The library's 29 published domains now follow the [review of every column](proposals/column-review.md). On January 2 the library also took the records and links the apps already had, such as allegations and findings, records holds, a numbered docket and a shared personnel action. That suggests a few [new columns](backlog.md#next) for the Investigations app, which wait for the maintainer's review. What's left is to settle the other open items in [its backlog](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/backlog.md).
 
 **Phase 2 follows:** write the 28 designed domains, test each against real requests for software, and bring what that changes in the apps' columns to the maintainer. Start with the seven that complete areas already begun: Grants Received, Interagency Agreements, Rulemaking, Planning and Zoning, Boards, Time and Attendance, and Travel and Expenses. Property comes next.
 
