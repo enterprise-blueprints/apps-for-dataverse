@@ -171,6 +171,7 @@
       <field displayname="Owner" name="ownerid" type="owner" />
       <field displayname="Owning Business Unit" name="owningbusinessunit" type="entityreference" lookupType="businessunit" />
       <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
+      <field displayname="Party Number" name="appbase_partynumber" type="string" customfield="true" />
       <field displayname="Party Role" name="appbase_partyrole" type="optionsetvalue" customfield="true" />
       <field displayname="Person" name="appbase_person" type="entityreference" lookupType="contact" customfield="true" />
       <field displayname="Service Email" name="appbase_serviceemail" type="string" customfield="true" />

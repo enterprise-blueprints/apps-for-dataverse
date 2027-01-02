@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_appealfindings" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_appealfinding" id="appbase_appealfindingid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_findingnumber" width="160" />
+          <cell name="appbase_issue" width="160" />
+          <cell name="appbase_findingresult" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_appealfinding">
           <attribute name="appbase_appealfindingid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_findingnumber" />
+          <attribute name="appbase_issue" />
+          <attribute name="appbase_findingresult" />
         </entity>
       </fetch>
     </fetchxml>
