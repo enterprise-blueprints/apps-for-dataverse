@@ -1,0 +1,97 @@
+kind,area,name,library_file,tested,matched,app,design,structure,functionality,released,step
+Shared,Core,Core,,,,Core,yes,some,no,some,1
+Shared,Shared features,Process Automation,,,,Process Automation,yes,some,no,no,
+Shared,Shared features,Knowledge Management,,,,Knowledge Management,yes,some,some,some,
+Shared,Shared features,Records Management,,,,Records Management,yes,some,some,no,9
+Shared,Shared features,Shift Scheduling,,,,Shift Scheduling,yes,some,no,no,
+Shared,Shared features,Fees and Debts,,,,Fees and Debts,yes,no,no,no,2
+Shared,Shared features,Notice and Comment,,,,Notice and Comment,yes,no,no,no,6
+Shared,Foundations,Adjudication foundation,,,,Adjudication foundation,yes,some,some,no,1
+Shared,Foundations,Workforce foundation,,,,Workforce foundation,yes,some,some,no,1
+Shared,Foundations,Oversight foundation,,,,Oversight foundation,yes,no,no,no,4
+Shared,Foundations,Financial foundation,,,,Financial foundation,yes,no,no,no,5
+Shared,Foundations,Regulatory foundation,,,,Regulatory foundation,yes,no,no,no,6
+Shared,Foundations,Property foundation,,,,Property foundation,yes,no,no,no,10
+Shared,Foundations,Technology foundation,,,,Technology foundation,yes,no,no,no,13
+Shared,Foundations,Human Services foundation,,,,Human Services foundation,yes,no,no,no,18
+Domain,Workforce,Position management and classification,federal-positions,yes,no,Positions,yes,some,no,no,3
+Domain,Workforce,Hiring,federal-hiring,yes,no,Hiring,yes,old,some,no,3
+Domain,Workforce,Personnel vetting,federal-vetting,yes,no,Personnel Vetting (from Personnel Security),yes,old,no,no,3
+Domain,Workforce,Personnel administration,federal-personnel,yes,no,Personnel,yes,some,no,no,7
+Domain,Workforce,Learning and development,federal-learning,yes,no,Learning,yes,old,no,no,7
+Domain,Workforce,Performance management,federal-performance,yes,no,Performance,yes,no,no,no,7
+Domain,Workforce,Separations and reductions in force,federal-separations,yes,no,Separations,yes,no,no,no,7
+Domain,Workforce,Retirement,federal-retirement,yes,no,Retirement,yes,no,no,no,7
+Domain,Workforce,Labor relations and grievances,federal-labor,no,no,Labor Relations,yes,no,no,no,7
+Domain,Workforce,EEO complaints,federal-eeo,yes,no,EEO,yes,some,some,no,1
+Domain,Workforce,Workplace misconduct and discipline,federal-misconduct,yes,no,Misconduct,yes,some,some,no,1
+Domain,Workforce,Time and attendance,,,,"Time and Attendance (from Time, Travel & Expenses)",yes,old,no,no,7
+Domain,Workforce,Workplace safety and workers' compensation,,,,Workplace Safety,yes,no,no,no,16
+Domain,Workforce,Benefits enrollment,,,,Benefits Enrollment (from HR Benefits),yes,old,no,no,20
+Domain,Financial,Budget formulation and execution,federal-budget,yes,no,Budget (from Financial Management),yes,old,no,no,5
+Domain,Financial,Acquisition,federal-acquisition,yes,no,Acquisition (from Financial Management),yes,old,no,no,5
+Domain,Financial,Contract administration,federal-contracts,yes,no,Contract Administration (from Financial Management),yes,old,no,no,5
+Domain,Financial,Grants management,federal-grants,yes,no,Grants,yes,no,no,no,5
+Domain,Financial,Grants received,,,,Grants Received,yes,no,no,no,5
+Domain,Financial,Interagency agreements,,,,Interagency Agreements,yes,no,no,no,5
+Domain,Financial,Travel and expenses,,,,"Travel and Expenses (from Time, Travel & Expenses)",yes,old,no,no,7
+Domain,Financial,Risk and insurance,,,,Risk and Insurance,yes,no,no,no,21
+Domain,Financial,Loans and business incentives,,,,Yes,sketch,no,no,no,
+Domain,Oversight,Inspector General investigations,federal-investigations,yes,no,Investigations,yes,some,some,some,4
+Domain,Oversight,"Audits, inspections and evaluations",federal-audits,yes,no,Audits,yes,no,no,no,4
+Domain,Oversight,Ethics and financial disclosure,federal-ethics,yes,no,Ethics,yes,no,no,no,4
+Domain,Oversight,"Internal controls, risk and audit response",,,,Internal Controls,yes,no,no,no,12
+Domain,Oversight,Privacy program,,,,Yes,sketch,no,no,no,
+Domain,Oversight,Campaign finance and lobbying disclosure,,,,Yes,sketch,no,no,no,
+Domain,Adjudication,Appeals,federal-appeals,yes,no,Appeals,yes,some,some,no,1
+Domain,Adjudication,Court case management,state-courts,yes,no,Court Case Management,yes,some,some,no,1
+Domain,Adjudication,Criminal case processing,,,,Yes,sketch,no,no,no,
+Domain,Adjudication,Jury management,,,,Yes,sketch,no,no,no,
+Domain,Adjudication,Court financials,,,,Yes,sketch,no,no,no,
+Domain,Adjudication,Prosecution and public defense,,,,,sketch,,,,
+Domain,Public services,Contact center,federal-contact,yes,no,Contact Center,yes,old,no,no,8
+Domain,Public services,Benefit claims,federal-claims,yes,no,Public Benefits (replaces Programs and Services),yes,no,no,no,8
+Domain,Public services,Public records requests,federal-foia,yes,no,Public Records,yes,no,no,no,2
+Domain,Public services,Civil rights complaints and compliance,federal-civilrights,yes,no,Civil Rights,yes,no,no,no,8
+Domain,Public services,Recreation programs and reservations,,,,Recreation,yes,no,no,no,22
+Domain,Public services,Community service requests (311),,,,Yes,sketch,no,no,no,
+Domain,Public services,Volunteer programs,,,,Yes,sketch,no,no,no,
+Domain,Public services,Vital records,,,,,sketch,,,,
+Domain,Regulatory,Professional and business licensing,state-licensing,yes,no,Licensing,yes,no,no,no,6
+Domain,Regulatory,Permits and plan review,state-permits,yes,no,Permits,yes,no,no,no,6
+Domain,Regulatory,Inspections and enforcement,state-inspections,yes,no,Inspections,yes,no,no,no,6
+Domain,Regulatory,Rulemaking and public comment,,,,Rulemaking,yes,no,no,no,6
+Domain,Regulatory,Planning and zoning,,,,Planning and Zoning,yes,no,no,no,6
+Domain,Regulatory,Consumer complaints and protection,,,,Yes,sketch,no,no,no,
+Domain,Regulatory,Environmental and historic review,,,,Yes,sketch,no,no,no,
+Domain,Administration and governance,Executive correspondence and tasking,federal-correspondence,no,no,Correspondence and Tasking (from Executive Coordination),yes,old,no,no,9
+Domain,Administration and governance,Legal matters,federal-legal,yes,no,Legal Matters,yes,no,no,no,9
+Domain,Administration and governance,"Boards, commissions and public meetings",,,,Boards and Commissions (from Member Organizations),yes,old,no,no,6
+Domain,Administration and governance,Policy and directives,,,,Policy and Directives,yes,no,no,no,15
+Domain,Administration and governance,Strategic planning and performance reporting,,,,Strategic Planning,yes,no,no,no,14
+Domain,Administration and governance,System authorization and security compliance,,,,System Authorization (from IT Service Management),yes,old,no,no,13
+Domain,Administration and governance,IT services,,,,IT Services (from IT Service Management),yes,old,no,no,17
+Domain,Administration and governance,Projects and portfolios,,,,Projects and Portfolios (from Project Tracking),yes,old,no,no,19
+Domain,Administration and governance,Legislative affairs,,,,Yes,sketch,no,no,no,
+Domain,Property and infrastructure,Agency property,,,,Asset Management,yes,old,no,no,10
+Domain,Property and infrastructure,Real property and space,,,,Real Property,yes,no,no,no,10
+Domain,Property and infrastructure,Facilities maintenance,,,,Facilities Maintenance,yes,no,no,no,10
+Domain,Property and infrastructure,Capital projects,,,,Capital Projects,yes,no,no,no,10
+Domain,Property and infrastructure,Fleet,,,,Fleet,yes,no,no,no,10
+Domain,Property and infrastructure,Supplies and stockrooms,,,,Yes,sketch,no,no,no,
+Domain,Property and infrastructure,Public land and resource leases,,,,Yes,sketch,no,no,no,
+Domain,Safety and emergency management,Emergency management and continuity,,,,Emergency Management,yes,no,no,no,11
+Domain,Safety and emergency management,Disaster assistance and recovery,,,,Disaster Recovery,yes,no,no,no,11
+Domain,Safety and emergency management,Victim services and compensation,,,,Yes,sketch,no,no,no,
+Domain,Safety and emergency management,Facility security and visitors,,,,Yes,sketch,no,no,no,
+Domain,Safety and emergency management,Community supervision,,,,,sketch,,,,
+Domain,Human services and health,Service coordination,,,,Service Coordination,yes,no,no,no,18
+Domain,Human services and health,Adult protective services,,,,Adult Protective Services,yes,no,no,no,18
+Domain,Human services and health,Employment services and vocational rehabilitation,,,,Employment Services,yes,no,no,no,18
+Domain,Human services and health,Housing and homelessness services,,,,Housing,yes,no,no,no,18
+Domain,Human services and health,Child welfare,,,,,sketch,,,,
+Domain,Human services and health,Public health investigations,,,,,sketch,,,,
+Everyday,Everyday apps,Request Tracker,,,,Request Tracker,yes,old,no,no,
+Everyday,Everyday apps,Partner Relationships,,,,Partner Relationships,yes,no,no,no,
+Everyday,Everyday apps,Communications,,,,Communications,yes,no,no,no,
+Everyday,Everyday apps,Event Management,,,,Event Management,yes,old,no,no,

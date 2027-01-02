@@ -1,6 +1,6 @@
 # Goal, approach and progress
 
-[Handoff](handoff.md) · [Build order](proposals/patterns-and-build-order.md#a-build-order) · [Full list of domains](domain-list.md) · [Backlog](backlog.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
+[Tracker](tracker.md) · [Handoff](handoff.md) · [Build order](proposals/patterns-and-build-order.md#a-build-order) · [Full list of domains](domain-list.md) · [Backlog](backlog.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
 As of January 1, 2027. This page says what the project is for, how we work on it and how far it has got. The [handoff](handoff.md) has the details for whoever picks up the work next.
 
@@ -8,8 +8,8 @@ As of January 1, 2027. This page says what the project is for, how we work on it
 
 - **The goal:** a public reference for how government agencies do their work, and working Dataverse apps to match it.
 - **The approach:** design every area first, share what repeats, check each design against real rules and real requests for software, and only then build.
-- **The progress:** the design is done for every domain we chose to do now. The library describes 29 domains. The apps have a first round built for some of them, and everything designed since December 29, 2026 is still on paper.
-- **What's next:** building, whenever the maintainer says so, or writing the 26 library domains that are designed but not written.
+- **The progress:** the design is done for every domain we chose to do now. The library describes 29 domains. The apps have a first round built for some of them, and of everything designed since December 29, 2026, only the tables and forms of step 1 are built.
+- **What's next:** building, whenever the maintainer says so, or writing the 28 library domains that are designed but not written.
 
 ## The goal
 
@@ -36,13 +36,15 @@ A few rules hold everywhere. A person is a Contact unless there's a good reason.
 
 ## Progress
 
+The [tracker](tracker.md) shows each domain and app.
+
 | Part of the work | Where it stands |
 | --- | --- |
 | **List of domains** | Done. 21 were in the library, and 56 more were added to the list. |
 | **Designs** | Done for all 21, and for 34 of the 54. The other 20 are [sketched](proposals/remaining-domains.md) and can wait. |
 | **Columns** | Written and approved for every step of the build order, on 30 pages, and [compared with each other](proposals/column-review.md). |
 | **Table names** | Settled for [795 tables](proposals/name-columns.md), so a lookup shows something useful and nothing private. |
-| **Library** | 29 domains published: the first 21 and eight new ones. 27 have been tested against real requests for software. 26 designed domains aren't written yet. |
+| **Library** | 29 domains published: the first 21 and eight new ones. 27 have been tested against real requests for software. 28 designed domains aren't written yet. |
 | **Apps** | About 370 tables in 31 solutions. 11 solutions have security roles. |
 | **Tests in Dataverse** | Three are done: [who can see what](proposals/access-test.md), [Legal Matters' riskiest parts](proposals/legal-matters-test.md) and [names](proposals/name-columns-test.md). |
 | **Releases** | The last ones were on December 22, 2026: Core 1.5 and Investigations 3.0. Ten solutions have never been released, and 31 have changes waiting. |

@@ -52,6 +52,7 @@ AREAS = {
 # The docs the site shows, in menu order: path under docs/, then a one-line summary.
 DOCS = [
     ("overview", "What the project is for, how we work on it and how far it has got."),
+    ("tracker", "Every domain and app, and how far each one has got."),
     ("design-conventions", "The rules for tables, columns, choices, people and how modules layer on each other."),
     ("building", "How to change a module: the build workflow and the helper scripts."),
     ("dataverse-notes", "What we've learned about how Dataverse and Power Automate behave."),
