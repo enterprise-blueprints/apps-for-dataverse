@@ -2,13 +2,13 @@
 
 [Backlog](../backlog.md) · [Positions and Hiring](positions-and-hiring.md) · [Personnel and Learning](personnel-and-learning.md) · [Data from other systems](data-from-other-systems.md) · [First reports](first-reports.md) · [Positions crosswalk](../crosswalks/positions.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** The maintainer [asked for this design](what-agencies-are-buying.md#decisions) the same day. **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. It names tables. Their [columns](workforce-planning-columns.md) are written, and wait for review.
+**Written January 1, 2027.** The maintainer [asked for this design](what-agencies-are-buying.md#decisions) the same day. **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. It names tables. Their [columns](workforce-planning-columns.md) are approved too, and they change three things here, marked below.
 
 **Workforce planning** answers three questions. Which jobs will we fill this year? How many people will we need in a few years, and how many will still be here? Do they have the right skills?
 
 ## In short
 
-- **No new module.** Five tables go in Positions, and three about skills go in the Workforce foundation, because Learning needs them too.
+- **No new module.** Six tables go in Positions, and three about skills go in the Workforce foundation, because Learning needs them too.
 - **Three rounds:** the year's staffing plan, then the longer forecast, then skills.
 - **The plan has to be checked all year.** Each request for a position, and each decision to fill a vacancy, points to the line of the plan it uses.
 - **Nobody types how many people were hired.** That comes from personnel actions.
@@ -40,13 +40,14 @@
 
 ## The staffing plan: first round
 
-Three tables, in Positions.
+Four tables, in Positions.
 
 | Table | What it holds |
 | --- | --- |
 | Staffing Plan | One version of one year's plan, for the agency or a part of it: the most full-time equivalents allowed, the pay budget, the targets and why any will be missed, who approved it, and the version it replaces |
 | Staffing Plan Line | One planned change: fill, add or abolish. It has the office, the quarter, the job, how many, the cost, the reason it matters, and whether the person should come from outside. |
-| Staffing Progress | One office and one quarter, saved on the last day: what was planned, what happened, and why they differ |
+| Staffing Progress | One office and one quarter: what was planned, what happened, and why they differ. *Changed later that day:* it's saved ten working days after the quarter ends, and counts its last day. |
+| Staffing Target | *Added later that day.* One target for one plan, what the agency expects to reach, and why it will miss |
 
 **How it works:**
 
@@ -144,7 +145,7 @@ Three tables, in the Workforce foundation. Core already has the list of skills, 
 
 | Where | Change |
 | --- | --- |
-| [Position Request](positions-hiring-vetting-columns.md#position-request) | In Staffing Plan becomes a link to the plan's line, with a reason when there isn't one |
+| [Position Request](positions-hiring-vetting-columns.md#position-request) | In Staffing Plan goes away. *Changed later that day:* the link to the plan's line, or a reason when there isn't one, goes on each [Position Request Item](positions-hiring-vetting-columns.md#position-request-item). |
 | [Vacancy Review](positions-hiring-vetting-columns.md#vacancy-review) | Gains the same two columns |
 | Core's Job Series, and the foundation's Job Classification | Gain Is Mission Critical. [Reports](first-reports.md#what-the-sketches-found-missing) need it too. |
 | Core's Funding Confirmation and Action Item | Gain links that Positions and the foundation add |
@@ -159,7 +160,7 @@ The library's [Positions](https://enterprise-blueprints.github.io/#positions) do
 Every decision is approved.
 
 1. **Put planning in Positions and skills in the Workforce foundation,** with no new module. *Approved.* An agency that wants planning alone has to install Positions, and it can't plan without a list of positions anyway.
-2. **Use the eight tables, in three rounds.** *Approved.*
+2. **Use the eight tables, in three rounds.** *Approved.* *Changed later that day:* Staffing Target makes nine.
 3. **Replace "In Staffing Plan" with a link to the line,** on requests and vacancy reviews. *Approved.* Neither is built, so it costs nothing now.
 4. **Save a row for each office every quarter.** *Approved.*
 5. **Keep forecasts to groups of ten or more.** *Approved.* Small agencies will see blanks, and they can add offices together.

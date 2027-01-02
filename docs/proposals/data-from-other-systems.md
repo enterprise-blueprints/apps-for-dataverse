@@ -154,7 +154,7 @@ They go in Process Automation, which modules can already depend on.
 | Workforce foundation | Employment Record, two settings, and a check in the flow that applies an action |
 | [Leave Balance](time-and-travel-columns.md#leave-balance) | Gains a lookup to Employment Record. *Changed later that day:* it gains a Pay Period too. Its key is the Employment Record, the leave type and the pay period, because a dataflow [can't use a date in a key](data-load-test.md#the-dataflow). |
 | Pay Period, Leave Type, Bargaining Unit and Time Code | Their codes become keys |
-| [Service Milestone](personnel-and-learning-columns.md#service-milestone) | The date someone can retire comes from Employment Record |
+| [Service Milestone](personnel-and-learning-columns.md#service-milestone) | ~~The date someone can retire comes from Employment Record~~ *Changed later that day:* it loses that type, so there's [no list of who could retire](workforce-planning-columns.md#decisions) |
 | [Time Entry](time-and-travel-columns.md#what-time-and-attendance-adds-to-time-entry) | Nothing. Hours go out on the timesheet. |
 
 **The finance system could work the same way.** How [amounts arrive from it](financial.md#decisions) is still undecided, and the same two tables would serve. Financial Posting already refuses the same number twice. I'd leave that question open until a finance office answers it.

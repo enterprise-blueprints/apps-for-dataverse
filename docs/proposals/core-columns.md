@@ -180,7 +180,7 @@ Built with the first round that needs it. Your own rows, and a coordinator's rol
 | Document | Lookup to Core's Document | |
 | Previous Report | Lookup | The one for the period before |
 
-*Added January 1, 2027,* by [Event Management](event-management-columns.md#links-and-columns-these-add): a link to Event.
+*Added January 1, 2027,* by [Event Management](event-management-columns.md#links-and-columns-these-add): a link to Event. Positions adds one to [Staffing Plan](workforce-planning-columns.md#changes-to-other-tables), here and on Funding Confirmation.
 
 ## Fixing problems and living with risks
 

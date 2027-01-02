@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Workforce planning design](workforce-planning.md) · [Positions, Hiring and Vetting columns](positions-hiring-vetting-columns.md) · [Personnel and Learning columns](personnel-and-learning-columns.md) · [Data load columns](data-load-columns.md) · [First reports](first-reports.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** The maintainer approved the [design](workforce-planning.md#decisions) the same day. This page has its tables and columns: nine tables with 140 columns, 11 more columns on tables we already approved, and five new choices. Its [decisions](#decisions) wait for the maintainer, and nothing here is built.
+**Written January 1, 2027.** The maintainer approved the [design](workforce-planning.md#decisions) the same day. This page has its tables and columns: nine tables with 140 columns, 11 more columns on tables we already approved, and five new choices. The maintainer approved its [decisions](#decisions) too. Nothing here is built.
 
 ## In short
 
@@ -329,18 +329,18 @@ One row is one skill that one kind of job is short of, in one year. **The learni
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Add Staffing Target, a ninth table.** I recommend it. The other way is three fixed sets of columns on the plan, for a memo that will change.
-2. **Put the link to the plan on Position Request Item,** not on the request. I recommend it.
-3. **Move the links when a new version is approved.** I recommend it. The cost is that an old version's lines show only their last count, and not the requests behind it.
-4. **Save the quarter ten working days after it ends.** I recommend it. This changes the approved design, which said the last day.
-5. **Hide a small group's share as well as its count.** I recommend it. Small offices get a rougher forecast.
-6. **Leave comments off Person Skill.** I recommend it.
-7. **Add Not Yet to Core's Proficiency Level.** I recommend it.
-8. **Keep a small group's skill gap with the learning office.** I recommend it.
-9. **Add the new choices:** Staffing Change Kind, Staffing Hire Source and Staffing Need Method in Positions, and Planning Result and Skill Gap Remedy in the foundation. I recommend it.
-10. **Take Retirement Eligibility off [Service Milestone](personnel-and-learning-columns.md#service-milestone)'s types.** I recommend it. With it, the personnel office has a list of who could retire, which the design says nobody should have. An approved change would even fill that date in from Employment Record. The cost is that nobody gets a reminder to send someone their retirement papers early.
+1. **Add Staffing Target, a ninth table.** *Approved.* The other way is three fixed sets of columns on the plan, for a memo that will change.
+2. **Put the link to the plan on Position Request Item,** not on the request. *Approved.*
+3. **Move the links when a new version is approved.** *Approved.* The cost is that an old version's lines show only their last count, and not the requests behind it.
+4. **Save the quarter ten working days after it ends.** *Approved.* This changes the approved design, which said the last day.
+5. **Hide a small group's share as well as its count.** *Approved.* Small offices get a rougher forecast.
+6. **Leave comments off Person Skill.** *Approved.*
+7. **Add Not Yet to Core's Proficiency Level.** *Approved.*
+8. **Keep a small group's skill gap with the learning office.** *Approved.*
+9. **Add the new choices:** Staffing Change Kind, Staffing Hire Source and Staffing Need Method in Positions, and Planning Result and Skill Gap Remedy in the foundation. *Approved.*
+10. **Take Retirement Eligibility off [Service Milestone](personnel-and-learning-columns.md#service-milestone)'s types.** *Approved.* With it, the personnel office has a list of who could retire, which the design says nobody should have. An approved change would even fill that date in from Employment Record. The cost is that nobody gets a reminder to send someone their retirement papers early.
 
 ## What hasn't been checked
 

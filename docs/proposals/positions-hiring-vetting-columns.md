@@ -72,7 +72,7 @@ New. Hiring or a contract's manager creates it, and Vetting answers it. **It nev
 | Submitted Date | Date | |
 | Work Description | Long text | What the position would do |
 | Justification, R | Long text | |
-| In Staffing Plan | Yes or no | *Changed January 1, 2027:* it becomes a link to the plan's line, in the approved [workforce planning design](workforce-planning.md#what-it-changes-in-approved-designs) |
+| ~~In Staffing Plan~~ | | *Removed January 1, 2027.* Each item points to the plan's line [once there's a plan](workforce-planning-columns.md#changes-to-other-tables). |
 | Proposed Effective Date | Date | |
 | Position Request Status, R | New choice | Draft, Submitted, In Review, Approved, Partly Approved, Declined, Withdrawn |
 | Decided By, P | Lookup to User | |
@@ -103,6 +103,8 @@ One row for each position. Five identical new positions are five rows, because e
 | New Position Designation | Core's Position Designation | Career, Temporary, Term and so on |
 | Effective Date | Date | |
 | Decision Status, R | Core's Item Decision Status | Each one can get its own answer |
+| Staffing Plan Line | Lookup | *Added January 1, 2027.* Built with [workforce planning](workforce-planning-columns.md), in step 7 |
+| Outside Plan Reason | Long text | The same. This or the line is required before approval. |
 
 ### Vacancy Review
 
@@ -120,6 +122,7 @@ One row for each position. Five identical new positions are five rows, because e
 | Decision Date | Date | |
 | Decision Reason | Long text | |
 | Position Request | Lookup | The request it led to, if any |
+| Staffing Plan Line, Outside Plan Reason | Lookup, long text | *Added January 1, 2027.* As on Position Request Item |
 
 **Fill As Is sets the position's Released For Filling Date.** That's the whole handoff to Hiring.
 

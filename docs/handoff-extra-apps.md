@@ -6,7 +6,7 @@ On January 1, 2027, the maintainer asked which general department apps an agency
 
 ## Where things stand
 
-- **The design is finished,** apart from [one page of columns](proposals/workforce-planning-columns.md#decisions) that waits for the maintainer.
+- **The design is finished,** and the maintainer approved every decision.
 - **Nothing here is built.** Small tests ran on made-up tables in a sandbox.
 - **Building needs the maintainer's go-ahead,** and so do releases and pushing. Another session is building [step 1](handoff.md#when-building-starts) in this same checkout, so look at `git status` before touching a module.
 
@@ -20,7 +20,7 @@ On January 1, 2027, the maintainer asked which general department apps an agency
 | **Event Management,** reworked | Plan an event and show what it cost | 9 tables, 153 columns | Fees and Debts (step 2), Review Request (step 4) | [Design](proposals/everyday-apps.md#events), [columns](proposals/event-management-columns.md) |
 | **Place Booking,** in Core | Who has a place, and when | 1 table, 18 columns | It's part of step 6 | [Columns](proposals/place-booking-columns.md), [test](proposals/place-booking-test.md) |
 | **Data from other systems,** in the Workforce foundation and Process Automation | Load people, positions and leave from payroll, and settle what doesn't match | 4 tables, 82 columns | It starts step 7 | [Design](proposals/data-from-other-systems.md), [columns](proposals/data-load-columns.md), [test](proposals/data-load-test.md) |
-| **Workforce planning,** in Positions and the Workforce foundation | The staffing plan, the forecast and skills | 9 tables, 140 columns, 3 rounds | It ends step 7. The first round could follow step 3. | [Design](proposals/workforce-planning.md), [columns](proposals/workforce-planning-columns.md), which **wait for review** |
+| **Workforce planning,** in Positions and the Workforce foundation | The staffing plan, the forecast and skills | 9 tables, 140 columns, 3 rounds | It ends step 7. The first round could follow step 3. | [Design](proposals/workforce-planning.md), [columns](proposals/workforce-planning-columns.md) |
 | **First reports** | Power BI for Positions and Hiring | 2 reports, 4 columns | Step 3 | [Design](proposals/first-reports.md) |
 | **Risk and Insurance,** new | Policies, losses, and getting money back | 11 tables, 195 columns, 3 rounds | Core's Agency Loss goes in step 9. The module is step 21. | [Design](proposals/risk-and-insurance.md), [columns](proposals/risk-and-insurance-columns.md) |
 | **Recreation,** new | Classes, rentals, passes and waiting lists | 17 tables, 283 columns, 3 rounds | Step 22: Place Booking, Fees and Debts, and a public website | [Design](proposals/recreation.md), [columns](proposals/recreation-columns.md) |
@@ -50,6 +50,7 @@ Someone building these steps needs to know, even if they never build the extra a
 | 3 | In Staffing Plan, a yes or no, [goes away](proposals/workforce-planning-columns.md#changes-to-other-tables). Leave it out, and add the link when the plan is built. |
 | 6 | Core gains Place Booking, and Permits' event permits use it |
 | 7 | [Leave Balance's key](proposals/time-and-travel-columns.md#leave-balance) is the Employment Record, the leave type and the pay period |
+| 7 | Service Milestone [loses Retirement Eligibility](proposals/personnel-and-learning-columns.md#service-milestone), and Core's Proficiency Level [gains Not Yet](proposals/workforce-planning-columns.md#person-skill) |
 | 7 | [Training Completion](proposals/personnel-and-learning-columns.md#training-completion) gains two columns for practice on the job |
 | 9 | Core gains Agency Loss, which Legal Matters and Fleet write to |
 
@@ -101,7 +102,6 @@ Keep them until both tests have run.
 
 | Question | Who can answer | Needed before |
 | --- | --- | --- |
-| The [ten decisions](proposals/workforce-planning-columns.md#decisions) on workforce planning's columns | The maintainer | Workforce planning |
 | What a personnel or payroll system really sends. No agency has shown us a file. | An agency's personnel office | Step 7 |
 | Whether using retirement dates in a forecast raises age discrimination questions | A lawyer | The forecast |
 | Whether staff unions must agree to rating skills | A labor relations office | The skills round |

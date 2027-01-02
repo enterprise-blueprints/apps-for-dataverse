@@ -231,6 +231,7 @@ Moved from Misconduct's Disciplinary Action. **The employee relations specialist
 | Job Classification | Lookup to Job Classification | |
 | Pay Grade | Lookup to Pay Grade | |
 | Personnel Type | Lookup to Personnel Type | Such as contractors or volunteers |
+| Job Skill | Lookup to Job Skill | *Added January 1, 2027,* and built with [workforce planning](workforce-planning-columns.md#job-skill) |
 
 ### Placement Priority
 
@@ -518,7 +519,7 @@ Accommodation Request today. **The accommodation coordinator owns it.**
 | Column | Type | Notes |
 | --- | --- | --- |
 | Person, R, P, M | Lookup to Contact | |
-| Milestone Type, R, M | Choice | |
+| Milestone Type, R, M | Choice | *Changed January 1, 2027:* loses Retirement Eligibility, so there's [no list of who could retire](workforce-planning-columns.md#decisions) |
 | Milestone Date, R, M | Date | |
 | Milestone Status, M | Core's Milestone Status | |
 | Years Of Service, M | Whole number | |
