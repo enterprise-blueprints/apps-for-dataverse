@@ -171,7 +171,7 @@ Columns of the matched tables that no library field found. Some are the module's
 | --- | --- |
 | Adjudication Case (Adjudication Foundation) | Case Relationship Type, Description, Docketed Date, Judicial District, Organization Unit, Priority, Priority Reason, Amount Demanded (Base), Estate Value (Base), Next Event Date, Track Assigned Date |
 | Person (Core) | Custom Page State, Interpreter Needed |
-| Case Party (Adjudication Foundation) | Account, Address Confidential, End Date, Is Primary Party, Service Email, Start Date, Substitutes For Party, Substitution Order, Appointment Order, Custody Facility, Letters Issued Date |
+| Case Party (Adjudication Foundation) | Account, Address Confidential, End Date, Is Primary Party, Party Number, Service Email, Start Date, Substitutes For Party, Substitution Order, Appointment Order, Custody Facility, Letters Issued Date |
 | Representation (Adjudication Foundation) | Adjudication Case, Admission Checked Date, Appointment Document, Bar State, Is Lead Representative, Pro Hac Vice, Representation Type, Representative Account |
 | Filing (Adjudication Foundation) | Description, Document, Filed By Person, Filing Fee Amount, Filing Fee Amount (Base), Filing Number, Is Public, Page Count, Payment Status, Received Method |
 | Document (Core) | Author, Description, Document Number, External Author, File Name, File Size, File URL, General Category, Owning Organization Unit, Publication Date, Publication Status, Security Classification |
