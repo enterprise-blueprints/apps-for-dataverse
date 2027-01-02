@@ -7,16 +7,16 @@ Where the work stands on January 1, 2027, for whoever picks it up next. The [ext
 ## Where things stand
 
 - **The design is done** for every domain chosen for now. The [build order](proposals/patterns-and-build-order.md#a-build-order) lists all 22 steps, with each one's design, columns, tests and library pages.
-- **Nothing designed since December 29, 2026 is built.** Since then the work has been analysis and design only, and the maintainer decides when building starts again.
+- **Of what's been designed since December 29, 2026, only [step 1](#when-building-starts) is built,** without its cloud flows. The maintainer decides when each later step starts.
 - **Built earlier:** Core, four shared features, two foundations and 24 domain modules. Seven of those modules were built or rebuilt to match the library: [Investigations](crosswalks/investigations.md), [Appeals](../adjudication/appeals/DESIGN.md), [Court Case Management](../adjudication/court-case-management/DESIGN.md), [Positions](../workforce/positions/DESIGN.md), [Personnel](../workforce/personnel/DESIGN.md), [Misconduct](../workforce/misconduct/DESIGN.md) and [EEO](../workforce/eeo/DESIGN.md).
-- **Checked:** the role checks for Core, Workforce, Misconduct, EEO, Investigations, Appeals, Court Case Management and Records Management all passed in December 2026. So did the flows that start a closed case's retention, in all four connected solutions.
+- **Checked:** the role checks for Core, Workforce, Misconduct, EEO, Investigations, Appeals, Court Case Management and Records Management all passed in December 2026, and again on January 1, 2027 for the modules whose names changed. So did the flows that start a closed case's retention, in all four connected solutions.
 - **Everything is on `main`** in both projects. No work waits on another branch.
 
 ## What to do next
 
 The maintainer picks. There are three ways to go, and they don't block each other.
 
-1. **Start building, with [step 1](#when-building-starts).** Nothing has to come first. The library is ready for steps 1 to 4, so nothing has to be written there before those steps.
+1. **Keep building.** Either do [step 1's cloud flows](#when-building-starts), or start step 2. The library is ready for steps 2 to 4, so nothing has to be written there before those steps.
 2. **Write the library's next domain.** 28 are designed and not written. Steps 10 to 22 need all of theirs, and steps 5, 6 and 7 need some. The build order says [which](proposals/patterns-and-build-order.md#pages-for-each-step).
 3. **Match the library to the [review of every column](proposals/column-review.md).** The columns pages and conventions follow its seven decisions. The library's shared records may still use the older names for due dates, decisions and reasons. Nobody has compared them yet.
 
@@ -24,15 +24,17 @@ Each of these needs its own go-ahead: building, publishing library changes, push
 
 ## When building starts
 
-**Step 1 started on January 1, 2027.** The maintainer chose to put the tables, columns, forms and views in place first and come back to the cloud flows afterward. Small rules that fill in a name or a number go with their table. Three parts are built:
+**Step 1 started on January 1, 2027.** The maintainer chose to put the tables, columns, forms and views in place first and come back to the cloud flows afterward. Small rules that fill in a name or a number go with their table. Four parts are built:
 
 - **Core:** [Holiday, Decision Appeal, and the link from a user to their own contact](proposals/public-records-columns.md#step-1-core).
 - **The Workforce foundation:** [Adverse Action](../foundation/workforce/DESIGN.md#adverse-actions) with its grounds, material and replies, and the fix for temporary assignments.
 - **Misconduct:** its discipline uses those tables and Core's Decision Appeal, and its own five tables are gone.
+- **Names:** tables in Core, Records Management, Knowledge Management, the Adjudication foundation, Court Case Management, Appeals, Positions, Investigations, EEO and Misconduct number themselves or take their name from a rule, following the [names page](proposals/name-columns.md). Shift Scheduling's numbers are in its source only, because it isn't installed anywhere, and one of its rules is still to write.
 
-**These fixes to the built modules are left,** and approved. The names come first:
+**These flows are left,** and approved. All of them come before any of these modules is released:
 
-- **Change what the built tables' names show,** following the [names page](proposals/name-columns.md). Six flows put a person's name in a name today.
+- **Stop putting people's names in names.** [Six flows](proposals/name-columns.md) still do: one each in the Workforce foundation, Misconduct, Hiring and the Adjudication foundation, and two in Court Case Management.
+- **Rename a limited case's parties right away.** Today a party keeps the person's name until someone saves one of the party's own columns that the name comes from, such as its role. The [foundation's design](../foundation/adjudication/DESIGN.md) says why.
 - **Add each new owner to the case's team.** Today, someone who's given a case [can't open the records already in it](proposals/access-test.md#a-new-owner-cant-open-whats-already-in-the-case). This affects Investigations, Misconduct, EEO and the Adjudication foundation.
 
 **Then follow the build order.** For each domain, [the library goes first](proposals/patterns-and-build-order.md#for-each-domain-the-library-goes-first). Use the `change-a-module` skill for the steps.
@@ -63,6 +65,7 @@ These wait for the maintainer, an agency or an expert. None of them blocks step 
 
 **On screen:**
 
+- Every form and list changed for [step 1](#when-building-starts), such as the new number and Short Title columns. Scripts checked the data behind them, and nobody has looked at them.
 - The Records tabs and public release lists in Investigations, Appeals, Court Case Management, EEO and Misconduct.
 - The Records Management app. Its flows, roles, views and sample data are tested through the Web API, but nobody has looked through its forms.
 - Seven smaller tabs in the EEO and Misconduct apps, and both apps as someone with only one of their roles. The [backlog](backlog.md#open-items) lists the tabs.
@@ -73,6 +76,7 @@ These wait for the maintainer, an agency or an expert. None of them blocks step 
 
 On in APP BASE - DOMAINS, and tested: the flows of the Workforce foundation (2), Misconduct (6), EEO (5), Investigations (2), the Adjudication foundation (6), Appeals (1), Court Case Management (9), Hiring (1) and Records Management (6). One is still off: Knowledge Management's List SharePoint Content, which needs a SharePoint connection that someone has to sign in to make.
 
+- **Case numbers need profiles.** People can't start an investigation, an intake, an EEO complaint or request, or a misconduct report without the module's field security profile: Investigations - Case Numbers, EEO - Case Links or Misconduct - Case Links.
 - **EEO's and Misconduct's flows need their profiles.** Unless the account they run as is a system administrator, add it to EEO - Case Links and Misconduct - Case Links first. [Hidden links to cases](../workforce/eeo/DESIGN.md#hidden-links-to-cases) says why.
 - **In the other environments,** neither connection reference has a connection. Pick one there before turning on a flow.
 - **Turn on the Workforce foundation's flows first,** before Hiring's, Misconduct's or EEO's. Those three request personnel actions that the foundation's flows then handle. [Cloud flows](building.md#cloud-flows) says how to turn flows on and read their runs.

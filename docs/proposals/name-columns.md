@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md#field-cleanup) · [Build order](patterns-and-build-order.md#a-build-order) · [Design conventions](../design-conventions.md) · [The Legal Matters test](legal-matters-test.md#a-matters-name) · [The table review](table-review.md)
 
-**Written January 1, 2027.** The maintainer approved its [decisions](#decisions) the same day. Nothing here is built or changed.
+**Written January 1, 2027.** The maintainer approved its [decisions](#decisions) the same day. The [handoff](../handoff.md#when-building-starts) says which modules follow it so far.
 
 Every Dataverse table has a name column. It's the text that every lookup shows, including to people who can't open the record. This page decides what goes in it, for every table we're keeping.
 
