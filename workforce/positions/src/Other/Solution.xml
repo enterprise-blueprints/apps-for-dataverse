@@ -84,6 +84,7 @@
     <RootComponents>
       <RootComponent type="1" schemaName="appbase_positiondescription" behavior="0" />
       <RootComponent type="20" id="{a3c7165c-e702-f211-b015-70a8a5b12bf8}" behavior="0" />
+      <RootComponent type="29" id="{365f9d2a-3d06-f211-b015-70a8a5b12bf8}" behavior="0" />
       <RootComponent type="61" schemaName="appbase_positiondescriptionicon" behavior="0" />
       <RootComponent type="62" schemaName="appbase_Positions" behavior="0" />
       <RootComponent type="80" schemaName="appbase_Positions" behavior="0" />
@@ -91,51 +92,67 @@
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.4)" />
+        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.6)" />
         <Dependent type="62" schemaName="appbase_Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.4)" />
+        <Required type="1" schemaName="appbase_actionitem" displayName="Action Item" solution="appbase_core (1.5.0.6)" />
         <Dependent type="80" schemaName="appbase_Positions" displayName="Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_jobclassification" displayName="Job Classification" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="1" schemaName="appbase_jobclassification" displayName="Job Classification" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="62" schemaName="appbase_Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_jobclassification" displayName="Job Classification" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="1" schemaName="appbase_jobclassification" displayName="Job Classification" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="80" schemaName="appbase_Positions" displayName="Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_position" displayName="Position" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="1" schemaName="appbase_position" displayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="29" displayName="Positions - Name a Position Description" id="{365f9d2a-3d06-f211-b015-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="appbase_position" displayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="62" schemaName="appbase_Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_position" displayName="Position" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="1" schemaName="appbase_position" displayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="80" schemaName="appbase_Positions" displayName="Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_positionassignment" displayName="Position Assignment" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="1" schemaName="appbase_positionassignment" displayName="Position Assignment" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="62" schemaName="appbase_Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="appbase_positionassignment" displayName="Position Assignment" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="1" schemaName="appbase_positionassignment" displayName="Position Assignment" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="80" schemaName="appbase_Positions" displayName="Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.4)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_document" parentDisplayName="Document" solution="appbase_core (1.5.0.6)" />
         <Dependent type="10" schemaName="appbase_positiondescription_SupportingDocument" displayName="appbase_positiondescription_SupportingDocument" parentSchemaName="appbase_document" parentDisplayName="Document" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.4)" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
         <Dependent type="10" schemaName="appbase_positiondescription_Position" displayName="appbase_positiondescription_Position" parentSchemaName="appbase_position" parentDisplayName="Position" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="20" displayName="Workforce - Supervisor" solution="appbase_workforcefoundation (1.0.0.4)" id="{9ce1d88b-e502-f211-b017-000d3a343f56}" />
+        <Required type="2" schemaName="appbase_name" displayName="Name" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="29" displayName="Positions - Name a Position Description" id="{365f9d2a-3d06-f211-b015-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_positionid" displayName="Position" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="29" displayName="Positions - Name a Position Description" id="{365f9d2a-3d06-f211-b015-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="appbase_positionnumber" displayName="Position Number" parentSchemaName="appbase_position" parentDisplayName="Position" solution="appbase_workforcefoundation (1.0.0.5)" />
+        <Dependent type="29" displayName="Positions - Name a Position Description" id="{365f9d2a-3d06-f211-b015-70a8a5b12bf8}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Workforce - Supervisor" solution="appbase_workforcefoundation (1.0.0.5)" id="{9ce1d88b-e502-f211-b017-000d3a343f56}" />
         <Dependent type="80" schemaName="appbase_Positions" displayName="Positions" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="20" displayName="Workforce - HR Specialist" solution="appbase_workforcefoundation (1.0.0.4)" id="{f593e98c-e502-f211-b015-000d3a343d3e}" />
+        <Required type="20" displayName="Workforce - HR Specialist" solution="appbase_workforcefoundation (1.0.0.5)" id="{f593e98c-e502-f211-b015-000d3a343d3e}" />
         <Dependent type="80" schemaName="appbase_Positions" displayName="Positions" />
       </MissingDependency>
       <MissingDependency>

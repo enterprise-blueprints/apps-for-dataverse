@@ -11,6 +11,7 @@
 - Sample data: HR Administration's 16 position descriptions.
 
 ### Changed
+- A rule names a position description after its position's number and its version, such as "POS-0001, version 1.0". Records that are there keep their names until someone changes a column the name comes from.
 - The 2 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 
 ### Fixed
