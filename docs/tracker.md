@@ -17,7 +17,7 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 | 5 | Apps | Functionality: flows, server rules, deadlines and detailed access | 0 of 76, and 10 started |
 | 6 | Apps | Finish: sample data, screen checks and releases | 0 of 76, and 3 started |
 
-20 more domains are sketched and wait until later.
+21 more domains are sketched and wait until later.
 
 ## How to read it
 
@@ -89,7 +89,7 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 | Domain | Written | Tested | Matched | App | Design | Structure | Function | Released | Step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Contact center | Done | Done | Done | Contact Center | Done | Older module | – | – | 8 |
-| Benefit claims | Done | Done | Done | Public Benefits (replaces Programs and Services) | Done | – | – | – | 8 |
+| Public benefits | Done | Done | Done | Public Benefits (replaces Programs and Services) | Done | – | – | – | 8 |
 | Public records requests | Done | Done | Done | Public Records | Done | – | – | – | 2 |
 | Civil rights complaints and compliance | Done | Done | Done | Civil Rights | Done | – | – | – | 8 |
 | Recreation programs and reservations | – |  |  | Recreation | Done | – | – | – | 22 |
@@ -107,6 +107,7 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 | Rulemaking and public comment | – |  |  | Rulemaking | Done | – | – | – | 6 |
 | Planning and zoning | – |  |  | Planning and Zoning | Done | – | – | – | 6 |
 | Consumer complaints and protection | – |  |  | Planned | Sketch | – | – | – |  |
+| Human rights commissions | – |  |  | Undecided | Sketch | – | – | – |  |
 | Environmental and historic review | – |  |  | Planned | Sketch | – | – | – |  |
 
 ### Administration and governance

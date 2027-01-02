@@ -52,13 +52,11 @@ These wait for the maintainer, an agency or an expert. None of them blocks step 
 | How amounts arrive from an agency's finance system, and how it knows who a payment is for | An agency's finance office | Step 5 |
 | Which facts an agency's personnel and payroll systems can send. The [design](proposals/data-from-other-systems.md) is approved, and no agency has shown us a file. | An agency's personnel office | Step 7 |
 | Who can see a grievance | The maintainer, and a labor relations office | Step 7 |
-| Whether Civil Rights should serve a state human rights commission | The maintainer | Step 8 |
 | What vetting should say about classified details | A security office | Step 3 |
 | How medical privacy law applies to an agency that insures itself, and to health programs in Human Services | A lawyer | Steps 16 and 18 |
-| What race, ethnicity, gender and disability details to collect, decided once for every domain | The maintainer, and a lawyer | Step 8 |
+| The shared survey of race, ethnicity, sex and disability. The [approach](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/scope-questions.md) is approved, and a lawyer reads it before it’s published. | A lawyer | Step 8 |
 | How one person acts for another on a public website | The maintainer | The Regulatory portal |
 | Whether any agency would enroll people here | An agency's benefits office | Step 20 |
-| Whether to rename the library's Federal benefit claims, now that it covers state and city programs | The maintainer | Nothing |
 | The [time zone setting](proposals/time-zone-setting.md) for flows, on hold | The maintainer | Nothing |
 
 ## Not tested yet

@@ -26,7 +26,7 @@ A domain is **compared** when it has a crosswalk, and **designed** when a page s
 | Financial | Budget, Acquisition, Contract administration | Compared and [designed](proposals/financial.md). Financial Management splits into three modules. |
 | | Grants | [Designed](proposals/financial.md). No module, so there's no crosswalk. |
 | Public services | Contact center | Compared and [designed](proposals/public-services.md) |
-| | Benefit claims, Public records, Civil rights | Compared in their [design](proposals/public-services.md). None has a module of its own, so there's no crosswalk. |
+| | Public benefits, Public records, Civil rights | Compared in their [design](proposals/public-services.md). None has a module of its own, so there's no crosswalk. |
 
 Thirteen of the library's 21 domains have a crosswalk. The other eight have no module, so their designs compare them instead. The other direction needs work too: the [modules without a domain](backlog.md#modules-without-a-domain) may each suggest one for the library.
 

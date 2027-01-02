@@ -357,7 +357,7 @@ Every decision is approved except 12, which is undecided. The columns still go t
 9. **Use Core's Agreement for a civil rights agreement,** with its terms in the module. *Approved.*
 10. **Keep call routing and phones out of Contact Center.** *Approved.*
 11. **Build Public Records first,** with Fees and Debts, then Public Contact and Contact Center, then Public Benefits, then Civil Rights. *Approved.*
-12. **Decide whether Civil Rights should also serve a state human rights commission.** *Undecided.* Most of that work is about private employers and landlords. The library left it out on purpose. It would need the respondent's answer, conferences and a different kind of settlement.
+12. **Decide whether Civil Rights should also serve a state human rights commission.** *Decided January 2, 2027: no.* Commissions joined the [domain list](../domain-list.md) as a domain of their own. Most of that work is about private employers and landlords. The library left it out on purpose. It would need the respondent's answer, conferences and a different kind of settlement.
 13. **Use one request status with eight values,** and keep the public wording in the website and the letters. *Approved.*
 14. **Add a Request Message table to Public Records' first round,** which then has nine tables. *Approved.*
 15. **Show an estimated finish date apart from the legal due date,** and tell the requester why when it moves. *Approved.*

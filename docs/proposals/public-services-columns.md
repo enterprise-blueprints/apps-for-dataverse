@@ -1029,7 +1029,7 @@ Its owner is the filing's owner. Someone who fled abuse may be on the other case
 ## What hasn't been checked
 
 - **Nothing was tried in Dataverse.** The mediation link matters most, because a mistake there breaks a promise to both sides. The access test sandbox can check it.
-- **Civil Rights for a state human rights commission is still [undecided](public-services.md#decisions).** These columns don't cover the respondent's answer or a fact-finding conference.
+- **Civil Rights doesn’t serve a state human rights commission,** as [decided](public-services.md#decisions) on January 2, 2027. These columns don't cover the respondent's answer or a fact-finding conference.
 - **Nobody has said how many programs pay suppliers.** A program that only pays people can leave Benefit Supplier, Household Bill and Supplier Answer empty.
 - **Medicaid and unemployment weren't tested again.** The module is for smaller programs.
 - **I read parts of each rule, not all of it.** The food assistance rules alone are very long.

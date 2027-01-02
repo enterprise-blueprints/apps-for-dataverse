@@ -6,7 +6,7 @@
 
 The levels, priorities and suggested homes are judgments, not findings, and can change. None of the new domains has been researched or tested against a procurement yet.
 
-**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only. *Changed December 30, 2026:* the library's Personnel vetting, Ethics, Permits and Inspections domains are written, so it has 25, and 50 are left to add. *Changed January 1, 2027:* Volunteer programs joined the list, so 55 to add in all, with 21 at priority 3. Later that day, Risk and insurance joined at priority 2, and Recreation programs moved up to 2. That makes 56 to add: 11 at priority 1, 25 at priority 2 and 20 at priority 3.
+**In short:** 21 domains we have and 54 to add, for 75 in all. Of the 54, 11 are priority 1, 23 are priority 2 and 20 are priority 3. Five of the 54 would be in the library only. *Changed December 30, 2026:* the library's Personnel vetting, Ethics, Permits and Inspections domains are written, so it has 25, and 50 are left to add. *Changed January 1, 2027:* Volunteer programs joined the list, so 55 to add in all, with 21 at priority 3. Later that day, Risk and insurance joined at priority 2, and Recreation programs moved up to 2. That makes 56 to add: 11 at priority 1, 25 at priority 2 and 20 at priority 3. *Changed January 2, 2027:* Human rights commissions joined at priority 3, so 57 to add, with 21 at priority 3.
 
 ## How to read it
 
@@ -42,7 +42,7 @@ All 21 are in the library. "Module" says where the app stands.
 | Adjudication | Appeals | All | Appeals |
 | | Court case management | State, local | Court Case Management |
 | Public services | Contact center | All | Contact Center |
-| | Benefit claims (to become Public Benefits) | All | Programs and Services, to be replaced |
+| | Public benefits | All | Programs and Services, to be replaced |
 | | Public records requests | All | None yet |
 | | Civil rights complaints and compliance | Federal, state | None yet |
 
@@ -61,6 +61,7 @@ The biggest gap. Neither project covers how government licenses, permits, inspec
 | Inspections and compliance enforcement | Inspectors check a regulated site, cite violations, follow the corrections and set penalties | All | Core's compliance requirements. Operational Excellence has inspections, but of the agency's own work, with no regulated party, violation or penalty. | Both | 1 |
 | Rulemaking and public comment | An agency proposes a rule, takes comments, answers them and publishes the final rule | Federal, state | Core's legal authorities and amendments | Both | 2 |
 | Consumer complaints and protection | The public complains about a business; the agency mediates, refers or investigates | All | Civil rights has a similar shape | Both | 2 |
+| Human rights commissions | People complain that an employer, a landlord or a business discriminated; the commission mediates, investigates, holds a hearing and shares cases with the EEOC and HUD | State, local | Civil rights and EEO have a similar shape | Undecided | 3 |
 | Planning and zoning | Zoning changes, variances and land use cases go through staff review and a public hearing | Local | Nothing | Both | 2 |
 | Environmental and historic review | An agency studies a project's effects before approving it, with public input | Federal, state | Nothing | Both | 3 |
 
@@ -126,8 +127,8 @@ Most of these give an existing module a domain, so the app side has a head start
 | Domain | What it covers | Level | Starts from | Home | Priority |
 | --- | --- | --- | --- | --- | --- |
 | Emergency management and continuity | Plans, exercises, activations, resource requests, after action reviews and continuity of operations | All | Operational Excellence, and Core's after action reports | Both | 1 |
-| Disaster assistance and recovery | Damage assessment, aid to people and governments, and repayment of costs | All | Would draw on Benefit claims and Grants | Both | 2 |
-| Victim services and compensation | Crime victims' rights, notices, services and claims for losses | State, local | Would draw on Benefit claims | Both | 2 |
+| Disaster assistance and recovery | Damage assessment, aid to people and governments, and repayment of costs | All | Would draw on Public benefits and Grants | Both | 2 |
+| Victim services and compensation | Crime victims' rights, notices, services and claims for losses | State, local | Would draw on Public benefits | Both | 2 |
 | Facility security and visitors | Badges, visitors, guard posts and security incidents | All | Personnel Security's access credentials | Both | 3 |
 | Community supervision | Probation and parole: conditions, check-ins, violations and discharge | State, local | Nothing | Library | 3 |
 
@@ -138,7 +139,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Service coordination | A person is assessed, gets a service plan, is referred to providers and is followed up | State, local | Programs and Services' participation tables | Both | 2 |
 | Adult protective services | Reports of abuse or neglect of older or vulnerable adults, investigation and protective services | State, local | Investigations has a similar shape | Both | 2 |
 | Employment services and vocational rehabilitation | Job seekers get an assessment, an employment plan, training and placement | State, local | Learning, in part | Both | 2 |
-| Housing and homelessness services | Outreach, waiting lists, placements, inspections and stays | State, local | Benefit claims covers the eligibility decision | Both | 3 |
+| Housing and homelessness services | Outreach, waiting lists, placements, inspections and stays | State, local | Public benefits covers the eligibility decision | Both | 3 |
 | Child welfare | Reports, investigations, family plans, foster care and adoption | State, local | Nothing | Library | 3 |
 | Public health investigations | Disease reports, contact tracing and outbreaks | State, local, federal | Nothing | Library | 3 |
 
@@ -168,7 +169,7 @@ These came up in the outside lists, but they fit inside a domain or a shared fea
 | --- | --- |
 | Civil service exams and eligible lists | Hiring, as its state and local variation |
 | Onboarding; workforce planning | Hiring; Positions, with skills in the Workforce foundation. The [workforce planning design](proposals/workforce-planning.md) is approved. |
-| Unemployment insurance, food assistance, Medicaid eligibility, veterans' benefits, student aid | Benefit claims, as variations |
+| Unemployment insurance, food assistance, Medicaid eligibility, veterans' benefits, student aid | Public benefits, as variations |
 | Administrative hearings, such as license or tax appeals | Appeals |
 | Claims against the government | Legal matters, which already has a [claim and a settlement](proposals/correspondence-and-legal-matters.md#legal-matters) |
 | Bid protests; vendor performance and closeout | Acquisition; Contract administration |
@@ -213,7 +214,7 @@ Checked December 29, 2026 against the tables in all 24 domain modules, plus Core
 | --- | --- | --- |
 | **Strong:** most of the main records have a table | **6:** Investigations, Appeals, Court case management, EEO complaints, Misconduct, Contract administration | **9:** Agency property; Boards, commissions and public meetings; Personnel vetting; Benefits enrollment; Time and attendance; Travel and expenses; System authorization; IT services; Projects and portfolios |
 | **Partial:** some do | **7:** Positions, Hiring, Personnel, Learning, Budget, Acquisition, Audits | **9:** Executive correspondence and tasking, Emergency management, Internal controls, Service coordination, Facilities maintenance, Fleet, Capital projects, Criminal case processing, Recreation programs |
-| **Thin:** a table or two to start from | **5:** Contact center, Benefit claims, Civil rights, Retirement, Separations | **15:** Professional and business licensing, Inspections, Ethics, Rulemaking, Policy and directives, Strategic planning, Privacy, Grants received, Interagency agreements, Real property, Employment services, Community service requests, Facility security, Jury management, Court financials |
+| **Thin:** a table or two to start from | **5:** Contact center, Public benefits, Civil rights, Retirement, Separations | **15:** Professional and business licensing, Inspections, Ethics, Rulemaking, Policy and directives, Strategic planning, Privacy, Grants received, Interagency agreements, Real property, Employment services, Community service requests, Facility security, Jury management, Court financials |
 | **None** | **3:** Performance, Public records, Grants | **21:** the rest, including Permits and plan review, Legal matters, and Labor relations and grievances |
 
 **Of the 11 priority 1 domains,** three are strong (Agency property, Boards and Personnel vetting), two are partial (Executive correspondence and Emergency management), three are thin (Licensing, Inspections and Ethics) and three have nothing (Permits, Legal matters and Labor relations).

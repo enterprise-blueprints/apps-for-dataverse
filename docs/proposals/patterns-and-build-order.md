@@ -152,7 +152,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | Phase | Where | What |
 | --- | --- | --- |
 | 1 | Library | Match the 29 published domains to the [column review](column-review.md), and settle the open items |
-| 2 | Library | Write the 28 designed domains, test them, and update their app columns. The 20 sketched domains wait. |
+| 2 | Library | Write the 28 designed domains, test them, and update their app columns. The other 21 wait. |
 | 3 | Apps | Build Fees and Debts and Public Records (step 2) all the way through |
 | 4 | Apps | Structure: tables, columns, forms, views, numbers, names, ownership and basic roles, from Core up |
 | 5 | Apps | Functionality: flows, server rules, deadlines and detailed access |
