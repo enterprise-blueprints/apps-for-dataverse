@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- The EEO module, on the Workforce foundation. With Misconduct, it replaces Dispute Resolution. It requires Core 1.5.0.2 and the Workforce foundation 1.0.0.0.
+- The EEO module, on the Workforce foundation. With Misconduct, it replaces Dispute Resolution. It requires Core 1.5.0.6 and the Workforce foundation 1.0.0.5.
 - Tables: Request For Resolution, EEO Complaint, EEO Claim, Proposed Dismissal, ADR Session, EEO Settlement, EEO Investigation, EEO Sworn Statement, Final Agency Decision, EEO Relief, EEO Appeal, with forms and views.
 - Choices: EEO Applicable Rules, EEO Requester Relationship, EEO Basis, EEO Other Process, EEO Request Outcome, EEO Complaint Status, EEO End Reason, EEO Challenged Action, EEO Claim Source, EEO Claim Disposition, EEO Dismissal Ground, EEO Dismissal Decision, EEO Liability Finding, EEO ADR Method, EEO ADR Outcome, EEO Investigation Type, EEO Investigation Status, EEO Witness Role, EEO Decision Type, EEO Relief Type, EEO Appeal Forum, EEO Appeal Outcome.
 - Lookups: EEO Complaint on Core's Document and Conflict Declaration, and EEO Relief on the Workforce foundation's Personnel Action.
@@ -12,7 +12,7 @@
 - Sample data: Dispute Resolution's six age, disability, religion, pregnancy, race and sex discrimination disputes, re-created as requests and complaints. The age case runs from a request to a retroactive promotion. A seventh request follows the revised rule.
 - The EEO app.
 - Security roles: EEO - Specialist, EEO - Investigator, EEO - Decision Writer, EEO - Director.
-- EEO's records work with the Records Management Shared feature. It requires Records Management 1.0.0.2, so install that first.
+- EEO's records work with the Records Management Shared feature. It requires Records Management 1.0.0.3, so install that first.
 - Lookups: EEO Complaint and Request For Resolution on Records Management's Retention Record and Records Search.
 - A Records tab on the EEO Complaint and Request For Resolution forms, with each one's retention records and records searches.
 - Flows, saved off: EEO - Start a Closed Complaint's Retention and EEO - Start a Closed Request's Retention. A complaint and a request follow different schedule items.
