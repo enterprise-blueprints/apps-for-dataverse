@@ -10,13 +10,13 @@
     <layoutxml>
       <grid name="appbase_eeorequests" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="appbase_eeorequest" id="appbase_eeorequestid">
-          <cell name="appbase_name" width="220" />
-          <cell name="appbase_requesterperson" width="180" />
-          <cell name="appbase_requestnumber" width="130" />
-          <cell name="appbase_receiveddate" width="110" />
-          <cell name="appbase_resolutionduedate" width="110" />
-          <cell name="appbase_requestoutcome" width="130" />
-          <cell name="appbase_organizationunit" width="180" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_shorttitle" width="300" />
+          <cell name="appbase_requesterperson" width="160" />
+          <cell name="appbase_receiveddate" width="160" />
+          <cell name="appbase_resolutionduedate" width="160" />
+          <cell name="appbase_requestoutcome" width="160" />
+          <cell name="appbase_organizationunit" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -30,8 +30,8 @@
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_shorttitle" />
           <attribute name="appbase_requesterperson" />
-          <attribute name="appbase_requestnumber" />
           <attribute name="appbase_receiveddate" />
           <attribute name="appbase_resolutionduedate" />
           <attribute name="appbase_requestoutcome" />

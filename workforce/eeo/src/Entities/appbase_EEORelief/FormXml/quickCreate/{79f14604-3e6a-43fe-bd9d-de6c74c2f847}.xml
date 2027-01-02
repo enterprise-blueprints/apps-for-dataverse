@@ -20,19 +20,19 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{047B488E-31B3-471D-9B75-8281F2392FC8}" locklevel="0" colspan="1" rowspan="1">
-                        <labels>
-                          <label description="Name" languagecode="1033" />
-                        </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
                       <cell id="{A9ABB449-36A6-48E1-97F9-6A89D5DF27E7}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Relief Type" languagecode="1033" />
                         </labels>
                         <control id="appbase_relieftype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="appbase_relieftype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{F91487E1-C923-4F56-956F-BBA049DEB1CF}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
                       </cell>
                     </row>
                     <row>

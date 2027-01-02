@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_eeoclaims" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_eeoclaim" id="appbase_eeoclaimid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_challengedaction" width="160" />
+          <cell name="appbase_claimdisposition" width="160" />
+          <cell name="appbase_liabilityfinding" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_eeoclaim">
           <attribute name="appbase_eeoclaimid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_challengedaction" />
+          <attribute name="appbase_claimdisposition" />
+          <attribute name="appbase_liabilityfinding" />
         </entity>
       </fetch>
     </fetchxml>

@@ -24,7 +24,7 @@
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
-                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="false" />
+                        <control id="appbase_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="appbase_name" disabled="true" />
                       </cell>
                       <cell id="{EF9B0160-60F2-433C-8CD5-71BECE73731D}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
@@ -97,6 +97,19 @@
                         <control id="appbase_proofdocument" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="appbase_proofdocument" disabled="false" />
                       </cell>
                       <cell id="{C01E158B-745E-41F9-B1DB-90D01E5D96B5}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{EF1525BB-C0ED-465B-A4FA-178B3BEEC4E3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="appbase_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="appbase_description" disabled="false" />
+                      </cell>
+                      <cell id="{2B5ED2D5-7561-48FF-B919-33C88F9C299F}">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>

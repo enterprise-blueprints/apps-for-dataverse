@@ -121,6 +121,7 @@
       <field displayname="Owning User" name="owninguser" type="entityreference" lookupType="systemuser" />
       <field displayname="Representative Person" name="appbase_representativeperson" type="entityreference" lookupType="contact" customfield="true" />
       <field displayname="Request For Resolution" name="appbase_requestforresolution" type="entityreference" lookupType="appbase_eeorequest" customfield="true" />
+      <field displayname="Short Title" name="appbase_shorttitle" type="string" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
     </fields>
@@ -205,6 +206,7 @@
       <field displayname="Completed Date" name="appbase_completeddate" type="datetime" customfield="true" />
       <field displayname="Created By" name="createdby" type="entityreference" lookupType="systemuser" />
       <field displayname="Created On" name="createdon" type="datetime" />
+      <field displayname="Description" name="appbase_description" type="string" customfield="true" />
       <field displayname="Due Date" name="appbase_duedate" type="datetime" customfield="true" />
       <field displayname="EEO Complaint" name="appbase_eeocomplaint" type="entityreference" lookupType="appbase_eeocomplaint" customfield="true" />
       <field displayname="EEO Relief" name="appbase_eeoreliefid" type="guid" primaryKey="true" />
@@ -257,6 +259,7 @@
       <field displayname="Resolution Due Date" name="appbase_resolutionduedate" type="datetime" customfield="true" />
       <field displayname="Resolution Summary" name="appbase_resolutionsummary" type="string" customfield="true" />
       <field displayname="Rights Sent Date" name="appbase_rightssentdate" type="datetime" customfield="true" />
+      <field displayname="Short Title" name="appbase_shorttitle" type="string" customfield="true" />
       <field displayname="Status" name="statecode" type="state" />
       <field displayname="Status Reason" name="statuscode" type="status" />
       <field displayname="Timely" name="appbase_timely" type="optionsetvalue" customfield="true" />

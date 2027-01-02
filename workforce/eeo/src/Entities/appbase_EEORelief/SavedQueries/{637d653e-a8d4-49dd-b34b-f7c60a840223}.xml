@@ -10,12 +10,13 @@
     <layoutxml>
       <grid name="resultset" jump="appbase_name" select="1" icon="1" preview="1">
         <row name="result" id="appbase_eeoreliefid">
-          <cell name="appbase_name" width="220" />
-          <cell name="appbase_relieftype" width="130" />
-          <cell name="appbase_responsibleperson" width="180" />
-          <cell name="appbase_duedate" width="110" />
-          <cell name="appbase_completeddate" width="110" />
-          <cell name="appbase_eeocomplaint" width="180" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_description" width="300" />
+          <cell name="appbase_relieftype" width="160" />
+          <cell name="appbase_responsibleperson" width="160" />
+          <cell name="appbase_duedate" width="160" />
+          <cell name="appbase_completeddate" width="160" />
+          <cell name="appbase_eeocomplaint" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -29,6 +30,7 @@
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_description" />
           <attribute name="appbase_relieftype" />
           <attribute name="appbase_responsibleperson" />
           <attribute name="appbase_duedate" />

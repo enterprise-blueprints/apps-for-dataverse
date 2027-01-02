@@ -10,8 +10,10 @@
     <layoutxml>
       <grid name="appbase_eeocomplaints" jump="appbase_name" select="1" icon="1" preview="0">
         <row name="appbase_eeocomplaint" id="appbase_eeocomplaintid">
-          <cell name="appbase_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="appbase_name" width="150" />
+          <cell name="appbase_shorttitle" width="160" />
+          <cell name="appbase_complainantperson" width="160" />
+          <cell name="appbase_complaintstatus" width="160" />
         </row>
       </grid>
     </layoutxml>
@@ -21,10 +23,12 @@
         <entity name="appbase_eeocomplaint">
           <attribute name="appbase_eeocomplaintid" />
           <attribute name="appbase_name" />
-          <attribute name="createdon" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="appbase_shorttitle" />
+          <attribute name="appbase_complainantperson" />
+          <attribute name="appbase_complaintstatus" />
         </entity>
       </fetch>
     </fetchxml>

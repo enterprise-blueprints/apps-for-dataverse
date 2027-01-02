@@ -104,15 +104,15 @@ Columns of the matched tables that no library field found. Some are the module's
 
 | Module table | Columns |
 | --- | --- |
-| Request For Resolution | Closed Date, Request Number |
-| EEO Complaint | Complainant Person, Complaint Number |
+| Request For Resolution | Closed Date, Request Number, Short Title |
+| EEO Complaint | Complainant Person, Complaint Number, Short Title |
 | EEO Claim | Description, Finding Rationale, Liability Finding |
 | Proposed Dismissal | Response |
 | EEO Settlement | ADR Session, Document |
 | EEO Investigation | Investigation Cost (Base), Investigation Status, Investigator, Plan Approved By |
 | EEO Sworn Statement | Document |
 | Final Agency Decision | Appeal Due Date, Decision Result, Document, Drafted By, Received Date |
-| EEO Relief | EEO Settlement, Effective Date, Final Agency Decision, Personnel Action Type, Proof Document, Relief Amount (Base) |
+| EEO Relief | Description, EEO Settlement, Effective Date, Final Agency Decision, Personnel Action Type, Proof Document, Relief Amount (Base) |
 | Retention Record (Records Management) | Approved DateTime, Description, Disposed By, Document, Organization Unit, Retention Status, Return Reason, Storage Location, Transfer Reference |
 | Records Search (Records Management) | Organization Unit, Records Found, Records Hold, Records Search Status, Requested By Person, Request For Resolution |
 

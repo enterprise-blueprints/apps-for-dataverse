@@ -53,7 +53,7 @@ The EEO app is shown to people who hold one of these roles. Hold each one with C
 | EEO - Director | Everything across the business unit, including delete, assign and share. |
 
 - **The complaint's access team** gives Read and Append To. Sharing cascades to its claims, proposed dismissals, investigations, sworn statements, decisions, relief and appeals. Someone on the team sees only the kinds of record their role covers.
-- **Requests, ADR sessions and settlements don't come with the team,** so what happens in dispute resolution stays out of the complaint's file. The complaint still shows the name of its request, so don't put anything confidential in a request's name.
+- **Requests, ADR sessions and settlements don't come with the team,** so what happens in dispute resolution stays out of the complaint's file. The complaint still shows the name of its request, which is only the request's number.
 - **An ADR session has no notes column,** on purpose.
 - **Documents and conflict declarations** don't come with the team. Share a document with the people who need it.
 - **Agency representatives and responsible officials** get no role. They see only what they're sent.
@@ -63,6 +63,7 @@ The EEO app is shown to people who hold one of these roles. Hold each one with C
 A lookup shows a record's name even to people who can't open it, so a personnel action that pointed to "Retroactive promotion" told HR staff that the promotion came from an EEO case. The lookups this module adds to shared tables are secured columns, and only people with the **EEO - Case Links** field security profile read or set them.
 
 - **Add everyone who holds an EEO role to the profile,** or a team they're all in. Without it, they can't add a document or conflict declaration to a complaint, and its lists of those look empty.
+- **The profile also covers a complaint's and a request's number.** Dataverse fills it in and nobody can change it, and a rule copies it to the name. Without the profile, people can't start a complaint or a request, or see its number. What the case is about goes in Short Title.
 - **Add the account the flows run as,** unless it's a system administrator. Otherwise the personnel action flow can't see the actions it already requested.
 - **Don't add HR staff** who only process personnel actions.
 - **A retention record's name is still visible** to records officers. The flows name it with the case number, never a person's name.
