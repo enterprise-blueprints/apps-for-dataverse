@@ -6,7 +6,7 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 ## The plan
 
-**Proposed January 2, 2027, and not approved yet.** The library comes first, then the apps in layers.
+**Approved by the maintainer January 2, 2027.** The library comes first, then the apps in layers. The [build order](proposals/patterns-and-build-order.md#the-six-phases) says why, and [the handoff](handoff.md#what-to-do-next) says what to do next.
 
 | Phase | Where | What | Done |
 | --- | --- | --- | --- |

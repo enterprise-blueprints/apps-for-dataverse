@@ -8,7 +8,8 @@ On January 1, 2027, the maintainer asked which general department apps an agency
 
 - **The design is finished,** and the maintainer approved every decision.
 - **Nothing here is built.** Small tests ran on made-up tables in a sandbox.
-- **Building needs the maintainer's go-ahead,** and so do releases and pushing. Another session is building [step 1](handoff.md#when-building-starts) in this same checkout, so look at `git status` before touching a module.
+- **Building waits for the library.** *Changed January 2, 2027:* the [approved plan](handoff.md#what-to-do-next) finishes the library first. These apps then get their structure and their functionality along with the other modules.
+- **Releases and pushing** still need the maintainer's go-ahead.
 
 ## The apps
 
@@ -28,6 +29,8 @@ On January 1, 2027, the maintainer asked which general department apps an agency
 **Two ideas don't get an app.** Staff ideas start as a kind of request in Request Tracker. Volunteer programs is a domain at priority 3, with a [first sketch](proposals/everyday-apps.md#volunteers-and-interns), and nobody has designed it yet.
 
 ## What to build first
+
+This is the order once app work starts again.
 
 1. **Request Tracker's first round.** It's two tables that already exist, it needs nothing from the build order, and nearly any office could try it. Let one office use it before building the second round.
 2. **Partner Relationships' first round.** It needs only Core, and the riskiest part, who can see what, is tested.

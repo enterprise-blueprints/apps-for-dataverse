@@ -145,6 +145,27 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 - **Report to a central body:** a date is enough if nothing comes back. If questions or errors come back, each one is a record with an owner and a due date.
 - **Proposed action:** three areas have one, and the people and the privacy differ. Adverse Action stays in Workforce, Proposed Denial in Personnel Vetting and Enforcement Case in Regulatory. They follow the same steps: the notice, the evidence, the time to answer, and a different person deciding.
 
+## The six phases
+
+**Approved by the maintainer January 2, 2027.** This changes how the steps below get used. The [tracker](../tracker.md) shows how far each phase has got.
+
+| Phase | Where | What |
+| --- | --- | --- |
+| 1 | Library | Match the 29 published domains to the [column review](column-review.md), and settle the open items |
+| 2 | Library | Write the 28 designed domains, test them, and update their app columns. The 20 sketched domains wait. |
+| 3 | Apps | Build Fees and Debts and Public Records (step 2) all the way through |
+| 4 | Apps | Structure: tables, columns, forms, views, numbers, names, ownership and basic roles, from Core up |
+| 5 | Apps | Functionality: flows, server rules, deadlines and detailed access |
+| 6 | Apps | Finish: sample data, screen checks and releases |
+
+**Why the library comes first:** writing and testing its last eight domains changed app columns that were already approved, every time. Changing a page costs much less than changing a built table.
+
+**Why one pair of apps goes ahead:** Public Records and Fees and Debts use most of the shared records. Building them fully shows whether the shared patterns work before everything else gets its tables.
+
+**The 22 steps still give the order inside phases 4 and 5.** A step's list of what it needs first still holds. The library no longer goes domain by domain with the apps, because it's finished before they start.
+
+**Until phase 5,** the access and privacy gaps in the [handoff](../handoff.md#when-building-starts) stay open. Don't release the modules they affect, or put real data in them.
+
 ## A build order
 
 **Four things guided the order:**
@@ -288,6 +309,8 @@ These notes came with each design, from December 29, 2026 to January 1, 2027. Th
 
 ### For each domain, the library goes first
 
+*Changed January 2, 2027:* the library is now [finished first](#the-six-phases), for every domain. What follows is the earlier way, and its steps still apply inside phases 2 and 4.
+
 1. Make the domain's approved changes in the library, and test its model.
 2. Bring the columns to the maintainer for review.
 3. Build the module's round, with its roles and sample data.
@@ -296,6 +319,8 @@ These notes came with each design, from December 29, 2026 to January 1, 2027. Th
 That way each module is built from a page that already says the right thing, and neither project gets far ahead.
 
 ### Releases
+
+*Changed January 2, 2027:* releases come in [phase 6](#the-six-phases), after the flows.
 
 **Step 1 is a good point to release.** Core, Records Management, the Adjudication and Workforce foundations and the modules on them have waited a while. [The handoff](../handoff.md#not-tested-yet) lists the screens nobody has looked at yet, and those come first.
 
@@ -319,6 +344,7 @@ Every decision is approved. New tables, columns and choices still go to the main
 10. **Follow the build order above,** starting with the shared layers and then Public Records. *Approved.*
 11. **Change the library first for each domain,** right before its module is built. *Approved.*
 12. **Build five Core tables one or more steps sooner,** so each one exists when [something first points to it](#core-tables-that-move-up). *Approved.*
+13. **Finish the library first, then build the apps in layers,** in [six phases](#the-six-phases). *Approved January 2, 2027.*
 
 The approval covers the order. Building still waits for the maintainer to say so.
 

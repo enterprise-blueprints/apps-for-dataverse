@@ -81,7 +81,7 @@ def page(rows):
         "[Goal, approach and progress](overview.md) · [Handoff](handoff.md) · [Build order](proposals/patterns-and-build-order.md#a-build-order) · [Full list of domains](domain-list.md)", "",
         "Every domain and app, and how far each one has got. `.scripts/tracker.py` writes this page from [tracker.csv](tracker.csv), so edit that file and run the script.", "",
         "## The plan", "",
-        "**Proposed January 2, 2027, and not approved yet.** The library comes first, then the apps in layers.", "",
+        "**Approved by the maintainer January 2, 2027.** The library comes first, then the apps in layers. The [build order](proposals/patterns-and-build-order.md#the-six-phases) says why, and [the handoff](handoff.md#what-to-do-next) says what to do next.", "",
         table(["Phase", "Where", "What", "Done"], phases), "",
         f"{len(waiting)} more domains are sketched and wait until later.", "",
         "## How to read it", "",

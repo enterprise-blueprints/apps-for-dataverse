@@ -2,14 +2,14 @@
 
 [Tracker](tracker.md) · [Handoff](handoff.md) · [Build order](proposals/patterns-and-build-order.md#a-build-order) · [Full list of domains](domain-list.md) · [Backlog](backlog.md) · [Enterprise Blueprints library](https://enterprise-blueprints.github.io/)
 
-As of January 1, 2027. This page says what the project is for, how we work on it and how far it has got. The [handoff](handoff.md) has the details for whoever picks up the work next.
+As of January 2, 2027. This page says what the project is for, how we work on it and how far it has got. The [handoff](handoff.md) has the details for whoever picks up the work next.
 
 ## In short
 
 - **The goal:** a public reference for how government agencies do their work, and working Dataverse apps to match it.
 - **The approach:** design every area first, share what repeats, check each design against real rules and real requests for software, and only then build.
 - **The progress:** the design is done for every domain we chose to do now. The library describes 29 domains. The apps have a first round built for some of them, and of everything designed since December 29, 2026, only the tables and forms of step 1 are built.
-- **What's next:** building, whenever the maintainer says so, or writing the 28 library domains that are designed but not written.
+- **What's next:** finishing the library, which means cleaning up its 29 domains and writing 28 more. Then the apps get built [in layers](proposals/patterns-and-build-order.md#the-six-phases).
 
 ## The goal
 
@@ -30,7 +30,7 @@ They're for people who buy, design or build software for federal, state and loca
 4. **Use real evidence.** Designs rest on laws, audits and agencies' own manuals. We then compare them with what agencies ask for when they buy software, and fix what's missing.
 5. **Review before building.** The maintainer approves every new table, column and choice.
 6. **Try the risky parts early.** Three tests on made-up tables have settled who can see a record, which rules have to run on the server, and how names get filled in.
-7. **Change the library first,** then build the matching module.
+7. **Finish the library first,** then build the apps in layers: their structure, then what they do. One pair, Public Records with Fees and Debts, gets built completely before the rest.
 
 A few rules hold everywhere. A person is a Contact unless there's a good reason. A record belongs to whoever moves it forward today. A name never gives away something private. The [design conventions](design-conventions.md) have the rest.
 

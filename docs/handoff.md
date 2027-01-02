@@ -2,25 +2,25 @@
 
 [Goal, approach and progress](overview.md) · [Tracker](tracker.md) · [Backlog](backlog.md) · [Building and changing modules](building.md) · [Versions and releases](releasing.md) · [Design conventions](design-conventions.md)
 
-Where the work stands on January 1, 2027, for whoever picks it up next. The [extra apps](handoff-extra-apps.md), such as Request Tracker and workforce planning, have a page of their own. Read the [overview](overview.md) first if the project is new to you. The [backlog](backlog.md) stays the list of open work, so update this page or remove it once it's out of date.
+Where the work stands on January 2, 2027, for whoever picks it up next. The [extra apps](handoff-extra-apps.md), such as Request Tracker and workforce planning, have a page of their own. Read the [overview](overview.md) first if the project is new to you. The [backlog](backlog.md) stays the list of open work, so update this page or remove it once it's out of date.
 
 ## Where things stand
 
 - **The design is done** for every domain chosen for now. The [build order](proposals/patterns-and-build-order.md#a-build-order) lists all 22 steps, with each one's design, columns, tests and library pages.
-- **Of what's been designed since December 29, 2026, only [step 1](#when-building-starts) is built,** without its cloud flows. The maintainer decides when each later step starts.
+- **Of what's been designed since December 29, 2026, only [step 1](#when-building-starts) is built,** without its cloud flows. The rest waits for [the library](#what-to-do-next).
 - **Built earlier:** Core, four shared features, two foundations and 24 domain modules. Seven of those modules were built or rebuilt to match the library: [Investigations](crosswalks/investigations.md), [Appeals](../adjudication/appeals/DESIGN.md), [Court Case Management](../adjudication/court-case-management/DESIGN.md), [Positions](../workforce/positions/DESIGN.md), [Personnel](../workforce/personnel/DESIGN.md), [Misconduct](../workforce/misconduct/DESIGN.md) and [EEO](../workforce/eeo/DESIGN.md).
 - **Checked:** the role checks for Core, Workforce, Misconduct, EEO, Investigations, Appeals, Court Case Management and Records Management all passed in December 2026, and again on January 1, 2027 for the modules whose names changed. So did the flows that start a closed case's retention, in all four connected solutions.
 - **Everything is on `main`** in both projects. No work waits on another branch.
 
 ## What to do next
 
-The maintainer picks. There are three ways to go, and they don't block each other.
+**The maintainer approved a plan in six phases on January 2, 2027.** The library comes first, then the apps in layers. The [tracker](tracker.md) shows the phases and how far each domain and app has got.
 
-1. **Keep building.** Either do [step 1's cloud flows](#when-building-starts), or start step 2. The library is ready for steps 2 to 4, so nothing has to be written there before those steps.
-2. **Write the library's next domain.** 28 are designed and not written. Steps 10 to 22 need all of theirs, and steps 5, 6 and 7 need some. The build order says [which](proposals/patterns-and-build-order.md#pages-for-each-step).
-3. **Match the library to the [review of every column](proposals/column-review.md).** The columns pages and conventions follow its seven decisions. The library's shared records may still use the older names for due dates, decisions and reasons. Nobody has compared them yet.
+**Phase 1 is under way:** match the library's 29 published domains to the [review of every column](proposals/column-review.md), and settle the open items in [its backlog](https://github.com/enterprise-blueprints/enterprise-blueprints.github.io/blob/main/docs/backlog.md).
 
-Each of these needs its own go-ahead: building, publishing library changes, pushing, releasing and running a test in Dataverse.
+**Phase 2 follows:** write the 28 designed domains, test each against real requests for software, and bring what that changes in the apps' columns to the maintainer. Start with the seven that complete areas already begun: Grants Received, Interagency Agreements, Rulemaking, Planning and Zoning, Boards, Time and Attendance, and Travel and Expenses. Property comes next.
+
+**No new app work starts until the library is done,** and that includes [step 1's cloud flows](#when-building-starts). Publishing library changes, pushing, releasing and running a test in Dataverse each still need their own go-ahead.
 
 ## When building starts
 
@@ -31,13 +31,13 @@ Each of these needs its own go-ahead: building, publishing library changes, push
 - **Misconduct:** its discipline uses those tables and Core's Decision Appeal, and its own five tables are gone.
 - **Names:** tables in Core, Records Management, Knowledge Management, the Adjudication foundation, Court Case Management, Appeals, Positions, Investigations, EEO and Misconduct number themselves or take their name from a rule, following the [names page](proposals/name-columns.md). Shift Scheduling's numbers are in its source only, because it isn't installed anywhere, and one of its rules is still to write.
 
-**These flows are left,** and approved. All of them come before any of these modules is released:
+**These flows are left,** and approved. *Changed January 2, 2027:* they wait for the [functionality phase](proposals/patterns-and-build-order.md#the-six-phases). Until they're built, don't release these modules or put real data in them:
 
 - **Stop putting people's names in names.** [Six flows](proposals/name-columns.md) still do: one each in the Workforce foundation, Misconduct, Hiring and the Adjudication foundation, and two in Court Case Management.
 - **Rename a limited case's parties right away.** Today a party keeps the person's name until someone saves one of the party's own columns that the name comes from, such as its role. The [foundation's design](../foundation/adjudication/DESIGN.md) says why.
 - **Add each new owner to the case's team.** Today, someone who's given a case [can't open the records already in it](proposals/access-test.md#a-new-owner-cant-open-whats-already-in-the-case). This affects Investigations, Misconduct, EEO and the Adjudication foundation.
 
-**Then follow the build order.** For each domain, [the library goes first](proposals/patterns-and-build-order.md#for-each-domain-the-library-goes-first). Use the `change-a-module` skill for the steps.
+**When app work starts again,** build Fees and Debts and Public Records all the way through, then follow the build order for the structure of everything else. Use the `change-a-module` skill for the steps.
 
 **Before releasing Personnel Security again,** give it security roles, because it has none.
 
