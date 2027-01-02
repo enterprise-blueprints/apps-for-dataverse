@@ -97,7 +97,7 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 | Rating | HR Application Skill Assessment, HR Evaluation | confirmed | applicationId → HR Application; competency → Competency; score → Score; rater → Assessed By; ratedAt → Assessment Date | declarationId |
 | Interview | HR Interview | confirmed | applicationId → HR Application; scheduledAt → Scheduled Date Time; panel → Interview Panel ~ | questionSet, scores, accommodation |
 | Selection | HR Selection Decision | confirmed | certificateCandidateId → (no column, confirmed); requestId → (no column, confirmed); decidedBy → Hiring Manager; decidedAt → Decision Date | passoverId |
-| Offer | HR Offer | confirmed | applicationId → HR Application; kind → (no column, confirmed); grade → Pay Grade ~; salary → Offered Salary ~; startDate → Actual Start Date; sentAt → Offer Sent Date ~; expiresAt → Offer Expiration Date; acceptedAt → Final Acceptance Date; declineReason → Decline Reason | step, declinedAt, backgroundFormsOpenedAt |
+| Offer | HR Offer | confirmed | applicationId → HR Application; kind → (no column, confirmed); grade → Pay Grade ~; salary → Offered Salary ~; startsAt → Actual Start Date; sentAt → Offer Sent Date ~; expiresAt → Offer Expiration Date; acceptedAt → Final Acceptance Date; declineReason → Decline Reason | step, declinedAt, backgroundFormsOpenedAt |
 | Pre-employment check | HR Pre-Hire Requirement | confirmed | offerId → HR Offer; kind → Requirement Type; status → Completion Status; startedAt → Initiated Date; clearedAt → Completed Date | mayStartAt, workLimits |
 
 ### Shared records
@@ -118,7 +118,7 @@ No table: Conflict declaration (Conflicts of interest); Placement priority (Shar
 
 | Library entity | Fields | Note |
 | --- | --- | --- |
-| Priority claim | applicationId, program, proof, lastGrade, commutingArea, wellQualified, reason, secondReviewer, secondReviewedAt, result, otherPriorityHire, exceptionReason, vacancyCancelled, noticeSentAt, placementId | confirmed |
+| Priority claim | applicationId, program, proof, lastGrade, commutingArea, wellQualified, reason, secondReviewer, secondReviewedAt, result, otherPriorityHire, exceptionReason, vacancyCanceled, noticeSentAt, placementId | confirmed |
 | Certificate | vacancyId, kind, reason, selectionRule, issuedAt, issuedTo, returnedAt, amends, auditResult | confirmed |
 | Certificate candidate | certificateId, applicationId, order, category, score, preference, action, actionReason, actionAt, restoredAt | confirmed |
 | Certificate share | certificateId, direction, office, sharedAt, expiresAt, jobAnalysisChecked, candidatesNotifiedAt, employeesNotifiedAt, selections | confirmed |

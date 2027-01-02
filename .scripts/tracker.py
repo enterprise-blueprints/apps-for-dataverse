@@ -24,6 +24,7 @@ CSV = ROOT / "docs" / "tracker.csv"
 PAGE = ROOT / "docs" / "tracker.md"
 LIBRARY = Path(os.environ.get("BLUEPRINTS_DATA", ROOT.parent / "enterprise-blueprints.github.io" / "data"))
 SHOW = {"yes": "Done", "some": "Started", "old": "Older module", "sketch": "Sketch", "no": "–", "": ""}
+OPEN_ITEMS = "Open items are left."  # phase 1's other half, listed in the library's backlog. Change it when they're settled.
 ALLOWED = {
     "tested": {"yes", "no", ""}, "matched": {"yes", "no", ""}, "design": {"yes", "sketch"},
     "structure": {"yes", "some", "old", "no", ""}, "functionality": {"yes", "some", "no", ""}, "released": {"yes", "some", "no", ""},
@@ -69,7 +70,7 @@ def page(rows):
         return f"{count(apps, column)} of {len(apps)}" + (f", and {started} started" if started else "")
 
     phases = [
-        ["1", "Library", "Match the published domains to the [column review](proposals/column-review.md) and settle open items", f"{count(written, 'matched')} of {len(written)}"],
+        ["1", "Library", "Match the published domains to the [column review](proposals/column-review.md) and settle open items", f"{count(written, 'matched')} of {len(written)} matched. {OPEN_ITEMS}"],
         ["2", "Library", "Write the designed domains, test them, and update their app columns", f"{len(chosen) - len(to_write)} of {len(chosen)} written, {len(to_write)} to go"],
         ["3", "Apps", "Build Fees and Debts and Public Records all the way through, to test the shared patterns", f"{pilot_done} of {len(pilot)}"],
         ["4", "Apps", "Structure: tables, columns, forms, views, numbers, names, ownership and basic roles", progress("structure")],

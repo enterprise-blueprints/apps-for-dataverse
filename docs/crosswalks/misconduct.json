@@ -40,7 +40,11 @@
     "Inquiry": {
       "tables": [
         "appbase_misconductinquiry"
-      ]
+      ],
+      "fields": {
+        "firstDueAt": "appbase_duedate",
+        "dueAt": "appbase_extendedduedate"
+      }
     },
     "Statement": {
       "tables": [

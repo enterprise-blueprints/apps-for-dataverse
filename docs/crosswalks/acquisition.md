@@ -68,7 +68,7 @@ A field is found by a pin in the .json file, by a lookup to the table that match
 | Library entity | Module table | Match | Fields found | Library fields not found |
 | --- | --- | --- | --- | --- |
 | Acquisition | Procurement Package | confirmed | title → Package Title; estimatedValue → Total Estimated Value; status → Stage; solicitationIssuedAt → Solicitation Issue Date; awardedAt → Award Date; contractingOfficerId → Contracting Officer | programId, requestId, productServiceCode, naicsCode, neededBy, leadTimeDays, specialistId |
-| Purchase request | Purchase Request | confirmed | acquisitionId → Related Procurement Package; description → Purpose; estimate → Total Estimated Cost; suggestedSources → Preferred Vendor; neededBy → Delivery Required Date; submittedAt → Request Date | statementOfWork, estimateBasis, fundsFiscalYear, conditionedOnFunds, conditionBasis, completeAt, returnedReason, amendedAt, reviewedAt, supportContractor |
+| Purchase request | Purchase Request | confirmed | acquisitionId → Related Procurement Package; description → Purpose; estimate → Total Estimated Cost; suggestedSources → Preferred Vendor; neededBy → Delivery Required Date; submittedAt → Request Date | statementOfWork, estimateBasis, fundsFiscalYear, conditionedOnFunds, conditionBasis, foundCompleteAt, returnReason, amendedAt, reviewedAt, supportContractor |
 | Purchase request item | Purchase Request Item | confirmed | requestId → Purchase Request; lineNumber → Line Number; description → Description; quantity → Quantity; unit → Unit of Issue ~; unitPrice → Estimated Unit Price ~; total → Estimated Line Total ~ | kind, objectCode, neededBy |
 | Award | Contract | confirmed | acquisitionId → Procurement Package; offerorId → Contractor; contractNumber → Contract Number; value → Total Contract Value; obligated → Total Funded Amount; signedAt → Award Date | conditionedOnFunds, fundsAvailableNoticeAt, fpdsReportedAt, noticePostedAt, notifiedAt, signingAuthorityId |
 | Order | Purchase Order | confirmed | acquisitionId → Procurement Package; contractNumber → Contract; orderNumber → Purchase Order Number; value → Total Order Amount; placedAt → Order Date | procedure, holdersAsked, responseDueAt, exception, justificationPostedAt, basis, fpdsReportedAt, notifiedAt, signingAuthorityId |
@@ -93,9 +93,9 @@ No table: Funding confirmation (Shared record); Review request (Shared record); 
 | Market research report | acquisitionId, sources, smallBusinesses, commercial, vehicles, pastAwards, marketRisks, supplierRisks, conclusion, completedAt, sbRecommendation, sbReviewedAt | confirmed |
 | Acquisition plan | acquisitionId, contractType, vehicle, competition, setAside, awardApproach, evaluationApproach, factors, discussionsPlanned, milestones, risks, approvedBy, approvedAt | confirmed |
 | Solicitation | acquisitionId, number, noticePostedAt, issuedAt, questionsDueAt, closesAt, relativeImportance, minimumQualifications, status | confirmed |
-| Evaluation factor | solicitationId, title, description, parentFactorId, kind, weight, maximumScore, position | confirmed |
+| Evaluation factor | solicitationId, title, description, parentFactorId, kind, weight, maximumScore, sortOrder | confirmed |
 | Amendment | solicitationId, number, changes, issuedAt, newClosingAt | confirmed |
-| Question | solicitationId, offerorId, text, askedAt, answer, answeredAt, amendmentId | confirmed |
+| Question | solicitationId, offerorId, question, askedAt, answer, answeredAt, amendmentId | confirmed |
 | Offeror | name, uei, smallBusiness | confirmed |
 | Proposal | solicitationId, offerorId, receivedAt, late, compliant, amendmentsAcknowledged, inCompetitiveRange, status | confirmed |
 | Proposal price | proposalId, round, amount, receivedAt, probableCost, reasonable, analysis, analyzedBy | confirmed |
@@ -147,9 +147,9 @@ Of the library's 6 relationships between two matched entities, the module has 4 
 
 ### Lifecycles
 
-**Acquisition**: Requested, Planning, Solicited, Evaluating, Awarded, Protested, Handed to administration, Cancelled.
+**Acquisition**: Requested, Planning, Solicited, Evaluating, Awarded, Protested, Handed to administration, Canceled.
 
-- Procurement Package, Stage: has Planning, Awarded; lacks Requested, Solicited, Evaluating, Protested, Handed to administration, Cancelled; adds Solicitation Issued, Responses Due, Under Evaluation, Closed.
+- Procurement Package, Stage: has Planning, Awarded; lacks Requested, Solicited, Evaluating, Protested, Handed to administration, Canceled; adds Solicitation Issued, Responses Due, Under Evaluation, Closed.
 
 **Proposal**: Received, Rejected, Evaluated, Outside the range, Selected, Not selected.
 

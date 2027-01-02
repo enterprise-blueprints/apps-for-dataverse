@@ -103,7 +103,7 @@ No table: Eligibility check (Shared record); Signing authority (Shared record); 
 | Invoice line | invoiceId, contractLineId, description, quantity, unitPrice, amount, approvedAmount, differenceReason | confirmed |
 | Option | contractId, period, price, noticeDueAt, determinationAt, eligibilityCheckId, decision, decidedAt, modificationId | confirmed |
 | Performance evaluation | contractId, kind, periodStart, periodEnd, dueAt, ratings, narrative, draftedBy, signedAt, sentAt, commentsDueAt, contractorComment, reviewedBy, reviewDecision, finalAt | confirmed |
-| Disallowance | contractId, source, auditReport, questionedCosts, discussedAt, noticeAt, responseDueAt, responseAt, decision, decisionAt, disallowedCosts | confirmed |
+| Disallowance | contractId, source, auditReport, questionedCosts, discussedAt, noticeAt, responseDueAt, responseAt, decision, decidedAt, disallowedCosts | confirmed |
 
 ### Module columns with no library field
 

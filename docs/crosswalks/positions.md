@@ -109,7 +109,7 @@ No table: Bargaining unit (Shared record); Funding confirmation (Shared record);
 | Vacancy review | positionId, assignmentId, vacatedAt, decision, requestId, decidedBy, decidedAt, boardDecision, boardReason, boardDecidedAt, exception, opmNotifiedAt | confirmed |
 | Position difference | positionId, field, registerValue, personnelValue, foundAt, resolvedBy, resolvedAt, exceptionReason, exceptionUntil | confirmed |
 | Quarterly report | planId, quarter, hires, forecastHires, fteUsed, fteCeiling, differences, sentAt, earlyCareerHires, sharedCertificateHires, assessedHires | confirmed |
-| Classification action | positionId, kind, requestedBy, receivedAt, completeAt, certifiedAt, decisionAppealId | confirmed |
+| Classification action | positionId, kind, requestedBy, receivedAt, foundCompleteAt, certifiedAt, decisionAppealId | confirmed |
 | Duty statement | series, text, factorLevels, approvedBy | confirmed |
 | Classification evaluation | descriptionId, paySystem, standard, series, jobClass, title, grade, factors, points, controllingDuties, flsaStatus, classifiedBy, classifiedAt, reviewedBy, reviewedAt, reviewResult | confirmed |
 | Risk designation | positionId, riskLevel, sensitivity, basis, designatedBy, designatedAt, drugTesting | confirmed |

@@ -51,8 +51,8 @@
       "fields": {
         "complaintId": null,
         "decidedAt": "appbase_decisiondate",
-        "dueAt": "appbase_findingsduedate",
-        "extendedTo": "appbase_extendedduedate",
+        "firstDueAt": "appbase_findingsduedate",
+        "dueAt": "appbase_extendedduedate",
         "courtOpenFrom": "appbase_courtaccessdate",
         "suitDeadline": "appbase_lastcourtfilingdate",
         "relief": "appbase_reliefordered"

@@ -48,7 +48,8 @@
       ],
       "fields": {
         "seats": "appbase_maximumenrollment",
-        "cancelledAt": "appbase_cancellationdate"
+        "canceledAt": "appbase_cancellationdate",
+        "endsAt": "appbase_enddate"
       }
     },
     "Training request": {
@@ -126,7 +127,10 @@
     "Learning path item": {
       "tables": [
         "appbase_learningpathcourse"
-      ]
+      ],
+      "fields": {
+        "sortOrder": "appbase_sequenceorder"
+      }
     },
     "Skill gap": {
       "tables": []

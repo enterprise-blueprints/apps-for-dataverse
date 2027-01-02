@@ -242,5 +242,5 @@ The columns pages and the conventions changed together on January 1, 2027. No st
 - **Two solutions with the same choice name.** I didn't try installing both. The fix costs nothing, so I'd make it without a test.
 - **Each column's purpose.** A script found the matches by name, type and values, and I read the ones it found. Two columns that mean the same thing under unrelated names could still be there.
 - **The built modules against each other.** I compared the designs with them, but didn't look for repeats among the built ones, since most are being reworked.
-- **The library.** Some of these records are shared there under today's column names, so decisions 2 and 7 may need matching changes.
+- ~~**The library.**~~ *Done January 2, 2027:* its records follow decisions 2, 5 and 7, and its build refuses the older names.
 - **Core's list of states.** I didn't check whether it covers provinces in other countries, which decision 7 needs for a typed address.

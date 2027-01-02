@@ -10,7 +10,7 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Phase | Where | What | Done |
 | --- | --- | --- | --- |
-| 1 | Library | Match the published domains to the [column review](proposals/column-review.md) and settle open items | 0 of 29 |
+| 1 | Library | Match the published domains to the [column review](proposals/column-review.md) and settle open items | 29 of 29 matched. Open items are left. |
 | 2 | Library | Write the designed domains, test them, and update their app columns | 29 of 57 written, 28 to go |
 | 3 | Apps | Build Fees and Debts and Public Records all the way through, to test the shared patterns | 0 of 2 |
 | 4 | Apps | Structure: tables, columns, forms, views, numbers, names, ownership and basic roles | 0 of 76, and 14 started |
@@ -33,17 +33,17 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Domain | Written | Tested | Matched | App | Design | Structure | Function | Released | Step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Position management and classification | Done | Done | – | Positions | Done | Started | – | – | 3 |
-| Hiring | Done | Done | – | Hiring | Done | Older module | Started | – | 3 |
-| Personnel vetting | Done | Done | – | Personnel Vetting (from Personnel Security) | Done | Older module | – | – | 3 |
-| Personnel administration | Done | Done | – | Personnel | Done | Started | – | – | 7 |
-| Learning and development | Done | Done | – | Learning | Done | Older module | – | – | 7 |
-| Performance management | Done | Done | – | Performance | Done | – | – | – | 7 |
-| Separations and reductions in force | Done | Done | – | Separations | Done | – | – | – | 7 |
-| Retirement | Done | Done | – | Retirement | Done | – | – | – | 7 |
-| Labor relations and grievances | Done | – | – | Labor Relations | Done | – | – | – | 7 |
-| EEO complaints | Done | Done | – | EEO | Done | Started | Started | – | 1 |
-| Workplace misconduct and discipline | Done | Done | – | Misconduct | Done | Started | Started | – | 1 |
+| Position management and classification | Done | Done | Done | Positions | Done | Started | – | – | 3 |
+| Hiring | Done | Done | Done | Hiring | Done | Older module | Started | – | 3 |
+| Personnel vetting | Done | Done | Done | Personnel Vetting (from Personnel Security) | Done | Older module | – | – | 3 |
+| Personnel administration | Done | Done | Done | Personnel | Done | Started | – | – | 7 |
+| Learning and development | Done | Done | Done | Learning | Done | Older module | – | – | 7 |
+| Performance management | Done | Done | Done | Performance | Done | – | – | – | 7 |
+| Separations and reductions in force | Done | Done | Done | Separations | Done | – | – | – | 7 |
+| Retirement | Done | Done | Done | Retirement | Done | – | – | – | 7 |
+| Labor relations and grievances | Done | – | Done | Labor Relations | Done | – | – | – | 7 |
+| EEO complaints | Done | Done | Done | EEO | Done | Started | Started | – | 1 |
+| Workplace misconduct and discipline | Done | Done | Done | Misconduct | Done | Started | Started | – | 1 |
 | Time and attendance | – |  |  | Time and Attendance (from Time, Travel & Expenses) | Done | Older module | – | – | 7 |
 | Workplace safety and workers' compensation | – |  |  | Workplace Safety | Done | – | – | – | 16 |
 | Benefits enrollment | – |  |  | Benefits Enrollment (from HR Benefits) | Done | Older module | – | – | 20 |
@@ -52,10 +52,10 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Domain | Written | Tested | Matched | App | Design | Structure | Function | Released | Step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Budget formulation and execution | Done | Done | – | Budget (from Financial Management) | Done | Older module | – | – | 5 |
-| Acquisition | Done | Done | – | Acquisition (from Financial Management) | Done | Older module | – | – | 5 |
-| Contract administration | Done | Done | – | Contract Administration (from Financial Management) | Done | Older module | – | – | 5 |
-| Grants management | Done | Done | – | Grants | Done | – | – | – | 5 |
+| Budget formulation and execution | Done | Done | Done | Budget (from Financial Management) | Done | Older module | – | – | 5 |
+| Acquisition | Done | Done | Done | Acquisition (from Financial Management) | Done | Older module | – | – | 5 |
+| Contract administration | Done | Done | Done | Contract Administration (from Financial Management) | Done | Older module | – | – | 5 |
+| Grants management | Done | Done | Done | Grants | Done | – | – | – | 5 |
 | Grants received | – |  |  | Grants Received | Done | – | – | – | 5 |
 | Interagency agreements | – |  |  | Interagency Agreements | Done | – | – | – | 5 |
 | Travel and expenses | – |  |  | Travel and Expenses (from Time, Travel & Expenses) | Done | Older module | – | – | 7 |
@@ -66,9 +66,9 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Domain | Written | Tested | Matched | App | Design | Structure | Function | Released | Step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Inspector General investigations | Done | Done | – | Investigations | Done | Started | Started | Started | 4 |
-| Audits, inspections and evaluations | Done | Done | – | Audits | Done | – | – | – | 4 |
-| Ethics and financial disclosure | Done | Done | – | Ethics | Done | – | – | – | 4 |
+| Inspector General investigations | Done | Done | Done | Investigations | Done | Started | Started | Started | 4 |
+| Audits, inspections and evaluations | Done | Done | Done | Audits | Done | – | – | – | 4 |
+| Ethics and financial disclosure | Done | Done | Done | Ethics | Done | – | – | – | 4 |
 | Internal controls, risk and audit response | – |  |  | Internal Controls | Done | – | – | – | 12 |
 | Privacy program | – |  |  | Planned | Sketch | – | – | – |  |
 | Campaign finance and lobbying disclosure | – |  |  | Planned | Sketch | – | – | – |  |
@@ -77,8 +77,8 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Domain | Written | Tested | Matched | App | Design | Structure | Function | Released | Step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Appeals | Done | Done | – | Appeals | Done | Started | Started | – | 1 |
-| Court case management | Done | Done | – | Court Case Management | Done | Started | Started | – | 1 |
+| Appeals | Done | Done | Done | Appeals | Done | Started | Started | – | 1 |
+| Court case management | Done | Done | Done | Court Case Management | Done | Started | Started | – | 1 |
 | Criminal case processing | – |  |  | Planned | Sketch | – | – | – |  |
 | Jury management | – |  |  | Planned | Sketch | – | – | – |  |
 | Court financials | – |  |  | Planned | Sketch | – | – | – |  |
@@ -88,10 +88,10 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Domain | Written | Tested | Matched | App | Design | Structure | Function | Released | Step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Contact center | Done | Done | – | Contact Center | Done | Older module | – | – | 8 |
-| Benefit claims | Done | Done | – | Public Benefits (replaces Programs and Services) | Done | – | – | – | 8 |
-| Public records requests | Done | Done | – | Public Records | Done | – | – | – | 2 |
-| Civil rights complaints and compliance | Done | Done | – | Civil Rights | Done | – | – | – | 8 |
+| Contact center | Done | Done | Done | Contact Center | Done | Older module | – | – | 8 |
+| Benefit claims | Done | Done | Done | Public Benefits (replaces Programs and Services) | Done | – | – | – | 8 |
+| Public records requests | Done | Done | Done | Public Records | Done | – | – | – | 2 |
+| Civil rights complaints and compliance | Done | Done | Done | Civil Rights | Done | – | – | – | 8 |
 | Recreation programs and reservations | – |  |  | Recreation | Done | – | – | – | 22 |
 | Community service requests (311) | – |  |  | Planned | Sketch | – | – | – |  |
 | Volunteer programs | – |  |  | Planned | Sketch | – | – | – |  |
@@ -101,9 +101,9 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Domain | Written | Tested | Matched | App | Design | Structure | Function | Released | Step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Professional and business licensing | Done | Done | – | Licensing | Done | – | – | – | 6 |
-| Permits and plan review | Done | Done | – | Permits | Done | – | – | – | 6 |
-| Inspections and enforcement | Done | Done | – | Inspections | Done | – | – | – | 6 |
+| Professional and business licensing | Done | Done | Done | Licensing | Done | – | – | – | 6 |
+| Permits and plan review | Done | Done | Done | Permits | Done | – | – | – | 6 |
+| Inspections and enforcement | Done | Done | Done | Inspections | Done | – | – | – | 6 |
 | Rulemaking and public comment | – |  |  | Rulemaking | Done | – | – | – | 6 |
 | Planning and zoning | – |  |  | Planning and Zoning | Done | – | – | – | 6 |
 | Consumer complaints and protection | – |  |  | Planned | Sketch | – | – | – |  |
@@ -113,8 +113,8 @@ Every domain and app, and how far each one has got. `.scripts/tracker.py` writes
 
 | Domain | Written | Tested | Matched | App | Design | Structure | Function | Released | Step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Executive correspondence and tasking | Done | – | – | Correspondence and Tasking (from Executive Coordination) | Done | Older module | – | – | 9 |
-| Legal matters | Done | Done | – | Legal Matters | Done | – | – | – | 9 |
+| Executive correspondence and tasking | Done | – | Done | Correspondence and Tasking (from Executive Coordination) | Done | Older module | – | – | 9 |
+| Legal matters | Done | Done | Done | Legal Matters | Done | – | – | – | 9 |
 | Boards, commissions and public meetings | – |  |  | Boards and Commissions (from Member Organizations) | Done | Older module | – | – | 6 |
 | Policy and directives | – |  |  | Policy and Directives | Done | – | – | – | 15 |
 | Strategic planning and performance reporting | – |  |  | Strategic Planning | Done | – | – | – | 14 |

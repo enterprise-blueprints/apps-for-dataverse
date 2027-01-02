@@ -82,7 +82,7 @@ No table: Public release (Public release); Position (Shared record); Suggestion 
 
 | Library entity | Fields | Note |
 | --- | --- | --- |
-| Budget call | fiscalYear, dueDate, payRaise, benefitRate, inflation, ombTarget | confirmed |
+| Budget call | fiscalYear, dueAt, payRaise, benefitRate, inflation, ombTarget | confirmed |
 | Revenue estimate | fund, source, fiscalYear, kind, amount, lastYearActual, basis, estimatedBy, estimatedAt, callId | confirmed |
 | Version | requestId, revision, submittedAt | confirmed |
 | Budget decision | requestId, body, amount, conditions, authority, decidedAt, receivedAt, final, appealDueAt, appealSentAt, appealAmount, appealReason, appealResult, finalAmount, finalVersionId | confirmed |
@@ -92,7 +92,7 @@ No table: Public release (Public release); Position (Shared record); Suggestion 
 | Spending plan line | programId, allotmentId, fiscalYear, period, fund, objectCode, amount, firstAmount, changeReason | confirmed |
 | Funding violation | allotmentId, limit, amountOver, occurredAt, foundAt, foundBy, cause, responsible, discipline, correction, willful, clearedAt, reportedAt | confirmed |
 | Requested change | requestId, title, priority, amount, positions, justification, rank, overTarget, targetReason | confirmed |
-| Review question | versionId, lineId, changeId, text, askedBy, askedAt, dueAt, answer, answeredBy, answeredAt | confirmed |
+| Review question | versionId, lineId, changeId, question, askedBy, askedAt, dueAt, answer, answeredBy, answeredAt | confirmed |
 | Spending review | programId, period, planned, actual, difference, reason, action, reviewedBy, reviewedAt | confirmed |
 
 ### Module columns with no library field
