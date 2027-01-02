@@ -62,6 +62,8 @@ Request Tracker has two tables. Request has 57 columns of its own, and Request T
 
 ### The tables
 
+*Added January 1, 2027:* the [columns](request-tracker-columns.md) are written and waiting for decisions.
+
 | Round | Table | What it holds | Where it comes from |
 | --- | --- | --- | --- |
 | 1 | Request Type | One thing an office does for others: who handles it, who approves it, how many days it should take | Kept, with fewer columns |

@@ -6,7 +6,7 @@ Where the work stands on January 1, 2027, for whoever picks it up next. Read the
 
 ## Where things stand
 
-- **The design is done** for every domain chosen for now. The [build order](proposals/patterns-and-build-order.md#a-build-order) lists all 20 steps, with each one's design, columns, tests and library pages.
+- **The design is done** for every domain chosen for now. The [build order](proposals/patterns-and-build-order.md#a-build-order) lists all 21 steps, with each one's design, columns, tests and library pages.
 - **Nothing designed since December 29, 2026 is built.** Since then the work has been analysis and design only, and the maintainer decides when building starts again.
 - **Built earlier:** Core, four shared features, two foundations and 24 domain modules. Seven of those modules were built or rebuilt to match the library: [Investigations](crosswalks/investigations.md), [Appeals](../adjudication/appeals/DESIGN.md), [Court Case Management](../adjudication/court-case-management/DESIGN.md), [Positions](../workforce/positions/DESIGN.md), [Personnel](../workforce/personnel/DESIGN.md), [Misconduct](../workforce/misconduct/DESIGN.md) and [EEO](../workforce/eeo/DESIGN.md).
 - **Checked:** the role checks for Core, Workforce, Misconduct, EEO, Investigations, Appeals, Court Case Management and Records Management all passed in December 2026. So did the flows that start a closed case's retention, in all four connected solutions.

@@ -106,7 +106,7 @@ So the feature needs three things: who a debt is owed to, one payment that cover
 
 - **An outside party's commitment** is a condition on a permit, a grant, a sentence or a loan. It's the most common shape here, with 13 domains. An [earlier decision](../patterns.md#candidate-patterns) was not to share it, and nothing here changes that. I'd write the shape into the design conventions: what's promised, by when, the proof, who checked it, and what happened if it wasn't kept.
 - **A household** means different things. A housing voucher list records how many bedrooms a family qualifies for. Food assistance has its own rule for who counts. Sharing one would also show one program what another knows.
-- **A reservation** has only three domains. A vehicle, a picnic shelter and a meeting room don't compete with each other.
+- **A reservation** has only three domains. A vehicle, a picnic shelter and a meeting room don't compete with each other. *Questioned January 1, 2027:* an event permit and a picnic can want the same park, so the [Recreation design](recreation.md#core-one-record-for-who-has-a-place-and-when) proposes sharing one for places. That waits for a decision.
 - **A report the agency owes** needs a due date and an owner, which an Action Item has.
 
 ## The 36 sketches
@@ -200,7 +200,7 @@ So the feature needs three things: who a debt is owed to, one payment that cover
 | Domain | Priority | Main records | A rule that shapes it | Next |
 | --- | --- | --- | --- | --- |
 | Community service requests (311) | 2 | Request, place, job, duplicate, update to the resident | [New York City's requests](https://data.cityofnewyork.us/api/views/erm2-nwe9.json) hold an address, cross streets, a parcel number, map coordinates and a due date | **Check** |
-| Recreation programs and reservations | 3 | Class, booking, enrollment, waiting list, fee | Washington's parks agency [collects fees, issues permits and rents out land](https://app.leg.wa.gov/RCW/default.aspx?cite=79A.05.070) | Wait |
+| Recreation programs and reservations | 3 | Class, booking, enrollment, waiting list, fee | Washington's parks agency [collects fees, issues permits and rents out land](https://app.leg.wa.gov/RCW/default.aspx?cite=79A.05.070) | Wait. *Changed January 1, 2027:* moved to priority 2, and [designed](recreation.md). |
 | Vital records (library only) | 3 | Record, correction, request for a copy | A [certified copy counts as the original, and an informational one doesn't](https://app.leg.wa.gov/RCW/default.aspx?cite=70.58A.530) | Wait |
 
 **Two of these may not be domains of their own.** Legal Matters already has a claim and a settlement, so Claims against the government could fold into it. Consumer complaints could be a module on the Regulatory foundation, which already has a complaint, with the business's answer added.

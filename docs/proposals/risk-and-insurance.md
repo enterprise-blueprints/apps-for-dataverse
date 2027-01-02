@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [What agencies are buying](what-agencies-are-buying.md) · [Workplace safety](workplace-safety.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Facilities maintenance and Fleet](facilities-maintenance-and-fleet.md) · [Build order](patterns-and-build-order.md) · [List of domains](../domain-list.md)
 
-**Written January 1, 2027.** The maintainer approved adding the domain the same day. **The [decisions](#decisions) on this page are waiting.** Nothing here is built, and the columns come later.
+**Written January 1, 2027.** **The maintainer approved the domain and every [decision](#decisions) the same day.** Nothing here is built. The [columns](risk-and-insurance-columns.md) are written and waiting for decisions.
 
 **Risk and insurance** is the work of a small office that buys the agency's insurance, keeps the list of what's insured, tells insurers when something happens, and gets money back. Handling a claim stays where it is: lawsuits and claims in Legal Matters, injuries in Workplace Safety, crashes in Fleet.
 
@@ -196,15 +196,15 @@ The domain is new to the library. People: the risk manager, the claims coordinat
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Put Agency Loss in Core.** I recommend it. The other choice is [a copy in each module](#what-the-other-approach-would-cost).
-2. **Change the five approved designs and Financial Assurance** as [listed above](#what-it-changes-in-approved-designs). I recommend it, before any of them is built.
-3. **Build one module of 10 tables in three rounds,** in `financial/`. I recommend it. An agency with few certificates can stop after the second round.
-4. **Keep the amounts in the hands of whoever handles the claim.** I recommend it. The risk office can't correct them, so it has to ask.
-5. **Type the asset's number instead of linking to the Property foundation.** I recommend it, because a three-person risk office shouldn't have to install 12 tables of asset records. The cost is real: nothing checks the insurance list against the asset list by itself, apart from buildings in Core's Location. North Carolina's 406 buildings show what that can miss.
-6. **Keep payments out.** I recommend it.
-7. **Build Agency Loss in step 9 and the module as step 21.** I recommend it.
+1. **Put Agency Loss in Core.** *Approved.* The other choice is [a copy in each module](#what-the-other-approach-would-cost).
+2. **Change the five approved designs and Financial Assurance** as [listed above](#what-it-changes-in-approved-designs). *Approved,* before any of them is built.
+3. **Build one module of 10 tables in three rounds,** in `financial/`. *Approved.* An agency with few certificates can stop after the second round.
+4. **Keep the amounts in the hands of whoever handles the claim.** *Approved.* The risk office can't correct them, so it has to ask.
+5. **Type the asset's number instead of linking to the Property foundation.** *Approved,* because a three-person risk office shouldn't have to install 12 tables of asset records. The cost is real: nothing checks the insurance list against the asset list by itself, apart from buildings in Core's Location. North Carolina's 406 buildings show what that can miss.
+6. **Keep payments out.** *Approved.*
+7. **Build Agency Loss in step 9 and the module as step 21.** *Approved.*
 
 ## What hasn't been checked
 

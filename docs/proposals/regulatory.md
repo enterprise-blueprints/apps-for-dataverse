@@ -197,7 +197,7 @@ An event permit is an Authorization like any other. What's different is that the
 | Drawing the layout on a map | No, as with [other permits](#what-these-modules-wouldnt-do) |
 | Renting picnic shelters | Recreation programs and reservations |
 
-**One table would close the three gaps.** It's a proposal, as [decision 10](#decisions).
+**One table closes the three gaps.** It's approved, as [decision 10](#decisions). The [Recreation design](recreation.md#core-one-record-for-who-has-a-place-and-when) proposes putting it in Core, under the name Place Booking, so other modules can see the same times. That waits for a decision.
 
 | Round | Record | What it holds |
 | --- | --- | --- |
@@ -205,7 +205,6 @@ An event permit is an Authorization like any other. What's different is that the
 
 - **It warns when two events want the same place at the same time.** A coordinator decides, because some can share.
 - **A button copies last year's application,** with its places, times and conditions. Insurance and approvals have to be new.
-- **Recreation programs will need to hold a place for a time, too.** Look at whether the two share a record when that domain is designed.
 
 ### Inspections: second
 
@@ -264,7 +263,7 @@ An event permit is an Authorization like any other. What's different is that the
 
 ## Decisions
 
-Decisions 1 to 9 are approved, and 9 was settled by the Public services design. Decision 10 is waiting. The columns still go to the maintainer for review before anything is built.
+Every decision is approved, and 9 was settled by the Public services design. The columns still go to the maintainer for review before anything is built.
 
 1. **Build one Regulatory foundation that holds applications, authorizations, inspections and enforcement.** *Approved.* The alternative is a thin foundation with only sites and violations, but then Licensing and Permits would each carry their own copy of the application.
 2. **Use one Authorization record for licenses and permits.** *Approved.* The two stay separate domains and modules.
@@ -275,7 +274,7 @@ Decisions 1 to 9 are approved, and 9 was settled by the Public services design. 
 7. **Reuse Core's Compliance Requirement for the rules inspectors cite.** *Approved.* Check its status column first, since that describes how well the agency itself complies. *Changed December 30, 2026:* the status column [goes](system-authorization.md#core-move-risk-acceptance-there).
 8. **Build Permits, then Inspections, then Licensing.** *Approved.*
 9. **Use one appeal record in Core for every area.** *Approved,* as the [Decision Appeal](public-services.md#decision-appeal). Financial's bid protests [stay apart](financial.md#what-it-does-to-the-patterns).
-10. **Add Permit Event Time to Permits,** in round 2, with four more kinds of reviewer. *Waiting. Added January 1, 2027.* I recommend it. Without it, an event permit has no dates of its own, and nobody can see that two events clash.
+10. **Add Permit Event Time to Permits,** in round 2, with four more kinds of reviewer. *Approved January 1, 2027.* Without it, an event permit has no dates of its own, and nobody can see that two events clash.
 
 ## What hasn't been checked
 

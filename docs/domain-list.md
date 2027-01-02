@@ -106,7 +106,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Grants received | The other side of Grants: finding, applying for, spending and reporting on another government's money | State, local | Financial Management's funding sources | Both | 2 |
 | Travel and expenses | Trip requests, approvals, expense reports and reimbursement | All | Time, Travel & Expenses | Both | 2 |
 | Interagency agreements | One agency does work or buys for another: terms, funding, billing and closeout | All | Core's Agreement | Both | 2 |
-| Risk and insurance | The agency's own insurance: policies, insured property, what each loss cost, telling insurers, getting money back, and checking others' proof of insurance. *Added January 1, 2027,* with a [design](proposals/risk-and-insurance.md) whose decisions are waiting. | All, but written for state and local | Nothing | Both | 2 |
+| Risk and insurance | The agency's own insurance: policies, insured property, what each loss cost, telling insurers, getting money back, and checking others' proof of insurance. *Added January 1, 2027,* with an approved [design](proposals/risk-and-insurance.md). | All, but written for state and local | Nothing | Both | 2 |
 | Loans and business incentives | Applications, underwriting or eligibility, terms, compliance and default, for loans, guarantees and tax incentives | All | Would draw on Grants | Both | 3 |
 
 ### Property and infrastructure (new area)
@@ -156,7 +156,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Domain | What it covers | Level | Starts from | Home | Priority |
 | --- | --- | --- | --- | --- | --- |
 | Community service requests (311) | A resident reports a pothole or missed pickup; a crew fixes it and the resident hears back | Local | Contact Center, for the contact | Both | 2 |
-| Recreation programs and reservations | Classes, camps, facility bookings, fees and waiting lists. *Moved up from priority 3 on January 1, 2027,* after looking at [what agencies are buying](proposals/what-agencies-are-buying.md#booking-places). | Local, state | Event Management | Both | 2 |
+| Recreation programs and reservations | Classes, camps, facility bookings, fees and waiting lists. *Moved up from priority 3 on January 1, 2027,* after looking at [what agencies are buying](proposals/what-agencies-are-buying.md#booking-places). Its [design](proposals/recreation.md) is waiting for decisions. | Local, state | Event Management | Both | 2 |
 | Volunteer programs | Volunteers and unpaid interns apply, are checked, are placed and log hours. *Added January 1, 2027,* with a [first sketch](proposals/everyday-apps.md#volunteers-and-interns). | All | Nothing | Both | 3 |
 | Vital records | Birth, death and marriage records, corrections and certified copies | State, local | Nothing | Library | 3 |
 
