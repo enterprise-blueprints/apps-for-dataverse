@@ -38,7 +38,7 @@ class TestUser:
                             "businessunitid@odata.bind": f"/businessunits({self.root_bu})"}, in_solution=False)
             found = self.admin.get(f"systemusers?$select=systemuserid&$filter=applicationid eq {self.cfg['client_id']}")["value"]
             print("added the test user to", self.url)
-        self.id = found[0]["systemuserid"]
+        self.id = TestUser.last = found[0]["systemuserid"]
 
     def token(self):
         if self._expires < time.time() + 60:

@@ -12,8 +12,8 @@
     python .scripts/dataverse/check_roles.py records          # in DOMAINS, with Records Management's sample data
 
 Each check compares what the test user gets with what the role should give, and the script ends with how many
-passed. Records it creates are named "TEMP role check" and deleted at the end, and at the start of the next
-run if a run stops partway. It leaves the test user with Basic User only. See test_user.py and "Testing roles"
+passed. Records it creates are named "TEMP role check", unless a rule names them, and deleted at the end, and at the
+start of the next run if a run stops partway. It finds them by that name or by the test user, who creates nothing else. It leaves the test user with Basic User only. See test_user.py and "Testing roles"
 in docs/building.md.
 """
 import sys
@@ -32,7 +32,7 @@ def check(label, got, want):
 
 def cleanup(user, sets):
     for entity_set, key in sets:
-        for r in user.admin.get(f"{entity_set}?$select={key}&$filter=startswith({'lastname' if entity_set == 'contacts' else 'appbase_name'},'TEMP')")["value"]:
+        for r in user.admin.get(f"{entity_set}?$select={key}&$filter=startswith({'lastname' if entity_set == 'contacts' else 'appbase_name'},'{TEMP}') or _createdby_value eq {user.id}")["value"]:
             user.admin.delete(f"{entity_set}({r[key]})")
             print(f"  deleted {entity_set}({r[key]})")
 
@@ -146,9 +146,10 @@ def investigations():
             "peer review": "appbase_investigationpeerreviews"}
     temp = [("appbase_investigationfindings", "appbase_investigationfindingid"), ("appbase_evidencecustodyrecords", "appbase_evidencecustodyrecordid"),
             ("appbase_investigationsubpoenas", "appbase_investigationsubpoenaid"), ("appbase_investigationcasereviews", "appbase_investigationcasereviewid"),
-            ("appbase_investigationassignments", "appbase_investigationassignmentid")]
+            ("appbase_investigationassignments", "appbase_investigationassignmentid"),
+            ("appbase_investigations", "appbase_investigationid"), ("appbase_investigationintakes", "appbase_investigationintakeid")]
     template = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'Investigation Case Team'")["value"][0]["teamtemplateid"]
-    case = a.get("appbase_investigations?$select=appbase_investigationid&$filter=appbase_name eq 'Procurement Fraud Investigation - IT Equipment'")["value"][0]["appbase_investigationid"]
+    case = a.get("appbase_investigations?$select=appbase_investigationid&$filter=appbase_casenumber eq 'INV-2026-001'")["value"][0]["appbase_investigationid"]
     try:
         user.record_team("appbase_investigation", case, template, join=False)
     except Exception:
@@ -181,7 +182,7 @@ def investigations():
     for k in ("finding", "evidence", "interview", "subpoena", "case review", "serious problem"):
         check(f"{k}s on the case", eventually(lambda: seen(k), under[k]), under[k])
     check("complainants (their own team)", eventually(lambda: seen("complainant"), 0), 0)
-    check("update the case", user.call("PATCH", f"appbase_investigations({case})", {"appbase_name": "Procurement Fraud Investigation - IT Equipment"})[0], 204)
+    check("update the case", user.call("PATCH", f"appbase_investigations({case})", {"appbase_shorttitle": "Procurement Fraud Investigation - IT Equipment"})[0], 204)
     check("delete the case", user.call("DELETE", f"appbase_investigations({case})")[0], 403)
     s, fid = created(user.call("POST", "appbase_investigationfindings?$select=appbase_investigationfindingid",
                                {"appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})"}, rep),
@@ -208,11 +209,11 @@ def investigations():
         print("  SKIP  the flow is off; pick a connection for Investigations - Dataverse and turn it on")
     else:
         rep_id = {"Prefer": "return=representation"}
+        lead = lambda: a.get(f"appbase_investigations({case})?$select=_appbase_leadagent_value").get("_appbase_leadagent_value")
+        before = lead()  # before the assignment, because the flow can change it within seconds
         assignment = a.post("appbase_investigationassignments?$select=appbase_investigationassignmentid", {
             "appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})",
             "appbase_Agent@odata.bind": f"/systemusers({user.id})", "appbase_assignmentrole": 147130109, "appbase_startdate": time.strftime("%Y-%m-%d")}, rep_id)["appbase_investigationassignmentid"]
-        lead = lambda: a.get(f"appbase_investigations({case})?$select=_appbase_leadagent_value").get("_appbase_leadagent_value")
-        before = lead()
         check("cases once assigned", wait_for(lambda: seen("case"), 1), 1)
         check("the case's lead agent once assigned as lead", wait_for(lead, user.id), user.id)
         a.patch(f"appbase_investigationassignments({assignment})", {"appbase_enddate": time.strftime("%Y-%m-%d")})
@@ -233,6 +234,11 @@ def investigations():
                                          {"appbase_name": TEMP, "appbase_Investigation@odata.bind": f"/appbase_investigations({case})"})[0], 204)
     if fid:
         check("delete the agent's finding", user.call("DELETE", f"appbase_investigationfindings({fid})")[0], 204)
+    for label, entity_set in (("a case", "appbase_investigations"), ("an intake", "appbase_investigationintakes")):
+        locked_number(user, label, entity_set, {"appbase_shorttitle": TEMP}, "Investigations - Case Numbers",
+                      "appbase_casenumber" if label == "a case" else "appbase_intakenumber")
+    user.set_profiles([])
+    cleanup(user, temp)
 
     print("\nHotline Analyst")
     user.set_roles(["Basic User", "Investigations - Hotline Analyst"])
@@ -374,7 +380,7 @@ def courts():
     template = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'Adjudication Case Team'")["value"][0]["teamtemplateid"]
     case = a.get(f"{F}cases?$select={F}caseid&$filter=appbase_casenumber eq 'SC-2026-1547'")["value"][0][f"{F}caseid"]
     judgment = a.get(f"{F}decisions?$select={F}decisionid&$filter=appbase_decisionnumber eq 'SC-2026-1547-J'")["value"][0][f"{F}decisionid"]
-    party = a.get(f"{F}parties?$select={F}partyid&$filter=_appbase_adjudicationcase_value eq {case} and appbase_name eq 'Linda Chen, Defendant'")["value"][0][f"{F}partyid"]
+    party = a.get(f"{F}parties?$select={F}partyid&$filter=_appbase_adjudicationcase_value eq {case} and appbase_Person/fullname eq 'Linda Chen'")["value"][0][f"{F}partyid"]
     try:
         user.record_team(f"{F}case", case, template, join=False)
     except Exception:
@@ -448,8 +454,8 @@ def family():
     custody, estate = case_id("FL-2026-0588"), case_id("PE-2026-0307")
     first = lambda entity_set, key, case, extra="": a.get(f"{entity_set}?$select={key}&$filter=_appbase_adjudicationcase_value eq {case}{extra}")["value"][0][key]
     order = first(f"{F}orders", f"{F}orderid", custody)
-    mark = first(f"{F}parties", f"{F}partyid", custody, " and appbase_name eq 'Mark Varga, Respondent'")
-    grace = first(f"{F}parties", f"{F}partyid", estate, " and appbase_name eq 'Grace Albright, Personal Representative'")
+    mark = first(f"{F}parties", f"{F}partyid", custody, " and appbase_Person/fullname eq 'Mark Varga'")
+    grace = first(f"{F}parties", f"{F}partyid", estate, " and appbase_Person/fullname eq 'Grace Albright'")
     mediation = first("appbase_courtmediations", "appbase_courtmediationid", custody)
     report = first("appbase_courtfiduciaryreports", "appbase_courtfiduciaryreportid", estate, " and appbase_fileddate ne null")
     bond = first("appbase_courtbonds", "appbase_courtbondid", estate)
@@ -548,11 +554,11 @@ def access():
     case_team, readers = template("Adjudication Case Team"), template("Internal Note Readers")
     case_id = lambda number: a.get(f"{F}cases?$select={F}caseid&$filter=appbase_casenumber eq '{number}'")["value"][0][f"{F}caseid"]
     custody = case_id("FL-2026-0588")
-    jvc = a.get(f"{F}cases?$select={F}caseid&$filter=appbase_name eq 'Johnson v. Chen'")["value"][0][f"{F}caseid"]
+    jvc = a.get(f"{F}cases?$select={F}caseid&$filter=appbase_casenumber eq 'SC-2026-1547'")["value"][0][f"{F}caseid"]
     chen = a.get(f"{F}parties?$select={F}partyid,_appbase_person_value&$filter=_appbase_adjudicationcase_value eq {jvc} "
-                 "and appbase_name eq 'Linda Chen, Defendant'")["value"][0]
-    judge_note = a.get(f"{sets['internalnote']}?$select={F}internalnoteid&$filter=appbase_name eq 'For the custody review'")["value"][0][f"{F}internalnoteid"]
-    seat = a.get(f"{sets['accommodationrequest']}?$select={F}accommodationrequestid&$filter=startswith(appbase_name,'Seat near')")["value"][0][f"{F}accommodationrequestid"]
+                 "and appbase_Person/fullname eq 'Linda Chen'")["value"][0]
+    judge_note = a.get(f"{sets['internalnote']}?$select={F}internalnoteid&$filter=appbase_name eq 'IN-2026-101'")["value"][0][f"{F}internalnoteid"]
+    seat = a.get(f"{sets['accommodationrequest']}?$select={F}accommodationrequestid&$filter=appbase_name eq 'AC-2026-001'")["value"][0][f"{F}accommodationrequestid"]
     for case in (custody, jvc):
         try:
             user.record_team(f"{F}case", case, case_team, join=False)
@@ -647,7 +653,7 @@ def workforce():
             ("appbase_personnelactiontypes", "appbase_personnelactiontypeid"), ("appbase_jobclassifications", "appbase_jobclassificationid")]
     def exact_cleanup():  # not cleanup(): its prefix match is case-insensitive, and "Temporary Promotion" starts with "Temp"
         for entity_set, key in temp:
-            for r in a.get(f"{entity_set}?$select={key}&$filter=appbase_name eq '{TEMP}'")["value"]:
+            for r in a.get(f"{entity_set}?$select={key}&$filter=appbase_name eq '{TEMP}' or _createdby_value eq {user.id}")["value"]:
                 a.delete(f"{entity_set}({r[key]})")
                 print(f"  deleted {entity_set}({r[key]})")
 
@@ -717,13 +723,44 @@ def workforce():
 
 
 def one(a, entity_set, name):
-    """The ID of the record with this name, as the administrator sees it."""
+    """The ID of the record with this name, as the administrator sees it. TEMP means the test user's newest one, whatever a rule named it."""
     key = next(k for k in a.get(f"{entity_set}?$top=1")["value"][0] if k.startswith("appbase_") and k.endswith("id"))
-    return a.get(f"{entity_set}?$select={key}&$filter=appbase_name eq '{name}'")["value"][0][key]
+    if name == TEMP:
+        return a.get(f"{entity_set}?$select={key}&$filter=appbase_name eq '{TEMP}' or _createdby_value eq {TestUser.last}&$orderby=createdon desc&$top=1")["value"][0][key]
+    return which(a, entity_set, f"appbase_name eq '{name}'")
+
+
+def which(a, entity_set, condition):
+    """The ID of the one record that fits."""
+    key = next(k for k in a.get(f"{entity_set}?$top=1")["value"][0] if k.startswith("appbase_") and k.endswith("id"))
+    return a.get(f"{entity_set}?$select={key}&$filter={condition}")["value"][0][key]
 
 
 def option(a, choice, label):
     return next(o["Value"] for o in a.get(f"GlobalOptionSetDefinitions(Name='{choice}')")["Options"] if o["Label"]["UserLocalizedLabel"]["Label"] == label)
+
+
+def locked_number(user, label, entity_set, body, profile, column, edits=True):
+    """Create a case whose number is a locked column: it takes the profile, the number fills itself in and becomes the name, and
+    the person who created it can't change it. edits=False is for a role that can't change the case at all. Leaves the test user
+    with the profile and one case."""
+    a = user.admin
+    create = lambda: user.call("POST", entity_set, body)[0]
+    user.set_profiles([])
+    check(f"create {label}, without the profile", eventually(create, 403), 403)
+    key = next(k for k in a.get(f"{entity_set}?$top=1")["value"][0] if k.startswith("appbase_") and k.endswith("id"))
+    for r in a.get(f"{entity_set}?$select={key}&$filter=_createdby_value eq {user.id}")["value"]:  # made while the old rights still applied
+        a.delete(f"{entity_set}({r[key]})")
+    user.set_profiles([profile])
+    check(f"create {label}, with it", eventually(create, 204), 204)
+    mine = one(a, entity_set, TEMP)
+    made = a.get(f"{entity_set}({mine})?$select=appbase_name,{column}")
+    check("its name is the number it was given", bool(made[column]) and made["appbase_name"] == made[column], True)
+    if not edits:
+        return
+    check("change its number", eventually(lambda: user.call("PATCH", f"{entity_set}({mine})", {column: "TEMP-1"})[0], 403), 403)
+    check("change its name, which goes back to the number", (user.call("PATCH", f"{entity_set}({mine})", {"appbase_name": TEMP})[0],
+          a.get(f"{entity_set}({mine})?$select=appbase_name")["appbase_name"] == made[column]), (204, True))
 
 
 def case_links(user, profile, role, case_set, case_id, lookup, action_lookup):
@@ -776,16 +813,16 @@ def misconduct():
     seen = lambda k: user.count(sets[k])
     template = lambda name: a.get(f"teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq '{name}'")["value"][0]["teamtemplateid"]
     report_team = template("Misconduct Report Team")
-    report = one(a, sets["report"], "Time Records Falsified Over Two Pay Periods")
+    report = one(a, sets["report"], "MR-2026-007")
     action = one(a, sets["adverse action"], "AA-2026-001")
-    party = one(a, sets["party"], "Kenneth Cox - Accused Employee")
-    inquiry_id = one(a, sets["inquiry"], "Management inquiry - MR-2026-007")
+    party = which(a, sets["party"], f"_{M}report_value eq {report} and appbase_Person/fullname eq 'Kenneth Cox'")
+    inquiry_id = which(a, sets["inquiry"], f"_{M}report_value eq {report}")
     employee = a.get(f"{sets['adverse action']}({action})?$select=_appbase_employee_value")["_appbase_employee_value"]
     on = lambda k, parent, rid: len(a.all(f"{sets[k]}?$select=createdon&$filter=_{parent}_value eq {rid}"))
     of_report = lambda k: on(k, M + "report", report)
     status = lambda method, path, body=None: user.call(method, path, body)[0]
     REPORT = f"/{M}reports({report})"
-    new_report = {"appbase_name": TEMP, "appbase_reportnumber": "TEMP-1", "appbase_receiveddate": "2026-12-28", "appbase_reportstatus": option(a, M + "reportstatus", "Received")}
+    new_report = {"appbase_shorttitle": TEMP, "appbase_receiveddate": "2026-12-28", "appbase_reportstatus": option(a, M + "reportstatus", "Received")}
     under = {"appbase_name": TEMP, "appbase_MisconductReport@odata.bind": REPORT}
     new_action = {"appbase_appealrights": TEMP, "appbase_adverseactionbasis": option(a, D + "basis", "Conduct"),
                   "appbase_adverseactionstatus": option(a, D + "status", "Proposed"), "appbase_Employee@odata.bind": f"/contacts({employee})"}
@@ -831,7 +868,7 @@ def misconduct():
     user.set_roles(["Basic User", "Core - User", "Misconduct - Manager"], [sets["report"], sets["corrective action"], sets["adverse action"]])
     check("reports, on no team", eventually(lambda: seen("report"), 0), 0)
     check("adverse actions, on no team", eventually(lambda: seen("adverse action"), 0), 0)
-    check("create a report", eventually(lambda: status("POST", sets["report"], new_report), 204), 204)
+    locked_number(user, "a report", sets["report"], new_report, "Misconduct - Case Links", "appbase_reportnumber", edits=False)
     check("their own report", eventually(lambda: seen("report"), 1), 1)
     user.record_team(M + "report", report, report_team)
     check("their own and the report they were given", eventually(lambda: seen("report"), 2), 2)
@@ -853,7 +890,7 @@ def misconduct():
     user.set_roles(["Basic User", "Core - User", "Misconduct - Anti-Harassment Coordinator"], [sets["report"], sets["access grant"]])
     for k in ("report", "party", "allegation", "access grant", "interim measure", "inquiry", "statement", "corrective action"):
         check(f"{k}s (business unit)", eventually(lambda: seen(k), total[k]), total[k])
-    check("create a report", eventually(lambda: status("POST", sets["report"], new_report), 204), 204)
+    locked_number(user, "a report", sets["report"], new_report, "Misconduct - Case Links", "appbase_reportnumber")
     for k in ("adverse action", "ground", "reply"):
         check(f"{k}s", eventually(lambda: seen(k), "denied"), "denied")
     check(f"appeals (only their own, of {total['appeal']})", eventually(lambda: seen("appeal"), 0), 0)  # Core - User reads the appeals someone owns
@@ -897,16 +934,16 @@ def eeo():
     total = {k: len(a.all(f"{v}?$select=createdon")) for k, v in sets.items()}
     seen = lambda k: user.count(sets[k])
     team = a.get("teamtemplates?$select=teamtemplateid&$filter=teamtemplatename eq 'EEO Complaint Team'")["value"][0]["teamtemplateid"]
-    complaint = one(a, sets["complaint"], "Okafor - Age")
-    investigation = one(a, sets["investigation"], "Liability investigation - EEO-2026-001")
+    complaint = one(a, sets["complaint"], "EEO-2026-001")
+    investigation = which(a, sets["investigation"], f"_{E}complaint_value eq {complaint}")
     person = a.get(f"{sets['complaint']}({complaint})?$select=_appbase_complainantperson_value")["_appbase_complainantperson_value"]
     of = lambda k: len(a.all(f"{sets[k]}?$select=createdon&$filter=_{E}complaint_value eq {complaint}"))
     statements = len(a.all(f"{sets['sworn statement']}?$select=createdon&$filter=_{E}investigation_value eq {investigation}"))
     status = lambda method, path, body=None: user.call(method, path, body)[0]
     under = {"appbase_name": TEMP, "appbase_EEOComplaint@odata.bind": f"/{E}complaints({complaint})"}
-    request = {"appbase_name": TEMP, "appbase_RequesterPerson@odata.bind": f"/contacts({person})", "appbase_receiveddate": "2027-04-12",
+    request = {"appbase_shorttitle": TEMP, "appbase_RequesterPerson@odata.bind": f"/contacts({person})", "appbase_receiveddate": "2027-04-12",
                "appbase_applicablerules": option(a, E + "applicablerules", "Revised Part 1614")}
-    rename = {"appbase_name": "Okafor - Age"}
+    rename = {"appbase_name": "EEO-2026-001"}
     try:
         user.record_team(E + "complaint", complaint, team, join=False)
     except Exception:
@@ -921,7 +958,7 @@ def eeo():
     user.set_roles(["Basic User", "Core - User", "EEO - Specialist"], [sets["request"], sets["complaint"]])
     for k in ("request", "complaint", "settlement"):
         check(f"{k}s, on no team", eventually(lambda: seen(k), 0), 0)
-    check("take a request", eventually(lambda: status("POST", sets["request"], request), 204), 204)
+    locked_number(user, "a request", sets["request"], request, "EEO - Case Links", "appbase_requestnumber")
     check("offer dispute resolution", eventually(lambda: status("POST", sets["ADR session"], {
         "appbase_name": TEMP, "appbase_RequestForResolution@odata.bind": f"/{E}requests({one(a, sets['request'], TEMP)})"}), 204), 204)
     user.record_team(E + "complaint", complaint, team)
@@ -966,7 +1003,7 @@ def eeo():
     check("delete it", eventually(lambda: status("DELETE", f"{E}claims({one(a, sets['claim'], TEMP)})"), 204), 204)
 
     cleanup(user, temp)
-    case_links(user, "EEO - Case Links", "EEO - Director", E + "complaints", one(a, sets["complaint"], "Okafor - Age"), "appbase_EEOComplaint", "appbase_eeorelief")
+    case_links(user, "EEO - Case Links", "EEO - Director", E + "complaints", one(a, sets["complaint"], "EEO-2026-001"), "appbase_EEOComplaint", "appbase_eeorelief")
     user.set_roles(["Basic User"])
 
 
@@ -986,7 +1023,7 @@ def records():
     schedule = one(a, sets["schedule"], "Employee Relations Records")
     item = one(a, sets["schedule item"], "EEO formal complaints")
     file = one(a, sets["retention record"], "EEO-2018-004")
-    search = one(a, sets["search"], "Fabrikam lawsuit - Information Technology")
+    search = one(a, sets["search"], "1:26-cv-00417, Information Technology Department")
     me = a.get(f"{sets['search']}({search})?$select=_ownerid_value")["_ownerid_value"]
     document = a.get(f"{sets['release']}?$select=_appbase_document_value&$top=1")["value"][0]["_appbase_document_value"]
     new_file = {"appbase_name": TEMP, "appbase_retentionstatus": option(a, "appbase_retentionstatus", "Open File"),

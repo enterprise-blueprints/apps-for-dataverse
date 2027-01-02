@@ -82,27 +82,57 @@ def rename_table(dv, table_name, display, plural):
     print(f"renamed: {table_name} to {display}")
 
 
+def change_column(dv, table_name, column_name, **changes):
+    """Change a column's settings, such as AutoNumberFormat or IsSecured, and wait until five reads in a row show them.
+    A change writes the whole column back, and for a while some servers still have the old one. Without the wait, the next
+    change can start from that old copy and undo this one, with no error."""
+    path = f"EntityDefinitions(LogicalName='{table_name.lower()}')/Attributes(LogicalName='{column_name.lower()}')"
+
+    def shows(md):
+        for name, value in changes.items():
+            now = md.get(name)
+            if isinstance(value, dict) and "LocalizedLabels" in value:
+                now, value = ((now or {}).get("UserLocalizedLabel") or {}).get("Label"), value["LocalizedLabels"][0]["Label"]
+            elif isinstance(value, dict):
+                now, value = (now or {}).get("Value"), value["Value"]
+            if now != value:
+                return False
+        return True
+
+    for wait in (5, 10, 20, 30, 0):  # some servers answer 404 for a new column for a while, even after others know it
+        try:
+            kind = dv.get(path)["@odata.type"].lstrip("#")
+            md = {k: v for k, v in dv.get(f"{path}/{kind}").items() if not k.startswith("@odata")}
+            dv.call("PUT", path, {**md, "@odata.type": kind, **changes}, {"MSCRM.MergeLabels": "true"})
+            break
+        except urllib.error.HTTPError as e:
+            message = error_text(e)  # a 400 says the same thing as a 404 here: "not found in the MetadataCache"
+            if not wait or (e.code != 404 and "MetadataCache" not in message):
+                raise SystemExit(f"{table_name}.{column_name} didn't change ({e.code}): {message}")
+            time.sleep(wait)
+    seen, end = 0, time.time() + 180
+    while seen < 5:
+        if time.time() > end:
+            raise SystemExit(f"{table_name}.{column_name} still shows its old settings after three minutes. Run the script again.")
+        seen = seen + 1 if shows(dv.get(f"{path}/{kind}")) else 0
+        time.sleep(1)
+
+
 def number_the_name(dv, table_name, pattern, display):
     """Make the table's name column number itself, such as AP-{SEQNUM:5}, and label it for what it is, such as Appeal Number.
     Rows that are there keep the names they have, and a value that's sent is kept."""
     path = f"EntityDefinitions(LogicalName='{table_name.lower()}')/Attributes(LogicalName='appbase_name')"
-    kind = "Microsoft.Dynamics.CRM.StringAttributeMetadata"
-    md = {k: v for k, v in dv.get(f"{path}/{kind}").items() if not k.startswith("@odata")}
+    md = dv.get(f"{path}/Microsoft.Dynamics.CRM.StringAttributeMetadata")
     if md.get("AutoNumberFormat") == pattern and md["DisplayName"]["UserLocalizedLabel"]["Label"] == display:
         print(f"  already numbers itself: {table_name}")
         return
-    md.update({"@odata.type": kind, "AutoNumberFormat": pattern, "DisplayName": label(display), "RequiredLevel": required_level(False)})
-    dv.call("PUT", path, md, {"MSCRM.MergeLabels": "true"})
+    change_column(dv, table_name, "appbase_name", AutoNumberFormat=pattern, DisplayName=label(display), RequiredLevel=required_level(False))
     print(f"  numbers itself: {table_name}, {display} {pattern}")
 
 
 def rule_fills_the_name(dv, table_name):
     """Make the table's name column optional, because a rule in rules.py fills it in."""
-    path = f"EntityDefinitions(LogicalName='{table_name.lower()}')/Attributes(LogicalName='appbase_name')"
-    kind = "Microsoft.Dynamics.CRM.StringAttributeMetadata"
-    md = {k: v for k, v in dv.get(f"{path}/{kind}").items() if not k.startswith("@odata")}
-    md.update({"@odata.type": kind, "RequiredLevel": required_level(False)})
-    dv.call("PUT", path, md, {"MSCRM.MergeLabels": "true"})
+    change_column(dv, table_name, "appbase_name", RequiredLevel=required_level(False))
     print(f"  a rule names it: {table_name}")
 
 
@@ -196,22 +226,7 @@ def secured(body):
 
 def secure_column(dv, table_name, column_name):
     """Secure a column that already exists. Works on a lookup too."""
-    path = f"EntityDefinitions(LogicalName='{table_name.lower()}')/Attributes(LogicalName='{column_name.lower()}')"
-    for wait in (5, 10, 20, 30, 0):  # some servers answer 404 for a new column for a while, even after others know it
-        try:
-            md = dv.get(path)
-            if md["IsSecured"]:
-                print(f"  already secured: {table_name.lower()}.{column_name.lower()}")
-                return
-            kind = md["@odata.type"].lstrip("#")
-            md = {k: v for k, v in dv.get(f"{path}/{kind}").items() if not k.startswith("@odata")}
-            dv.call("PUT", path, {**md, "@odata.type": kind, "IsSecured": True}, {"MSCRM.MergeLabels": "true"})
-            break
-        except urllib.error.HTTPError as e:
-            message = error_text(e)  # a 400 says the same thing as a 404 here: "not found in the MetadataCache"
-            if not wait or (e.code != 404 and "MetadataCache" not in message):
-                raise SystemExit(f"{table_name}.{column_name} isn't secured ({e.code}): {message}")
-            time.sleep(wait)
+    change_column(dv, table_name, column_name, IsSecured=True)
     print(f"  secured: {table_name.lower()}.{column_name.lower()}")
 
 
