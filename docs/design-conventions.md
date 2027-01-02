@@ -72,7 +72,7 @@ The library's shared patterns are records nearly every domain uses. Each has one
 | Records retention, records searches and holds, public release | Records Management, a Shared feature |
 | Public contact | Public Contact, a Shared feature, moved down from Contact Center |
 | Fees and waivers, debts owed to the agency | Fees and Debts, a Shared feature |
-| Caseload | Views and dashboards in each module |
+| Caseload | Views and dashboards in each module. The [first reports](proposals/first-reports.md) wait for decisions. |
 
 Each module that uses a shared table adds its own lookup to it, so it can hide a sensitive case's name. A shared table that people read across modules also has a Source Module text column, [as approved](proposals/table-review.md#how-a-shared-record-says-what-its-about).
 

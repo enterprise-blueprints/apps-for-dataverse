@@ -141,7 +141,7 @@ Step 5. Your own rows. Has Source Module.
 
 *Added December 31, 2026,* with [Policy and Directives](policy-and-directives-columns.md#links-and-columns-these-add): Must Answer, and the answer No Answer, Taken As Agreed.
 
-*Added January 1, 2027,* by [Communications](partners-and-communications-columns.md#links-and-columns-these-add): links to Press Question and Communication Item.
+*Added January 1, 2027,* by [Communications](partners-and-communications-columns.md#links-and-columns-these-add): links to Press Question and Communication Item. [Event Management](event-management-columns.md#links-and-columns-these-add) adds a link to Event Sponsor.
 
 ### Public Body
 
@@ -179,6 +179,8 @@ Built with the first round that needs it. Your own rows, and a coordinator's rol
 | Published Date, Report URL | Date, link | |
 | Document | Lookup to Core's Document | |
 | Previous Report | Lookup | The one for the period before |
+
+*Added January 1, 2027,* by [Event Management](event-management-columns.md#links-and-columns-these-add): a link to Event.
 
 ## Fixing problems and living with risks
 

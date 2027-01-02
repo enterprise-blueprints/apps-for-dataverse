@@ -7,7 +7,7 @@
 ## In short
 
 - **Everyone who uses Partner Relationships can see that a relationship exists,** what it's for and who looks after it. Promises, meetings and emails stay with the office.
-- **Notes don't go on the relationship.** They go in emails, calls and meetings, which have their own access.
+- **Notes don't go on the relationship.** They go in emails, calls, meetings and the Notes box, which have their own access.
 - **A press answer locks when it's sent,** so the record matches what the reporter got.
 - **Nothing rates a person.** There's no box for a partner's influence or a reporter's views.
 - **Either app works without the other.**
@@ -42,7 +42,13 @@ Three tables. They need only Core.
 
 **An office and an organization have one row between them.** A unique key stops a second one. Two offices that work with the same organization have one each, so they can find each other.
 
-**When someone leaves,** a view lists what they own, and a manager hands it over.
+**When someone leaves,** a view lists what they own, and a manager hands it to someone in the same office.
+
+*Added January 1, 2027,* after [the test](partner-access-test.md#decisions):
+
+- **The Notes box goes on the form.** The app's role reads notes across the office.
+- **Never hand a relationship to another office,** because its emails and notes go along. Close it, and let the new office start one. A line of help on the form says so.
+- **Never share one with a single person.** They can already see it, and sharing would open the emails.
 
 ### Partner Role
 
@@ -298,7 +304,7 @@ Every decision is approved.
 
 ## What hasn't been checked
 
-- **Most of it in Dataverse.** Only [who can see a relationship and its emails, meetings and notes](partner-access-test.md) was tried. It works, and the Notes box needs one more permission.
+- **Most of it in Dataverse.** Only [who can see a relationship and its emails, meetings and notes](partner-access-test.md) was tried. It works, with one more permission for the Notes box.
 - **Whether a press office would use this.** I found no agency asking for software to track press questions. Many buy news tracking and contact lists.
 - **Accessibility rules for what a public agency publishes.** I didn't read them for this page. A lawyer or specialist should say what the check has to cover.
 - **How long to keep press questions and old posts.** State schedules differ.

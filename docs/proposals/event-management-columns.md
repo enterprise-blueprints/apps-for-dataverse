@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Everyday apps](everyday-apps.md#events) · [Place Booking's columns](place-booking-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Core's columns](core-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** The maintainer approved the [changes](everyday-apps.md#the-changes) the same day. **The columns on this page are waiting for the [decisions](#decisions) below.** Nothing here is built. It reworks today's Event Management, and needs Fees and Debts and Core's Review Request first. That's nine tables and 153 columns, with one new choice.
+**Written January 1, 2027.** The maintainer approved the [changes](everyday-apps.md#the-changes) the same day, **and then every [decision](#decisions) on this page.** Nothing here is built. It reworks today's Event Management, and needs Fees and Debts and Core's Review Request first. That's nine tables and 153 columns, with one new choice.
 
 ## In short
 
@@ -339,15 +339,15 @@ Event Management adds all six, so the layers below don't depend on it.
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Use these columns.** I recommend it.
-2. **Add Event Cost with both amounts on one row.** I recommend it.
-3. **Put the limits on Event Type.** I recommend it. The cost is that an agency with ten types fills them in ten times.
-4. **Give out numbered spots** for events and for sessions with a limit. I recommend it.
-5. **Hide food needs, access needs and emergency contacts, and delete all four after the event.** I recommend it, and 14 days as the starting number.
-6. **Link Place Booking to the event too.** I recommend it.
-7. **Change four choices, add one and remove four.** I recommend it. The new one is Event Cost Kind.
+1. **Use these columns.** *Approved.*
+2. **Add Event Cost with both amounts on one row.** *Approved.*
+3. **Put the limits on Event Type.** *Approved.* The cost is that an agency with ten types fills them in ten times.
+4. **Give out numbered spots** for events and for sessions with a limit. *Approved.*
+5. **Hide food needs, access needs and emergency contacts, and delete all four after the event.** *Approved,* with 14 days as the starting number.
+6. **Link Place Booking to the event too.** *Approved.*
+7. **Change four choices, add one and remove four.** *Approved.* The new one is Event Cost Kind.
 
 ## What hasn't been checked
 

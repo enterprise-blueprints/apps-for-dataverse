@@ -48,6 +48,7 @@ These wait for the maintainer, an agency or an expert. None of them blocks step 
 | How people get access to [Oversight's shared records](proposals/oversight.md#who-sees-the-shared-records), and whether an office serving many agencies uses Dataverse's business units | The maintainer. The [access test](proposals/access-test.md) answered most of it. | Step 4 |
 | Whether Ethics should serve a statewide ethics commission | The maintainer | Step 4 |
 | How amounts arrive from an agency's finance system, and how it knows who a payment is for | An agency's finance office | Step 5 |
+| Which facts an agency's personnel and payroll systems can send, and who owns positions. The [design](proposals/data-from-other-systems.md) waits for decisions. | The maintainer, and an agency's personnel office | Step 7 |
 | Who can see a grievance | The maintainer, and a labor relations office | Step 7 |
 | Whether Civil Rights should serve a state human rights commission | The maintainer | Step 8 |
 | What vetting should say about classified details | A security office | Step 3 |

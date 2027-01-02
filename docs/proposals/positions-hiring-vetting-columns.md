@@ -68,7 +68,7 @@ New. Hiring or a contract's manager creates it, and Vetting answers it. **It nev
 | Submitted Date | Date | |
 | Work Description | Long text | What the position would do |
 | Justification, R | Long text | |
-| In Staffing Plan | Yes or no | |
+| In Staffing Plan | Yes or no | *Added January 1, 2027:* the [workforce planning design](workforce-planning.md#decisions) would make this a link to the plan's line |
 | Proposed Effective Date | Date | |
 | Position Request Status, R | New choice | Draft, Submitted, In Review, Approved, Partly Approved, Declined, Withdrawn |
 | Decided By, P | Lookup to User | |

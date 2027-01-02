@@ -56,7 +56,7 @@ Step 6. Everyone reads it. Has Source Module. **The person who made the booking 
 | --- | --- |
 | Permits, in its second round | Regulatory Application |
 | [Recreation](recreation-columns.md#links-and-columns-these-add), in rounds 1 and 2 | Recreation Class, Space Rental |
-| Event Management | Event Session |
+| [Event Management](event-management-columns.md#links-and-columns-these-add) | Event, Event Session |
 | Facilities Maintenance | Work Order, in the Property foundation |
 
 **None of these is hidden,** because each one's name is a number or a public title.

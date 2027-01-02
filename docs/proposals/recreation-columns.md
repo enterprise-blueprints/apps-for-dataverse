@@ -180,6 +180,8 @@ Nine tables. They need Core's Place Booking, and Fees and Debts.
 
 **An offer holds its spot.** When it runs out, the number clears and goes to the next person. Someone who wants back in after that reopens the same row, at the end of the list.
 
+**A flow gives out the spots one person at a time,** always to whoever has waited longest. *Added January 1, 2027,* after [the test](place-booking-test.md#doing-it-with-a-flow).
+
 **A refund past the rule,** or any discount for a staff family, is a [Waiver Request](fees-and-debts-columns.md#waiver-request) that someone else decides.
 
 ### Participant Health Form

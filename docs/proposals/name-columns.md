@@ -461,7 +461,7 @@ Columns: [Permits, Inspections and Licensing](regulatory-columns.md).
 
 ## What's left out
 
-- **157 built tables** that the approved designs remove or replace, or that we haven't decided about. Event Management, Gamification and Request Tracker are in that group, and keep the names they have.
+- **157 built tables** that the approved designs remove or replace, or that we haven't decided about. Event Management, Gamification and Request Tracker are in that group, and keep the names they have. *Changed January 1, 2027:* [Event Management](event-management-columns.md) and [Request Tracker](request-tracker-columns.md) now say what their own names show.
 - **The 270 tables decided earlier.** Each columns page written since December 31, 2026 says what its names show.
 
 ## Decisions

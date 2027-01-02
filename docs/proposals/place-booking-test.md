@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Place Booking's columns](place-booking-columns.md) · [Recreation's columns](recreation-columns.md) · [The names test](name-columns-test.md) · [Design conventions](../design-conventions.md) · [Dataverse notes](../dataverse-notes.md)
 
-**Tested January 1, 2027.** Nothing was built in our modules. The first [decision](#decisions) is approved, and the second waits for the maintainer. **The [flow](#doing-it-with-a-flow) itself hasn't run yet,** because it needs someone to sign in.
+**Tested January 1, 2027.** Nothing was built in our modules. Both [decisions](#decisions) are approved. **The [flow](#doing-it-with-a-flow) itself hasn't run yet,** because it needs someone to sign in.
 
 [Place Booking](place-booking-columns.md) warns when two bookings want the same place, and [Recreation](recreation.md) has to hand out the last place in a class to one person. Nobody had tried either one. I tried both on three made-up tables, in the environment from the [access test](access-test.md). The [script](../../.scripts/dataverse/place_test.py) can run them again.
 
@@ -90,7 +90,7 @@ So [a script](../../.scripts/dataverse/spot_flow_test.py) made the same calls in
 ## Decisions
 
 1. **Use the numbered places and the mark** in Recreation, as its columns now say. *Approved.* Without them, two families can be told they have the same place.
-2. **Have the flow answer one person at a time,** always whoever has waited longest. I recommend it. It's slower in a rush, and it's the only way of the two that kept the order. It depends on how long the real flow takes.
+2. **Have the flow answer one person at a time,** always whoever has waited longest. *Approved.* It's slower in a rush, and it's the only way of the two that kept the order. It depends on how long the real flow takes.
 
 ## What hasn't been checked
 

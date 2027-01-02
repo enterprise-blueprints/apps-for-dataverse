@@ -46,7 +46,7 @@ An agency that installs Hiring without Positions sets the release date by hand, 
 
 **Not every request goes to a board.** The kind of request sets its route, as the library says: a change in funded hours goes only to the budget analyst, and a change of title only to the specialist. The design records the decision and who made it, and doesn't assume a board exists.
 
-**Later rounds** hold risk designation, desk audits, accuracy reviews and classification appeals, then the staffing plan, structure reviews, standard duties and differences with the personnel system. Risk designation comes first among them, because Hiring's checks depend on it.
+**Later rounds** hold risk designation, desk audits, accuracy reviews and classification appeals, then the staffing plan, structure reviews, standard duties and differences with the personnel system. Risk designation comes first among them, because Hiring's checks depend on it. *Added January 1, 2027:* the staffing plan now has a [design](workforce-planning.md).
 
 ## Hiring, first round
 

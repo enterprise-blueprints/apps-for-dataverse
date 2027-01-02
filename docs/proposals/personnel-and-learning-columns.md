@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Personnel and Learning design](personnel-and-learning.md) · [Performance design](performance.md) · [Separations and Retirement design](separations-and-retirement.md) · [Performance, Separations, Retirement and Labor Relations columns](performance-separations-retirement-labor-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** Nothing here is built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 586 columns, including the ones that exist today.
+**Written December 30, 2026.** **The maintainer approved every decision on December 31, 2026.** Nothing here is built. It covers the first half of step 7 in the build order: what the Workforce foundation still needs, and the first rounds of Personnel and Learning. That's 39 tables and 586 columns, including the ones that exist today. *Added January 1, 2027:* two more, in [Training Completion](#training-completion).
 
 **Changed January 1, 2027,** after a [review of every column](column-review.md): some names, types and choices here now match the other pages. Totals on this page are from before that.
 
@@ -676,6 +676,13 @@ Qualification Requirement Item today. **The agency owns it.** It also takes over
 | Employee Comments | Long text | |
 | Used On The Job | Yes or no | The supervisor's answer, 90 days later |
 | Supervisor Answered Date | Date | |
+
+*Added January 1, 2027,* from [one agency's training rules](what-agencies-are-buying.md#qualification-programs):
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Learning Path Course | Lookup to Learning Path Course | The activity that was finished, when it isn't a course |
+| Credit Reason | Long text | Why earlier experience counts. Required when the method is Prior Learning Assessment. |
 
 ### Training Session
 

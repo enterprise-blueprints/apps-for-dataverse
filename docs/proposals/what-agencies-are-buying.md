@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Domain list](../domain-list.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance and Recreation programs now have approved designs, [here](risk-and-insurance.md) and [here](recreation.md). **[Federal agencies](#federal-agencies) were added later that day,** and decisions 6 to 8 are approved too. Decisions 9 to 11, from [a closer look at one agency](#a-closer-look-at-the-nuclear-regulatory-commission), wait for the maintainer.
+**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance and Recreation programs now have approved designs, [here](risk-and-insurance.md) and [here](recreation.md). **[Federal agencies](#federal-agencies) were added later that day,** and decisions 6 to 8 are approved too. So are decisions 9 to 11, from [a closer look at one agency](#a-closer-look-at-the-nuclear-regulatory-commission).
 
 After approving the [everyday apps](everyday-apps.md), the maintainer asked what line of business applications agencies are asking vendors for. This page compares that with our list.
 
@@ -214,9 +214,9 @@ Some contracts name two of them, and some only buy licenses or training.
 | Developing employees | [Learning](personnel-and-learning-columns.md#learning), designed |
 | Managing performance | [Performance](performance-separations-retirement-labor-columns.md#performance), designed |
 | Qualification programs | Mostly. [See below](#qualification-programs). |
-| Workforce planning | **Almost nothing.** Positions leaves the staffing plan for a later round. |
-| Connecting to the official personnel systems | **Nothing shared.** Each design says which facts come from another system, and none says how they get here. |
-| Reports that show trends and forecasts | **Nothing.** We've designed no Power BI reports for any module. |
+| Workforce planning | **Almost nothing.** Positions leaves the staffing plan for a later round. *Changed later that day:* it has a [design](workforce-planning.md). |
+| Connecting to the official personnel systems | **Nothing shared.** Each design says which facts come from another system, and none says how they get here. *Changed later that day:* one [design](data-from-other-systems.md) covers all of them. |
+| Reports that show trends and forecasts | **Nothing.** We've designed no Power BI reports for any module. *Changed later that day:* the [first two](first-reports.md) are sketched. |
 | Protecting personal facts | Hidden columns and roles in every design. An agency's own security review comes on top. |
 
 #### Qualification programs
@@ -251,7 +251,7 @@ In 2017, [Congress's auditors](https://www.gao.gov/products/gao-17-233) told the
 - It now forecasts its work five years ahead, and the skills it will be short of.
 - Staff rate their own skills for their job every year, and managers see the gaps.
 
-**We have a list of skills in Core, and nothing that says who has them.** Learning leaves skill gaps for its third round, and Positions does the same with the staffing plan.
+**We have a list of skills in Core, and nothing that says who has them.** Learning leaves skill gaps for its third round, and Positions does the same with the staffing plan. The [new design](workforce-planning.md) covers both.
 
 ### What they ask for that we can't answer yet
 
@@ -261,7 +261,7 @@ In 2017, [Congress's auditors](https://www.gao.gov/products/gao-17-233) told the
 
 ## Decisions
 
-The first eight are approved, and the last three wait for the maintainer. New tables, columns and choices still go to the maintainer for review before anything is built.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
 1. **Add Risk and insurance to the domain list,** at priority 2, for both projects. *Approved.* Design it before naming any columns. The [design](risk-and-insurance.md) is written.
 2. **Raise Recreation programs and reservations from priority 3 to 2,** and design it after Risk and insurance. *Approved.* The [design](recreation.md) is written.
@@ -271,9 +271,9 @@ The first eight are approved, and the last three wait for the maintainer. New ta
 6. **Add no new domain from the federal search,** and keep Environmental and historic review at priority 3. *Approved.* One agency asked, and it wants rules written as code, which isn't something tables can do.
 7. **Look for the first trial among federal offices that already build on Power Platform,** starting with human resources. *Approved.* It doesn't commit us to contact anyone.
 8. **Leave seating charts out of Event Management,** and keep the guest list and replies. *Approved.* A chart is a drawing tool, and the Army's office is the only one I found asking.
-9. **Add the two columns to Training Completion.** I recommend it. Many jobs are learned partly on the job, so this isn't only for inspectors.
-10. **Design workforce planning next in Workforce:** the staffing plan, the forecast and who has which skills. I recommend it. Two approved designs already put parts of it off, and it spans both.
-11. **Leave qualification boards out for now.** I recommend it, until a second agency needs one. The board's memo can be the credential's document.
+9. **Add the two columns to Training Completion.** *Approved.* Many jobs are learned partly on the job, so this isn't only for inspectors.
+10. **Design workforce planning next in Workforce:** the staffing plan, the forecast and who has which skills. *Approved.* Two approved designs already put parts of it off, and it spans both. The [design](workforce-planning.md) is written.
+11. **Leave qualification boards out for now,** until a second agency needs one. *Approved.* The board's memo can be the credential's document.
 
 ## What hasn't been checked
 

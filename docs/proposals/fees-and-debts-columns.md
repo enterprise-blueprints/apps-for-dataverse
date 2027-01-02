@@ -74,7 +74,7 @@ A user or team owns it.
 | Debt | Lookup to Debt | The debt it became, if nobody paid |
 | Balance | Currency | Worked out from the entries |
 
-*Added January 1, 2027,* by [Recreation](recreation-columns.md#links-and-columns-these-add): links to Class Enrollment, Space Rental and Recreation Pass.
+*Added January 1, 2027,* by [Recreation](recreation-columns.md#links-and-columns-these-add): links to Class Enrollment, Space Rental and Recreation Pass. [Event Management](event-management-columns.md#links-and-columns-these-add) adds links to Event Participant and Event Entry.
 
 ### Debt
 

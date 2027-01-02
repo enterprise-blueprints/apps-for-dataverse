@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Partner Relationships' columns](partners-and-communications-columns.md) · [The access test](access-test.md) · [The names test](name-columns-test.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md) · [Dataverse notes](../dataverse-notes.md)
 
-**Tested January 1, 2027.** Nothing was built in our modules. Three [decisions](#decisions) wait for the maintainer.
+**Tested January 1, 2027.** Nothing was built in our modules. The maintainer approved all three [decisions](#decisions) the same day.
 
 [Partner Relationships](partners-and-communications-columns.md) promises two things at once. Everyone who uses the app can see that an office works with a partner. Only that office can read its emails, calls, meetings and notes. Nobody had tried both together. I tried them on a made-up table, with two people in two offices, in the environment from the [access test](access-test.md). The [script](../../.scripts/dataverse/partner_test.py) can run it again.
 
@@ -42,11 +42,11 @@
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Give the app's role office-wide reading for notes,** and put the Notes box on the form. I recommend it. Without the permission, a colleague sees an empty timeline and nothing says why.
-2. **Never hand a relationship to another office.** Close it, and let the new office start one. I recommend it, with a line of help on the form.
-3. **Never share a relationship with one person.** I recommend it. Everyone can already see it, so sharing would only open the emails.
+1. **Give the app's role office-wide reading for notes,** and put the Notes box on the form. *Approved.* Without the permission, a colleague sees an empty timeline and nothing says why.
+2. **Never hand a relationship to another office.** Close it, and let the new office start one. *Approved,* with a line of help on the form.
+3. **Never share a relationship with one person.** *Approved.* Everyone can already see it, so sharing would only open the emails.
 
 ## What hasn't been checked
 
