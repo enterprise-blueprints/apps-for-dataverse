@@ -197,11 +197,11 @@ An event permit is an Authorization like any other. What's different is that the
 | Drawing the layout on a map | No, as with [other permits](#what-these-modules-wouldnt-do) |
 | Renting picnic shelters | Recreation programs and reservations |
 
-**One table closes the three gaps.** It's approved, as [decision 10](#decisions). The [Recreation design](recreation.md#core-one-record-for-who-has-a-place-and-when) proposes putting it in Core, under the name Place Booking, so other modules can see the same times. That waits for a decision.
+**One table closes the three gaps.** It's approved, as [decision 10](#decisions). *Changed January 1, 2027:* it's in Core, so other modules see the same times.
 
 | Round | Record | What it holds |
 | --- | --- | --- |
-| 2 | Permit Event Time | One stretch of an event at one place: setting up, the event or taking down, when it starts and ends, how many people, and any road it closes. It can stand alone, for an event someone else manages. |
+| 2 | [Place Booking](recreation.md#core-one-record-for-who-has-a-place-and-when), in Core | One stretch of an event at one place: setting up, the event or taking down, when it starts and ends, and how many people. It can stand alone, for an event someone else manages. Roads to close go on the application. |
 
 - **It warns when two events want the same place at the same time.** A coordinator decides, because some can share.
 - **A button copies last year's application,** with its places, times and conditions. Insurance and approvals have to be new.
@@ -274,7 +274,7 @@ Every decision is approved, and 9 was settled by the Public services design. The
 7. **Reuse Core's Compliance Requirement for the rules inspectors cite.** *Approved.* Check its status column first, since that describes how well the agency itself complies. *Changed December 30, 2026:* the status column [goes](system-authorization.md#core-move-risk-acceptance-there).
 8. **Build Permits, then Inspections, then Licensing.** *Approved.*
 9. **Use one appeal record in Core for every area.** *Approved,* as the [Decision Appeal](public-services.md#decision-appeal). Financial's bid protests [stay apart](financial.md#what-it-does-to-the-patterns).
-10. **Add Permit Event Time to Permits,** in round 2, with four more kinds of reviewer. *Approved January 1, 2027.* Without it, an event permit has no dates of its own, and nobody can see that two events clash.
+10. **Add Permit Event Time to Permits,** in round 2, with four more kinds of reviewer. *Approved January 1, 2027.* Without it, an event permit has no dates of its own, and nobody can see that two events clash. *Changed the same day:* Core's [Place Booking](recreation.md#core-one-record-for-who-has-a-place-and-when) takes its place.
 
 ## What hasn't been checked
 

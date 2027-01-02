@@ -358,6 +358,50 @@ Step 9. Your own rows.
 
 *Added December 31, 2026,* with [Workplace Safety](workplace-safety-columns.md#links-and-columns-these-add): Incident Number, which is also its name.
 
+### Agency Loss
+
+*Added January 1, 2027,* with [Risk and Insurance](risk-and-insurance-columns.md#core-agency-loss), which has the rules.
+
+Step 9. Only the people who handle it. Has Source Module. **Whoever handles the claim owns it.** Its name is its number.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| Loss Number, R | Text, numbered automatically | |
+| Agency Loss Kind, R | New choice | Injury To The Public, Damage To Others' Property, Employee Injury, Damage To Our Vehicle, Damage To Our Property, Missing Or Stolen Property, Employment, Contract, Civil Rights, Other |
+| Loss Date, R | Date | When it happened, or started |
+| Reported Date, R | Date | When the agency first heard. An insurer's deadline can start here. |
+| Organization Unit, R | Lookup | Whose budget it touches |
+| Safety Incident | Lookup to Core's Safety Incident | Empty for a contract or a firing |
+| Handler Account | Lookup to Account | The outside firm, if one handles it |
+| Handler Claim Number | Text | Their number |
+| Source Module | Text | Worked out |
+| Source Record Number | Text | The claim's number there, and never a name |
+| Amount Asked | Money | What the other side wants |
+| Paid Amount | Money | So far |
+| Reserve Amount | Money, hidden | What's set aside for the rest |
+| Expected Total | Money, hidden | Worked out. Paid plus set aside. |
+| Deductible Amount | Money | What we pay before the insurer does |
+| Insurer Account | Lookup to Account | |
+| Insurer Claim Number | Text | |
+| Insurer Paid Amount | Money | |
+| Recovered Amount | Money | From whoever caused it |
+| Cost To Us | Money | Worked out. Paid, less what the insurer paid and what came back. |
+| Amounts As Of Date | Date | Required with any amount |
+| Duplicate Of Loss | Lookup to Agency Loss | Totals leave this row out |
+| Agency Loss Status, R | New choice | Open, Closed, Reopened, Duplicate |
+| Closed By, P | Lookup to User | |
+| Closed Date | Date | |
+
+**Who fills in the amounts:**
+
+| Amounts | Filled in by |
+| --- | --- |
+| Asked, paid and set aside | The module that handles the claim. Otherwise, the risk office. |
+| Deductible, insurer, its number and what it paid | Risk and Insurance, when it's installed. Otherwise, the module that handles the claim. |
+| Recovered | The same |
+
+**Hidden** means column security, so only the risk office and the lawyers see it.
+
 ## Places, bonds and things on loan
 
 ### Subject Site
@@ -402,6 +446,10 @@ Step 6. Your own rows. Has Source Module.
 | Assurance Status, R | New choice | Active, Cancellation Notice, Expired, Claimed, Released |
 | Cancellation Date | Date | |
 | Holder Told Date | Date | When the holder heard it was ending |
+| Insurance Coverage Kind | New choice | General Liability, Auto, Property, Flood, Earthquake, Workers' Compensation, Professional, Employment, Police, Cyber, Crime, Liquor, Equipment, Other *Added January 1, 2027.* |
+| Names The Agency | Yes or no | The policy also covers the agency *Added January 1, 2027.* |
+| Checked By, P | Lookup to User | *Added January 1, 2027.* |
+| Checked Date | Date | *Added January 1, 2027.* |
 | Released Date | Date | |
 | Document | Lookup to Core's Document | |
 

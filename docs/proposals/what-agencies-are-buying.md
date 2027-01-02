@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Domain list](../domain-list.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance now has an approved [design](risk-and-insurance.md), and Recreation programs has a [design](recreation.md) that's waiting for decisions.
+**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance and Recreation programs now have approved designs, [here](risk-and-insurance.md) and [here](recreation.md).
 
 After approving the [everyday apps](everyday-apps.md), the maintainer asked what line of business applications agencies are asking vendors for. This page compares that with our list.
 

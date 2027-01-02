@@ -2,12 +2,12 @@
 
 [Backlog](../backlog.md) · [Risk and insurance design](risk-and-insurance.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Core's columns](core-columns.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** **Waiting for the maintainer's [decisions](#decisions).** Nothing here is built. It covers Core's Agency Loss, which would come in step 9, and all three rounds of the module, which would be step 21. That's 11 tables and 195 columns, with 19 new choices.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day,** and the other pages now have the changes. Nothing here is built. It covers Core's Agency Loss, in step 9, and all three rounds of the module, in step 21. That's 11 tables and 195 columns, with 19 new choices.
 
 ## In short
 
 - **The approved design holds.** All 11 tables are here, and [everything that differs](#where-this-differs-from-the-design) is listed together.
-- **Agency Loss comes first.** Step 9 needs it, so it can be approved apart from the rest.
+- **Agency Loss comes first,** because step 9 needs it.
 - **Each amount has one writer.** The table says which module fills in each one.
 - **What's set aside is hidden,** and so is any total that would give it away.
 - **The day the insurer has to be told is worked out,** from the terms on each coverage.
@@ -372,15 +372,15 @@ The domain isn't in the library yet. Its [outline](risk-and-insurance.md#what-th
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Add Agency Loss to Core** with these columns, in step 9. I recommend it, and it's the one to settle first.
-2. **Make the changes to the [five approved designs](#links-and-columns-these-add) and Financial Assurance.** I recommend it.
-3. **Build the first round** with these columns. I recommend it.
-4. **Build the second round.** I recommend it.
-5. **Build the third round.** I recommend it.
-6. **Add a hidden Reserve Amount to Injury Claim.** I recommend it. The other choice is to leave it with the outside firm, and accept totals that are too low.
-7. **Put Insurance Coverage Kind in Core, and add the other new choices.** I recommend it.
+1. **Add Agency Loss to Core** with these columns, in step 9. *Approved,* and it's the one to settle first.
+2. **Make the changes to the [five approved designs](#links-and-columns-these-add) and Financial Assurance.** *Approved.*
+3. **Build the first round** with these columns. *Approved.*
+4. **Build the second round.** *Approved.*
+5. **Build the third round.** *Approved.*
+6. **Add a hidden Reserve Amount to Injury Claim.** *Approved.* The other choice is to leave it with the outside firm, and accept totals that are too low.
+7. **Put Insurance Coverage Kind in Core, and add the other new choices.** *Approved.*
 
 ## What hasn't been checked
 

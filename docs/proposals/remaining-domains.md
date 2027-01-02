@@ -106,7 +106,7 @@ So the feature needs three things: who a debt is owed to, one payment that cover
 
 - **An outside party's commitment** is a condition on a permit, a grant, a sentence or a loan. It's the most common shape here, with 13 domains. An [earlier decision](../patterns.md#candidate-patterns) was not to share it, and nothing here changes that. I'd write the shape into the design conventions: what's promised, by when, the proof, who checked it, and what happened if it wasn't kept.
 - **A household** means different things. A housing voucher list records how many bedrooms a family qualifies for. Food assistance has its own rule for who counts. Sharing one would also show one program what another knows.
-- **A reservation** has only three domains. A vehicle, a picnic shelter and a meeting room don't compete with each other. *Questioned January 1, 2027:* an event permit and a picnic can want the same park, so the [Recreation design](recreation.md#core-one-record-for-who-has-a-place-and-when) proposes sharing one for places. That waits for a decision.
+- **A reservation** has only three domains. A vehicle, a picnic shelter and a meeting room don't compete with each other. *Changed January 1, 2027:* an event permit and a picnic can want the same park, so places now share Core's [Place Booking](recreation.md#core-one-record-for-who-has-a-place-and-when). Vehicles stay in Fleet.
 - **A report the agency owes** needs a due date and an owner, which an Action Item has.
 
 ## The 36 sketches
@@ -344,7 +344,7 @@ The maintainer agreed to all 11 as recommended on December 30, 2026.
 5. **Reopen where a regulated site lives,** and settle it with Planning and zoning and Real property. *Approved.* Settled: it's [in Core](places-and-public-comment.md#sites-move-to-core).
 6. **Design payments out as one record,** with group 2. *Approved.*
 7. **Plan on a Human services foundation,** and decide what it holds with group 4. *Approved.*
-8. **Don't share a household, a reservation, a bond or a report owed** for now, and write the outside party's commitment into the design conventions as a shape. *Approved.* A bond has since [moved to Core](places-and-public-comment.md#bonds-and-insurance-one-table-in-core).
+8. **Don't share a household, a reservation, a bond or a report owed** for now, and write the outside party's commitment into the design conventions as a shape. *Approved.* A bond has since [moved to Core](places-and-public-comment.md#bonds-and-insurance-one-table-in-core), and so has a [reservation of a place](recreation.md#core-one-record-for-who-has-a-place-and-when).
 9. **Design 13 domains, check five and leave 18,** in the four groups above. *Approved.* *Later the same day,* two of the 18, Projects and portfolios and Benefits enrollment, [got a design](projects-and-benefits.md).
 10. **Fold Claims against the government into Legal Matters,** so the list has 54 domains to add. *Approved.*
 11. **Choose one set of names for approvals,** and add it to the design conventions. *Approved.* I'd propose the names separately, after checking which choice each column uses.

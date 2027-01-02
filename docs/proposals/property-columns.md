@@ -581,7 +581,7 @@ It's Asset Audit Item today. What was expected is copied when the list freezes, 
 | Responsible Person, Responsible Account, P | Lookups | |
 | Response From Person | Long text | Their side, before anyone decides |
 | Debt | Lookup to Debt, in Fees and Debts | When someone has to pay for it |
-| Insurance Claim Number | Text | |
+| Agency Loss | Lookup to Core's Agency Loss | What it cost, and the insurer's number *Changed January 1, 2027.* It replaces Insurance Claim Number. |
 | The approval | Four columns | To write it off. Not the custodian or the person responsible. |
 | Asset Loss Report Status, R | New choice | Searching, Looking Into It, Waiting For Approval, Written Off, Found, Closed |
 | Closed Date | Date | |

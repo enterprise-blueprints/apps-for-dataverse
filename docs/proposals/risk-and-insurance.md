@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [What agencies are buying](what-agencies-are-buying.md) · [Workplace safety](workplace-safety.md) · [Correspondence and Legal matters](correspondence-and-legal-matters.md) · [Facilities maintenance and Fleet](facilities-maintenance-and-fleet.md) · [Build order](patterns-and-build-order.md) · [List of domains](../domain-list.md)
 
-**Written January 1, 2027.** **The maintainer approved the domain and every [decision](#decisions) the same day.** Nothing here is built. The [columns](risk-and-insurance-columns.md) are written and waiting for decisions.
+**Written January 1, 2027.** **The maintainer approved the domain and every [decision](#decisions) the same day.** Nothing here is built. The [columns](risk-and-insurance-columns.md) are approved too.
 
 **Risk and insurance** is the work of a small office that buys the agency's insurance, keeps the list of what's insured, tells insurers when something happens, and gets money back. Handling a claim stays where it is: lawsuits and claims in Legal Matters, injuries in Workplace Safety, crashes in Fleet.
 
@@ -170,7 +170,7 @@ None of these tables is built, so the changes cost little now.
 
 **An agency without this module still gains.** Core's Agency Loss alone gives Fleet and Asset Management one place for what came back.
 
-**In the build order:** I'd build Agency Loss in step 9, next to Safety Incident, so Legal Matters and Fleet start with it. The module would be step 21, and could come any time after step 9. Its second round needs Fees and Debts, which is step 2.
+**In the build order:** Agency Loss is in step 9, next to Safety Incident, so Legal Matters and Fleet start with it. The module is step 21, and can come any time after step 9. Its second round needs Fees and Debts, which is step 2.
 
 ## What the module wouldn't do
 

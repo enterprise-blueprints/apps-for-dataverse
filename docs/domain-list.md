@@ -156,7 +156,7 @@ Most of these give an existing module a domain, so the app side has a head start
 | Domain | What it covers | Level | Starts from | Home | Priority |
 | --- | --- | --- | --- | --- | --- |
 | Community service requests (311) | A resident reports a pothole or missed pickup; a crew fixes it and the resident hears back | Local | Contact Center, for the contact | Both | 2 |
-| Recreation programs and reservations | Classes, camps, facility bookings, fees and waiting lists. *Moved up from priority 3 on January 1, 2027,* after looking at [what agencies are buying](proposals/what-agencies-are-buying.md#booking-places). Its [design](proposals/recreation.md) is waiting for decisions. | Local, state | Event Management | Both | 2 |
+| Recreation programs and reservations | Classes, camps, facility bookings, fees and waiting lists. *Moved up from priority 3 on January 1, 2027,* after looking at [what agencies are buying](proposals/what-agencies-are-buying.md#booking-places). Its [design](proposals/recreation.md) is approved. | Local, state | Event Management | Both | 2 |
 | Volunteer programs | Volunteers and unpaid interns apply, are checked, are placed and log hours. *Added January 1, 2027,* with a [first sketch](proposals/everyday-apps.md#volunteers-and-interns). | All | Nothing | Both | 3 |
 | Vital records | Birth, death and marriage records, corrections and certified copies | State, local | Nothing | Library | 3 |
 

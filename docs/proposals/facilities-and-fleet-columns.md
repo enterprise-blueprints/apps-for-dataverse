@@ -315,9 +315,7 @@ A many-to-many link to Asset Type lists the kinds they may drive.
 | Fault Decided By, P | Lookup to User | |
 | Fault Decision Date | Date | |
 | Other Insurer Name, Other Insurer Claim Number | Text | |
-| Our Claim Number | Text | |
-| Deductible | Money | |
-| Amount Recovered | Money | |
+| Agency Loss | Lookup to Core's Agency Loss | The cost, the deductible, our insurer's number and what came back *Changed January 1, 2027.* It replaces Our Claim Number, Deductible and Amount Recovered. |
 | Internal Charge | Lookup | What the office pays |
 | Vehicle Accident Status, R | New choice | Reported, Under Review, Being Repaired, Waiting On Claim, Closed |
 

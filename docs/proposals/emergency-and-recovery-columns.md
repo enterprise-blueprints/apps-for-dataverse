@@ -578,6 +578,7 @@ Getting paid back for rebuilding. It needs Core and the [Financial foundation](f
 | First Estimate | Money | |
 | Estimated By Person, P | Lookup to Contact | |
 | Insurance Cover, R | New choice in Core, Yes No Not Sure | Yes, No, Not Sure |
+| Agency Loss | Lookup to Core's Agency Loss | *Added January 1, 2027.* |
 | Recovery Project | Lookup | Several items can share one |
 | Damage Item Status, R | New choice | New, Reported, On A Project, Not Covered, Fixed |
 | Document | Lookup to Core's Document | Photos from before and after |

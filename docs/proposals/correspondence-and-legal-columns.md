@@ -322,6 +322,7 @@ One row is one deadline, hearing or deposition. **When a date moves, a new row r
 | Decide By Date | Date | |
 | Earliest Suit Date | Date | When they can sue without an answer |
 | Reserve Amount | Money, a hidden column | What the agency sets aside |
+| Agency Loss | Lookup to Core's Agency Loss, a hidden column | A flow sends it the amounts *Added January 1, 2027.* |
 | Findings | Long text | |
 | Recommended Amount | Money, a hidden column | |
 | Claim Decision | New choice | Pay In Full, Settle, Deny, Send To Another Agency, Withdrawn, Now A Lawsuit |

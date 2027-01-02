@@ -55,7 +55,7 @@ A few rules hold everywhere. A person is a Contact unless there's a good reason.
 
 ### What's designed and not built
 
-The [build order](proposals/patterns-and-build-order.md#a-build-order) has 20 steps. They cover the shared layers, money owed, public records, hiring, oversight, finance, regulation, the rest of workforce, public services, letters and legal matters, property, emergencies, internal controls, technology, planning, policy, safety, human services, projects and benefits.
+The [build order](proposals/patterns-and-build-order.md#a-build-order) has 22 steps. They cover the shared layers, money owed, public records, hiring, oversight, finance, regulation, the rest of workforce, public services, letters and legal matters, property, emergencies, internal controls, technology, planning, policy, safety, human services, projects, benefits, insurance and recreation.
 
 ## What we don't know yet
 

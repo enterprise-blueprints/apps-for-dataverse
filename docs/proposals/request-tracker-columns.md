@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Everyday apps](everyday-apps.md#requests) · [IT Services columns](it-services-columns.md) · [Staff without a license](staff-without-a-license.md) · [The rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** **Waiting for the maintainer's [decisions](#decisions).** Nothing here is built. It reworks today's Request Tracker in two rounds, and can come between any two steps of the build order. That's four tables and 71 columns, with four new choices.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. It reworks today's Request Tracker in two rounds, and can come between any two steps of the build order. That's four tables and 71 columns, with four new choices.
 
 ## In short
 
@@ -185,13 +185,13 @@ Two tables.
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Rework Request and Request Type** with these columns. I recommend it.
-2. **Remove what's listed under [What goes away](#what-goes-away).** I recommend it.
-3. **Build the second round,** two tables. I recommend approving it now, and building it after one office has used the first round.
-4. **Cut the categories from 14 to seven,** and add the four new choices. I recommend it.
-5. **Keep no mark for a secret request.** I recommend it. The other choice is a team and a role for each office, so offices can't see each other's requests. Worth it if an agency asks.
+1. **Rework Request and Request Type** with these columns. *Approved.*
+2. **Remove what's listed under [What goes away](#what-goes-away).** *Approved.*
+3. **Build the second round,** two tables. *Approved.* Build it after one office has used the first round.
+4. **Cut the categories from 14 to seven,** and add the four new choices. *Approved.*
+5. **Keep no mark for a secret request.** *Approved.* The other choice is a team and a role for each office, so offices can't see each other's requests. Worth it if an agency asks.
 
 ## What hasn't been checked
 

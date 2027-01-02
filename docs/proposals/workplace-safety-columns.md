@@ -322,7 +322,9 @@ Two tables.
 | Is Under Appeal | Yes or no | |
 | Pay Continues Start Date, Pay Continues End Date | Date | Up to 45 days for a federal agency |
 | Medical Cost, Wage Cost, Other Cost | Money | |
+| Reserve Amount | Money, hidden | What the outside firm sets aside for the rest *Added January 1, 2027.* |
 | Costs As Of Date | Date | Required with any cost |
+| Agency Loss | Lookup to Core's Agency Loss, hidden | A flow sends it one total, and never which cost was which *Added January 1, 2027.* |
 | Job Rights End Date | Date | When their right to the old job runs out |
 | Closed Date | Date | |
 | Injury Claim Status, R | New choice | Form Given, Filed, Open, Closed, Not Filed |

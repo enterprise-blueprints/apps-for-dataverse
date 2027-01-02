@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [What agencies are buying](what-agencies-are-buying.md#booking-places) · [Event permits](regulatory.md#a-variation-event-permits) · [Portals](portals.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md) · [List of domains](../domain-list.md)
 
-**Written January 1, 2027.** **Waiting for the maintainer's [decisions](#decisions).** Nothing here is built, and the columns come later.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. [Place Booking's columns](place-booking-columns.md) are written and waiting for decisions. The module's come later.
 
 **Recreation programs and reservations** is the work of a parks or recreation office: swimming lessons, summer camps and sports for the public, and renting out picnic shelters, fields and halls.
 
@@ -85,7 +85,7 @@ Cosumnes gives the most detail. It's also eleven years old, so I used the newer 
 
 **It passes [both tests](patterns-and-build-order.md#how-i-decided).** Four domains need the same few fields, and the gain is that they can't miss each other. A festival permit and a child's birthday party can want the same lawn.
 
-**This changes an earlier decision.** In December we [kept reservations in each module](remaining-domains.md), because a vehicle, a picnic shelter and a meeting room don't compete. That's still true of vehicles, and they stay in Fleet. But it missed that many domains want the same places.
+**This changes an earlier decision.** On December 30 we [kept reservations in each module](remaining-domains.md), because a vehicle, a picnic shelter and a meeting room don't compete. That's still true of vehicles, and they stay in Fleet. But it missed that many domains want the same places.
 
 **It replaces [Permit Event Time](regulatory.md#a-variation-event-permits),** which has the same fields. A permit's road closures go on the application.
 
@@ -164,7 +164,7 @@ It goes in `public-services/`, and depends on Core and Fees and Debts.
 - **Event Management's** sessions point to a booking when they're in the agency's own place. Its changes aren't built yet.
 - **Facilities Maintenance** makes a Closed booking when work shuts a place. It's one flow, and can come later.
 - **Fees and Debts** needs nothing new that I can see. A price for residents and one for others are two rows in its price list.
-- **The module would be step 22.** It needs the portal, Fees and Debts, and an agency that wants it.
+- **The module is step 22.** It needs the portal, Fees and Debts, and an agency that wants it.
 
 ## What the library should cover
 
@@ -182,14 +182,14 @@ People: the recreation coordinator, the front desk, the instructor, the field sc
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
 
-1. **Add Place Booking to Core,** in step 6. I recommend it. It changes the December decision to keep reservations apart.
-2. **Use it in place of Permit Event Time.** I recommend it.
-3. **Build one module** of 17 tables in three rounds, in `public-services/`. I recommend it.
-4. **Wait for the portal** before building it. I recommend it. Staff could take sign-ups by phone without one, but I don't think an agency would switch for that.
-5. **Leave out leagues, snack sales, gift cards, card readers and automatic card payments.** I recommend it. It means this won't fit an agency that needs them.
-6. **Make it step 22.** I recommend it.
+1. **Add Place Booking to Core,** in step 6. *Approved.* It changes the December decision to keep reservations apart.
+2. **Use it in place of Permit Event Time.** *Approved.*
+3. **Build one module** of 17 tables in three rounds, in `public-services/`. *Approved.*
+4. **Wait for the portal** before building it. *Approved.* Staff could take sign-ups by phone without one, but I don't think an agency would switch for that.
+5. **Leave out leagues, snack sales, gift cards, card readers and automatic card payments.** *Approved.* It means this won't fit an agency that needs them.
+6. **Make it step 22.** *Approved.*
 
 ## What hasn't been checked
 

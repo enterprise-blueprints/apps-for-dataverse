@@ -83,10 +83,10 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 | Shared features (13) | Notice Rule (*added January 1, 2027*), Fee Schedule Item, Contact Topic, KM Category, KM Item Type, Process Template, Process Step, Records Schedule, Records Schedule Item, Shift Location, Shift Role, Shift Rotation Pattern, Shift Template |
 | Foundations (17) | Case Type, Authorization Type, Authorization Requirement, Regulatory Deadline, Inspection Type, Inspection Checklist Item, Asset Type, Job Classification, Personnel Action Type, Leave Type, Workforce Audience, Bargaining Unit, Rating Scale, Rating Level, Component Type, Technology Type, Hosting Location |
 | Oversight and Technology (15) | Evidence Type, Evidence Storage Location, Investigative Category, Investigative Issue, Investigative Party Role, Investigative Referral Type, Investigative Type, Engagement Template, Engagement Template Step, Disclosure Report Type, Control Baseline, IT Catalog Item, Service Target, Risk Level Rule and Weakness Fix Rule (*both added December 31, 2026*) |
-| Administrative (10) | Directive Type, Executive Item Type, Executive Item Review Rule, Legal Matter Type, Board Meeting Rules, Project Criterion, Project Work Item Type, Records Request Track, Records Exemption, Event Type |
+| Administrative (12) | Request Type and Request Question (*the second added January 1, 2027*), Directive Type, Executive Item Type, Executive Item Review Rule, Legal Matter Type, Board Meeting Rules, Project Criterion, Project Work Item Type, Records Request Track, Records Exemption, Event Type |
 | Workforce (21) | Vetting Standard, Training Requirement, Training Requirement Item, Appraisal Program, Appraisal Cycle, Standard Element, Retirement Plan, Agreement Article, Grievance Procedure, Procedure Step, Unit Status Change, Pay Period, Travel Purpose, Travel Rate, Expense Category, HR Benefit Plan, HR Benefit Option, HR Benefit Coverage Level, HR Benefit Rate, HR Benefit Eligibility Rule, HR Benefit Enrollment Period |
 | Regulatory, Property, Public services and Human services (10) | Zone, Inspection Program, Maintenance Response Target, Vehicle Rate, Asset Disposal Rule, Eligibility Rule, Benefit Type, Civil Rights Rule. Also Program Service and Waiting List Preference, *both added December 31, 2026.* |
-| Operations (1) | Request Type |
+| Financial (1) | Coverage Requirement (*added January 1, 2027*) |
 
 **Everything else is owned by a user or team.** Seven that look like lists aren't:
 
@@ -116,7 +116,7 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 
 | Owner | Tables |
 | --- | --- |
-| The person or team doing the work | Funding Confirmation and Disbursement (the finance team), Review Request (the office that was asked), Decision Appeal, Quality Review, Safety Incident (the safety office), Required Report, Formal Decision |
+| The person or team doing the work | Funding Confirmation and Disbursement (the finance team), Review Request (the office that was asked), Decision Appeal, Quality Review, Safety Incident (the safety office), Agency Loss (whoever handles the claim, *added January 1, 2027*), Required Report, Formal Decision |
 | The person whose record it is | Time Entry, Conflict Declaration |
 | The office that keeps it | Subject Site, Site Party, Financial Assurance, Risk Acceptance, Item Held (the office that takes it back), Recusal (the ethics office), Credential Assignment, Privacy Consent, Organization Initiative, Document |
 | The same as its parent | Corrective Action Date Change, Quality Review Error, Initiative Estimate |

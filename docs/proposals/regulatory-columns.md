@@ -544,7 +544,7 @@ One reviewer's part of a round. **The reviewer owns it.**
 | Column | Type | Notes |
 | --- | --- | --- |
 | Plan Submission, R | Lookup | |
-| Review Discipline, R | New choice | Zoning, Building, Structural, Electrical, Plumbing, Mechanical, Fire, Accessibility, Public Works, Health, Environmental, Other |
+| Review Discipline, R | New choice | Zoning, Building, Structural, Electrical, Plumbing, Mechanical, Fire, Accessibility, Public Works, Health, Environmental, Police, Parks, Solid Waste, Traffic, Other. *The four before Other were added January 1, 2027,* for [event permits](#what-event-permits-add). |
 | Organization Unit | Lookup | |
 | Reviewer, P | Lookup to User | |
 | Outside Reviewer, P | Lookup to Contact | |
@@ -587,6 +587,17 @@ These seven columns aren't in the count either.
 | Regulatory Application | Permit Project, Work Class, Work Value, Floor Area, Homes Added, Current Use, Proposed Use |
 
 **Work Class is a new choice:** New, Addition, Alteration, Repair, Demolition, Change Of Use. Florida's time limits depend on the value of the work and the floor area.
+
+### What event permits add
+
+*Added January 1, 2027.* These come with Permits' second round. The [design](regulatory.md#a-variation-event-permits) is approved.
+
+| Table | Columns |
+| --- | --- |
+| Regulatory Application | Roads To Close (long text), Copied From Application (lookup to Regulatory Application) |
+| Place Booking, in Core | Regulatory Application |
+
+The times are in Core's [Place Booking](place-booking-columns.md), whose columns are waiting for decisions.
 
 ## Inspections: first round
 

@@ -163,7 +163,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 3 | **Positions, Hiring and Personnel Vetting,** first rounds | Step 1. Personnel Security has no roles, so its roles come first. | Funding Source, Funding Confirmation |
 | 4 | **Oversight foundation, Audits, then Ethics** | Nothing more | Corrective Action and its two small tables, Recusal, Time Code, Time Entry, Emergency, Required Report, [Review Request](#core-tables-that-move-up) |
 | 5 | **Financial foundation, Contract Administration, Acquisition, Grants, Budget,** then Grants Received and Interagency Agreements | Step 4's Emergency and Required Report | Financial Classification, Disbursement, Signing Authority, [Financial Assurance, Strategic Goal, Public Body](#core-tables-that-move-up) |
-| 6 | **Regulatory foundation, Permits, Inspections, Boards and Commissions, Licensing,** then Planning and Zoning, and Rulemaking | Step 2. The Notice and Comment feature comes before Boards, Rulemaking, Zoning and Permits' second round. The first two rounds of Boards come before Licensing. | Subject Site, Site Party |
+| 6 | **Regulatory foundation, Permits, Inspections, Boards and Commissions, Licensing,** then Planning and Zoning, and Rulemaking | Step 2. The Notice and Comment feature comes before Boards, Rulemaking, Zoning and Permits' second round. The first two rounds of Boards come before Licensing. | Subject Site, Site Party, [Place Booking](place-booking-columns.md) for Permits' second round |
 | 7 | **The rest of Workforce:** Personnel, Learning, Performance, Separations, Retirement, Labor Relations, Time and Attendance, Travel and Expenses | Step 4's Time Entry, and the other Workforce foundation tables | Item Held |
 | 8 | **Public Contact, Contact Center, Public Benefits, Civil Rights** | Step 2 | Quality Review, Quality Review Error |
 | 9 | **Correspondence and Tasking, then Legal Matters** | Review Request, and a Hold Notice in Records Management | Safety Incident and [Agency Loss](risk-and-insurance.md#core-one-record-for-what-it-cost) |
@@ -179,6 +179,7 @@ Acquisition differs a little: its evaluators can record strengths and weaknesses
 | 19 | **Projects and Portfolios** | Initiative Estimate and Time Entry | None |
 | 20 | **Benefits Enrollment** | The Workforce foundation, Fees and Debts, a portal, and an agency that wants it | None |
 | 21 | **Risk and Insurance,** any time after step 9 | Agency Loss, and Fees and Debts for its second round | None |
+| 22 | **Recreation** | Fees and Debts, Place Booking, a portal, and an agency that wants it | None |
 
 **Some steps can come sooner.** These need only part of what comes before them:
 
@@ -227,7 +228,8 @@ Each one gets built where it's first used. None of them needs anything outside C
 | 18 | [Human services](human-services.md) | [Foundation and Service Coordination](human-services-columns.md), [the other three](protective-employment-housing-columns.md) | Not written: four domains |
 | 19 | [Projects and portfolios](projects-and-benefits.md#projects-and-portfolios) | [Columns](projects-columns.md) | Not written |
 | 20 | [Benefits enrollment](projects-and-benefits.md#benefits-enrollment) | [Columns](benefits-enrollment-columns.md) | Not written |
-| 21 | [Risk and insurance](risk-and-insurance.md) | [Columns](risk-and-insurance-columns.md), waiting for decisions | Not written |
+| 21 | [Risk and insurance](risk-and-insurance.md) | [Columns](risk-and-insurance-columns.md) | Not written |
+| 22 | [Recreation programs and reservations](recreation.md) | Not written. [Place Booking's](place-booking-columns.md) are waiting for decisions. | Not written |
 
 Three pages apply to every step: [who owns a record](ownership.md), [how to model people](people.md) and [what each table's name shows](name-columns.md). The [columns for Core's own tables](core-columns.md) are on one page.
 
@@ -281,7 +283,8 @@ These notes came with each design, from December 29, 2026 to January 1, 2027. Th
 - **Step 18.** Needed first: Public Benefits, and Core's wider [Privacy Consent](human-services.md#privacy). Why here: *Changed December 30, 2026:* added with its [design](human-services.md). Test how to keep programs apart before any of these holds a real person's record. *Added December 31, 2026:* the columns for the [foundation and Service Coordination](human-services-columns.md) and the [other three modules](protective-employment-housing-columns.md) are approved.
 - **Step 19.** Needed first: Core's Initiative Estimate and Time Entry. Why here: *Changed December 30, 2026:* added with its [design](projects-and-benefits.md#projects-and-portfolios). It reworks Project Tracking in three rounds, with oversight first. *Added December 31, 2026:* the [columns](projects-columns.md) are approved.
 - **Step 20.** Needed first: The Workforce foundation, Fees and Debts, and a portal. Why here: *Changed December 30, 2026:* added with its [design](projects-and-benefits.md#benefits-enrollment). It reworks HR Benefits in two rounds. Ask an agency whether it would enroll people here first. *Added December 31, 2026:* the [columns](benefits-enrollment-columns.md) are approved.
-- **Step 21.** Needed first: Agency Loss. Why here: *Changed January 1, 2027:* added with its [design](risk-and-insurance.md). Agency Loss goes in step 9, so Legal Matters and Fleet start with it. The module can come any time after that.
+- **Step 21.** Needed first: Agency Loss. Why here: *Changed January 1, 2027:* added with its [design](risk-and-insurance.md). Agency Loss goes in step 9, so Legal Matters and Fleet start with it. The module can come any time after that. Its [columns](risk-and-insurance-columns.md) are approved.
+- **Step 22.** Needed first: Fees and Debts, and a portal. Why here: *Changed January 1, 2027:* added with its [design](recreation.md). Agencies want people to sign up online, so it waits for the portal.
 
 ### For each domain, the library goes first
 
