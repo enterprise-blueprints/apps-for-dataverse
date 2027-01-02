@@ -74,6 +74,8 @@ A user or team owns it.
 | Debt | Lookup to Debt | The debt it became, if nobody paid |
 | Balance | Currency | Worked out from the entries |
 
+*Added January 1, 2027,* by [Recreation](recreation-columns.md#links-and-columns-these-add): links to Class Enrollment, Space Rental and Recreation Pass.
+
 ### Debt
 
 A user or team owns it. Someone who owes money has rights and duties, so this one uses a real contact or business.
@@ -183,6 +185,8 @@ A user or team owns it. A row is never changed once it's saved.
 | Decided By, P | Lookup to User | |
 | Decision Date | Date | |
 | Decision Reason | Long text | |
+
+*Added January 1, 2027,* by [Recreation](recreation-columns.md#links-and-columns-these-add): a hidden link to Recreation Aid Award, because it shows that a family got help.
 
 ## Why it works this way
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Place Booking's columns](place-booking-columns.md) · [Recreation's columns](recreation-columns.md) · [The names test](name-columns-test.md) · [Design conventions](../design-conventions.md) · [Dataverse notes](../dataverse-notes.md)
 
-**Tested January 1, 2027.** Nothing was built in our modules. One [decision](#decisions) waits for the maintainer.
+**Tested January 1, 2027.** Nothing was built in our modules. The first [decision](#decisions) is approved, and the second waits for the maintainer. **The [flow](#doing-it-with-a-flow) itself hasn't run yet,** because it needs someone to sign in.
 
 [Place Booking](place-booking-columns.md) warns when two bookings want the same place, and [Recreation](recreation.md) has to hand out the last place in a class to one person. Nobody had tried either one. I tried both on three made-up tables, in the environment from the [access test](access-test.md). The [script](../../.scripts/dataverse/place_test.py) can run them again.
 
@@ -18,6 +18,8 @@
 | A class at 6 that stays at 6 when the clocks change | Only if each day is worked out from the local time |
 
 The plan holds. Staff bookings can stay as designed, and online sign-ups have a safe way to work.
+
+**One new problem came up later that day.** Nobody shares a place, but the places don't always go to whoever signed up first. [One kind of flow](#doing-it-with-a-flow) fixes that.
 
 ## What the test found
 
@@ -63,6 +65,22 @@ Two people started together, 20 times in each run. I ran the first two ways five
 
 **Adding seven days to the saved time moved a 6 p.m. class to 7** after March 9, 2031. Dataverse saves times in UTC, the world clock that never shifts. So the flow that makes a class's bookings has to start from the local time for each day.
 
+### Doing it with a flow
+
+*Added later that day.* In Recreation, a family's sign-up is saved first, and a flow gives it a number. I wrote that flow two ways. Dataverse accepted both, turned off. **Neither has run,** because a flow needs a Dataverse connection, and only a person can sign in to make one.
+
+So [a script](../../.scripts/dataverse/spot_flow_test.py) made the same calls in the same order:
+
+| How the flow works | People at once | What happened |
+| --- | --- | --- |
+| On many people at once | 20, three times | Each of the 5 places went to one person. Everyone had an answer within a second. |
+| On many people at once | 60, four times | Each of the 15 places went to one person. **In two of the four tries, places went out of order:** 2 in one and 5 in the other went to people who signed up later than someone who missed out. |
+| One at a time, always whoever has waited longest | 20 once, and 60 twice | Each place went to one person, in order. The last of 60 heard after 18 and 25 seconds. |
+
+**The times come from a script, and a flow will be slower.** They only compare the two ways. The count of people out of order may be low, because saved times only go to the second.
+
+**Order matters here.** [Tampa's auditors](https://www.tampa.gov/sites/default/files/document/2024/24-02_parks_recreation_special_facilities.pdf) found children who skipped the list.
+
 ## What this changes
 
 - **Place Booking stays as it is.** Its flow already looks after the save, which is the right order.
@@ -71,14 +89,16 @@ Two people started together, 20 times in each run. I ran the first two ways five
 
 ## Decisions
 
-1. **Use the numbered places and the mark** in Recreation, as its columns now say. I recommend it. Without them, two families can be told they have the same place.
+1. **Use the numbered places and the mark** in Recreation, as its columns now say. *Approved.* Without them, two families can be told they have the same place.
+2. **Have the flow answer one person at a time,** always whoever has waited longest. I recommend it. It's slower in a rush, and it's the only way of the two that kept the order. It depends on how long the real flow takes.
 
 ## What hasn't been checked
 
-- **A flow.** A script did the saving and looking. A cloud flow may not be able to save and check the mark in one step, and then it needs a small piece of code.
+- **A flow that really runs.** Scripts did all the saving and looking. With a connection in the test environment, `spot_flow_test.py start one` and `spot_flow_test.py rush 20` would answer it.
+- **The mark, in a flow.** A cloud flow may not be able to save and check the mark in one step, and then it needs a small piece of code.
 - **The mark with a place inside a bigger one.** Both people wanted the same hall. Someone booking half a field has to mark the whole field too, and I didn't try that.
-- **A real rush.** Twenty people isn't the morning summer camps open. Dataverse also limits how many calls one account can make.
+- **A real rush.** Sixty people isn't the morning summer camps open. Dataverse also limits how many calls one account can make.
 - **Someone who can't see every booking.** I ran it as an administrator.
 - **Any screen.** There was no form, calendar or portal.
 
-The three made-up tables are still in the test environment. The records are gone.
+The three made-up tables are still in the test environment, with one flow that's turned off. The records are gone.

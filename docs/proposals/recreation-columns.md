@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Recreation design](recreation.md) · [Place Booking's columns](place-booking-columns.md) · [Place Booking's test](place-booking-test.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Portals](portals.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** The maintainer approved the [design](recreation.md#decisions) the same day. **The columns on this page are waiting for the [decisions](#decisions) below.** Nothing here is built. It's step 22, in `public-services/`, and it waits for the [portal](portals.md). That's 17 tables, 283 columns and 15 new choices, in three rounds.
+**Written January 1, 2027.** The maintainer approved the [design](recreation.md#decisions) the same day, **and then every [decision](#decisions) on this page.** Nothing here is built. It's step 22, in `public-services/`, and it waits for the [portal](portals.md). That's 17 tables, 283 columns and 15 new choices, in three rounds.
 
 ## In short
 
@@ -542,15 +542,15 @@ This module adds all eight, so Core and Fees and Debts don't depend on it. **The
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Use the nine tables for classes.** I recommend it.
-2. **Use the four for renting places.** I recommend it.
-3. **Use the four for passes and help with fees.** I recommend it, and building them last.
-4. **Treat Not Checked as not a resident** when working out a price. I recommend it. The other way, nobody has a reason to check.
-5. **Have a second person approve every no** to a request about a disability. I recommend it. It's slower, but a wrong no is the costliest mistake here.
-6. **Leave out which family member used a pass.** I recommend it. An agency that wants to count children's visits would need it.
-7. **Add the 15 new choices,** and the eight links on other tables. I recommend it.
+1. **Use the nine tables for classes.** *Approved.*
+2. **Use the four for renting places.** *Approved.*
+3. **Use the four for passes and help with fees,** and build them last. *Approved.*
+4. **Treat Not Checked as not a resident** when working out a price. *Approved.* The other way, nobody has a reason to check.
+5. **Have a second person approve every no** to a request about a disability. *Approved.* It's slower, but a wrong no is the costliest mistake here.
+6. **Leave out which family member used a pass.** *Approved.* An agency that wants to count children's visits would need it.
+7. **Add the 15 new choices,** and the eight links on other tables. *Approved.*
 
 ## What hasn't been checked
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [What agencies are buying](what-agencies-are-buying.md#booking-places) · [Event permits](regulatory.md#a-variation-event-permits) · [Portals](portals.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md) · [List of domains](../domain-list.md)
 
-**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. [Place Booking's columns](place-booking-columns.md) are approved. The [module's columns](recreation-columns.md) are written and waiting for decisions.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. [Place Booking's columns](place-booking-columns.md) are approved. So are the [module's columns](recreation-columns.md).
 
 **Recreation programs and reservations** is the work of a parks or recreation office: swimming lessons, summer camps and sports for the public, and renting out picnic shelters, fields and halls.
 

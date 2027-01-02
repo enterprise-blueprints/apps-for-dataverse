@@ -55,7 +55,7 @@ Step 6. Everyone reads it. Has Source Module. **The person who made the booking 
 | Module | Adds to Place Booking |
 | --- | --- |
 | Permits, in its second round | Regulatory Application |
-| Recreation, in rounds 1 and 2 | Recreation Class, Space Rental |
+| [Recreation](recreation-columns.md#links-and-columns-these-add), in rounds 1 and 2 | Recreation Class, Space Rental |
 | Event Management | Event Session |
 | Facilities Maintenance | Work Order, in the Property foundation |
 

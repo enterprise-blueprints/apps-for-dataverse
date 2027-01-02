@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Everyday apps](everyday-apps.md#partners) · [What agencies are buying](what-agencies-are-buying.md) · [Request Tracker columns](request-tracker-columns.md) · [Core's columns](core-columns.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** The maintainer approved both [apps](everyday-apps.md#decisions) the same day. **The columns on this page are waiting for the [decisions](#decisions) below.** Nothing here is built. They're two small modules in `administrative/`, with five tables each. Together that's 131 columns and 11 new choices.
+**Written January 1, 2027.** The maintainer approved both [apps](everyday-apps.md#decisions) the same day, **and then every [decision](#decisions) on this page.** Nothing here is built. Who can see what [works in Dataverse](partner-access-test.md). They're two small modules in `administrative/`, with five tables each. Together that's 131 columns and 11 new choices.
 
 ## In short
 
@@ -46,7 +46,7 @@ Three tables. They need only Core.
 
 ### Partner Role
 
-**The person who added it owns it, and everyone who uses the app reads it.** That last part needs a [decision](#decisions).
+**The person who added it owns it, and everyone who uses the app reads it.** That's an [approved exception](#decisions).
 
 **Name:** a number.
 
@@ -287,18 +287,18 @@ Three tables.
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Use the five tables for Partner Relationships.** I recommend it.
-2. **Let everyone who uses that app read partner roles.** I recommend it. It's what Washington asked for, and staff can already open every contact. It goes a little past the exception we approved, which covered only the relationship and who looks after it.
-3. **Keep promises inside the office.** I recommend it. They can show a disagreement, or something not announced yet.
-4. **Use the five tables for Communications.** I recommend it.
-5. **Require an accessibility check before publishing.** I recommend it. It's one date and one name, and an urgent item needs it too.
-6. **Add the 11 new choices.** I recommend it.
+1. **Use the five tables for Partner Relationships.** *Approved.*
+2. **Let everyone who uses that app read partner roles.** *Approved.* It's what Washington asked for, and staff can already open every contact. It goes a little past the [first exception](everyday-apps.md#decisions), which covered only the relationship and who looks after it.
+3. **Keep promises inside the office.** *Approved.* They can show a disagreement, or something not announced yet.
+4. **Use the five tables for Communications.** *Approved.*
+5. **Require an accessibility check before publishing.** *Approved.* It's one date and one name, and an urgent item needs it too.
+6. **Add the 11 new choices.** *Approved.*
 
 ## What hasn't been checked
 
-- **Nothing was tried in Dataverse.** The part to try first is whether a person in another office can open a relationship, and not its emails, calls and meetings. Dataverse's Notes box may follow different rules, so leave it off the form until someone tries it.
+- **Most of it in Dataverse.** Only [who can see a relationship and its emails, meetings and notes](partner-access-test.md) was tried. It works, and the Notes box needs one more permission.
 - **Whether a press office would use this.** I found no agency asking for software to track press questions. Many buy news tracking and contact lists.
 - **Accessibility rules for what a public agency publishes.** I didn't read them for this page. A lawyer or specialist should say what the check has to cover.
 - **How long to keep press questions and old posts.** State schedules differ.

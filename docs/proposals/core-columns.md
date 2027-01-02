@@ -141,6 +141,8 @@ Step 5. Your own rows. Has Source Module.
 
 *Added December 31, 2026,* with [Policy and Directives](policy-and-directives-columns.md#links-and-columns-these-add): Must Answer, and the answer No Answer, Taken As Agreed.
 
+*Added January 1, 2027,* by [Communications](partners-and-communications-columns.md#links-and-columns-these-add): links to Press Question and Communication Item.
+
 ### Public Body
 
 Step 6. Everyone reads it.
@@ -358,6 +360,8 @@ Step 9. Your own rows.
 
 *Added December 31, 2026,* with [Workplace Safety](workplace-safety-columns.md#links-and-columns-these-add): Incident Number, which is also its name.
 
+*Added January 1, 2027,* by [Recreation](recreation-columns.md#links-and-columns-these-add): a link to Recreation Class.
+
 ### Agency Loss
 
 *Added January 1, 2027,* with [Risk and Insurance](risk-and-insurance-columns.md#core-agency-loss), which has the rules.
@@ -456,6 +460,8 @@ Step 6. Your own rows. Has Source Module.
 | Checked Date | Date | *Added January 1, 2027.* |
 | Released Date | Date | |
 | Document | Lookup to Core's Document | |
+
+*Added January 1, 2027,* by [Recreation](recreation-columns.md#links-and-columns-these-add): a link to Space Rental.
 
 ### Item Held
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Domain list](../domain-list.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance and Recreation programs now have approved designs, [here](risk-and-insurance.md) and [here](recreation.md). **[Federal agencies](#federal-agencies) were added later that day,** with decisions 6 to 8 waiting.
+**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance and Recreation programs now have approved designs, [here](risk-and-insurance.md) and [here](recreation.md). **[Federal agencies](#federal-agencies) were added later that day,** and decisions 6 to 8 are approved too. Decisions 9 to 11, from [a closer look at one agency](#a-closer-look-at-the-nuclear-regulatory-commission), wait for the maintainer.
 
 After approving the [everyday apps](everyday-apps.md), the maintainer asked what line of business applications agencies are asking vendors for. This page compares that with our list.
 
@@ -195,11 +195,63 @@ These two support [Partner Relationships](everyday-apps.md#partners), which rest
 
 Some contracts name two of them, and some only buy licenses or training.
 
-- **[The Nuclear Regulatory Commission](https://sam.gov/workspace/contract/opp/e38325ac7f4d4490af52bdc11886ac7d/view)'s human resources office** asked in August 2025 for help building apps on Dataverse. It's the closest match to our Workforce modules that I found.
+- **[The Nuclear Regulatory Commission](https://sam.gov/workspace/contract/opp/e38325ac7f4d4490af52bdc11886ac7d/view)'s human resources office** asked in August 2025 for help building apps on Dataverse. It's the closest match to our Workforce modules that I found, so I [read its request](#a-closer-look-at-the-nuclear-regulatory-commission).
 - **[A Coast Guard office](https://sam.gov/workspace/contract/opp/8b6a2a89c205493ea92526019cb23cb1/view)** wants help moving its apps to Dataverse and training people across its units.
 - **NASA** planned to renew Power Apps [for the whole agency](https://sam.gov/workspace/contract/opp/63a933f72bef430cabac963241edf8a2/view) in 2026.
 
 **Ready-made tables could save offices like these a lot of work.** They already have the licenses and the skills.
+
+### A closer look at the Nuclear Regulatory Commission
+
+*Added later that day.* I read the file attached to [its notice](https://sam.gov/workspace/contract/opp/e38325ac7f4d4490af52bdc11886ac7d/view), and two public pages about how it trains and plans its staff.
+
+**It's a real match, and not a list of features.** The notice asks companies about their experience. It wants help building apps with Power Apps, Power Automate, Power BI and Dataverse, for six areas of human resources. It was market research, and answers were due in 2025. I don't know whether a contract followed.
+
+| What the notice names | What we have |
+| --- | --- |
+| Hiring | [Hiring](positions-hiring-vetting-columns.md), designed |
+| Classifying jobs | [Positions](positions-hiring-vetting-columns.md), designed |
+| Developing employees | [Learning](personnel-and-learning-columns.md#learning), designed |
+| Managing performance | [Performance](performance-separations-retirement-labor-columns.md#performance), designed |
+| Qualification programs | Mostly. [See below](#qualification-programs). |
+| Workforce planning | **Almost nothing.** Positions leaves the staffing plan for a later round. |
+| Connecting to the official personnel systems | **Nothing shared.** Each design says which facts come from another system, and none says how they get here. |
+| Reports that show trends and forecasts | **Nothing.** We've designed no Power BI reports for any module. |
+| Protecting personal facts | Hidden columns and roles in every design. An agency's own security review comes on top. |
+
+#### Qualification programs
+
+The commission's [rules for training inspectors](https://www.nrc.gov/reading-rm/doc-collections/insp-manual/changenotices/2025/imc1245.docx) make a good test of Learning. They're its own, from June 2025.
+
+| What the rules ask for | Our design |
+| --- | --- |
+| Levels, where a basic one allows limited work under supervision | Yes. Each level is a credential, and one can require another. |
+| 24 months to finish | Yes, Days For New People |
+| Two years to qualify again after changing jobs | Yes, with a new assignment |
+| Courses, study on your own, and practice on the job, each signed off | **Partly.** A learning path can list an activity that isn't a course. Nothing records that one person finished it. |
+| Credit for earlier experience, with the reason written down | **Partly.** A person can be excused from a whole requirement, and not from one activity. |
+| Taking a course out of order, with permission | Yes, the waiver on Training Enrollment |
+| A board of at least three people that says yes, try again or no | **No** |
+| A signed memo, kept as proof | Yes. The credential points to the document. |
+| Refresher training, or the qualification lapses | Yes, Certificate Renewal. I didn't read the appendix with the details. |
+
+**Two columns fix the two partial ones:**
+
+| Table | New column | Type | Notes |
+| --- | --- | --- | --- |
+| [Training Completion](personnel-and-learning-columns.md#training-completion) | Learning Path Course | Lookup | The activity that was finished, when it isn't a course |
+| Training Completion | Credit Reason | Long text | Why earlier experience counts. Required when the method is Prior Learning Assessment. |
+
+Verified By already holds who signed it.
+
+#### Workforce planning
+
+In 2017, [Congress's auditors](https://www.gao.gov/products/gao-17-233) told the commission to set goals for the size and skills of its workforce, track what its people can do, and train its managers in planning. The page says all three are done:
+
+- It now forecasts its work five years ahead, and the skills it will be short of.
+- Staff rate their own skills for their job every year, and managers see the gaps.
+
+**We have a list of skills in Core, and nothing that says who has them.** Learning leaves skill gaps for its third round, and Positions does the same with the staffing plan.
 
 ### What they ask for that we can't answer yet
 
@@ -209,20 +261,25 @@ Some contracts name two of them, and some only buy licenses or training.
 
 ## Decisions
 
-The first five are approved, and the last three wait for the maintainer. New tables, columns and choices still go to the maintainer for review before anything is built.
+The first eight are approved, and the last three wait for the maintainer. New tables, columns and choices still go to the maintainer for review before anything is built.
 
 1. **Add Risk and insurance to the domain list,** at priority 2, for both projects. *Approved.* Design it before naming any columns. The [design](risk-and-insurance.md) is written.
 2. **Raise Recreation programs and reservations from priority 3 to 2,** and design it after Risk and insurance. *Approved.* The [design](recreation.md) is written.
 3. **Add event permits to the Permits design** as a variation, and test the design against Tampa's request. *Approved,* and [tested](regulatory.md#a-variation-event-permits). The test added one table.
 4. **Put region, kind of partner and initiative on Partner Relationship** in round 1, when its columns are written. Leave out influence. *Approved.*
 5. **Leave out the rest:** officers' paid work, lost and found, and writing contracts from clauses. *Approved.*
-6. **Add no new domain from the federal search,** and keep Environmental and historic review at priority 3. I recommend it. One agency asked, and it wants rules written as code, which isn't something tables can do.
-7. **Look for the first trial among federal offices that already build on Power Platform,** starting with human resources. I recommend it. It doesn't commit us to contact anyone.
-8. **Leave seating charts out of Event Management,** and keep the guest list and replies. I recommend it. A chart is a drawing tool, and the Army's office is the only one I found asking.
+6. **Add no new domain from the federal search,** and keep Environmental and historic review at priority 3. *Approved.* One agency asked, and it wants rules written as code, which isn't something tables can do.
+7. **Look for the first trial among federal offices that already build on Power Platform,** starting with human resources. *Approved.* It doesn't commit us to contact anyone.
+8. **Leave seating charts out of Event Management,** and keep the guest list and replies. *Approved.* A chart is a drawing tool, and the Army's office is the only one I found asking.
+9. **Add the two columns to Training Completion.** I recommend it. Many jobs are learned partly on the job, so this isn't only for inspectors.
+10. **Design workforce planning next in Workforce:** the staffing plan, the forecast and who has which skills. I recommend it. Two approved designs already put parts of it off, and it spans both.
+11. **Leave qualification boards out for now.** I recommend it, until a second agency needs one. The board's memo can be the credential's document.
 
 ## What hasn't been checked
 
-- **The federal attachments.** Most requirements are in files I didn't download. The Nuclear Regulatory Commission's would be the first to read.
+- **The other federal attachments.** Most requirements are in files I didn't download. I've read only the Nuclear Regulatory Commission's.
+- **How that commission plans its workforce today.** Its inspector general audited the process in 2022, and I couldn't open the report. I read only a summary page from Congress's auditors.
+- **Its training journals.** I read the main chapter, and not the appendices with each activity.
 - **Some federal contract counts.** USAspending.gov stopped answering, so I have none for property, fleet, records, time, events or volunteers.
 - **Words I didn't think of.** A notice counts only if it uses the exact phrase I searched for.
 - **Whether the listed bids are still open,** or what most of them ask for. I saw only titles for most.
