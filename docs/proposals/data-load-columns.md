@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Data from other systems](data-from-other-systems.md) · [The load test](data-load-test.md) · [Time and travel columns](time-and-travel-columns.md) · [Personnel and Learning columns](personnel-and-learning-columns.md) · [Rule for people](people.md) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** The maintainer approved the [design](data-from-other-systems.md#decisions) and the [test's three decisions](data-load-test.md#decisions) the same day. This page has four new tables with 73 columns, nine more columns on tables we already have, and seven new choices. Its [decisions](#decisions) wait for the maintainer, and nothing here is built.
+**Written January 1, 2027.** The maintainer approved the [design](data-from-other-systems.md#decisions) and the [test's three decisions](data-load-test.md#decisions) the same day. This page has four new tables with 73 columns, nine more columns on tables we already have, and seven new choices. The maintainer approved its [decisions](#decisions) too. Nothing here is built.
 
 ## In short
 
@@ -228,17 +228,17 @@ Other modules add their own lookup when they have something that can differ.
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Add Data File, a third shared table.** I recommend it. The design approved two. Without this one, the schedule, the limit, the safe facts and the team would be buried in each flow.
-2. **Give Employment Record a number of its own for a name.** I recommend it. The cost is that staff see the employee number only in a view's columns or on the form.
-3. **Load one service date, and leave out the others** until an app needs one. I recommend it.
-4. **Keep "on leave" and the reason for leaving out.** I recommend it.
-5. **Put a private value in one hidden column on Data Difference.** I recommend it. The other way is to load private facts straight in with nobody checking.
-6. **Stop on a file that's too long, as well as too short.** I recommend it. A file sent twice in one would otherwise go through. An agency that hires many people at once raises the limit that week.
-7. **Add three columns to Personnel Action** for the personnel system's answer. I recommend it.
-8. **Use two environment variables for who keeps positions and assignments,** starting as Here. I recommend it.
-9. **Let a flow make the safe changes listed above,** and fill in any blank. I recommend it. An agency can empty the list, and then a person approves every one.
+1. **Add Data File, a third shared table.** *Approved.* The design approved two. Without this one, the schedule, the limit, the safe facts and the team would be buried in each flow.
+2. **Give Employment Record a number of its own for a name.** *Approved.* The cost is that staff see the employee number only in a view's columns or on the form.
+3. **Load one service date, and leave out the others** until an app needs one. *Approved.*
+4. **Keep "on leave" and the reason for leaving out.** *Approved.*
+5. **Put a private value in one hidden column on Data Difference.** *Approved.* The other way is to load private facts straight in with nobody checking.
+6. **Stop on a file that's too long, as well as too short.** *Approved.* A file sent twice in one would otherwise go through. An agency that hires many people at once raises the limit that week.
+7. **Add three columns to Personnel Action** for the personnel system's answer. *Approved.*
+8. **Use two environment variables for who keeps positions and assignments,** starting as Here. *Approved.*
+9. **Let a flow make the safe changes listed above,** and fill in any blank. *Approved.* An agency can empty the list, and then a person approves every one.
 
 ## What hasn't been checked
 

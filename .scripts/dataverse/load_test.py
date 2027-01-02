@@ -5,7 +5,9 @@
     python .scripts/dataverse/load_test.py twice      does loading the same balances twice add anything?
     python .scripts/dataverse/load_test.py loader     what does an account need to load balances, and who owns the rows?
     python .scripts/dataverse/load_test.py file       fill the table that stands in for payroll's file
-    python .scripts/dataverse/load_test.py query      print the two queries to paste into the dataflow
+    python .scripts/dataverse/load_test.py compare    put back what the comparing dataflow starts from
+    python .scripts/dataverse/load_test.py expected 50   make the file look too short
+    python .scripts/dataverse/load_test.py query      print the queries to paste into a dataflow
     python .scripts/dataverse/load_test.py look       what did the dataflow do?
     python .scripts/dataverse/load_test.py cleanup    delete the records the tests made
 
@@ -24,10 +26,10 @@ from access_test import say, settle, tried
 from legal_test import expect
 
 t.SOLUTION, t.T = "appbase_loadtest", "appbase_ld"
-t.TABLES = {"employment": "Employment", "leavetype": "Leave Type", "balance": "Balance", "incoming": "Incoming", "difference": "Difference"}
+t.TABLES = {"employment": "Employment", "leavetype": "Leave Type", "balance": "Balance", "incoming": "Incoming", "difference": "Difference", "period": "Period", "run": "Run"}
 SCHEMA = {k: "appbase_Ld" + k.title() for k in t.TABLES}
 ROLE = "Load Test - Loader"
-KEYS = {"employment": ["appbase_employeenumber"], "leavetype": ["appbase_leavecode"], "difference": ["appbase_rowkey"], "incoming": ["appbase_linenumber"],
+KEYS = {"employment": ["appbase_employeenumber"], "leavetype": ["appbase_leavecode"], "difference": ["appbase_rowkey"], "incoming": ["appbase_linenumber"], "period": ["appbase_periodcode"], "run": ["appbase_runkey"],
         "balance": ["appbase_employment", "appbase_leavetype", "appbase_balancedate"]}
 DAY = "2031-05-03"
 
@@ -46,15 +48,18 @@ def setup():
                "balance": [s.date("appbase_BalanceDate", "Balance Date"), s.decimal("appbase_HoursLeft", "Hours Left"), s.text("appbase_PeriodCode", "Period Code", 50)],
                "incoming": [s.text("appbase_LineNumber", "Line Number", 50), s.text("appbase_EmployeeNumber", "Employee Number", 50), s.text("appbase_LeaveCode", "Leave Code", 50),
                             s.date("appbase_BalanceDate", "Balance Date"), s.text("appbase_HoursLeft", "Hours Left"), s.text("appbase_Office", "Office")],
-               "difference": [s.text("appbase_RowKey", "Row Key"), s.text("appbase_Ours", "Ours"), s.text("appbase_Theirs", "Theirs")]}
+               "difference": [s.text("appbase_RowKey", "Row Key"), s.text("appbase_Ours", "Ours"), s.text("appbase_Theirs", "Theirs"), s.secured(s.text("appbase_PrivateValue", "Private Value"))],
+               "period": [s.text("appbase_PeriodCode", "Period Code", 50)],
+               "run": [s.text("appbase_RunKey", "Run Key"), s.whole("appbase_RowCount", "Row Count")]}
     for k, cs in columns.items():
         for c in cs:
             s.column(a, SCHEMA[k], c)
-    for c, target in (("Employment", "employment"), ("LeaveType", "leavetype")):
-        s.lookup(a, SCHEMA["balance"], "appbase_" + c, c, t.T + target)
+    for table, c, target in (("balance", "Employment", "employment"), ("balance", "LeaveType", "leavetype"), ("balance", "Period", "period"), ("difference", "Employment", "employment")):
+        s.lookup(a, SCHEMA[table], "appbase_" + c, c, t.T + target)
     for k, cols in KEYS.items():
         make_key(w, k, "appbase_Ld" + k.title() + "Key", cols)
     make_key(w, "balance", "appbase_LdPeriodKey", ["appbase_employment", "appbase_leavetype", "appbase_periodcode"])  # a dataflow can't use a key with a date in it
+    make_key(w, "balance", "appbase_LdThreeKey", ["appbase_employment", "appbase_leavetype", "appbase_period"])  # the approved design's key
     a.publish_all()
     everyday = {r: s.ORGANIZATION for r in ("Create", "Read", "Write", "Append", "AppendTo")}
     s.set_privileges(a, s.role(a, ROLE), {SCHEMA["balance"]: everyday, SCHEMA["employment"]: {r: s.ORGANIZATION for r in ("Read", "AppendTo")},
@@ -202,24 +207,73 @@ def balances():
     return f"#table(type table [Balance Name = text, Number = text, Code = text, Hours = number, Day = date, PeriodCode = text], {{{rows}}})"
 
 
-DIFFERENCES = """let
-  Source = CommonDataService.Database("HOST"),
-  File = Table.Distinct(Table.SelectColumns(Source{[Schema = "dbo", Item = "appbase_ldincoming"]}[Data], {"appbase_employeenumber", "appbase_office"}), {"appbase_employeenumber"}),
-  People = Table.SelectColumns(Source{[Schema = "dbo", Item = "appbase_ldemployment"]}[Data], {"appbase_employeenumber", "appbase_office"}),
-  Renamed = Table.RenameColumns(People, {{"appbase_employeenumber", "Our Number"}, {"appbase_office", "Ours"}}),
-  Joined = Table.Join(File, {"appbase_employeenumber"}, Renamed, {"Our Number"}, JoinKind.LeftOuter),
-  Different = Table.SelectRows(Joined, each [Ours] <> [appbase_office]),
-  Keyed = Table.AddColumn(Different, "Row Key", each "office " & [appbase_employeenumber], type text),
-  Result = Table.RenameColumns(Table.SelectColumns(Keyed, {"Row Key", "Ours", "appbase_office"}), {{"appbase_office", "Theirs"}})
+# The people file. Two offices differ from ours, one number is nobody's, and the other two rows match.
+PEOPLE = [("500001", "Finance"), ("500002", "Legal"), ("500003", "Legal"), ("0500004", "Finance"), ("999999", "Parks")]
+
+
+def queries():
+    """Compare first: three queries for one dataflow. Each reads our tables, so it needs a Dataverse connection."""
+    people = ", ".join(f'{{"{n}", "{o}"}}' for n, o in PEOPLE)
+    lines = ", ".join(f'{{"{n}", "{c}", {h}}}' for _, n, c, h, _ in FILE)
+    top = f"""let
+  Source = CommonDataService.Database("{t.Dataverse(t.ENV).url.split("/")[2]}"),
+  Ours = (table) => Source{{[Schema = "dbo", Item = table]}}[Data],
+  People = Table.SelectColumns(Ours("appbase_ldemployment"), {{"appbase_ldemploymentid", "appbase_employeenumber", "appbase_office"}}),
+  File = #table(type table [Number = text, Office = text], {{{people}}}),
+  Expected = List.Max(Table.SelectRows(Ours("appbase_ldrun"), each [appbase_runkey] = "EXPECTED")[appbase_rowcount]),
+  Good = Table.RowCount(File) >= Expected * 0.9 and Table.RowCount(File) <= Expected * 1.1,
+"""
+    return {"Run": top + """  Result = #table(type table [Run Key = text, Row Count = Int64.Type], {{"PEOPLE-20310503-0600", Table.RowCount(File)}})
 in
-  Result"""
+  Result""",
+            "Differences": top + """  Joined = Table.NestedJoin(File, {"Number"}, People, {"appbase_employeenumber"}, "P", JoinKind.LeftOuter),
+  Opened = Table.ExpandTableColumn(Joined, "P", {"appbase_employeenumber", "appbase_office"}, {"Our Number", "Ours"}),
+  Different = Table.SelectRows(Opened, each Good and [Ours] <> [Office]),
+  Keyed = Table.AddColumn(Different, "Row Key", each "PEOPLE-" & [Number] & "-OFFICE", type text),
+  Private = Table.AddColumn(Keyed, "Hidden", each [Office], type text),
+  Result = Table.RenameColumns(Table.SelectColumns(Private, {"Row Key", "Our Number", "Ours", "Office", "Hidden"}), {{"Office", "Theirs"}})
+in
+  Result""",
+            "Balances": top + f"""  Lines = #table(type table [Number = text, Code = text, Hours = number], {{{lines}}}),
+  Kinds = Table.SelectColumns(Ours("appbase_ldleavetype"), {{"appbase_ldleavetypeid", "appbase_leavecode"}}),
+  Held = Table.SelectRows(Ours("appbase_ldbalance"), each [appbase_periodname] = "TEMP {PERIOD}"),
+  WithPerson = Table.Join(Lines, "Number", People, "appbase_employeenumber", JoinKind.Inner),
+  WithKind = Table.Join(WithPerson, "Code", Kinds, "appbase_leavecode", JoinKind.Inner),
+  WithOurs = Table.NestedJoin(WithKind, {{"appbase_ldemploymentid", "appbase_ldleavetypeid"}}, Held, {{"appbase_employment", "appbase_leavetype"}}, "H", JoinKind.LeftOuter),
+  Opened = Table.ExpandTableColumn(WithOurs, "H", {{"appbase_hoursleft"}}, {{"Held Hours"}}),
+  Changed = Table.SelectRows(Opened, each Good and [Held Hours] <> [Hours]),
+  Named = Table.AddColumn(Table.AddColumn(Changed, "Balance Name", each [Number] & " " & [Code], type text), "Period", each "{PERIOD}", type text),
+  Result = Table.SelectColumns(Named, {{"Balance Name", "Number", "Code", "Period", "Hours"}})
+in
+  Result"""}
+
+
+def compare():
+    """Put back what the comparison starts from. Everyone's office is Finance, and the file should have five rows."""
+    w = load()
+    have = {r["appbase_employeenumber"] for r in w.a.all(f"{w.sets['employment']}?$select=appbase_employeenumber")}
+    for n, _ in PEOPLE[:4]:
+        if n not in have:
+            person(w, n)
+        w.raw("PATCH", f"{w.sets['employment']}(appbase_employeenumber='{n}')", {"appbase_office": "Finance"})
+    for c in ("ANNUAL", "SICK"):
+        code_row(w, c)
+    w.raw("PATCH", f"{w.sets['period']}(appbase_periodcode='{PERIOD}')", {"appbase_name": f"TEMP {PERIOD}"})
+    expected(5)
+
+
+def expected(rows=None):
+    """How many rows the file should have. 50 makes this file look far too short."""
+    w = load()
+    rows = rows or int(sys.argv[2])
+    w.raw("PATCH", f"{w.sets['run']}(appbase_runkey='EXPECTED')", {"appbase_name": "TEMP expected", "appbase_rowcount": rows})
+    say(f"the file should have {rows} rows")
 
 
 def query():
-    """The two queries to paste into a dataflow. Balances ran. Differences reads Dataverse, needs a connection, and hasn't run."""
-    host = t.Dataverse(t.ENV).url.split("/")[2]
-    for name, text in (("Balances", balances()), ("Differences", DIFFERENCES)):
-        say(f"--- {name}\n{text.replace('HOST', host)}\n")
+    """The queries to paste into a dataflow."""
+    for name, text in {"Balances typed in": balances(), **queries()}.items():
+        say(f"--- {name}\n{text}\n")
 
 
 def look():
@@ -231,8 +285,9 @@ def look():
             say(f"  {r['appbase_name']}: {r['appbase_hoursleft']} hours on {r['appbase_balancedate']}, person {'yes' if r['_appbase_employment_value'] else 'BLANK'}, "
                 f"leave type {'yes' if r['_appbase_leavetype_value'] else 'BLANK'}, owned by {who}, made {r['createdon']}, changed {r['modifiedon']}")
     say("differences:")
-    for r in w.a.all(f"{w.sets['difference']}?$select=appbase_rowkey,appbase_ours,appbase_theirs,createdon"):
-        say(f"  {r['appbase_rowkey']}: ours {r['appbase_ours']}, theirs {r['appbase_theirs']}, made {r['createdon']}")
+    for r in w.a.all(f"{w.sets['difference']}?$select=appbase_rowkey,appbase_ours,appbase_theirs,appbase_privatevalue,_appbase_employment_value,createdon,modifiedon"):
+        say(f"  {r['appbase_rowkey']}: ours {r['appbase_ours']}, theirs {r['appbase_theirs']}, hidden {r['appbase_privatevalue']}, person {'yes' if r['_appbase_employment_value'] else 'BLANK'}, made {r['createdon']}, changed {r['modifiedon']}")
+    say("loads:", [(r["appbase_runkey"], r["appbase_rowcount"], r["modifiedon"]) for r in w.a.all(f"{w.sets['run']}?$select=appbase_runkey,appbase_rowcount,modifiedon")])
     for table in ("msdyn_dataflowrefreshhistory", "msdyn_entityrefreshhistory"):
         sets = w.a.get(f"EntityDefinitions(LogicalName='{table}')?$select=EntitySetName")["EntitySetName"]
         say(table + ":")
@@ -243,15 +298,15 @@ def look():
 def cleanup():
     w = load()
     gone = 0
-    for kind in ("balance", "difference", "incoming", "employment", "leavetype"):  # every row in these tables is made up
+    for kind in ("balance", "difference", "incoming", "run", "employment", "leavetype", "period"):  # every row in these tables is made up
         for r in w.a.all(f"{w.sets[kind]}?$select={t.T + kind}id"):
             gone += tried(w.a.delete, f"{w.sets[kind]}({r[t.T + kind + 'id']})")[0] == 200
     say(f"deleted {gone} records")
 
 
 if __name__ == "__main__":
-    group = {f.__name__: f for f in (setup, keys, twice, loader, file, query, look, cleanup)}
-    if len(sys.argv) != 2 or sys.argv[1] not in group:
+    group = {f.__name__: f for f in (setup, keys, twice, loader, file, compare, expected, query, look, cleanup)}
+    if len(sys.argv) != 2 + (sys.argv[1:2] == ["expected"]) or sys.argv[1] not in group:
         raise SystemExit(__doc__)
     began = time.time()
     group[sys.argv[1]]()

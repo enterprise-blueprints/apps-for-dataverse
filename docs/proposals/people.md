@@ -130,7 +130,7 @@ The three questions say who a record points to. This says what it holds on its o
 
 Case Party, Position Assignment, Investigation Party and the planned Board Member all pass. A Complainant table with a name and a phone number doesn't.
 
-**Employment may need one.** An employee number or a hire date doesn't belong on Contact, where everyone can read it. When Personnel's columns come for review, check whether Position Assignment is enough or an Employment record is needed. *Added January 1, 2027:* a [new design](data-from-other-systems.md#employment-record-the-missing-link) adds the record, and it's approved. Its [columns](data-load-columns.md#employment-record) wait for the maintainer.
+**Employment may need one.** An employee number or a hire date doesn't belong on Contact, where everyone can read it. When Personnel's columns come for review, check whether Position Assignment is enough or an Employment record is needed. *Added January 1, 2027:* a [new design](data-from-other-systems.md#employment-record-the-missing-link) adds the record, and it's approved. Its [columns](data-load-columns.md#employment-record) are approved.
 
 ## The link
 

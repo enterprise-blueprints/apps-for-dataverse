@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Workforce foundation](workforce-foundation.md) · [Time and travel](time-and-travel-columns.md) · [Workforce planning](workforce-planning.md) · [First reports](first-reports.md) · [Rule for people](people.md) · [Dataverse notes](../dataverse-notes.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. A [test](data-load-test.md) worked, and its three decisions are approved too. This page names tables. Their [columns](data-load-columns.md) wait for the maintainer.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. A [test](data-load-test.md) worked, and its three decisions are approved too. This page names tables. Their [columns](data-load-columns.md) are approved, and add a third shared table, Data File.
 
 Almost every Workforce design says that some facts come from a personnel or payroll system. None of them says how the facts get here. This page answers that once, for all of them.
 
