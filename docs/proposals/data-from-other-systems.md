@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Workforce foundation](workforce-foundation.md) · [Time and travel](time-and-travel-columns.md) · [Workforce planning](workforce-planning.md) · [First reports](first-reports.md) · [Rule for people](people.md) · [Dataverse notes](../dataverse-notes.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. The [first half of a test](data-load-test.md) is done, and it has two decisions waiting. This page names tables, and their columns come later.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. A [test](data-load-test.md) worked, and its three decisions are approved too. This page names tables. Their [columns](data-load-columns.md) wait for the maintainer.
 
 Almost every Workforce design says that some facts come from a personnel or payroll system. None of them says how the facts get here. This page answers that once, for all of them.
 
@@ -62,7 +62,7 @@ Positions have the same setting. It can differ from the one for assignments, bec
 
 **A payroll file says "employee 104233", and we have nowhere to look that up.** The [rule for people](people.md#when-a-table-of-our-own-is-right) saw this coming. It said an employee number doesn't belong on Contact, where everyone can read it, and left the answer for later.
 
-**Employment Record** is one person's time with the agency. It points to the contact and holds the number, the dates and the kind of employee. Someone who leaves and comes back has two. *Changed later that day:* that works only if they get a new number. The [test](data-load-test.md#decisions) suggests one record for each number.
+**Employment Record** is one person's time with the agency. It points to the contact and holds the number, the dates and the kind of employee. *Changed later that day,* after the [test](data-load-test.md#decisions): there's one record for each employee number. Someone who comes back with the same number reopens theirs, with a new hire date.
 
 It passes the rule's three tests: it describes a period and not a person, it has facts of its own, and it copies nothing from the contact.
 
@@ -101,7 +101,7 @@ They go in Process Automation, which modules can already depend on.
 | --- | --- | --- |
 | Use it for | Lists of codes, pay periods and leave balances | People, positions and assignments |
 | Why | Only payroll changes them, and a wrong one is fixed by the next file | One bad row can empty a position or start a separation |
-| How | The load writes to the table, matched on its key | The load writes each difference. A flow makes the safe changes, and a person settles the rest. |
+| How | The load writes the rows that changed, matched on the table's key | The load writes each difference. A flow makes the safe changes, and a person settles the rest. |
 
 **What's safe to change without asking** is a short list, such as a new last day or a new office that we already know. Everything else waits for a person.
 
@@ -127,7 +127,7 @@ They go in Process Automation, which modules can already depend on.
 2. **Every load makes a Data Load row,** even when nothing changed. A list shows the ones that should have run and didn't.
 3. **A load never deletes.** A dataflow has a setting that removes rows missing from the file, and it stays off. A missing person becomes a difference.
 4. **A short file stops the load.** If a file has 10% fewer rows than the last one, nothing changes until someone says it's right. Each file has its own number, and 10% is where it starts.
-5. **Loading the same file twice adds nothing.** The key makes that true. It still [marks every row as changed](data-load-test.md#what-we-found).
+5. **Loading the same file twice adds nothing.** The key makes that true. It would still [mark every row as changed](data-load-test.md#what-we-found), so a load writes only the rows that are different.
 6. **Copies are locked.** People can't edit what another system owns. The form says where the fact comes from and when it last arrived.
 7. **Anything sent out waits for an answer.** It has the date it was sent, the other system's number, and what it said was wrong. Timesheet already has all three. A list shows what's still waiting after a few days.
 8. **A load has its own account,** with a role that opens only the tables it fills.
@@ -152,7 +152,7 @@ They go in Process Automation, which modules can already depend on.
 | Where | Change |
 | --- | --- |
 | Workforce foundation | Employment Record, two settings, and a check in the flow that applies an action |
-| [Leave Balance](time-and-travel-columns.md#leave-balance) | Gains a lookup to Employment Record. Its key is that, the leave type and the date. A dataflow [can't use a date in a key](data-load-test.md#the-dataflow), so a [change](data-load-test.md#decisions) waits for the maintainer. |
+| [Leave Balance](time-and-travel-columns.md#leave-balance) | Gains a lookup to Employment Record. *Changed later that day:* it gains a Pay Period too. Its key is the Employment Record, the leave type and the pay period, because a dataflow [can't use a date in a key](data-load-test.md#the-dataflow). |
 | Pay Period, Leave Type, Bargaining Unit and Time Code | Their codes become keys |
 | [Service Milestone](personnel-and-learning-columns.md#service-milestone) | The date someone can retire comes from Employment Record |
 | [Time Entry](time-and-travel-columns.md#what-time-and-attendance-adds-to-time-entry) | Nothing. Hours go out on the timesheet. |
@@ -197,6 +197,6 @@ Every decision is approved.
 
 - **A dataflow that writes only the differences.** The [test](data-load-test.md#whats-left) loaded balances, and this is what it has left.
 - **Which account a scheduled dataflow runs as.** Microsoft's pages didn't say. Started by hand, its rows belong to the account that made it.
-- **Government clouds.** I couldn't find whether Power Apps dataflows are in all of them. The page I read points to a separate list that I didn't open.
+- **Government clouds.** I couldn't find whether Power Apps dataflows are in all of them. The page I read points to a separate list that I didn't open. The [trigger](data-load-columns.md#how-a-load-runs) that starts a flow after a dataflow isn't in all of them.
 - **A real personnel or payroll file.** An agency would have to show us one.
 - **How long differences have to be kept.** A records officer should say.

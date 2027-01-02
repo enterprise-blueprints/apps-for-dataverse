@@ -178,7 +178,9 @@ New. **The timekeeping team owns it,** and the person can read it. Payroll's num
 
 | Column | Type | Notes |
 | --- | --- | --- |
-| Person, R, P | Lookup to Contact | |
+| Employment Record, R | Lookup to the Workforce foundation's table | *Added January 1, 2027.* The load finds the person by their employee number |
+| Pay Period, R | Lookup to Pay Period | *Added January 1, 2027* |
+| Person, R, P | Lookup to Contact | Worked out from the Employment Record |
 | Leave Type, R | Lookup to Leave Type | Time off earned for overtime is one |
 | Balance Date, R | Date | |
 | Hours Left, R | Decimal | |
@@ -189,6 +191,8 @@ New. **The timekeeping team owns it,** and the person can read it. Payroll's num
 | Hours About To Expire | Decimal | |
 | Use By Date | Date | |
 | Loaded Date, R | Date | |
+
+**The load finds a row by three things:** the Employment Record, the leave type and the pay period. A dataflow [can't match on a date](data-load-test.md#the-dataflow).
 
 ### What Time and Attendance adds to Time Entry
 

@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Data from other systems](data-from-other-systems.md) · [Access test](access-test.md) · [Dataverse notes](../dataverse-notes.md)
 
-**Run January 1, 2027, and it worked, with one change to make.** A script and a dataflow both loaded balances. One question is [left](#whats-left). The maintainer [approved this test](data-from-other-systems.md#decisions) the same day, and three new [decisions](#decisions) wait for the maintainer.
+**Run January 1, 2027, and it worked, with one change to make.** A script and a dataflow both loaded balances. One question is [left](#whats-left). The maintainer [approved this test](data-from-other-systems.md#decisions) the same day, and then the three [decisions](#decisions) it led to.
 
 I used five made-up tables in the test environment. A [script](../../.scripts/dataverse/load_test.py) saved each row by its key. Then a dataflow did the same.
 
@@ -11,7 +11,7 @@ I used five made-up tables in the test environment. A [script](../../.scripts/da
 - **Matching on an employee number works,** and a number nobody has is refused.
 - **A dataflow can't use a key with a date in it.** Leave Balance was going to have one.
 - **Loading the same file twice adds nothing.** But every row gets marked as changed, even when nothing did.
-- **Someone who comes back can't have a second record** if they keep their number. The design said they would, so it needs a fix.
+- **Someone who comes back can't have a second record** if they keep their number. The design said they would, and it's fixed.
 - **A dataflow can't set who owns a row.** Microsoft's page [leaves the owner out](https://learn.microsoft.com/en-us/power-query/dataflows/get-best-of-standard-dataflows). The design's guess that a flow has to do it was right.
 
 ## What we found
@@ -48,7 +48,7 @@ I gave it seven made-up lines: five good ones, one for a number nobody has, and 
 | Can people see what went wrong? | Only partly. See below. |
 | Can it write only the differences? | [Not tried](#whats-left) |
 
-**A key with a date in it doesn't work.** The mapping page wants text or a number for every part of a key. It stopped me when the day was a date. When the day was text, the page let it through, and then the run failed because the column holds a date. Nothing was saved. The design gives Leave Balance a key like that, so it needs a [change](#decisions).
+**A key with a date in it doesn't work.** The mapping page wants text or a number for every part of a key. It stopped me when the day was a date. When the day was text, the page let it through, and then the run failed because the column holds a date. Nothing was saved. The design gives Leave Balance a key like that, so it [changes](#decisions).
 
 I added a pay period code to the made-up table and used that in the key. Then it worked.
 
@@ -66,11 +66,11 @@ I added a pay period code to the made-up table and used that in the key. Then it
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Keep one Employment Record for each employee number.** I recommend it. Someone who returns with the same number reopens their record with a new hire date. Their earlier time stays in their position assignments and personnel actions. They get a second record only with a new number.
-2. **Load only the rows that changed.** I recommend it. The load compares the file with what's here first, for balances too. It takes more work to set up, and then a changed date means something and flows stay quiet.
-3. **Give Leave Balance a Pay Period, and use it in the key in place of the date.** I recommend it. The key becomes the Employment Record, the leave type and the pay period. Balance Date stays as a column. It's one new required lookup, and the load would match it by the period's own code. The test used a code typed on the balance, so I haven't tried the lookup.
+1. **Keep one Employment Record for each employee number.** *Approved.* Someone who returns with the same number reopens their record with a new hire date. Their earlier time stays in their position assignments and personnel actions. They get a second record only with a new number.
+2. **Load only the rows that changed.** *Approved.* The load compares the file with what's here first, for balances too. It takes more work to set up, and then a changed date means something and flows stay quiet.
+3. **Give Leave Balance a Pay Period, and use it in the key in place of the date.** *Approved.* The key becomes the Employment Record, the leave type and the pay period. Balance Date stays as a column. It's one new required lookup, and the load would match it by the period's own code. The test used a code typed on the balance, so I haven't tried the lookup.
 
 ## What hasn't been checked
 
