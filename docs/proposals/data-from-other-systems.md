@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Workforce foundation](workforce-foundation.md) · [Time and travel](time-and-travel-columns.md) · [Workforce planning](workforce-planning.md) · [First reports](first-reports.md) · [Rule for people](people.md) · [Dataverse notes](../dataverse-notes.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **Its [decisions](#decisions) are waiting for an answer.** Nothing here is built or tested. It names tables, and their columns come later.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. The [first half of a test](data-load-test.md) is done, and it has two decisions waiting. This page names tables, and their columns come later.
 
 Almost every Workforce design says that some facts come from a personnel or payroll system. None of them says how the facts get here. This page answers that once, for all of them.
 
@@ -62,7 +62,7 @@ Positions have the same setting. It can differ from the one for assignments, bec
 
 **A payroll file says "employee 104233", and we have nowhere to look that up.** The [rule for people](people.md#when-a-table-of-our-own-is-right) saw this coming. It said an employee number doesn't belong on Contact, where everyone can read it, and left the answer for later.
 
-**Employment Record** is one person's time with the agency. It points to the contact and holds the number, the dates and the kind of employee. Someone who leaves and comes back has two.
+**Employment Record** is one person's time with the agency. It points to the contact and holds the number, the dates and the kind of employee. Someone who leaves and comes back has two. *Changed later that day:* that works only if they get a new number. The [test](data-load-test.md#decisions) suggests one record for each number.
 
 It passes the rule's three tests: it describes a period and not a person, it has facts of its own, and it copies nothing from the contact.
 
@@ -117,7 +117,7 @@ They go in Process Automation, which modules can already depend on.
 
 **All three use the same tables and keys,** so an agency can change tools later.
 
-**An owner is probably a lookup of that kind,** since it can be a user or a team. So a flow would set who owns each row after a load. We need to test that.
+**A dataflow can't set who owns a row.** Microsoft [leaves the owner out](https://learn.microsoft.com/en-us/power-query/dataflows/get-best-of-standard-dataflows). So a flow sets it after a load.
 
 ## Rules to build in
 
@@ -125,11 +125,11 @@ They go in Process Automation, which modules can already depend on.
 2. **Every load makes a Data Load row,** even when nothing changed. A list shows the ones that should have run and didn't.
 3. **A load never deletes.** A dataflow has a setting that removes rows missing from the file, and it stays off. A missing person becomes a difference.
 4. **A short file stops the load.** If a file has 10% fewer rows than the last one, nothing changes until someone says it's right. Each file has its own number, and 10% is where it starts.
-5. **Loading the same file twice changes nothing.** The key makes that true.
+5. **Loading the same file twice adds nothing.** The key makes that true. It still [marks every row as changed](data-load-test.md#what-we-found).
 6. **Copies are locked.** People can't edit what another system owns. The form says where the fact comes from and when it last arrived.
 7. **Anything sent out waits for an answer.** It has the date it was sent, the other system's number, and what it said was wrong. Timesheet already has all three. A list shows what's still waiting after a few days.
 8. **A load has its own account,** with a role that opens only the tables it fills.
-9. **Key values avoid [ten characters](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/define-alternate-keys-entity)** that break lookups by key, such as `/`, `&` and `#`.
+9. **Key values avoid [ten characters](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/define-alternate-keys-entity)** that Microsoft says break lookups by key. Five of them [did](data-load-test.md#what-we-found): `/`, `&`, `\`, `?` and `+`.
 10. **Old loads get deleted.** A load with nothing open goes after 90 days. A settled difference stays as long as the record it's about.
 
 ## What we give an agency
@@ -179,21 +179,21 @@ They go in Process Automation, which modules can already depend on.
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Give each fact one owner,** as the [table](#who-owns-each-fact) says, and never load the last row. I recommend it.
-2. **Let each agency choose who owns positions and assignments,** with a setting for each. I recommend it. Without it, our flow and a load would both write the same change.
-3. **Add Employment Record to the Workforce foundation.** I recommend it. It also settles the question the rule for people left open.
-4. **Add Data Load and Data Difference to Process Automation.** I recommend it.
-5. **Write codes and balances straight in, and compare people and positions first.** I recommend it. Comparing takes more work to build.
-6. **Never delete from a load, and stop on a short file,** starting at 10%. I recommend it.
-7. **Give agencies layouts and examples, not connections.** I recommend it. The cost is that each agency has to set up its own.
-8. **Build Employment Record and the settings first in step 7,** and the two shared tables with the first file. I recommend it.
-9. **Try one load in the test environment before building any of it.** I recommend it. I can make the tables and a made-up file. You'd have to sign in to make the dataflow.
+1. **Give each fact one owner,** as the [table](#who-owns-each-fact) says, and never load the last row. *Approved.*
+2. **Let each agency choose who owns positions and assignments,** with a setting for each. *Approved.* Without it, our flow and a load would both write the same change.
+3. **Add Employment Record to the Workforce foundation.** *Approved.* It also settles the question the rule for people left open.
+4. **Add Data Load and Data Difference to Process Automation.** *Approved.*
+5. **Write codes and balances straight in, and compare people and positions first.** *Approved.* Comparing takes more work to build.
+6. **Never delete from a load, and stop on a short file,** starting at 10%. *Approved.*
+7. **Give agencies layouts and examples, not connections.** *Approved.* The cost is that each agency has to set up its own.
+8. **Build Employment Record and the settings first in step 7,** and the two shared tables with the first file. *Approved.*
+9. **Try one load in the test environment before building any of it.** *Approved.* I can make the tables and a made-up file. You'd have to sign in to make the dataflow.
 
 ## What hasn't been checked
 
-- **Any of it in Dataverse.** The questions to test first are whether a dataflow can set the lookup, who owns the rows it makes, and whether it can write only the differences.
+- **A real dataflow.** The [test](data-load-test.md#whats-left) lists what's left to try.
 - **Which account a scheduled dataflow runs as.** Microsoft's pages didn't say.
 - **What a failed row looks like.** A dataflow has a history file to download. I don't know how much it says.
 - **Government clouds.** I couldn't find whether Power Apps dataflows are in all of them. The page I read points to a separate list that I didn't open.

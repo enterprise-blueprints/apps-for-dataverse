@@ -167,7 +167,7 @@ These came up in the outside lists, but they fit inside a domain or a shared fea
 | Work | Where it goes |
 | --- | --- |
 | Civil service exams and eligible lists | Hiring, as its state and local variation |
-| Onboarding; workforce planning | Hiring; Positions, with skills in the Workforce foundation. The [workforce planning design](proposals/workforce-planning.md) waits for decisions. |
+| Onboarding; workforce planning | Hiring; Positions, with skills in the Workforce foundation. The [workforce planning design](proposals/workforce-planning.md) is approved. |
 | Unemployment insurance, food assistance, Medicaid eligibility, veterans' benefits, student aid | Benefit claims, as variations |
 | Administrative hearings, such as license or tax appeals | Appeals |
 | Claims against the government | Legal matters, which already has a [claim and a settlement](proposals/correspondence-and-legal-matters.md#legal-matters) |

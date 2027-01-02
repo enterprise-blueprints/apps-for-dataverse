@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Positions, Hiring and Vetting columns](positions-hiring-vetting-columns.md) · [Workforce planning](workforce-planning.md) · [Data from other systems](data-from-other-systems.md) · [Strategic planning](strategic-planning.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** **Its [decisions](#decisions) are waiting for an answer.** Nothing here is built. These are sketches with made-up numbers, for Positions and Hiring. No other module has a report designed.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. These are sketches with made-up numbers, for Positions and Hiring. No other module has a report designed.
 
 ## In short
 
@@ -166,16 +166,16 @@ Power BI can read Dataverse in [two ways](https://learn.microsoft.com/en-us/powe
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Keep today's work in the app's lists, and use reports for totals and trends.** I recommend it.
-2. **Build one report for each module,** under the same layering rule. I recommend it. The cost is that nobody gets vacancies and hiring on one page.
-3. **Use a scheduled copy with no names or hidden facts.** I recommend it. Reading live would give each person a different total.
-4. **Use these meanings,** with calendar days from the approved request to the first day. I recommend it. An agency can change the days, and not the steps.
-5. **Show what was left out on every page.** I recommend it.
-6. **Add the four columns.** I recommend it.
-7. **Keep report files with their module, without data.** I recommend it.
-8. **Build both reports right after step 3,** on sample data. I recommend it. You'd need Power BI, and I'd need your help to publish one.
+1. **Keep today's work in the app's lists, and use reports for totals and trends.** *Approved.*
+2. **Build one report for each module,** under the same layering rule. *Approved.* The cost is that nobody gets vacancies and hiring on one page.
+3. **Use a scheduled copy with no names or hidden facts.** *Approved.* Reading live would give each person a different total.
+4. **Use these meanings,** with calendar days from the approved request to the first day. *Approved.* An agency can change the days, and not the steps.
+5. **Show what was left out on every page.** *Approved.*
+6. **Add the four columns.** *Approved.*
+7. **Keep report files with their module, without data.** *Approved.*
+8. **Build both reports right after step 3,** on sample data. *Approved.* You'd need Power BI, and I'd need your help to publish one.
 
 ## What hasn't been checked
 

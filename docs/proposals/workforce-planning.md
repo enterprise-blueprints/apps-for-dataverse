@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Positions and Hiring](positions-and-hiring.md) · [Personnel and Learning](personnel-and-learning.md) · [Data from other systems](data-from-other-systems.md) · [First reports](first-reports.md) · [Positions crosswalk](../crosswalks/positions.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** The maintainer [asked for this design](what-agencies-are-buying.md#decisions) the same day. **Its [decisions](#decisions) are waiting for an answer.** Nothing here is built. It names tables, and their columns come later.
+**Written January 1, 2027.** The maintainer [asked for this design](what-agencies-are-buying.md#decisions) the same day. **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. It names tables, and their columns come later.
 
 **Workforce planning** answers three questions. Which jobs will we fill this year? How many people will we need in a few years, and how many will still be here? Do they have the right skills?
 
@@ -156,16 +156,16 @@ The library's [Positions](https://enterprise-blueprints.github.io/#positions) do
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Put planning in Positions and skills in the Workforce foundation,** with no new module. I recommend it. An agency that wants planning alone has to install Positions, and it can't plan without a list of positions anyway.
-2. **Use the eight tables, in three rounds.** I recommend it.
-3. **Replace "In Staffing Plan" with a link to the line,** on requests and vacancy reviews. I recommend it. Neither is built, so it costs nothing now.
-4. **Save a row for each office every quarter.** I recommend it.
-5. **Keep forecasts to groups of ten or more.** I recommend it. Small agencies will see blanks, and they can add offices together.
-6. **Count who could step in, and don't name them.** I recommend it.
-7. **Keep skill levels apart from performance,** and closed to everyone but the person, their supervisor and the learning office. I recommend it.
-8. **Build all three rounds at the end of step 7.** I recommend it. The first round could follow step 3 if an agency needs it sooner. The second needs the Employment Record, and the third needs Learning.
+1. **Put planning in Positions and skills in the Workforce foundation,** with no new module. *Approved.* An agency that wants planning alone has to install Positions, and it can't plan without a list of positions anyway.
+2. **Use the eight tables, in three rounds.** *Approved.*
+3. **Replace "In Staffing Plan" with a link to the line,** on requests and vacancy reviews. *Approved.* Neither is built, so it costs nothing now.
+4. **Save a row for each office every quarter.** *Approved.*
+5. **Keep forecasts to groups of ten or more.** *Approved.* Small agencies will see blanks, and they can add offices together.
+6. **Count who could step in, and don't name them.** *Approved.*
+7. **Keep skill levels apart from performance,** and closed to everyone but the person, their supervisor and the learning office. *Approved.*
+8. **Build all three rounds at the end of step 7.** *Approved.* The first round could follow step 3 if an agency needs it sooner. The second needs the Employment Record, and the third needs Learning.
 
 ## What hasn't been checked
 

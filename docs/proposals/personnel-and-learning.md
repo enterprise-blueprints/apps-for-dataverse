@@ -102,7 +102,7 @@ A free online course may need only a completion. Outside training may have a req
 
 **Learning moves onto the Workforce foundation.** An audience can then name a position or a job class. Learning watches position assignments, so a new employee or new supervisor gets their assignments on the first day without Hiring or Personnel knowing Learning is there.
 
-**Later rounds:** the second holds development plans, with a record for each planned activity. The third holds the yearly needs assessment, the gaps it finds, and the programs that close them. *Added January 1, 2027:* the [workforce planning design](workforce-planning.md#skills-third-round) would move the gaps to the foundation.
+**Later rounds:** the second holds development plans, with a record for each planned activity. The third holds the yearly needs assessment, the gaps it finds, and the programs that close them. *Added January 1, 2027:* the gaps move to the foundation, in the approved [workforce planning design](workforce-planning.md#skills-third-round).
 
 ## State and local agencies
 
