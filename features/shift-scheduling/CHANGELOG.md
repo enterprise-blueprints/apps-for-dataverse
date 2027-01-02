@@ -6,7 +6,7 @@ All notable changes to the Shift Scheduling module will be documented in this fi
 
 ### Added
 
-- Shift assignments, availabilities and team assignments number themselves, such as SA-00001.
+- Shift assignments, availabilities and team assignments number themselves, such as SA-01000.
 
 #### Schedule Management
 - **Shift Location**: Container for schedules created for specific operational contexts (retail outlets, clinical units, facilities). Links to Organization Unit and Physical Location, managed by Shift Worker. Tracks schedule type, date range, and status.

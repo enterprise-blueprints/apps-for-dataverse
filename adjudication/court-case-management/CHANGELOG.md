@@ -25,7 +25,7 @@
 - A Records tab on the Court Case form and public releases on the Court Judgment form, from the foundation's link to Records Management, with its tables in the app. It requires Records Management 1.0.0.2, so install that first.
 
 ### Changed
-- Judgment awards, protection orders, services, default requests, fiduciary reports, mediations and writs number themselves, such as JA-00001. Rules name a bond after its case's number and its own, and a disposition after its case's number and its date. Records that are there keep their names until someone changes a column the name comes from.
+- Judgment awards, protection orders, services, default requests, fiduciary reports, mediations and writs number themselves, such as JA-01000. Rules name a bond after its case's number and its own, and a disposition after its case's number and its date. Records that are there keep their names until someone changes a column the name comes from.
 - The Case Party form shows the Party Number. The party, decision and motion forms lock the name, which the Adjudication foundation fills in.
 - The 34 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
 

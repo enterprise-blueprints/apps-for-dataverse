@@ -15,7 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Columns on Contact: Preferred Language and Interpreter Needed, on the contact form's new Language section. The Adjudication foundation books interpreters from them.
 - Participation Mode value Telephone, between Virtual and Hybrid.
 - Table: Holiday, a day the office is closed, so a deadline counted in working days can skip it. Each holiday belongs to a federal, state or local calendar. Organization-owned reference data in the Core app, read by everyone with Core - User and kept by Core - Reference Data Manager.
-- Table: Decision Appeal, a challenge to a decision the agency made, whoever decides it. Its name numbers itself, such as AP-00001. Each module adds a lookup to its own decision. Core - User lets people create appeals and work on their own.
+- Table: Decision Appeal, a challenge to a decision the agency made, whoever decides it. Its name numbers itself, such as AP-01000. Each module adds a lookup to its own decision. Core - User lets people create appeals and work on their own.
 - Column on User: Person, the contact for that account, so an app can tell that a user and a person in a record are the same. Only administrators change it. The Core app lists users with their contacts.
 - Choices: Holiday Calendar, Day Count Type, Appeal Forum, Appeal Result, While Pending and Notice Delivery Method. The Workforce foundation's adverse actions are the first to use Notice Delivery Method, and nothing uses Day Count Type yet.
 - Sample data: the federal holidays of 2027, on the days they're observed.
@@ -23,7 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 - The 35 date-only columns store a date with no time, so everyone sees the same date. Before, dates that flows or the sample data filled in showed a day early in US time zones. This can't be undone. After upgrading an installation that has records, convert its dates and turn its flows off and on again, as [`convert_dates.py`](https://github.com/enterprise-blueprints/apps-for-dataverse/blob/main/.scripts/dataverse/convert_dates.py) does.
-- Conflict Declaration, Credential Assignment, Privacy Consent and Legal Cross-Reference number themselves, such as CD-00001, because a typed name often gave away a person. Records that are there keep their names. A compliance requirement is named after its number and its framework by a new rule, Core - Name a Compliance Requirement. Their lookups and lists show the columns that identify each one.
+- Conflict Declaration, Credential Assignment, Privacy Consent and Legal Cross-Reference number themselves, such as CD-01000, because a typed name often gave away a person. Records that are there keep their names. A compliance requirement is named after its number and its framework by a new rule, Core - Name a Compliance Requirement. Their lookups and lists show the columns that identify each one.
 
 ### Fixed
 - Lists of Conflict Declaration and Language records inside other records' forms show their own columns. Before, they showed only the name and an empty Created On.
