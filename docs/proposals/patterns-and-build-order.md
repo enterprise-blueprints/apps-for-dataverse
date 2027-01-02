@@ -229,7 +229,7 @@ Each one gets built where it's first used. None of them needs anything outside C
 | 19 | [Projects and portfolios](projects-and-benefits.md#projects-and-portfolios) | [Columns](projects-columns.md) | Not written |
 | 20 | [Benefits enrollment](projects-and-benefits.md#benefits-enrollment) | [Columns](benefits-enrollment-columns.md) | Not written |
 | 21 | [Risk and insurance](risk-and-insurance.md) | [Columns](risk-and-insurance-columns.md) | Not written |
-| 22 | [Recreation programs and reservations](recreation.md) | Not written. [Place Booking's](place-booking-columns.md) are waiting for decisions. | Not written |
+| 22 | [Recreation programs and reservations](recreation.md) | [Columns](recreation-columns.md), waiting for decisions. [Place Booking's](place-booking-columns.md) are approved. | Not written |
 
 Three pages apply to every step: [who owns a record](ownership.md), [how to model people](people.md) and [what each table's name shows](name-columns.md). The [columns for Core's own tables](core-columns.md) are on one page.
 
@@ -284,7 +284,7 @@ These notes came with each design, from December 29, 2026 to January 1, 2027. Th
 - **Step 19.** Needed first: Core's Initiative Estimate and Time Entry. Why here: *Changed December 30, 2026:* added with its [design](projects-and-benefits.md#projects-and-portfolios). It reworks Project Tracking in three rounds, with oversight first. *Added December 31, 2026:* the [columns](projects-columns.md) are approved.
 - **Step 20.** Needed first: The Workforce foundation, Fees and Debts, and a portal. Why here: *Changed December 30, 2026:* added with its [design](projects-and-benefits.md#benefits-enrollment). It reworks HR Benefits in two rounds. Ask an agency whether it would enroll people here first. *Added December 31, 2026:* the [columns](benefits-enrollment-columns.md) are approved.
 - **Step 21.** Needed first: Agency Loss. Why here: *Changed January 1, 2027:* added with its [design](risk-and-insurance.md). Agency Loss goes in step 9, so Legal Matters and Fleet start with it. The module can come any time after that. Its [columns](risk-and-insurance-columns.md) are approved.
-- **Step 22.** Needed first: Fees and Debts, and a portal. Why here: *Changed January 1, 2027:* added with its [design](recreation.md). Agencies want people to sign up online, so it waits for the portal.
+- **Step 22.** Needed first: Fees and Debts, and a portal. Why here: *Changed January 1, 2027:* added with its [design](recreation.md). Agencies want people to sign up online, so it waits for the portal. Its [columns](recreation-columns.md) are written and waiting for decisions.
 
 ### For each domain, the library goes first
 

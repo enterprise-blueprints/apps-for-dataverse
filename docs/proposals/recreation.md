@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [What agencies are buying](what-agencies-are-buying.md#booking-places) · [Event permits](regulatory.md#a-variation-event-permits) · [Portals](portals.md) · [Fees and Debts columns](fees-and-debts-columns.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md) · [List of domains](../domain-list.md)
 
-**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. [Place Booking's columns](place-booking-columns.md) are written and waiting for decisions. The module's come later.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. [Place Booking's columns](place-booking-columns.md) are approved. The [module's columns](recreation-columns.md) are written and waiting for decisions.
 
 **Recreation programs and reservations** is the work of a parks or recreation office: swimming lessons, summer camps and sports for the public, and renting out picnic shelters, fields and halls.
 
@@ -132,7 +132,7 @@ It goes in `public-services/`, and depends on Core and Fees and Debts.
 
 1. **Offer places in the order people joined.** Anyone can be skipped, but only with a reason, and a report lists every skip.
 2. **Give an offer an end date.** Then it goes to the next person.
-3. **One flow hands out the last place,** so two people can't both get it.
+3. **Number the places,** so Dataverse refuses to give one to two people. *Changed January 1, 2027,* after [the test](place-booking-test.md).
 4. **Work out the price.** Staff pick the kind of customer, and the price comes from the list in force that day. Changing it takes a waiver, with a reason and a second person.
 5. **Flag a sign-up by staff for their own family.** Someone else has to approve any discount.
 6. **Work out a refund** from the price list's own rule and the day it was asked for. Going past the rule needs approval.
@@ -193,12 +193,11 @@ Every decision is approved. New tables, columns and choices still go to the main
 
 ## What hasn't been checked
 
-- **A rush.** Hundreds of people may sign up in the same minute when summer camps open. One flow that hands out places one at a time could be slow. This needs a real test before anyone relies on it.
-- **Checking a place against the bigger and smaller places around it,** at a busy center.
+- **A rush.** Hundreds of people may sign up in the same minute when summer camps open. *Changed January 1, 2027:* [a small test](place-booking-test.md) with 20 people and five places worked. A real rush still needs one.
 - **Washington's laws word for word.** I read summaries of those three pages.
 - **Laws on licensing camps and child care.** Many states have them, and I read none. Before and after school care may need more than this.
 - **Rules on children's data online.** A lawyer should look before the portal takes any.
 - **How common paid bots and resold bookings are** for courts and campsites. I searched and found nothing useful.
 - **Golf, boat slips and campsites.** Tampa's boat slips have their own waiting list and meters. They might fit Rental Space, and I didn't test that.
 - **Walnut Creek's request.** Its site refused the download. Lathrop's and Lee County's I didn't open.
-- **Nothing was tried in Dataverse.**
+- **Most of it in Dataverse.** Only [clashes, the last places and the clocks](place-booking-test.md) were tried.

@@ -95,7 +95,7 @@ Columns: [Core: designed](core-columns.md).
 
 **Titles:** Emergency, Financial Classification, Funding Source, Public Body, Required Report, Strategic Goal, Time Code.
 
-**Numbers:** Agency Loss (*added January 1, 2027*), Corrective Action, Disbursement, Funding Confirmation, Quality Review, Recusal, Risk Acceptance, Safety Incident, Time Entry.
+**Numbers:** Agency Loss (*added January 1, 2027*), Corrective Action, Disbursement, Funding Confirmation, Place Booking (*added January 1, 2027*), Quality Review, Recusal, Risk Acceptance, Safety Incident, Time Entry.
 
 **Numbers, and nothing points to them:** Corrective Action Date Change, Quality Review Error, Review Request, Site Party.
 

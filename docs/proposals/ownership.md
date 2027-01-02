@@ -116,7 +116,7 @@ So a Quality Review keeps its Reviewer, even though the reviewer also owns it. A
 
 | Owner | Tables |
 | --- | --- |
-| The person or team doing the work | Funding Confirmation and Disbursement (the finance team), Review Request (the office that was asked), Decision Appeal, Quality Review, Safety Incident (the safety office), Agency Loss (whoever handles the claim, *added January 1, 2027*), Required Report, Formal Decision |
+| The person or team doing the work | Funding Confirmation and Disbursement (the finance team), Review Request (the office that was asked), Decision Appeal, Quality Review, Safety Incident (the safety office), Agency Loss (whoever handles the claim, *added January 1, 2027*), Place Booking (whoever made the booking, or their office's team, *added January 1, 2027*), Required Report, Formal Decision |
 | The person whose record it is | Time Entry, Conflict Declaration |
 | The office that keeps it | Subject Site, Site Party, Financial Assurance, Risk Acceptance, Item Held (the office that takes it back), Recusal (the ethics office), Credential Assignment, Privacy Consent, Organization Initiative, Document |
 | The same as its parent | Corrective Action Date Change, Quality Review Error, Initiative Estimate |

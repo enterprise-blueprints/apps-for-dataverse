@@ -98,6 +98,7 @@ One piece of work can have several errors, and the library sends each one that a
 | Group | Tables | Owned by | What Core - User gives |
 | --- | --- | --- | --- |
 | **Everyone reads it** | Holiday, Public Body, Funding Source, Financial Classification, Time Code, Emergency, Strategic Goal | The agency | Read all |
+| **Everyone reads it, and only its office changes it** | Place Booking (*added January 1, 2027*) | A user or team | Read all |
 | **Your own, and what's shared with you** | Funding Confirmation, Review Request, Corrective Action and its date changes, Risk Acceptance, Quality Review and its errors, Item Held, Time Entry, Safety Incident, Subject Site, Site Party, Financial Assurance | A user or team | Your own rows |
 | **Only the people who handle it** | Decision Appeal, Disbursement, Recusal, Agency Loss (*added January 1, 2027*) | A user or team | Nothing |
 

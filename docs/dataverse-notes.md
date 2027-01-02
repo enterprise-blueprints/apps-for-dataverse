@@ -17,6 +17,8 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 - **A new choice value doesn't show in reads until it's published.** `GlobalOptionSetDefinitions` returns the published values, so a script that adds values with `schema.add_option()` and then orders them with `schema.order_options()` has to order them from the values it added, not from a fresh read.
 - **A few messages exist only in the older SOAP service,** such as `ConvertDateAndTimeBehavior`. The `sdkmessages` table lists a message that the Web API's `$metadata` doesn't. `convert_dates.py` shows how to call one, and `pac`'s copy of `Microsoft.Xrm.Sdk.dll` can write a sample request to copy the format from.
 - **Reads can be out of date for a minute or so after a schema change or an import.** Some servers still use the old column definitions, so counts disagree and values come back empty. Read again before treating it as lost data.
+- **Looking before a save doesn't stop two people from saving the same thing.** With two at the same moment, both got through 99 times of 100. Look after the save to find it, or use a unique key. To refuse the second one, send a `$batch` change set that updates a shared row with `If-Match` and its `@odata.etag`, and creates the record. The loser gets 412 and nothing of theirs is saved. `place_test.py together` shows all three.
+- **The Web API has `LocalTimeFromUtcTime`, and not `UtcTimeFromLocalTime`.** The second answers 404 with "Resource not found for the segment", and `$metadata` doesn't list it. In a flow, use `convertToUtc()`.
 - **Opening a connection for every call is slow and drops more often.** A script with hundreds of calls should reuse one connection per thread, and must keep a separate one for each environment. A connection reused for a second environment answers from the first one without an error.
 
 ## Solutions, syncs and imports
@@ -38,6 +40,7 @@ Each note says what happens, then what to do about it. Add one when Dataverse do
 
 - **New choice values continue the module's series,** 147130xxx. Values only need to be unique within one choice, but continuing the series avoids confusion. Check `src/OptionSets` for the highest value in use.
 - **A table's name column can number itself.** Read the column's `StringAttributeMetadata`, set `AutoNumberFormat`, and PUT it back. `schema.number_the_name()` does it. Rows keep the names they had, a value that's sent is kept, and the label can change in the same call, though Microsoft's page for makers says it can't.
+- **One search can look up and down a list of places.** FetchXML's `eq-or-above` and `eq-or-under` work in a `link-entity` filter, so a booking can be found from the place above or below it. The lookup to the parent needs `IsHierarchical` set to true, as Core's Location has. `place_test.py clash` shows the search.
 - **Renaming a table doesn't rename its views.** The system views keep names like "Active Investigation Referrals". Use `forms.rename_views()`.
 - **A lookup on one of Microsoft's tables needs a prefix in its relationship's name.** `systemuser_Person` failed with "must start with a valid customization prefix". `schema.lookup()` names it `appbase_systemuser_Person`.
 

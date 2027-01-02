@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Domain list](../domain-list.md) · [Everyday apps](everyday-apps.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance and Recreation programs now have approved designs, [here](risk-and-insurance.md) and [here](recreation.md).
+**Written January 1, 2027.** **The maintainer approved its recommendations the same day.** Nothing here is built. Risk and insurance and Recreation programs now have approved designs, [here](risk-and-insurance.md) and [here](recreation.md). **[Federal agencies](#federal-agencies) were added later that day,** with decisions 6 to 8 waiting.
 
 After approving the [everyday apps](everyday-apps.md), the maintainer asked what line of business applications agencies are asking vendors for. This page compares that with our list.
 
@@ -21,7 +21,8 @@ After approving the [everyday apps](everyday-apps.md), the maintainer asked what
 | Open data from seven governments: New York City, Los Angeles, Cook County, San Diego County, Montgomery County (Maryland), Delaware and Baton Rouge | About 8,900 notices. I searched the titles since 2024 for software, and 159 matched. | The governments' own records. Many of the 159 are renewals of software they already have. |
 | Solicitations, read from the documents | Seven: three for risk, and one each for contracts, events, safety records and booking | The best evidence here. I read the parts on scope, not every page. |
 | Bid listing sites | About 130 titles, most still open | Leads only. They often leave out the agency's name, and their dates sometimes conflict. |
-| SAM.gov, the federal site | One search, which mostly returned aircraft and ship parts | **Federal demand is barely covered.** |
+| SAM.gov, the federal site | *Added later:* about 150 exact phrases, in notices changed since January 2025. I read 38 descriptions, and only the titles or summaries of the rest. | The agencies' own words, but I didn't open the attachments, which hold most requirements |
+| USAspending.gov, which lists federal contracts | *Added later:* contracts since January 2025 that name a product or a kind of system | A one-line description each. The site stopped answering partway, so several kinds are missing. |
 
 **This shows what agencies ask for, not how often.** Large cities publish the most, so they're counted the most.
 
@@ -144,19 +145,86 @@ These two support [Partner Relationships](everyday-apps.md#partners), which rest
 | Lost and found | Broward County, for its airport | Too small for a module. It could be a request type. |
 | Police records, jails, health records, land records | Many | Already on the [left out](../domain-list.md#left-out) list |
 
+## Federal agencies
+
+*Added January 1, 2027.* I looked because the first search found almost nothing federal.
+
+**Federal agencies ask for the same things we've already designed.** I found no new domain to add.
+
+### What they're asking for
+
+| Where it goes | Who asked |
+| --- | --- |
+| [Policy and directives](policy-and-directives-columns.md) | [Court Services and Offender Supervision Agency, 2026](https://sam.gov/workspace/contract/opp/54acd668b6a9406589d62f0e2462ecb3/view): one system to write, review, approve and keep every directive. [The Indian Health Service in Oklahoma, 2025](https://sam.gov/workspace/contract/opp/b52f8fb206da41489def5ef2769af7c2/view). |
+| [Legal matters](correspondence-and-legal-columns.md) | [Federal law enforcement training centers, 2026](https://sam.gov/workspace/contract/opp/32f8e66bfbc54232922aaaad2a4eed6c/view): replace an outdated app its own staff built. [The Justice Department's antitrust division, 2025](https://sam.gov/workspace/contract/opp/850a07437ad547c6afd483ce2e719139/view). |
+| [Public records](public-records-columns.md) | [The Navy, 2026](https://sam.gov/workspace/contract/opp/0449387aca1647a2b0cb5b1d7556a520/view). [Treasury, 2025](https://sam.gov/workspace/contract/opp/b305104e82c041fe985e65e9b9b215c1/view), which uses several tools today and wants one. |
+| Records, legal files and holds together | [The board that runs federal employees' retirement savings, 2026](https://sam.gov/workspace/contract/opp/b2a14fde343545228daa4ef01279e0d4/view), tied to Microsoft 365 |
+| [Audits](oversight-audits-ethics-columns.md) | Inspectors general at [Housing and Urban Development, 2026](https://sam.gov/workspace/contract/opp/d46166330f5e4faf957c0bc737f6ce68/view) and [Transportation, 2025](https://sam.gov/workspace/contract/opp/ca9b1b82854a46e3a5b3dad19c970041/view) |
+| [Ethics](oversight-audits-ethics-columns.md) | [Housing and Urban Development's inspector general, 2026](https://sam.gov/workspace/contract/opp/4648634e99044937b6be489ea98f3e66/view): confidential financial disclosure reports |
+| Investigations | [Energy's inspector general, 2026](https://sam.gov/workspace/contract/opp/a6450fed71174b8091545b8cd91bf59f/view): investigations and a hotline, for 150 or more users |
+| [Correspondence and tasking](correspondence-and-legal-columns.md) | [The Army, 2025](https://sam.gov/workspace/contract/opp/2918d2b9ee664355bf006a93843cbd78/view): assignments to staff, for every service and other agencies too |
+| [Personnel vetting](positions-hiring-vetting-columns.md) | [The National Archives, 2025](https://sam.gov/workspace/contract/opp/91da516480eb445893c68cfefe7e58f6/view): security records for about 10,000 people |
+| Requests for a change at work because of a disability | [Justice, 2026](https://sam.gov/workspace/contract/opp/f571a8b052e54d27a416ef0e20c22ae1/view): one database for the department |
+| Workforce | [The Office of Personnel Management, 2025](https://sam.gov/workspace/contract/opp/1505ef4b1f8240abbeeaa298ebfc4f09/view): positions, personnel actions and self-service for the whole government |
+| [Strategic planning](strategic-planning-columns.md) | [The Army, 2026](https://sam.gov/workspace/contract/opp/f67211e40e014f2cbc2f0dc21c06216d/view): support for the system that tracks its goals and measures |
+| [Budget](grants-and-budget-columns.md) | [Veterans Affairs, 2026](https://sam.gov/workspace/contract/opp/52acd1081697407f9d48aac62d425d9c/view): replace its budget tracking tool |
+| [Environmental and historic review](../domain-list.md) | [Agriculture, 2026](https://sam.gov/workspace/contract/opp/3f4e9f17bcfa455e9ff74f46d135e830/view): sort, track and write up reviews, and read public comments |
+
+### The everyday apps
+
+| App | What I found |
+| --- | --- |
+| Events | [The Army's protocol office, 2025](https://sam.gov/workspace/contract/opp/0fe75fb19b934c179ef584b15dbd7576/view) is losing both its invitation site and Microsoft Access. It makes invitations, guest lists, programs and seating charts. |
+| Partners | The [Bureau of Ocean Energy Management](https://sam.gov/workspace/contract/opp/946e867e3195415db1bcf9dfe091ae8e/view) is buying a tool for its relationships. The notice says little more. |
+| Volunteers | [The Library of Congress, 2026](https://sam.gov/workspace/contract/opp/63fcee4b1a3e40bab815da8417a0d6b7/view) has to report volunteers' hours every year, and can't accept more than $10,000 in donated work. |
+| Communications | Many buy news tracking, and [one](https://sam.gov/workspace/contract/opp/746f893f2eff48a09b0e423376a0b313/view) wanted a list of news contacts. None asked to track press questions. |
+| Requests and ideas | Nothing, under any of the phrases I tried |
+| Recreation | Several Air Force bases use recreation software. [One](https://sam.gov/workspace/contract/opp/f9fb49c7bcb14a9db7292d78a4b671bb/view) wanted a sign-in system that counts visits. |
+
+### They already build on this platform
+
+**This may matter more than the list above.** These are new federal contracts since January 2025 whose description names the product:
+
+| Product | Contracts |
+| --- | --- |
+| ServiceNow | 342 |
+| Salesforce | 304 |
+| Power Platform | 69 |
+| Power Apps | 53 |
+| Dynamics 365 | 10 |
+
+Some contracts name two of them, and some only buy licenses or training.
+
+- **[The Nuclear Regulatory Commission](https://sam.gov/workspace/contract/opp/e38325ac7f4d4490af52bdc11886ac7d/view)'s human resources office** asked in August 2025 for help building apps on Dataverse. It's the closest match to our Workforce modules that I found.
+- **[A Coast Guard office](https://sam.gov/workspace/contract/opp/8b6a2a89c205493ea92526019cb23cb1/view)** wants help moving its apps to Dataverse and training people across its units.
+- **NASA** planned to renew Power Apps [for the whole agency](https://sam.gov/workspace/contract/opp/63a933f72bef430cabac963241edf8a2/view) in 2026.
+
+**Ready-made tables could save offices like these a lot of work.** They already have the licenses and the skills.
+
+### What they ask for that we can't answer yet
+
+- **Proof of security.** At least five of the notices I read mention FedRAMP, the federal security review of cloud products. Our modules run inside an agency's own Microsoft environment, and I haven't checked what that means for the review.
+- **A policy system that asks questions.** The offender supervision agency wants to check that staff understood a directive, not only that they read it. Our design stops at reading.
+- **Work offline.** Housing and Urban Development's auditors want to review files without a connection.
+
 ## Decisions
 
-Every decision is approved. New tables, columns and choices still go to the maintainer for review before anything is built.
+The first five are approved, and the last three wait for the maintainer. New tables, columns and choices still go to the maintainer for review before anything is built.
 
 1. **Add Risk and insurance to the domain list,** at priority 2, for both projects. *Approved.* Design it before naming any columns. The [design](risk-and-insurance.md) is written.
 2. **Raise Recreation programs and reservations from priority 3 to 2,** and design it after Risk and insurance. *Approved.* The [design](recreation.md) is written.
 3. **Add event permits to the Permits design** as a variation, and test the design against Tampa's request. *Approved,* and [tested](regulatory.md#a-variation-event-permits). The test added one table.
 4. **Put region, kind of partner and initiative on Partner Relationship** in round 1, when its columns are written. Leave out influence. *Approved.*
 5. **Leave out the rest:** officers' paid work, lost and found, and writing contracts from clauses. *Approved.*
+6. **Add no new domain from the federal search,** and keep Environmental and historic review at priority 3. I recommend it. One agency asked, and it wants rules written as code, which isn't something tables can do.
+7. **Look for the first trial among federal offices that already build on Power Platform,** starting with human resources. I recommend it. It doesn't commit us to contact anyone.
+8. **Leave seating charts out of Event Management,** and keep the guest list and replies. I recommend it. A chart is a drawing tool, and the Army's office is the only one I found asking.
 
 ## What hasn't been checked
 
-- **Federal agencies.** One broad search isn't enough. Requests for information on SAM.gov would be the place to look.
+- **The federal attachments.** Most requirements are in files I didn't download. The Nuclear Regulatory Commission's would be the first to read.
+- **Some federal contract counts.** USAspending.gov stopped answering, so I have none for property, fleet, records, time, events or volunteers.
+- **Words I didn't think of.** A notice counts only if it uses the exact phrase I searched for.
 - **Whether the listed bids are still open,** or what most of them ask for. I saw only titles for most.
 - **Policy management, meeting agendas and public comment.** One search on policy management found no government request for it.
 - **The library.** Nobody has compared these requests with its domains.

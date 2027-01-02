@@ -1,8 +1,8 @@
 # Columns: Place Booking
 
-[Backlog](../backlog.md) · [Recreation design](recreation.md#core-one-record-for-who-has-a-place-and-when) · [Event permits](regulatory.md#a-variation-event-permits) · [Core's columns](core-columns.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
+[Backlog](../backlog.md) · [Recreation design](recreation.md#core-one-record-for-who-has-a-place-and-when) · [The test](place-booking-test.md) · [Event permits](regulatory.md#a-variation-event-permits) · [Core's columns](core-columns.md) · [Build order](patterns-and-build-order.md#a-build-order) · [Who owns a record](ownership.md) · [Design conventions](../design-conventions.md)
 
-**Written January 1, 2027.** The maintainer approved the table the same day, with the [Recreation design](recreation.md#decisions). **The columns on this page are waiting for the [decisions](#decisions) below.** Nothing here is built. It's one table in Core for step 6, with 18 columns and two new choices.
+**Written January 1, 2027.** **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. The check for clashes [works in Dataverse](place-booking-test.md). It's one table in Core for step 6, with 18 columns and two new choices.
 
 ## In short
 
@@ -48,7 +48,7 @@ Step 6. Everyone reads it. Has Source Module. **The person who made the booking 
 6. **Repeats are separate rows,** made by a flow from the class or the rental. So one day can move without the rest.
 7. **Staff clear out old rows** on a schedule, because nobody needs last year's calendar for long.
 
-**It can't stop two people who book at the same second.** The flow runs after the save, so it finds the clash a moment later. That's fine for staff, who can fix it. When the public books online, Recreation's own flow hands out places one at a time.
+**It can't stop two people who book at the same second.** The flow runs after the save, so it finds the clash a moment later. That's fine for staff, who can fix it. The order matters: in [the test](place-booking-test.md#two-people-at-the-same-moment), checking before the save missed nearly every one. When the public books online, [Recreation](recreation-columns.md#rental-space) needs a stronger check.
 
 ## Links modules add
 
@@ -74,15 +74,15 @@ Step 6. Everyone reads it. Has Source Module. **The person who made the booking 
 
 ## Decisions
 
-These wait for the maintainer.
+Every decision is approved.
 
-1. **Use these columns.** I recommend it.
-2. **Let every member of staff read every booking.** I recommend it, because nobody can avoid a clash they can't see. The cost is that a secret use of a place, such as a police exercise, has to be titled "Closed".
-3. **Warn about a clash instead of blocking it.** I recommend it.
-4. **Add the two new choices.** I recommend it.
+1. **Use these columns.** *Approved.*
+2. **Let every member of staff read every booking.** *Approved,* because nobody can avoid a clash they can't see. The cost is that a secret use of a place, such as a police exercise, has to be titled "Closed".
+3. **Warn about a clash instead of blocking it.** *Approved.*
+4. **Add the two new choices.** *Approved.*
 
 ## What hasn't been checked
 
-- **Nothing was tried in Dataverse.** The check up and down the list of places needs a test with a busy building, and with two people saving at once.
-- **Daylight saving time.** A class at 6 has to stay at 6 after the clocks change.
+- **The flow itself.** A script [tried the check](place-booking-test.md), with 5,000 bookings and with two people at once. It found every clash.
+- **Daylight saving time, in a flow.** The test showed that each day has to be worked out from the local time.
 - **Whether parks are in Core's Location.** Permits uses Core's Subject Site for the land an application covers. An event in a city park would have both, and someone has to match them.

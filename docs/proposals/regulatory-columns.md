@@ -597,7 +597,7 @@ These seven columns aren't in the count either.
 | Regulatory Application | Roads To Close (long text), Copied From Application (lookup to Regulatory Application) |
 | Place Booking, in Core | Regulatory Application |
 
-The times are in Core's [Place Booking](place-booking-columns.md), whose columns are waiting for decisions.
+The times are in Core's [Place Booking](place-booking-columns.md), whose columns are approved.
 
 ## Inspections: first round
 

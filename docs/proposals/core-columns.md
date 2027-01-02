@@ -428,6 +428,10 @@ Step 6. Your own rows.
 | Site Party Role, R | New choice | Owner, Operator, Tenant, Manager, Contractor, Other |
 | Start Date, End Date | Date | |
 
+### Place Booking
+
+Step 6. Everyone reads it. Has Source Module. Its 18 columns are on [their own page](place-booking-columns.md). *Added and approved January 1, 2027.*
+
 ### Financial Assurance
 
 Step 6. Your own rows. Has Source Module.

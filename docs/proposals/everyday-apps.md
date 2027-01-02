@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [List of domains](../domain-list.md) · [Design conventions](../design-conventions.md) · [IT services](it-services.md) · [Staff without a license](staff-without-a-license.md) · [Shared patterns and build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** **The maintainer approved all ten decisions the same day.** Nothing here is built. These are first sketches, so they name tables but not columns.
+**Written January 1, 2027.** **The maintainer approved all ten decisions the same day.** Nothing here is built. These are first sketches, so they name tables but not columns. Two pages have columns since: [Request Tracker](request-tracker-columns.md), which is approved, and [Partner Relationships and Communications](partners-and-communications-columns.md), which waits for decisions.
 
 The domains cover work that belongs to government, such as permits, grants and appeals. But any department also takes requests, keeps up with other organizations, puts out news and runs events. This page asks which of that work deserves an app, and sketches six: requests, partners, communications, events, volunteers and ideas.
 
