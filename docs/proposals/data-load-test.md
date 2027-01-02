@@ -62,7 +62,7 @@ I added a pay period code to the made-up table and used that in the key. Then it
 
 ## What's left
 
-**Can a dataflow write only the differences?** That query has to read our own tables, so it needs a connection to Dataverse. Only the maintainer can approve one. `load_test.py query` prints the query.
+**Can a dataflow write only the differences?** That query has to read our own tables, so it needs a connection to Dataverse. Only the maintainer can approve one. The dataflow is started and waits at that step. [How to finish it](../handoff-extra-apps.md#picking-up-the-compare-first-test) has the steps.
 
 ## Decisions
 

@@ -2,7 +2,7 @@
 
 [Goal, approach and progress](overview.md) · [Backlog](backlog.md) · [Building and changing modules](building.md) · [Versions and releases](releasing.md) · [Design conventions](design-conventions.md)
 
-Where the work stands on January 1, 2027, for whoever picks it up next. Read the [overview](overview.md) first if the project is new to you. The [backlog](backlog.md) stays the list of open work, so update this page or remove it once it's out of date.
+Where the work stands on January 1, 2027, for whoever picks it up next. The [extra apps](handoff-extra-apps.md), such as Request Tracker and workforce planning, have a page of their own. Read the [overview](overview.md) first if the project is new to you. The [backlog](backlog.md) stays the list of open work, so update this page or remove it once it's out of date.
 
 ## Where things stand
 

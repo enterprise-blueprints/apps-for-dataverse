@@ -60,6 +60,7 @@ DOCS = [
     ("domain-list", "Every public sector domain the library and the modules have or might add, with priorities."),
     ("patterns", "Which domains are designed, and the shapes that repeat across them."),
     ("handoff", "Where the work stands on January 1, 2027, and how to pick it up."),
+    ("handoff-extra-apps", "The general department apps designed beyond the domains, and how to build them later."),
 ]
 
 

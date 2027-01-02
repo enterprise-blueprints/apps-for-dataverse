@@ -31,6 +31,10 @@ A user or team owns every table here, except the three marked as the agency's.
 
 Staff set the first two by hand until [risk designation](positions-and-hiring.md#positions-first-round) gets its own record. The foundation's flow also has to clear Released For Filling Date when a position is filled.
 
+### Job Series and Job Classification: one new column
+
+*Added January 1, 2027.* Core's Job Series and the foundation's Job Classification each gain **Is Mission Critical,** a yes or no, for the [reports](first-reports.md#what-the-sketches-found-missing).
+
 ### Vetting Request
 
 New. Hiring or a contract's manager creates it, and Vetting answers it. **It never holds a reason.**
@@ -200,6 +204,8 @@ One row for each position. Five identical new positions are five rows, because e
 | Remote Eligible, M | Yes or no | |
 | Vacancy Status, R | New choice | Draft, Approved, Open, Closed, Rating, Referred, Filled, Canceled |
 | Cancel Reason | Long text | |
+| Canceled Date | Date | *Added January 1, 2027,* for the [reports](first-reports.md#what-the-sketches-found-missing) |
+| Target Days | Whole number | *Added January 1, 2027.* How long hiring should take, in days. It starts from a setting. |
 
 **The hiring specialist is the owner.** Counts of applications come from views, so nobody types them.
 

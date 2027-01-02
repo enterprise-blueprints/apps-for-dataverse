@@ -142,6 +142,8 @@ Power BI can read Dataverse in [two ways](https://learn.microsoft.com/en-us/powe
 | Core's Job Series | Is Mission Critical | Yes or no | Federal agencies report these jobs apart |
 | The foundation's Job Classification | Is Mission Critical | Yes or no | The same, for states and cities |
 
+*Added later that day:* all four are on the [columns page](positions-hiring-vetting-columns.md) for step 3.
+
 **Four things don't need a column:**
 
 - **When a position was released for filling.** The position holds only the latest date, and the foundation's flow [will clear it](positions-and-hiring.md#the-handoff) once someone is hired. The [Vacancy Review](positions-hiring-vetting-columns.md#vacancy-review) keeps its own decision date, and that's the same day.

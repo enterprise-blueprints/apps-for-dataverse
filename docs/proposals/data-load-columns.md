@@ -242,7 +242,7 @@ Every decision is approved.
 
 ## What hasn't been checked
 
-- **A dataflow that compares before it writes.** The test [didn't get to it](data-load-test.md#whats-left), and every step above depends on it. I'd try that before building. It needs a Dataverse connection that only the maintainer can approve.
+- **A dataflow that compares before it writes.** The test [didn't get to it](data-load-test.md#whats-left), and every step above depends on it. I'd try that before building. It needs a Dataverse connection that only the maintainer can approve. [How to run it](../handoff-extra-apps.md#picking-up-the-compare-first-test) has the steps.
 - **A key made of three lookups.** The test used two lookups and a text code.
 - **A lookup left blank.** When nobody has the number, the difference has no Employment Record to point to. I don't know if a dataflow accepts that or refuses the row.
 - **Whether a dataflow can write a hidden column.**

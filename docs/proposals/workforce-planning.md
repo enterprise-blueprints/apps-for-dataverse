@@ -2,7 +2,7 @@
 
 [Backlog](../backlog.md) · [Positions and Hiring](positions-and-hiring.md) · [Personnel and Learning](personnel-and-learning.md) · [Data from other systems](data-from-other-systems.md) · [First reports](first-reports.md) · [Positions crosswalk](../crosswalks/positions.md) · [Build order](patterns-and-build-order.md)
 
-**Written January 1, 2027.** The maintainer [asked for this design](what-agencies-are-buying.md#decisions) the same day. **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. It names tables, and their columns come later.
+**Written January 1, 2027.** The maintainer [asked for this design](what-agencies-are-buying.md#decisions) the same day. **The maintainer approved every [decision](#decisions) the same day.** Nothing here is built. It names tables. Their [columns](workforce-planning-columns.md) are written, and wait for review.
 
 **Workforce planning** answers three questions. Which jobs will we fill this year? How many people will we need in a few years, and how many will still be here? Do they have the right skills?
 
